@@ -855,7 +855,7 @@ label { letter-spacing: .01em; }
 }
     
 /* ---- header polish ---- */
-.app-header { position: relative; z-index: 30; }
+.app-header { position: relative; z-index: 40; }
 .app-header::before { content: ""; position: absolute; inset: 0; pointer-events: none;
     background: radial-gradient(520px 180px at 8% 0%, rgba(134,229,174,.20), transparent 70%),
                 radial-gradient(420px 160px at 95% 100%, rgba(66,133,244,.16), transparent 70%); }
