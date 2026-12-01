@@ -94,6 +94,22 @@ def build_page(src_html, lang, d, args, rel_root):
     setc('meta[name="content-language"]', lang)
     for c in soup.find_all(string=lambda s: isinstance(s, Comment) and 'YOUR-DOMAIN' in s):
         c.extract()
+    # -- share card (needs an absolute URL, so only with --site)
+    if args.site and os.path.exists(os.path.join(SRC, 'preview.png')):
+        img_url = args.site.rstrip('/') + '/preview.png'
+        alt = d['mainTitle'] + ' (EC & pH)'
+        anchor = soup.select_one('meta[name="twitter:card"]')
+        if anchor is not None:
+            anchor['content'] = 'summary_large_image'
+            for attrs in ({'property': 'og:image', 'content': img_url},
+                          {'property': 'og:image:width', 'content': '1200'},
+                          {'property': 'og:image:height', 'content': '630'},
+                          {'property': 'og:image:alt', 'content': alt},
+                          {'name': 'twitter:image', 'content': img_url},
+                          {'name': 'twitter:image:alt', 'content': alt}):
+                tag = soup.new_tag('meta', attrs=attrs)
+                anchor.insert_after(tag)
+                anchor = tag
     if args.gsc:
         setc('meta[name="google-site-verification"]', args.gsc)
 
@@ -187,6 +203,8 @@ def main():
             write(os.path.join(args.out, a), read_js(a))
         else:
             shutil.copy(os.path.join(SRC, a), os.path.join(args.out, a))
+    if os.path.exists(os.path.join(SRC, 'preview.png')):
+        shutil.copy(os.path.join(SRC, 'preview.png'), os.path.join(args.out, 'preview.png'))
     for lang in LANGS:
         rel = './' if lang == 'uk' else '../'
         write(os.path.join(args.out, '' if lang == 'uk' else lang, 'index.html'), build_page(src_html, lang, i18n[lang], args, rel))
