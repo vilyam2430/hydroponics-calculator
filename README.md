@@ -1,37 +1,39 @@
-# Калькулятор гідропоніки (EC & pH)
+**English** | [Українська](README.uk.md) | [Русский](README.ru.md)
 
-Онлайн-калькулятор для гидропоники: считает навески удобрений на бак, EC, pH, дозу кислоты и долив воды.
+# Hydroponics Calculator (EC & pH)
 
-**Открыть:** https://vilyam2430.github.io/hydroponics-calculator/
+An online hydroponics calculator: fertilizer amounts per tank, EC, pH, acid dose and water top-up.
 
-## Возможности
-- Навески удобрений на бак по целевому профилю питания (N, P, K, Ca, Mg, S и микроэлементы)
-- Готовые профили культур: томаты, огурцы, перец, клубника, салат, цитрусовые и другие
-- Расчёт дозы кислоты (фосфорная, азотная, серная) для нужного pH с учётом щёлочности воды
-- Коррекция EC и долив воды до целевого объёма
-- Баки A/B и журнал измерений
-- Общая ссылка на рецепт
-- 6 языков: украинский, русский, английский, французский, немецкий, испанский
-- Работает как приложение (PWA): устанавливается на телефон и открывается без интернета
+**Open:** https://vilyam2430.github.io/hydroponics-calculator/
 
-> Расчёты ориентировочные. Перед внесением в систему всегда проверяйте EC и pH приборами.
+## Features
+- Fertilizer amounts per tank for a target nutrient profile (N, P, K, Ca, Mg, S and micronutrients)
+- Ready-made crop profiles: tomato, cucumber, pepper, strawberry, lettuce, citrus and more
+- Acid dose calculation (phosphoric, nitric, sulfuric) for a target pH, based on water alkalinity
+- EC correction and water top-up to a target volume
+- A/B tanks and a measurement log
+- Shareable recipe link
+- 6 languages: Ukrainian, Russian, English, French, German, Spanish
+- Works as an app (PWA): installs on your phone and opens offline
 
-## Для разработчика
+> Calculations are approximate. Always verify EC and pH with a meter before applying to your system.
 
-Структура:
-- `src/` — исходники
-- `docs/` — готовый сайт (его раздаёт GitHub Pages)
-- `dist-single/index.html` — вся версия в одном файле
-- `tests/` — тесты расчётов
-- `tools/build.py` — сборка
+## For developers
 
-Пересборка после изменений в `src/`:
+Structure:
+- `src/` — source code
+- `docs/` — built site (served by GitHub Pages)
+- `dist-single/index.html` — the whole app in a single file
+- `tests/` — calculation tests
+- `tools/build.py` — build script
+
+Rebuild after changing `src/`:
 
 ```bash
 python3 tools/build.py --out docs --site https://vilyam2430.github.io/hydroponics-calculator/ "--gsc=-4BlIIn9srEIcuTULZzLo9UDBr5Sv9FD7X2i005vtII"
 ```
 
-Затем закоммитьте обновлённую папку `docs/`. Публикация: Settings → Pages → ветка `main`, папка `/docs`.
+Then commit the updated `docs/` folder. Publishing: Settings → Pages → branch `main`, folder `/docs`.
 
-## Лицензия
-© 2026 vilyam2430. Все права защищены. Подробнее в файле [LICENSE](LICENSE).
+## License
+© 2026 vilyam2430. All rights reserved. See the [LICENSE](LICENSE) file for details.
