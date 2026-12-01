@@ -1,0 +1,860 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+    <title id="pageTitle">Калькулятор гідропоніки (EC & pH) — наважки добрив, pH, EC</title>
+    <meta name="description" id="metaDesc" content="Безкоштовний онлайн-калькулятор гідропоніки: наважки добрив на бак, EC, pH, доза кислоти, долив води. Профілі для томатів, огірків, полуниці, лимона.">
+    <meta name="keywords" content="калькулятор гідропоніки, гідропоніка, EC, pH, розрахунок добрив, живильний розчин, hydroponics calculator, nutrient solution, Kristalon, кальцієва селітра">
+    <meta name="robots" content="index, follow, max-image-preview:large">
+    <meta name="author" content="William">
+    <meta name="theme-color" content="#0a2017">
+    <meta name="color-scheme" content="light">
+    <meta name="format-detection" content="telephone=no">
+
+    <!-- Geo tags (країна — Україна; точні координати/місто додайте за потреби) -->
+    <meta name="geo.region" content="UA">
+    <meta name="geo.placename" content="Ukraine">
+    <meta name="content-language" content="uk">
+    <meta name="distribution" content="global">
+    <meta name="rating" content="general">
+
+    <!-- Google Search Console: вставте свій код підтвердження замість YOUR_GOOGLE_VERIFICATION_CODE -->
+    <meta name="google-site-verification" content="YOUR_GOOGLE_VERIFICATION_CODE">
+
+    <!-- Після публікації розкоментуйте та вкажіть свій домен:
+    <link rel="canonical" href="https://YOUR-DOMAIN/">
+    <meta property="og:url" content="https://YOUR-DOMAIN/">
+    <meta property="og:image" content="https://YOUR-DOMAIN/preview.png">
+    <meta name="twitter:image" content="https://YOUR-DOMAIN/preview.png">
+    -->
+
+    <!-- Open Graph / Twitter -->
+    <meta property="og:type" content="website">
+    <meta property="og:site_name" content="Калькулятор гідропоніки">
+    <meta property="og:title" id="ogTitle" content="Калькулятор гідропоніки (EC & pH)">
+    <meta property="og:description" id="ogDesc" content="Наважки добрив, корекція EC, доза кислоти для pH та долив води. Профілі для томатів, огірків, полуниці, лимона.">
+    <meta property="og:locale" content="uk_UA">
+    <meta property="og:locale:alternate" content="ru_RU">
+    <meta property="og:locale:alternate" content="en_US">
+    <meta name="twitter:card" content="summary">
+    <meta name="twitter:title" id="twTitle" content="Калькулятор гідропоніки (EC & pH)">
+    <meta name="twitter:description" id="twDesc" content="Наважки добрив, корекція EC, доза кислоти для pH та долив води.">
+
+    <!-- Icons -->
+    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 64 64%22%3E%3Cdefs%3E%3ClinearGradient id=%22g%22 x1=%220%22 y1=%220%22 x2=%221%22 y2=%221%22%3E%3Cstop offset=%220%22 stop-color=%22%231f8a58%22/%3E%3Cstop offset=%221%22 stop-color=%22%230a2017%22/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width=%2264%22 height=%2264%22 rx=%2214%22 fill=%22url%28%23g%29%22/%3E%3Cpath d=%22M32 9c8 9.5 13 15.6 13 23a13 13 0 0 1-26 0c0-7.4 5-13.5 13-23z%22 fill=%22%23fff%22/%3E%3Cpath d=%22M32 47V30m0 7 6-6m-6 2-5-5%22 fill=%22none%22 stroke=%22%231f8a58%22 stroke-width=%223%22 stroke-linecap=%22round%22 stroke-linejoin=%22round%22/%3E%3C/svg%3E">
+    <link rel="apple-touch-icon" href="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 64 64%22%3E%3Cdefs%3E%3ClinearGradient id=%22g%22 x1=%220%22 y1=%220%22 x2=%221%22 y2=%221%22%3E%3Cstop offset=%220%22 stop-color=%22%231f8a58%22/%3E%3Cstop offset=%221%22 stop-color=%22%230a2017%22/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width=%2264%22 height=%2264%22 rx=%2214%22 fill=%22url%28%23g%29%22/%3E%3Cpath d=%22M32 9c8 9.5 13 15.6 13 23a13 13 0 0 1-26 0c0-7.4 5-13.5 13-23z%22 fill=%22%23fff%22/%3E%3Cpath d=%22M32 47V30m0 7 6-6m-6 2-5-5%22 fill=%22none%22 stroke=%22%231f8a58%22 stroke-width=%223%22 stroke-linecap=%22round%22 stroke-linejoin=%22round%22/%3E%3C/svg%3E">
+
+    <script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebApplication", "name": "Калькулятор гідропоніки (EC & pH)", "alternateName": ["Hydroponics Calculator", "Калькулятор гидропоники"], "description": "Безкоштовний калькулятор гідропоніки: наважки добрив, EC, pH, доза кислоти, долив води та профілі живлення для томатів, огірків, полуниці, лимона та інших культур.", "applicationCategory": "UtilitiesApplication", "operatingSystem": "Any (web browser)", "browserRequirements": "Requires JavaScript", "inLanguage": ["uk", "ru", "en", "fr", "de", "es"], "offers": {"@type": "Offer", "price": "0", "priceCurrency": "UAH"}, "featureList": ["Розрахунок наважок добрив на бак", "Корекція EC та долив води", "Розрахунок дози кислоти для pH", "Готові профілі живлення для різних культур", "Автопідбір норм добрив"]}</script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="{{ROOT}}style.css">
+    <link rel="manifest" href="{{ROOT}}manifest.webmanifest">
+    <link rel="icon" type="image/png" sizes="192x192" href="{{ROOT}}icons/icon-192.png">
+    <link rel="apple-touch-icon" href="{{ROOT}}icons/icon-192.png">
+{{HREFLANG}}
+{{LANG_BOOT}}
+</head>
+<body>
+
+<header class="app-header">
+    <div class="app-header-inner">
+        <div class="header-left">
+            <div class="brand-logo" aria-hidden="true"><svg width="34" height="34" viewBox="0 0 64 64" fill="none"><path d="M32 7c8.5 10 14 16.6 14 24.5a14 14 0 0 1-28 0C18 23.6 23.5 17 32 7z" fill="url(#lg)"/><defs><linearGradient id="lg" x1="20" y1="8" x2="44" y2="50" gradientUnits="userSpaceOnUse"><stop stop-color="#a6f3c4"/><stop offset="1" stop-color="#2fb978"/></linearGradient></defs><path d="M32 46V29m0 8 6.5-6.5M32 33l-5.5-5.5" stroke="#0a2017" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/><path d="M12 54c6-3 10-3 14 0s10 3 14 0 8-3 12 0" stroke="#86e5ae" stroke-width="2.5" stroke-linecap="round" opacity=".7"/></svg></div>
+            <div>
+                <h1 data-i18n="mainTitle">Калькулятор гідропоніки</h1>
+                <p class="app-sub" data-i18n="mainSub">Наважки добрив, корекція EC та долив води</p>
+                <div class="brand-chips" aria-hidden="true"><span>EC</span><span>pH</span><span>NPK</span><span data-i18n="chipProfiles">14+ профілів</span></div>
+            </div>
+        </div>
+        <div style="display: flex; align-items: center; gap: 16px; flex-wrap: wrap;">
+            <div class="custom-dropdown" id="langDropdown">
+                <div class="dropdown-selected" onclick="toggleLangDropdown(event)">
+                    <span id="currentFlag"></span>
+                    <span id="currentLangName">Українська</span>
+                    <span class="arrow">▼</span>
+                </div>
+                <div class="dropdown-list" id="langList">
+                    <div class="dropdown-item" onclick="selectLang('uk')">
+                        <svg class="flag-icon" viewBox="0 0 3 2"><rect width="3" height="1" fill="#005BBB"/><rect y="1" width="3" height="1" fill="#FFD500"/></svg>
+                        Українська
+                    </div>
+                    <div class="dropdown-item" onclick="selectLang('ru')">
+                        <svg class="flag-icon" viewBox="0 0 3 2"><rect width="3" height="1" fill="#fff"/><rect y="1" width="3" height="0.5" fill="#0039A6"/><rect y="1.5" width="3" height="0.5" fill="#D52B1E"/></svg>
+                        Русский
+                    </div>
+                    <div class="dropdown-item" onclick="selectLang('en')">
+                        <svg class="flag-icon" viewBox="0 0 60 30"><rect width="60" height="30" fill="#012169"/><path d="M0,0 L60,30 M60,0 L0,30" stroke="#fff" stroke-width="6"/><path d="M0,0 L60,30 M60,0 L0,30" stroke="#C8102E" stroke-width="4"/><path d="M30,0 V30 M0,15 H60" stroke="#fff" stroke-width="10"/><path d="M30,0 V30 M0,15 H60" stroke="#C8102E" stroke-width="6"/></svg>
+                        English
+                    </div>
+                    <div class="dropdown-item" onclick="selectLang('fr')">
+                        <svg class="flag-icon" viewBox="0 0 3 2"><rect width="1" height="2" fill="#002395"/><rect x="1" width="1" height="2" fill="#fff"/><rect x="2" width="1" height="2" fill="#ED2939"/></svg>
+                        Français
+                    </div>
+                    <div class="dropdown-item" onclick="selectLang('de')">
+                        <svg class="flag-icon" viewBox="0 0 3 2"><rect width="3" height="0.66" fill="#000"/><rect y="0.66" width="3" height="0.66" fill="#D00"/><rect y="1.33" width="3" height="0.67" fill="#FFCE00"/></svg>
+                        Deutsch
+                    </div>
+                    <div class="dropdown-item" onclick="selectLang('es')">
+                        <svg class="flag-icon" viewBox="0 0 3 2"><rect width="3" height="0.5" fill="#AA151B"/><rect y="0.5" width="3" height="1" fill="#F1BF00"/><rect y="1.5" width="3" height="0.5" fill="#AA151B"/></svg>
+                        Español
+                    </div>
+                </div>
+            </div>
+
+            <div class="hdr-tools">
+                <label class="hdr-ecunit" data-tip="tipEcUnit"><span data-i18n="ecUnitLabel">Одиниця EC:</span>
+                    <select id="ecUnit" onchange="changeEcUnit()" aria-label="EC unit">
+                        <option value="ms">mS/cm</option><option value="us">µS/cm</option>
+                        <option value="ppm500">ppm (×500)</option><option value="ppm700">ppm (×700)</option>
+                    </select></label>
+                <button type="button" class="btn-share" onclick="shareRecipe()" data-tip="tipShare" data-i18n="btnShare">🔗 Поділитися</button>
+            </div>
+
+            <div class="readouts">
+                <div class="readout">
+                <span class="readout-label" data-tip="tipTotalEc" tabindex="0" data-i18n="totalEcLabel">Підсумковий EC розчину</span>
+                <span class="readout-value"><span id="headerTotalEc">0.00</span><span class="readout-unit ec-unit-label">EC</span></span>
+            </div>
+    <div class="readout" id="headerPhBox" data-state="none" data-i18n-title="phHeaderHint" title="Очікуваний pH після корекції (вкладка pH)">
+                    <span class="readout-label" data-tip="tipTotalPh" tabindex="0" data-i18n="totalPhLabel">Підсумковий pH</span>
+                    <span class="readout-value"><span id="headerTotalPh">—</span><span class="readout-unit">pH</span></span>
+                </div>
+            </div>
+        </div>
+    </div>
+</header>
+
+<div class="container">
+
+    <nav class="tabs" role="tablist">
+        <button type="button" class="tab-btn t-recipe" data-tabbtn="recipe" onclick="switchTab('recipe')"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 3h6M10 3v6l-5 9a2 2 0 0 0 1.8 3h10.4A2 2 0 0 0 19 18l-5-9V3"/><path d="M7.5 14h9"/></svg> <span data-i18n="tabRecipe">Рецепт</span></button>
+        <button type="button" class="tab-btn t-ph" data-tabbtn="ph" onclick="switchTab('ph')"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3c3.5 4 5.5 6.8 5.5 10a5.5 5.5 0 0 1-11 0C6.5 9.8 8.5 7 12 3z"/></svg> <span>pH</span></button>
+        <button type="button" class="tab-btn t-ec" data-tabbtn="ec" onclick="switchTab('ec')"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M13 2 4 14h7l-1 8 9-12h-7z"/></svg> <span>EC</span></button>
+        <button type="button" class="tab-btn t-ab" data-tabbtn="ab" onclick="switchTab('ab')"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 3h10M9 3v6l-4 9a2 2 0 0 0 2 3h10a2 2 0 0 0 2-3l-4-9V3"/><path d="M7.5 15h9"/></svg><span data-i18n="tabAB">A/B</span></button>
+        <button type="button" class="tab-btn t-log" data-tabbtn="log" onclick="switchTab('log')"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 3v18h18"/><path d="m7 15 4-5 3 3 5-7"/></svg><span data-i18n="tabLog">Журнал</span></button>
+    </nav>
+
+    <section class="card" data-tab="recipe">
+        <div class="panel-head">
+            <div class="panel-head-left">
+                <h2 data-i18n="block1Title">1. Профіль добрив та склад елементів</h2>
+                <p class="panel-desc" data-i18n="block1Desc">Задайте цільовий профіль, склад добрив та норми. Наважки перераховуються одразу.</p>
+            </div>
+            <div class="panel-tools">
+                <label for="presetProfile" data-tip="tipPreset" data-i18n="presetLabel">База профілів</label>
+                <select id="presetProfile" onchange="applyPresetProfile()">
+                    <option value="custom" data-i18n="optManual">-- Ручний --</option>
+                    <option value="start_general" data-i18n="optStart">🌱 Старт / Розсада (Універсальний)</option>
+                    <option value="cucumber_start" data-i18n="optCucStart">🥒 Огірок: Старт (Вегетатика)</option>
+                    <option value="cucumber_fruit" data-i18n="optCucFruit">🥒 Огірок: Плодоношення</option>
+                    <option value="tomato_start" data-i18n="optTomStart">🍅 Томат: Старт (Ріст / Розсада)</option>
+                    <option value="tomato_fruit" data-i18n="optTomFruit">🍅 Томат: Плодоношення</option>
+                    <option value="pepper_start" data-i18n="optPepStart">🫑 Перець / Баклажан: Старт</option>
+                    <option value="pepper_fruit" data-i18n="optPepFruit">🫑 Перець: Плодоношення</option>
+                    <option value="strawberry_start" data-i18n="optStrStart">🍓 Полуниця: Старт / Укорінення</option>
+                    <option value="strawberry_fruit" data-i18n="optStrFruit">🍓 Полуниця: Плодоношення</option>
+                    <option value="salad" data-i18n="optSalad">🥬 Салат та зелень</option>
+                    <option value="lemon" data-i18n="optLemon">🍋 Лимон / Цитрусові</option>
+                    <option value="lemon_sub" data-i18n="optLemonSub">🍋 Лимон на підпорі (підтоплення)</option>
+                    <option value="lime_work" data-i18n="optLimeWork">🍋 Лайм (робочий 10 л)</option>
+                    <option value="watermelon" data-i18n="optMelon">🍉 Кавун / Диня</option>
+                    <option value="banana" data-i18n="optBanana">🍌 Банан</option>
+                </select>
+                <button class="btn-copy" onclick="openSaveModal()" data-i18n-title="titleSave" data-i18n="btnSave">+ Зберегти</button>
+                <button class="btn-copy" onclick="openDeleteModal()" data-i18n-title="titleDelete" style="color: var(--danger);" data-i18n="btnDelete">🗑 Видалити</button>
+            </div>
+        </div>
+
+        <div class="target-header-bar">
+            <h3 style="margin: 0;">
+                <span data-i18n="targetProfileHeading">Цільовий профіль живлення</span>
+                <span class="muted" id="targetUnitsSubText" data-i18n="targetUnitsPercent">(мг/100 мл, ×10 = мг/л)</span>
+            </h3>
+            <div class="unit-toggle-container">
+                <span class="unit-toggle-label" data-tip="tipUnitMode" tabindex="0" data-i18n="unitModeLabel">Одиниця виміру:</span>
+                <div class="unit-toggle-switch">
+                    <button type="button" id="modeBtnPercent" class="unit-toggle-btn active" onclick="setTargetUnitMode('percent')" data-i18n="unitBtnPct">мг/100 мл</button>
+                    <button type="button" id="modeBtnMgL" class="unit-toggle-btn" onclick="setTargetUnitMode('mgl')" data-i18n="unitBtnMgL">мг/л (ppm)</button>
+                </div>
+            </div>
+        </div>
+
+        <p class="sub-title" data-i18n="macroHeading">Макроелементи</p>
+        <div class="target-profile-grid-macro">
+                <div class="target-profile-item">
+                    <label for="targetN" data-tip="tipN" data-i18n="lblN">N (загальний)</label>
+                    <input type="number" id="targetN" value="0" min="0" step="0.1" oninput="markCustomProfile(); calculateAll()">
+                </div>
+                <div class="target-profile-item">
+                    <label for="targetNo3" data-tip="tipNo3" data-i18n="lblNo3">N-NO₃ (нітратний)</label>
+                    <input type="number" id="targetNo3" value="0" min="0" step="0.1" oninput="markCustomProfile(); calculateAll()">
+                </div>
+                <div class="target-profile-item">
+                    <label for="targetNh4" data-tip="tipNh4" data-i18n="lblNh4">N-NH₄ (амонійний)</label>
+                    <input type="number" id="targetNh4" value="0" min="0" step="0.1" oninput="markCustomProfile(); calculateAll()">
+                </div>
+                <div class="target-profile-item">
+                    <label for="targetP" data-tip="tipP" data-i18n="lblP">P (фосфор)</label>
+                    <input type="number" id="targetP" value="0" min="0" step="0.1" oninput="markCustomProfile(); calculateAll()">
+                </div>
+                <div class="target-profile-item">
+                    <label for="targetK" data-tip="tipK" data-i18n="lblK">K (калій)</label>
+                    <input type="number" id="targetK" value="0" min="0" step="0.1" oninput="markCustomProfile(); calculateAll()">
+                </div>
+                <div class="target-profile-item">
+                    <label for="targetCa" data-tip="tipCa" data-i18n="lblCa">Ca (кальцій)</label>
+                    <input type="number" id="targetCa" value="0" min="0" step="0.1" oninput="markCustomProfile(); calculateAll()">
+                </div>
+                <div class="target-profile-item">
+                    <label for="targetMg" data-tip="tipMg" data-i18n="lblMg">Mg (магній)</label>
+                    <input type="number" id="targetMg" value="0" min="0" step="0.1" oninput="markCustomProfile(); calculateAll()">
+                </div>
+                <div class="target-profile-item">
+                    <label for="targetS" data-tip="tipS" data-i18n="lblS">S (сірка)</label>
+                    <input type="number" id="targetS" value="0" min="0" step="0.1" oninput="markCustomProfile(); calculateAll()">
+                </div>
+        </div>
+        <p class="sub-title" data-i18n="microHeading">Мікроелементи</p>
+        <div class="target-profile-grid-micro">
+                <div class="target-profile-item">
+                    <label for="targetFe" data-tip="tipFe" data-i18n="lblFe">Fe (залізо)</label>
+                    <input type="number" id="targetFe" value="0" min="0" step="0.01" oninput="markCustomProfile(); calculateAll()">
+                </div>
+                <div class="target-profile-item">
+                    <label for="targetMn" data-tip="tipMn" data-i18n="lblMn">Mn (марганець)</label>
+                    <input type="number" id="targetMn" value="0" min="0" step="0.001" oninput="markCustomProfile(); calculateAll()">
+                </div>
+                <div class="target-profile-item">
+                    <label for="targetB" data-tip="tipB" data-i18n="lblB">B (бор)</label>
+                    <input type="number" id="targetB" value="0" min="0" step="0.001" oninput="markCustomProfile(); calculateAll()">
+                </div>
+                <div class="target-profile-item">
+                    <label for="targetZn" data-tip="tipZn" data-i18n="lblZn">Zn (цинк)</label>
+                    <input type="number" id="targetZn" value="0" min="0" step="0.001" oninput="markCustomProfile(); calculateAll()">
+                </div>
+                <div class="target-profile-item">
+                    <label for="targetCu" data-tip="tipCu" data-i18n="lblCu">Cu (мідь)</label>
+                    <input type="number" id="targetCu" value="0" min="0" step="0.001" oninput="markCustomProfile(); calculateAll()">
+                </div>
+                <div class="target-profile-item">
+                    <label for="targetMo" data-tip="tipMo" data-i18n="lblMo">Mo (молібден)</label>
+                    <input type="number" id="targetMo" value="0" min="0" step="0.0001" oninput="markCustomProfile(); calculateAll()">
+                </div>
+        </div>
+
+        <div class="toolbar">
+            <div class="field">
+                <label for="tankVolume" data-tip="tipTankVol" data-i18n="labelTankVol">Об'єм бака</label>
+                <div class="input-unit">
+                    <input type="number" id="tankVolume" value="0" min="0" step="0.5" oninput="syncVolumes(); calculateAll()">
+                    <span class="unit" data-i18n="unitLiters">л</span>
+                </div>
+            </div>
+            <div class="field">
+                <label for="bgEc" data-tip="tipBgEc" data-i18n="labelBgEc">Фоновий EC води</label>
+                <div class="input-unit">
+                    <input type="number" id="bgEc" value="0" min="0" step="0.01" oninput="calculateAll()">
+                    <span class="unit ec-unit-label">EC</span>
+                </div>
+            </div>
+            <div class="push">
+                <button class="btn-action" onclick="exportReport()" data-i18n="btnExport">Завантажити звіт (.txt)</button>
+            </div>
+        </div>
+
+        <details class="ph-adv tap-water">
+            <summary data-i18n="waterTapSummary">Вода з-під крана: кальцій і магній (необов'язково)</summary>
+            <div class="toolbar">
+                <div class="field">
+                    <label for="waterCa" data-tip="tipTapWater" data-i18n="waterCaLabel">Ca у воді</label>
+                    <div class="input-unit"><input type="number" id="waterCa" value="0" min="0" step="1" oninput="calculateAll()"><span class="unit" data-i18n="unitMgPerL">мг/л</span></div>
+                </div>
+                <div class="field">
+                    <label for="waterMg" data-tip="tipTapWater" data-i18n="waterMgLabel">Mg у воді</label>
+                    <div class="input-unit"><input type="number" id="waterMg" value="0" min="0" step="1" oninput="calculateAll()"><span class="unit" data-i18n="unitMgPerL">мг/л</span></div>
+                </div>
+            </div>
+            <p class="hint" data-i18n="waterTapHint">Жорстка вода вже містить кальцій і магній.</p>
+            <p class="hint" id="waterTapNote" style="display:none; font-weight:600; color: var(--ink-2);"></p>
+        </details>
+
+        <p class="table-caption" data-i18n="tableCaption">Склад добрив: вміст елементів вказано у відсотках (%).</p>
+
+        <div class="table-wrap">
+            <table id="fertilizersTable">
+                <thead>
+                    <tr>
+                        <th data-i18n="thFert">Добриво</th>
+                        <th data-tip="titleNorm" tabindex="0" data-i18n="thNorm">Норма г/л</th>
+                        <th data-tip="titleEc" tabindex="0" data-i18n="thEc">EC (1г/л)</th>
+                        <th>N</th>
+                        <th>N-NO₃</th>
+                        <th>N-NH₄</th>
+                        <th>P</th>
+                        <th>K</th>
+                        <th>Ca</th>
+                        <th>Mg</th>
+                        <th>S</th>
+                        <th>Fe</th>
+                        <th>Mn</th>
+                        <th>B</th>
+                        <th>Zn</th>
+                        <th>Cu</th>
+                        <th>Mo</th>
+                    </tr>
+                </thead>
+                <tbody id="fertilizersBody">
+                </tbody>
+            </table>
+        </div>
+
+        <div class="table-actions">
+            <button class="btn-action btn-secondary" onclick="addFertilizerRow()" data-i18n="btnAddFert">+ Додати добриво</button>
+            <button class="btn-action" onclick="autoFitNorms()" data-tip="tipAutoFit" data-i18n="btnAutoFit">✨ Автопідбір норм</button>
+            <p class="hint" data-i18n="hintEc">Коефіцієнти «EC (1г/л)» орієнтовні. Для точного розрахунку розчиніть 1 г добрива в 1 л води та виміряйте приріст EC кондуктометром (за вирахуванням фонового EC води).</p>
+        </div>
+
+        <details class="ph-adv calib">
+            <summary data-i18n="calibSummary">Калібрування EC добрива (за вимірюванням)</summary>
+            <p class="hint" data-i18n="calibHint">Розчиніть рівно 1 г добрива в 1 л води й виміряйте EC.</p>
+            <div class="toolbar">
+                <div class="field"><label for="calibFert" data-i18n="calibFert">Добриво</label><select id="calibFert"></select></div>
+                <div class="field"><label for="calibEc" data-tip="tipCalib" data-i18n="calibMeasured">Виміряний EC розчину (1 г/л)</label>
+                    <div class="input-unit"><input type="number" id="calibEc" value="" min="0" step="0.01"><span class="unit ec-unit-label">EC</span></div></div>
+                <div class="push"><button type="button" class="btn-action" onclick="applyEcCalibration()" data-i18n="calibApply">Застосувати</button></div>
+            </div>
+            <p class="hint" id="calibNote" style="display:none; font-weight:600; color: var(--ink-2);"></p>
+        </details>
+
+        <p class="hint" id="autoFitNote" style="display: none; margin-top: 10px; font-weight: 600; color: var(--ink-2);"></p>
+
+        <p class="hint" data-i18n="hintOxide" style="margin-top: 10px;">Вказуйте вміст самого елемента (P, K, Ca, Mg), а не оксиду. З упаковки: P₂O₅ × 0,436 = P; K₂O × 0,830 = K; CaO × 0,715 = Ca; MgO × 0,603 = Mg.</p>
+
+        <div class="note" data-i18n="abRuleNote">
+            <b>Правило баків A/B.</b> Не змішуйте концентровані маточні розчини <b>кальцієвої селітри</b> з добривами, що містять сульфати (сульфат магнію) або фосфати (монокалійфосфат / Кристалони), в одній ємності «А» або «B» до їх розведення в робочому баку задля уникнення випадіння нерозчинного осаду (гіпсу та фосфату кальцію).
+        </div>
+
+        <div class="results-row" id="mainResults">
+            <div class="result">
+                <div class="result-head">
+                    <h3 id="recipeHeaderTitle">Наважка на бак (0 л) та на 1 л</h3>
+                    <button class="btn-copy" onclick="copyResults('mainTankSaltsList', 'copyTitleMain')" data-i18n="btnCopy">Копіювати</button>
+                </div>
+                <div class="recipe-table-wrapper">
+                    <div class="recipe-table-header">
+                        <div data-i18n="thFert">Добриво</div>
+                        <div data-i18n="colTank">На бак</div>
+                        <div data-i18n="colPerL">На 1 л</div>
+                    </div>
+                    <div id="mainTankSaltsList">
+                    </div>
+                </div>
+            </div>
+
+            <div class="result">
+                <div class="stats">
+                    <div class="stat"><span class="stat-label" data-i18n="statEcGain">Приріст EC</span><span class="stat-value" id="resEcGain">0.00</span></div>
+                    <div class="stat"><span class="stat-label" data-i18n="statTotalEc">Підсумковий EC</span><span class="stat-value"><span id="resTotalEc">0.00</span> <span class="unit-inline ec-unit-label">EC</span></span></div>
+                    <div class="stat"><span class="stat-label" data-i18n="statRatio">Співвідношення N-NH₄ : N-NO₃</span><span class="stat-value text" id="resRatio">—</span></div>
+                </div>
+                <p class="comp-title" id="actualCompTitle" data-i18n="actualCompTitlePercent">Фактичний склад розчину на 1 л та ціль (мг/100 мл)</p>
+                <div class="comp-grid comp-macro">
+                <div class="comp-cell">
+                    <div class="comp-el">N</div>
+                    <div class="comp-val" id="fN">0.0</div>
+                    <div class="comp-tgt"><span data-i18n="targetWord">ціль</span> <span id="tN">0</span></div>
+                </div>
+                <div class="comp-cell">
+                    <div class="comp-el">N-NO₃</div>
+                    <div class="comp-val" id="fNo3">0.0</div>
+                    <div class="comp-tgt"><span data-i18n="targetWord">ціль</span> <span id="tNo3">0</span></div>
+                </div>
+                <div class="comp-cell">
+                    <div class="comp-el">N-NH₄</div>
+                    <div class="comp-val" id="fNh4">0.0</div>
+                    <div class="comp-tgt"><span data-i18n="targetWord">ціль</span> <span id="tNh4">0</span></div>
+                </div>
+                <div class="comp-cell">
+                    <div class="comp-el">P</div>
+                    <div class="comp-val" id="fP">0.0</div>
+                    <div class="comp-tgt"><span data-i18n="targetWord">ціль</span> <span id="tP">0</span></div>
+                </div>
+                <div class="comp-cell">
+                    <div class="comp-el">K</div>
+                    <div class="comp-val" id="fK">0.0</div>
+                    <div class="comp-tgt"><span data-i18n="targetWord">ціль</span> <span id="tK">0</span></div>
+                </div>
+                <div class="comp-cell">
+                    <div class="comp-el">Ca</div>
+                    <div class="comp-val" id="fCa">0.0</div>
+                    <div class="comp-tgt"><span data-i18n="targetWord">ціль</span> <span id="tCa">0</span></div>
+                </div>
+                <div class="comp-cell">
+                    <div class="comp-el">Mg</div>
+                    <div class="comp-val" id="fMg">0.0</div>
+                    <div class="comp-tgt"><span data-i18n="targetWord">ціль</span> <span id="tMg">0</span></div>
+                </div>
+                <div class="comp-cell">
+                    <div class="comp-el">S</div>
+                    <div class="comp-val" id="fS">0.0</div>
+                    <div class="comp-tgt"><span data-i18n="targetWord">ціль</span> <span id="tS">0</span></div>
+                </div>
+                </div>
+                <div class="comp-grid comp-micro">
+                <div class="comp-cell">
+                    <div class="comp-el">Fe</div>
+                    <div class="comp-val" id="fFe">0.00</div>
+                    <div class="comp-tgt"><span data-i18n="targetWord">ціль</span> <span id="tFe">0</span></div>
+                </div>
+                <div class="comp-cell">
+                    <div class="comp-el">Mn</div>
+                    <div class="comp-val" id="fMn">0.000</div>
+                    <div class="comp-tgt"><span data-i18n="targetWord">ціль</span> <span id="tMn">0</span></div>
+                </div>
+                <div class="comp-cell">
+                    <div class="comp-el">B</div>
+                    <div class="comp-val" id="fB">0.000</div>
+                    <div class="comp-tgt"><span data-i18n="targetWord">ціль</span> <span id="tB">0</span></div>
+                </div>
+                <div class="comp-cell">
+                    <div class="comp-el">Zn</div>
+                    <div class="comp-val" id="fZn">0.000</div>
+                    <div class="comp-tgt"><span data-i18n="targetWord">ціль</span> <span id="tZn">0</span></div>
+                </div>
+                <div class="comp-cell">
+                    <div class="comp-el">Cu</div>
+                    <div class="comp-val" id="fCu">0.000</div>
+                    <div class="comp-tgt"><span data-i18n="targetWord">ціль</span> <span id="tCu">0</span></div>
+                </div>
+                <div class="comp-cell">
+                    <div class="comp-el">Mo</div>
+                    <div class="comp-val" id="fMo">0.0000</div>
+                    <div class="comp-tgt"><span data-i18n="targetWord">ціль</span> <span id="tMo">0</span></div>
+                </div>
+                </div>
+                <p class="legend" id="legendText" data-i18n="legendText">Відхилення від цілі: <span class="val-diff-ok">до 15%</span><span class="val-diff-warn">15–25%</span><span class="val-diff-danger">понад 25%</span></p>
+                <p id="validationWarning" style="display: none;"></p>
+            </div>
+        </div>
+    </section>
+
+
+    <section class="card how-card" data-tab="recipe">
+        <h2 data-i18n="howTitle">📖 Як користуватися цим розділом</h2>
+        <div class="how-body" data-i18n="howRecipe"><ol><li>Оберіть культуру в «Базі профілів» — цільовий склад і добрива підставляться самі. Або введіть свої цілі вручну.</li><li>Вкажіть <b>об'єм бака</b> у літрах і <b>фоновий EC води</b> (EC звичайної води без добрив; якщо не знаєте — залиште 0).</li><li>Перевірте таблицю добрив. Свої добрива додайте кнопкою «+ Додати добриво», а типові виберіть через 📚. Кнопка «✨ Автопідбір норм» сама підбере кількості під ціль.</li><li>У блоці «Наважка на бак» буде написано, скільки <b>грамів</b> кожного добрива відважити на весь бак. Розчиняйте по черзі, добре перемішуючи.</li><li>У «Фактичному складі» зелений колір — усе гаразд, жовтий — відхилення 15–25%, червоний — понад 25%.</li></ol><div class="how-tip">Зверху показано розрахунковий EC розчину. Це орієнтир — завжди перевіряйте EC і pH приладом.</div></div>
+    </section>
+
+    <section class="card" id="phCard" data-tab="ph">
+        <div class="panel-head">
+            <div class="panel-head-left">
+                <h2 data-i18n="phBlockTitle">pH та кислота</h2>
+                <p class="panel-desc" data-i18n="phBlockDesc">Підкисліть воду до потрібного pH за 3 кроки: введіть дані → оберіть кислоту → отримайте дозу. Об'єм бака береться з вкладки «Рецепт».</p>
+            </div>
+        </div>
+
+        <div class="ph-need" id="phNeed">
+            <span class="ph-need-title" data-i18n="needTitle">Для розрахунку потрібно:</span>
+            <span class="ph-need-item" id="needPh" data-i18n="needPh">Поточний pH</span>
+            <span class="ph-need-item" id="needAlk" data-i18n="needAlk">Лужність води</span>
+            <span class="ph-need-item" id="needVol" data-i18n="needVol">Об'єм бака (вкладка «Рецепт»)</span>
+        </div>
+
+        <div class="ph-step s-blue">
+            <div class="ph-step-title"><span class="ph-num">1</span><span data-i18n="phStep1">Вода та ціль</span></div>
+
+            <div class="ph-sub">
+                <div class="ph-sub-title" data-i18n="phSub1">Що показують ваші тести</div>
+                <div class="ph-grid">
+                    <div class="field">
+                        <label for="curPh" data-tip="tipCurPh" data-i18n="labelCurPh">Поточний pH</label>
+                        <div class="input-unit">
+                            <input type="number" id="curPh" value="0" min="0" max="14" step="0.1" oninput="calculateAll()">
+                            <span class="unit">pH</span>
+                        </div>
+                        <div class="ph-field-help" data-i18n="helpCurPh">Виміряйте pH води в баку тестом або pH-метром.</div>
+                    </div>
+                    <div class="field ph-alk">
+                        <label for="acidAlk" data-tip="tipAlk" data-i18n="acidAlk">Лужність води (KH)</label>
+                        <div class="ph-inline">
+                            <div class="input-unit">
+                                <input type="number" id="acidAlk" value="0" min="0" step="0.1" oninput="calculateAll()">
+                                <span class="unit" id="acidAlkUnitText" style="display:none;">мг/л</span>
+                            </div>
+                            <select id="acidAlkUnit" onchange="changeAlkUnit()" data-i18n-title="alkUnitLabel" title="Одиниця виміру">
+                                <option value="mgl" data-i18n="alkUnitMg">мг/л CaCO₃</option>
+                                <option value="dh" data-i18n="alkUnitDh">°dH (карбонатна, KH)</option>
+                                <option value="meq" data-i18n="alkUnitMeq">мекв/л</option>
+                            </select>
+                        </div>
+                        <div class="ph-alk-badge" id="phAlkBadge"></div>
+                    </div>
+                </div>
+                <div class="ph-field-help ph-help-wide" data-i18n="hintAlk">Лужність (KH) — це «буфер» води: чим вона вища, тим більше кислоти потрібно. Типово для водопровідної води 100–250 мг/л CaCO₃ (≈ 6–14 °dH). Виміряйте тестом KH (підійде акваріумний) або дізнайтесь у водоканалі. Без неї дозу порахувати неможливо.</div>
+            </div>
+
+            <div class="ph-sub">
+                <div class="ph-sub-title" data-i18n="phSub2">Який pH потрібен</div>
+                <div class="field ph-target">
+                    <label for="targetPh" data-tip="tipTargetPh" data-i18n="labelTargetPh">Цільовий pH</label>
+                    <div class="input-unit">
+                        <input type="number" id="targetPh" value="5.8" min="0" max="14" step="0.1" oninput="calculateAll()">
+                        <span class="unit">pH</span>
+                    </div>
+                    <div class="ph-field-help" data-i18n="helpTargetPh">Для більшості рослин 5.5–6.5. Швидкий вибір:</div>
+                    <div class="ph-chips" id="phChips">
+                        <button type="button" class="ph-chip" data-ph="5.5" onclick="setTargetPhQuick(5.5)">5.5</button>
+                        <button type="button" class="ph-chip" data-ph="5.8" onclick="setTargetPhQuick(5.8)">5.8</button>
+                        <button type="button" class="ph-chip" data-ph="6" onclick="setTargetPhQuick(6)">6.0</button>
+                        <button type="button" class="ph-chip" data-ph="6.5" onclick="setTargetPhQuick(6.5)">6.5</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="ph-step s-orange">
+            <div class="ph-step-title"><span class="ph-num">2</span><span data-i18n="phStep2">Оберіть кислоту</span></div>
+            <select id="acidType" class="ph-hidden-select" aria-hidden="true" tabindex="-1" onchange="applyAcidPreset(); calculateAll()">
+                <option value="phos" data-i18n="acidPhos">H₃PO₄ (фосфорна)</option>
+                <option value="nitric" data-i18n="acidNitric">HNO₃ (азотна)</option>
+                <option value="sulf" data-i18n="acidSulf">H₂SO₄ (сірчана)</option>
+            </select>
+            <div class="ph-group-title" data-i18n="grpAcid">Щоб знизити pH — кислота</div>
+            <div class="acid-cards" role="radiogroup">
+                <button type="button" class="acid-card" data-acid="phos" role="radio" aria-checked="false" onclick="chooseAcid('phos')">
+                    <b data-i18n="acidPhos">H₃PO₄ (фосфорна)</b><span class="rec-badge" data-i18n="acidRecommended">Рекомендуємо</span><span class="d" data-i18n="acidDescPhos">Найпоширеніша. Додає фосфор (P).</span>
+                </button>
+                <button type="button" class="acid-card" data-acid="nitric" role="radio" aria-checked="false" onclick="chooseAcid('nitric')">
+                    <b data-i18n="acidNitric">HNO₃ (азотна)</b><span class="d" data-i18n="acidDescNitric">Додає нітратний азот (N).</span>
+                </button>
+                <button type="button" class="acid-card" data-acid="sulf" role="radio" aria-checked="false" onclick="chooseAcid('sulf')">
+                    <b data-i18n="acidSulf">H₂SO₄ (сірчана)</b><span class="d" data-i18n="acidDescSulf">Сильна кислота. Додає сірку (S).</span>
+                </button>
+            </div>
+            <div class="ph-spec" id="acidSpecLine"></div>
+            <details class="ph-adv">
+                <summary data-i18n="acidAdvanced">Інша концентрація або кислота? Змінити параметри</summary>
+                <div class="toolbar">
+                    <div class="field">
+                        <label for="acidPct" data-tip="tipAcidPct" data-i18n="acidPct">Концентрація кислоти</label>
+                        <div class="input-unit">
+                            <input type="number" id="acidPct" value="85" min="0" step="0.1" oninput="calculateAll()">
+                            <span class="unit">%</span>
+                        </div>
+                    </div>
+                    <div class="field">
+                        <label for="acidDensity" data-tip="tipDensity" data-i18n="acidDensity">Густина</label>
+                        <div class="input-unit">
+                            <input type="number" id="acidDensity" value="1.685" min="0" step="0.001" oninput="calculateAll()">
+                            <span class="unit" data-i18n="unitGml">г/мл</span>
+                        </div>
+                    </div>
+                    <div class="field">
+                        <label for="acidMolar" data-tip="tipMolar" data-i18n="acidMolar">Молярна маса</label>
+                        <div class="input-unit">
+                            <input type="number" id="acidMolar" value="98" min="0" step="0.01" oninput="calculateAll()">
+                            <span class="unit" data-i18n="unitGmol">г/моль</span>
+                        </div>
+                    </div>
+                    <div class="field">
+                        <label for="acidBasic" data-tip="tipBasic" data-i18n="acidBasic">Кількість H⁺ на молекулу</label>
+                        <div class="input-unit">
+                            <input type="number" id="acidBasic" value="1" min="0" step="1" oninput="calculateAll()">
+                            <span class="unit">H⁺</span>
+                        </div>
+                    </div>
+                </div>
+            </details>
+
+            <div class="ph-group-title" data-i18n="grpBase">Щоб підняти pH — луг</div>
+            <select id="baseType" class="ph-hidden-select" aria-hidden="true" tabindex="-1" onchange="calculateAll()">
+                <option value="koh">KOH</option><option value="khco3">KHCO3</option>
+            </select>
+            <div class="acid-cards base-cards" role="radiogroup">
+                <button type="button" class="acid-card" data-base="koh" role="radio" aria-checked="false" onclick="chooseBase('koh')">
+                    <b data-i18n="baseKoh">KOH (розчин)</b><span class="d" data-i18n="baseKohD">Їдкий калій.</span>
+                </button>
+                <button type="button" class="acid-card" data-base="khco3" role="radio" aria-checked="false" onclick="chooseBase('khco3')">
+                    <b data-i18n="baseKhco3">KHCO₃ (порошок)</b><span class="d" data-i18n="baseKhco3D">Бікарбонат калію.</span>
+                </button>
+            </div>
+            <div class="ph-spec" id="baseSpecLine"></div>
+            <details class="ph-adv">
+                <summary data-i18n="baseAdvanced">Параметри лугу</summary>
+                <div class="toolbar">
+                    <div class="field"><label for="basePct" data-tip="tipBasePct" data-i18n="basePct">Концентрація розчину KOH</label>
+                        <div class="input-unit"><input type="number" id="basePct" value="45" min="0" max="100" step="0.1" oninput="calculateAll()"><span class="unit">%</span></div></div>
+                    <div class="field"><label for="baseDensity" data-tip="tipDensity" data-i18n="baseDensity">Густина розчину</label>
+                        <div class="input-unit"><input type="number" id="baseDensity" value="1.456" min="0" step="0.001" oninput="calculateAll()"><span class="unit" data-i18n="unitGml">г/мл</span></div></div>
+                </div>
+            </details>
+        </div>
+
+        <div class="ph-step s-green">
+            <div class="ph-step-title"><span class="ph-num">3</span><span data-i18n="phStep3">Скільки влити</span></div>
+            <div id="phEmpty" class="ph-empty">
+                <b data-i18n="phEmptyTitle">Тут з'явиться розрахунок</b>
+                <span data-i18n="phEmptyText">Заповніть крок 1 — і тут з'явиться доза кислоти.</span>
+                <span class="ph-missing" id="phMissing"></span>
+            </div>
+            <div id="phCorrectionResult" data-status="none" style="display:none;" role="status" aria-live="polite">
+                <div class="ph-big">
+                    <div class="ph-big-label" id="phBigLabel"></div>
+                    <div class="ph-big-num"><span id="phBigNum">—</span> <small id="phBigUnit"></small></div>
+                    <div class="ph-big-note" data-i18n="phDoseNote">Орієнтовна доза на весь бак.</div>
+                </div>
+                <div id="phAdviceText" class="ph-advice"></div>
+                <div class="ph-scale-wrap">
+                    <div class="ph-scale"><span id="phPinNow" class="ph-pin now"><i data-i18n="phNow">Зараз</i></span><span id="phPinGoal" class="ph-pin goal"><i data-i18n="phGoal">Ціль</i></span></div>
+                    <div class="ph-scale-nums"><span>3</span><span>4</span><span>5</span><span>6</span><span>7</span><span>8</span><span>9</span></div>
+                </div>
+                <div id="phSteps" class="ph-howto" style="display:none;"></div>
+            </div>
+            <details class="ph-adv ph-more">
+                <summary data-i18n="phMoreSummary">Додатково: як добрива впливають на pH</summary>
+                <div id="phFertInfo" class="ph-fert" data-trend="none"></div>
+            </details>
+            <details class="ph-adv" id="phDoseCheck" style="margin-top: 12px;">
+                <summary data-i18n="doseCheckSummary">Вже влили кислоту? Перевірте, який вийде pH</summary>
+                <div class="toolbar">
+                    <div class="field">
+                        <label for="acidDose" data-tip="tipAcidDose" data-i18n="acidDose">Скільки мл кислоти влито (або заплановано)</label>
+                        <div class="input-unit">
+                            <input type="number" id="acidDose" value="0" min="0" step="0.1" oninput="calculateAll()">
+                            <span class="unit" data-i18n="unitMl">мл</span>
+                        </div>
+                        <div class="ph-field-help" data-i18n="hintDose">Покажемо розрахунковий pH після такої дози.</div>
+                    </div>
+                </div>
+                <div id="phDoseResult" class="ph-dose-result"></div>
+            </details>
+        </div>
+    </section>
+
+
+    <section class="card how-card" data-tab="ph">
+        <h2 data-i18n="howTitle">📖 Як користуватися цим розділом</h2>
+        <div class="how-body" data-i18n="howPh"><ol><li>Виміряйте pH води тестом або pH-метром і впишіть <b>Поточний pH</b>.</li><li>Впишіть <b>лужність води (KH)</b> — її показує акваріумний тест KH або можна дізнатися у водоканалі. Без неї дозу не порахувати.</li><li>Оберіть <b>цільовий pH</b> (для більшості рослин 5.5–6.5) і <b>кислоту</b>. Фосфорна підходить у більшості випадків.</li><li>Об'єм бака береться з вкладки «Рецепт» — заповніть його там.</li><li>У кроці 3 з'явиться доза в мл. Вливайте третинами, перемішуйте, зачекайте 5–10 хв і виміряйте pH знову.</li></ol><div class="how-tip">Безпека: працюйте в рукавичках і окулярах, кислоту лийте у воду, а не навпаки. Піднімати pH цей розділ не рахує — лише знижувати.</div></div>
+    </section>
+
+    <div class="grid-2" data-tab="ec">
+        <section class="card">
+            <div class="panel-head">
+                <div>
+                    <h2 data-i18n="block2Title">2. Підвищення EC розчину</h2>
+                    <p class="panel-desc" data-i18n="block2Desc">Скільки добрив додати, щоб підняти EC до цільового.</p>
+                </div>
+            </div>
+            <div class="field-grid">
+                <div class="field">
+                    <label for="boostTankVol" data-tip="tipTankVol" data-i18n="labelTankVol">Об'єм бака</label>
+                    <div class="input-unit">
+                        <input type="number" id="boostTankVol" value="0" min="0.1" step="0.5" oninput="calculateAll()">
+                        <span class="unit" data-i18n="unitLiters">л</span>
+                    </div>
+                </div>
+                <div></div>
+                <div class="field">
+                    <label for="curEc" data-tip="tipCurEc" data-i18n="labelCurEc">Поточний EC</label>
+                    <div class="input-unit">
+                        <input type="number" id="curEc" value="0" min="0" step="0.01" oninput="calculateAll()">
+                        <span class="unit ec-unit-label">EC</span>
+                    </div>
+                </div>
+                <div class="field">
+                    <label for="targetEc" data-tip="tipTargetEc" data-i18n="labelTargetEc">Цільовий EC</label>
+                    <div class="input-unit">
+                        <input type="number" id="targetEc" value="0" min="0" step="0.01" oninput="calculateAll()">
+                        <span class="unit ec-unit-label">EC</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="key-figure" id="boostStatusBanner">
+                <span data-i18n="boostNeededLabel">Необхідний приріст EC</span>
+                <span class="figure"><span id="boostEcNeeded">0.00</span> <span class="ec-unit-label">EC</span></span>
+            </div>
+
+            <div class="result" style="margin-top: 18px;">
+                <div class="result-head">
+                    <h3 data-i18n="boostAddTitle">Додайте добрива</h3>
+                    <button class="btn-copy" onclick="copyResults('boostSaltsList', 'copyTitleBoost')" data-i18n="btnCopy">Копіювати</button>
+                </div>
+                <div class="stats">
+                    <div class="stat"><span class="stat-label" data-i18n="labelCurEc">Поточний EC</span><span class="stat-value" id="boostCurrentEcDisplay">0.00</span></div>
+                    <div class="stat"><span class="stat-label" data-i18n="labelTargetEc">Цільовий EC</span><span class="stat-value" id="boostTargetEcDisplay">0.00</span></div>
+                </div>
+                <ul id="boostSaltsList" class="comfort-list"></ul>
+            </div>
+        </section>
+
+        <section class="card">
+            <div class="panel-head">
+                <div>
+                    <h2 data-i18n="block3Title">3. Долив води та доведення до цілі</h2>
+                    <p class="panel-desc" data-i18n="block3Desc">Долив до потрібного об'єму та добавка добрив для цільового EC.</p>
+                </div>
+            </div>
+            <div class="field-grid">
+                <div class="field">
+                    <label for="waterCurVol" data-tip="tipWaterCurVol" data-i18n="labelWaterCurVol">Залишок у баку</label>
+                    <div class="input-unit">
+                        <input type="number" id="waterCurVol" value="0" min="0.1" step="0.5" oninput="calculateAll()">
+                        <span class="unit" data-i18n="unitLiters">л</span>
+                    </div>
+                </div>
+                <div class="field">
+                    <label for="waterTargetVol" data-tip="tipWaterTargetVol" data-i18n="labelWaterTargetVol">Цільовий об'єм</label>
+                    <div class="input-unit">
+                        <input type="number" id="waterTargetVol" value="0" min="0.1" step="0.5" oninput="calculateAll()">
+                        <span class="unit" data-i18n="unitLiters">л</span>
+                    </div>
+                </div>
+                <div class="field">
+                    <label for="waterCurEc" data-tip="tipCurEc" data-i18n="labelCurEc">Поточний EC</label>
+                    <div class="input-unit">
+                        <input type="number" id="waterCurEc" value="0" min="0" step="0.01" oninput="calculateAll()">
+                        <span class="unit ec-unit-label">EC</span>
+                    </div>
+                </div>
+                <div class="field">
+                    <label for="waterTargetEc" data-tip="tipTargetEc" data-i18n="labelTargetEc">Цільовий EC</label>
+                    <div class="input-unit">
+                        <input type="number" id="waterTargetEc" value="0" min="0" step="0.01" oninput="calculateAll()">
+                        <span class="unit ec-unit-label">EC</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="key-figure" id="dilutionBanner">
+                <span data-i18n="waterAddLabel">Долити води</span>
+                <span class="figure" id="waterAddNeededDisplay">0.0 л</span>
+            </div>
+
+            <div class="result" style="margin-top: 18px;">
+                <div class="result-head">
+                    <h3 data-i18n="waterPlanTitle">План доливу</h3>
+                    <button class="btn-copy" onclick="copyResults('waterSaltsList', 'copyTitleWater')" data-i18n="btnCopy">Копіювати</button>
+                </div>
+                <div class="stats">
+                    <div class="stat"><span class="stat-label" data-i18n="waterNewVolLabel">Об'єм у баку після доливу</span><span class="stat-value"><span id="waterNewVolDisplay">0.0</span> <span class="unit-inline" data-i18n="unitLiters">л</span></span></div>
+                    <div class="stat"><span class="stat-label" data-i18n="labelTargetEc">Цільовий EC</span><span class="stat-value" id="displayTargetEcLabel">0.00</span></div>
+                </div>
+                <ul id="waterSaltsList" class="comfort-list">
+                </ul>
+            </div>
+        </section>
+    </div>
+    <section class="card how-card" data-tab="ec">
+        <h2 data-i18n="howTitle">📖 Як користуватися цим розділом</h2>
+        <div class="how-body" data-i18n="howEc"><ol><li><b>Блок 2 «Підвищення EC»</b> — коли рослини «з'їли» добрива і EC впав. Вкажіть об'єм бака, поточний і цільовий EC — отримаєте, скільки грамів кожного добрива додати.</li><li><b>Блок 3 «Долив води»</b> — коли частина води випарилась. Вкажіть залишок у баку, цільовий об'єм, поточний і цільовий EC — калькулятор скаже, скільки води долити і скільки добрив додати.</li><li>Поточний EC беріть із кондуктометра, цільовий — зазвичай із підсумкового EC вкладки «Рецепт».</li></ol><div class="how-tip">Розрахунок використовує добрива й норми з вкладки «Рецепт», тому спершу складіть рецепт там.</div></div>
+    </section>
+
+    <section class="card" data-tab="ab">
+        <div class="panel-head"><div class="panel-head-left">
+            <h2 data-i18n="abTitle">Маточні розчини A/B</h2>
+            <p class="panel-desc" data-i18n="abDesc">Концентровані розчини.</p>
+        </div></div>
+        <div class="toolbar">
+            <div class="field"><label for="abFactor" data-tip="tipAbFactor" data-i18n="abFactor">У скільки разів концентрувати</label>
+                <div class="input-unit"><input type="number" id="abFactor" value="100" min="1" step="1" oninput="calculateAll()"><span class="unit">×</span></div></div>
+            <div class="field"><label for="abStockVol" data-tip="tipAbStockVol" data-i18n="abStockVol">Об'єм кожного маточного бака</label>
+                <div class="input-unit"><input type="number" id="abStockVol" value="10" min="0" step="1" oninput="calculateAll()"><span class="unit" data-i18n="unitLiters">л</span></div></div>
+            <div class="field"><label for="abTankVol" data-i18n="abTankVolLabel">Робочий бак</label>
+                <div class="input-unit"><input type="number" id="abTankVol" value="0" readonly tabindex="-1"><span class="unit" data-i18n="unitLiters">л</span></div></div>
+        </div>
+        <div class="table-wrap" style="margin-top:14px"><table id="abTable">
+            <thead><tr><th data-i18n="abColFert">Добриво</th><th data-i18n="abColRate">г/л</th><th data-i18n="abColTank">Бак</th><th data-i18n="abColGrams">Відважити</th></tr></thead>
+            <tbody id="abBody"></tbody></table></div>
+        <div id="abWarnings" class="ab-warnings" role="status"></div>
+        <div id="abResult" class="ab-result"></div>
+    </section>
+
+    <section class="card how-card" data-tab="ab">
+        <h2 data-i18n="howTitle">📖 Як користуватися цим розділом</h2>
+        <div class="how-body" data-i18n="howAb"></div>
+    </section>
+
+    <section class="card" data-tab="log">
+        <div class="panel-head"><div class="panel-head-left">
+            <h2 data-i18n="logTitle">Журнал замірів</h2>
+            <p class="panel-desc" data-i18n="logDesc">Записуйте EC і pH.</p>
+        </div></div>
+        <div class="toolbar">
+            <div class="field"><label for="logWhen" data-i18n="logWhen">Дата й час</label><input type="datetime-local" id="logWhen"></div>
+            <div class="field"><label for="logEc" data-tip="tipLogEc">EC</label>
+                <div class="input-unit"><input type="number" id="logEc" min="0" step="0.01" inputmode="decimal"><span class="unit ec-unit-label">EC</span></div></div>
+            <div class="field"><label for="logPh" data-tip="tipLogPh">pH</label>
+                <div class="input-unit"><input type="number" id="logPh" min="0" max="14" step="0.1" inputmode="decimal"><span class="unit">pH</span></div></div>
+            <div class="field" style="flex:1 1 200px"><label for="logNote" data-i18n="logNoteLabel">Нотатка</label><input type="text" id="logNote" maxlength="120" data-i18n-placeholder="logNotePh" placeholder="Наприклад: долив 5 л"></div>
+            <div class="push"><button type="button" class="btn-action" onclick="addLogEntry()" data-i18n="logAdd">+ Додати запис</button></div>
+        </div>
+        <p class="hint" id="logMsg" style="margin-top:8px"></p>
+        <h3 class="log-chart-title" data-i18n="logChartTitle">Динаміка EC та pH</h3>
+        <div class="log-charts"><div class="log-chart" id="logChartEc"></div><div class="log-chart" id="logChartPh"></div></div>
+        <div class="table-wrap" style="margin-top:14px"><table id="logTable">
+            <thead><tr><th data-i18n="logWhen">Дата й час</th><th class="ec-unit-head">EC</th><th>pH</th><th data-i18n="logNoteLabel">Нотатка</th><th></th></tr></thead>
+            <tbody id="logBody"></tbody></table></div>
+        <div class="table-actions">
+            <button type="button" class="btn-action btn-secondary" onclick="exportLogCsv()" data-i18n="logExport">Завантажити CSV</button>
+            <button type="button" class="btn-action btn-secondary" onclick="clearLog()" data-i18n="logClear">Очистити журнал</button>
+        </div>
+    </section>
+
+    <section class="card how-card" data-tab="log">
+        <h2 data-i18n="howTitle">📖 Як користуватися цим розділом</h2>
+        <div class="how-body" data-i18n="howLog"></div>
+    </section>
+
+    <section class="card faq-card" id="faq">
+        <h2 data-i18n="faqTitle">Поширені запитання про гідропоніку</h2>
+        <details class="faq-item"><summary data-i18n="faqQ1">?</summary><p data-i18n="faqA1"></p></details>
+        <details class="faq-item"><summary data-i18n="faqQ2">?</summary><p data-i18n="faqA2"></p></details>
+        <details class="faq-item"><summary data-i18n="faqQ3">?</summary><p data-i18n="faqA3"></p></details>
+        <details class="faq-item"><summary data-i18n="faqQ4">?</summary><p data-i18n="faqA4"></p></details>
+        <details class="faq-item"><summary data-i18n="faqQ5">?</summary><p data-i18n="faqA5"></p></details>
+        <details class="faq-item"><summary data-i18n="faqQ6">?</summary><p data-i18n="faqA6"></p></details>
+    </section>
+</div>
+
+<footer class="app-footer" data-i18n="footerNote">Розрахунки є орієнтовними. Перед внесенням у систему завжди перевіряйте EC та pH приладами.</footer>
+<div class="app-author" data-i18n="authorLine">Автор калькулятора — Вільям</div>
+<nav class="lang-links" aria-label="Languages">{{LANG_LINKS}}</nav>
+<div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+<div class="modal-overlay" id="saveModalOverlay">
+    <div class="modal-card">
+        <h3 class="modal-title" data-i18n="modalSaveTitle">Зберегти профіль</h3>
+        <p class="modal-desc" data-i18n="modalSaveDesc">Введіть назву для поточного набору елементів та добрив:</p>
+        <div class="modal-input">
+            <input type="text" id="modalProfileNameInput" data-i18n-placeholder="placeholderProfile" placeholder="Наприклад: Мій новий профіль" onkeydown="if(event.key==='Enter') confirmSaveProfile()">
+        </div>
+        <div class="modal-buttons">
+            <button class="btn-copy" onclick="closeSaveModal()" data-i18n="btnCancel">Скасувати</button>
+            <button class="btn-action" onclick="confirmSaveProfile()" data-i18n="btnSaveModal">Зберегти</button>
+        </div>
+    </div>
+</div>
+
+<div class="modal-overlay" id="deleteModalOverlay">
+    <div class="modal-card">
+        <h3 class="modal-title" data-i18n="modalDelTitle">Видалення профілю</h3>
+        <p class="modal-desc" data-i18n="modalDelDesc">Виберіть збережений користувацький профіль для видалення:</p>
+        <div class="modal-input">
+            <select id="modalDeleteSelect">
+            </select>
+        </div>
+        <div class="modal-buttons">
+            <button class="btn-copy" onclick="closeDeleteModal()" data-i18n="btnCancel">Скасувати</button>
+            <button class="btn-danger-action" onclick="confirmDeleteProfile()" data-i18n="btnDelModal">Видалити</button>
+        </div>
+    </div>
+</div>
+
+<script src="{{ROOT}}i18n.js"></script>
+<script src="{{ROOT}}i18n.extra.js"></script>
+<script src="{{ROOT}}calc.js"></script>
+<script src="{{ROOT}}app.js"></script>
+</body>
+</html>

@@ -1,0 +1,29 @@
+{
+  "name": "Калькулятор гідропоніки (EC & pH)",
+  "short_name": "Hydro EC/pH",
+  "description": "Безкоштовний онлайн-калькулятор гідропоніки: наважки добрив на бак, EC, pH, доза кислоти, долив води. Профілі для томатів, огірків, полуниці, лимона.",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#0a2017",
+  "theme_color": "#0a2017",
+  "lang": "uk",
+  "icons": [
+    {
+      "src": "icons/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png"
+    },
+    {
+      "src": "icons/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png"
+    },
+    {
+      "src": "icons/icon-maskable-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    }
+  ]
+}

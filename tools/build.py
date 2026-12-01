@@ -1,0 +1,259 @@
+#!/usr/bin/env python3
+"""Builds the hydroponics calculator.
+
+  python3 tools/build.py                       # dist/ (6 language pages, PWA) + dist-single/index.html
+  python3 tools/build.py --site https://my.site/hydro --gsc ABC123
+
+--site  adds canonical, hreflang, og:url, sitemap.xml and the Sitemap line in robots.txt.
+        Without it those tags are omitted (a canonical pointing at a wrong domain would hurt SEO).
+--gsc   Google Search Console verification code (content of the google-site-verification meta tag).
+"""
+import argparse, hashlib, json, os, re, shutil, subprocess, sys
+from bs4 import BeautifulSoup, Comment
+
+ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+SRC = os.path.join(ROOT, 'src')
+LANGS = ['uk', 'ru', 'en', 'fr', 'de', 'es']
+NAMES = {'uk': 'Українська', 'ru': 'Русский', 'en': 'English', 'fr': 'Français', 'de': 'Deutsch', 'es': 'Español'}
+OG = {'uk': 'uk_UA', 'ru': 'ru_RU', 'en': 'en_US', 'fr': 'fr_FR', 'de': 'de_DE', 'es': 'es_ES'}
+ASSETS = ['style.css', 'i18n.js', 'i18n.extra.js', 'calc.js', 'app.js']
+
+
+def read(name):
+    with open(os.path.join(SRC, name), encoding='utf-8') as f:
+        return f.read()
+
+
+TS_CANDIDATES = [os.environ.get('TS_PATH', ''), 'typescript', '/home/claude/.npm-global/lib/node_modules/typescript']
+
+
+def transpile(code):
+    """Downlevel modern syntax (?? , ?. ...) to ES2017 so older iPhones can run the scripts.
+    Falls back to the original code (with a warning) when TypeScript is not installed."""
+    runner = ("let ts=null;for(const c of JSON.parse(process.argv[1])){if(!c)continue;try{ts=require(c);break}catch(e){}}"
+              "if(!ts){process.exit(3)}"
+              "const src=require('fs').readFileSync(0,'utf8');"
+              "process.stdout.write(ts.transpileModule(src,{compilerOptions:{target:'ES2017',module:'None',removeComments:false}}).outputText)")
+    r = subprocess.run(['node', '-e', runner, json.dumps(TS_CANDIDATES)], input=code, capture_output=True, text=True)
+    if r.returncode == 3:
+        print('WARNING: typescript not found, scripts left untranspiled (iOS 13.4+ required)', file=sys.stderr)
+        return code
+    if r.returncode != 0:
+        sys.exit('transpile failed: ' + r.stderr[:400])
+    return r.stdout
+
+
+def read_js(name):
+    return transpile(read(name))
+
+
+def load_i18n():
+    """Evaluate i18n.js + i18n.extra.js in node and dump the dictionaries as JSON."""
+    runner = ("const vm=require('vm'),fs=require('fs');const ctx={window:{addEventListener(){},localStorage:{setItem(){},removeItem(){}}}};vm.createContext(ctx);"
+              "const src=process.argv.slice(1).map(f=>fs.readFileSync(f,'utf8')).join('\\n');"
+              "vm.runInContext(src+';this.__i=i18n',ctx);process.stdout.write(JSON.stringify(ctx.__i));")
+    files = [os.path.join(SRC, 'i18n.js'), os.path.join(SRC, 'i18n.extra.js')]
+    out = subprocess.run(['node', '-e', runner] + files, capture_output=True, text=True, check=True).stdout
+    return json.loads(out)
+
+
+def page_url(site, lang):
+    base = site.rstrip('/') + '/'
+    return base if lang == 'uk' else base + lang + '/'
+
+
+def build_page(src_html, lang, d, args, rel_root):
+    soup = BeautifulSoup(src_html, 'html.parser')
+    html = soup.find('html')
+    html['lang'] = lang
+
+    # -- static translation of everything marked for i18n (crawlers and no-JS readers see it)
+    for el in soup.select('[data-i18n]'):
+        key = el['data-i18n']
+        if key in d:
+            el.clear()
+            el.append(BeautifulSoup(d[key], 'html.parser'))
+    for attr, target in (('data-i18n-title', 'title'), ('data-i18n-placeholder', 'placeholder'), ('data-i18n-aria', 'aria-label')):
+        for el in soup.select('[%s]' % attr):
+            key = el[attr]
+            if key in d:
+                el[target] = d[key]
+
+    # -- <head> metadata
+    soup.title.string = d['pageTitle']
+    def setc(sel, value):
+        el = soup.select_one(sel)
+        if el is not None:
+            el['content'] = value
+    setc('#metaDesc', d['metaDesc'])
+    setc('#ogDesc', d['metaDesc'])
+    setc('#twDesc', d['metaShort'])
+    setc('#ogTitle', d['mainTitle'] + ' (EC & pH)')
+    setc('#twTitle', d['mainTitle'] + ' (EC & pH)')
+    setc('meta[property="og:locale"]', OG[lang])
+    setc('meta[name="content-language"]', lang)
+    for c in soup.find_all(string=lambda s: isinstance(s, Comment) and 'YOUR-DOMAIN' in s):
+        c.extract()
+    if args.gsc:
+        setc('meta[name="google-site-verification"]', args.gsc)
+
+    # -- JSON-LD: WebApplication + FAQPage in the page language
+    for tag in soup.select('script[type="application/ld+json"]'):
+        tag.decompose()
+    app = {
+        '@context': 'https://schema.org', '@type': 'WebApplication', 'name': d['mainTitle'], 'description': d['metaDesc'],
+        'applicationCategory': 'UtilitiesApplication', 'operatingSystem': 'Any (web browser)', 'browserRequirements': 'Requires JavaScript',
+        'inLanguage': lang, 'offers': {'@type': 'Offer', 'price': '0', 'priceCurrency': 'UAH'},
+    }
+    if args.site:
+        app['url'] = page_url(args.site, lang)
+    faq = {
+        '@context': 'https://schema.org', '@type': 'FAQPage', 'inLanguage': lang,
+        'mainEntity': [{'@type': 'Question', 'name': d['faqQ%d' % i],
+                        'acceptedAnswer': {'@type': 'Answer', 'text': d['faqA%d' % i]}} for i in range(1, 7)],
+    }
+    for obj in (app, faq):
+        tag = soup.new_tag('script', type='application/ld+json')
+        tag.string = json.dumps(obj, ensure_ascii=False)
+        soup.head.append(tag)
+
+    # -- language-dependent text that JS would otherwise fill in
+    cur = soup.select_one('#currentLangName')
+    if cur:
+        cur.string = NAMES[lang]
+
+    out = str(soup)
+
+    # -- placeholders
+    hreflang = ''
+    if args.site:
+        links = ['<link rel="canonical" href="%s">' % page_url(args.site, lang),
+                 '<meta property="og:url" content="%s">' % page_url(args.site, lang)]
+        links += ['<link rel="alternate" hreflang="%s" href="%s">' % (l, page_url(args.site, l)) for l in LANGS]
+        links.append('<link rel="alternate" hreflang="x-default" href="%s">' % page_url(args.site, 'uk'))
+        hreflang = '\n    '.join(links)
+    boot = '<script>window.__LANG__=%s;window.__ROOT__=%s;</script>' % (json.dumps(lang), json.dumps(rel_root))
+    nav = ' '.join('<a href="%s%s" hreflang="%s"%s>%s</a>' % (
+        rel_root, '' if l == 'uk' else l + '/', l, ' aria-current="page"' if l == lang else '', NAMES[l]) for l in LANGS)
+    out = (out.replace('{{ROOT}}', rel_root).replace('{{HREFLANG}}', hreflang)
+              .replace('{{LANG_BOOT}}', boot).replace('{{LANG_LINKS}}', nav))
+    return out
+
+
+def write(path, text, binary=False):
+    os.makedirs(os.path.dirname(path), exist_ok=True)
+    with open(path, 'wb' if binary else 'w', **({} if binary else {'encoding': 'utf-8'})) as f:
+        f.write(text)
+
+
+def make_icons(out_dir):
+    svg = ('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64"><defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1">'
+           '<stop offset="0" stop-color="#1f8a58"/><stop offset="1" stop-color="#0a2017"/></linearGradient></defs>'
+           '%s<path d="M32 9c8 9.5 13 15.6 13 23a13 13 0 0 1-26 0c0-7.4 5-13.5 13-23z" fill="#fff" transform="%s"/>'
+           '<path d="M32 47V30m0 7 6-6m-6 2-5-5" fill="none" stroke="#1f8a58" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" transform="%s"/></svg>')
+    rounded = svg % ('<rect width="64" height="64" rx="14" fill="url(#g)"/>', '', '')
+    maskable = svg % ('<rect width="64" height="64" fill="url(#g)"/>', 'translate(6.4 6.4) scale(.8)', 'translate(6.4 6.4) scale(.8)')
+    from playwright.sync_api import sync_playwright
+    jobs = [('icon-192.png', 192, rounded), ('icon-512.png', 512, rounded), ('icon-maskable-512.png', 512, maskable), ('apple-touch-icon.png', 180, maskable)]
+    with sync_playwright() as p:
+        b = p.chromium.launch()
+        for name, size, markup in jobs:
+            pg = b.new_page(viewport={'width': size, 'height': size})
+            pg.set_content('<body style="margin:0;background:transparent">%s</body>' % markup.replace('<svg ', '<svg width="%d" height="%d" style="display:block" ' % (size, size), 1))
+            pg.screenshot(path=os.path.join(out_dir, name), omit_background=True)
+            pg.close()
+        b.close()
+
+
+def main():
+    ap = argparse.ArgumentParser()
+    ap.add_argument('--site', default='')
+    ap.add_argument('--gsc', default='')
+    ap.add_argument('--out', default=os.path.join(ROOT, 'dist'))
+    ap.add_argument('--single', default=os.path.join(ROOT, 'dist-single'))
+    ap.add_argument('--no-icons', action='store_true')
+    args = ap.parse_args()
+    if args.site and not re.match(r'^https?://', args.site):
+        sys.exit('--site must start with http:// or https://')
+
+    i18n = load_i18n()
+    src_html = read('index.src.html')
+    ver = hashlib.sha1(''.join(read(a) for a in ASSETS + ['index.src.html']).encode()).hexdigest()[:10]
+
+    shutil.rmtree(args.out, ignore_errors=True)
+    os.makedirs(args.out, exist_ok=True)
+    for a in ASSETS:
+        if a.endswith('.js'):
+            write(os.path.join(args.out, a), read_js(a))
+        else:
+            shutil.copy(os.path.join(SRC, a), os.path.join(args.out, a))
+    for lang in LANGS:
+        rel = './' if lang == 'uk' else '../'
+        write(os.path.join(args.out, '' if lang == 'uk' else lang, 'index.html'), build_page(src_html, lang, i18n[lang], args, rel))
+
+    # PWA
+    icons_dir = os.path.join(args.out, 'icons')
+    os.makedirs(icons_dir, exist_ok=True)
+    if not args.no_icons:
+        make_icons(icons_dir)
+    manifest = {
+        'name': i18n['uk']['mainTitle'] + ' (EC & pH)', 'short_name': 'Hydro EC/pH', 'description': i18n['uk']['metaDesc'],
+        'start_url': './', 'scope': './', 'display': 'standalone', 'background_color': '#0a2017', 'theme_color': '#0a2017', 'lang': 'uk',
+        'icons': [{'src': 'icons/icon-192.png', 'sizes': '192x192', 'type': 'image/png'},
+                  {'src': 'icons/icon-512.png', 'sizes': '512x512', 'type': 'image/png'},
+                  {'src': 'icons/icon-maskable-512.png', 'sizes': '512x512', 'type': 'image/png', 'purpose': 'maskable'}],
+    }
+    write(os.path.join(args.out, 'manifest.webmanifest'), json.dumps(manifest, ensure_ascii=False, indent=2))
+    precache = ['./'] + ['%s/' % l for l in LANGS if l != 'uk'] + ASSETS + ['manifest.webmanifest', 'icons/icon-192.png', 'icons/icon-512.png']
+    sw = f"""/* Generated by tools/build.py */
+const CACHE = 'hydro-{ver}';
+const ASSETS = {json.dumps(precache)}.map(p => new URL(p, self.location).href);
+self.addEventListener('install', e => e.waitUntil(caches.open(CACHE).then(c => c.addAll(ASSETS)).then(() => self.skipWaiting())));
+self.addEventListener('activate', e => e.waitUntil(
+  caches.keys().then(ks => Promise.all(ks.filter(k => k.startsWith('hydro-') && k !== CACHE).map(k => caches.delete(k)))).then(() => self.clients.claim())));
+self.addEventListener('fetch', e => {{
+  const r = e.request;
+  if (r.method !== 'GET' || new URL(r.url).origin !== location.origin) return;
+  e.respondWith(caches.match(r, {{ ignoreSearch: true }}).then(hit => {{
+    const net = fetch(r).then(res => {{ if (res.ok) {{ const cp = res.clone(); caches.open(CACHE).then(c => c.put(r, cp)); }} return res; }}).catch(() => hit);
+    return hit || net;
+  }}));
+}});
+"""
+    write(os.path.join(args.out, 'sw.js'), sw)
+
+    # robots + sitemap
+    robots = 'User-agent: *\nAllow: /\n'
+    if args.site:
+        base = args.site.rstrip('/') + '/'
+        robots += 'Sitemap: %ssitemap.xml\n' % base
+        urls = []
+        for l in LANGS:
+            alts = ''.join('<xhtml:link rel="alternate" hreflang="%s" href="%s"/>' % (x, page_url(args.site, x)) for x in LANGS)
+            alts += '<xhtml:link rel="alternate" hreflang="x-default" href="%s"/>' % page_url(args.site, 'uk')
+            urls.append('  <url><loc>%s</loc>%s</url>' % (page_url(args.site, l), alts))
+        write(os.path.join(args.out, 'sitemap.xml'),
+              '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">\n' + '\n'.join(urls) + '\n</urlset>\n')
+    write(os.path.join(args.out, 'robots.txt'), robots)
+
+    # single self-contained file (Ukrainian, everything inlined, works from file://)
+    page = build_page(src_html, 'uk', i18n['uk'], argparse.Namespace(site='', gsc=args.gsc), '')
+    page = page.replace('<script>window.__LANG__="uk";window.__ROOT__="./";</script>', '')
+    page, n_css = re.subn(r'<link\b(?=[^>]*\brel="stylesheet")(?=[^>]*\bhref="style\.css")[^>]*>', lambda m: '<style>\n' + read('style.css') + '</style>', page)
+    assert n_css == 1, 'style.css link not found for inlining'
+    page = re.sub(r'<link\b(?=[^>]*\brel="(?:manifest|apple-touch-icon)")[^>]*>|<link\b(?=[^>]*\brel="icon")(?=[^>]*type="image/png")[^>]*>', '', page)
+    scripts = ''.join(read_js(a) + '\n' for a in ['i18n.js', 'i18n.extra.js', 'calc.js', 'app.js'])
+    page, n_js = re.subn(r'<script src="i18n.js"></script>\s*<script src="i18n.extra.js"></script>\s*<script src="calc.js"></script>\s*<script src="app.js"></script>',
+                         lambda m: '<script>\n' + scripts.replace('</script>', '<\\/script>') + '</script>', page)
+    assert n_js == 1, 'script tags not found for inlining'
+    # one file has no sub-pages, so the footer links switch the language in place
+    switch = ' '.join('<a href="#" onclick="selectLang(\'%s\');return false" hreflang="%s">%s</a>' % (l, l, NAMES[l]) for l in LANGS)
+    page, n_nav = re.subn(r'<nav\b[^>]*\blang-links\b[^>]*>.*?</nav>', lambda m: '<nav class="lang-links" aria-label="Languages">' + switch + '</nav>', page, flags=re.S)
+    assert n_nav == 1, 'lang-links nav not found'
+    page = re.sub(r'\s*<link\b(?=[^>]*\brel="alternate")[^>]*>|\s*<link\b(?=[^>]*\brel="canonical")[^>]*>', '', page)
+    write(os.path.join(args.single, 'index.html'), page)
+    print('built', args.out, 'and', args.single, '(version %s)' % ver)
+
+
+if __name__ == '__main__':
+    main()

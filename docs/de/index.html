@@ -1,0 +1,810 @@
+<!DOCTYPE html>
+
+<html lang="de">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0, viewport-fit=cover" name="viewport"/>
+<title id="pageTitle">Hydroponik-Rechner (EC &amp; pH) — Düngerdosierung, pH, EC</title>
+<meta content="Kostenloser Hydroponik-Rechner: Düngermengen pro Tank, EC, pH, Säuredosis und Wassernachfüllung. Profile für Tomate, Gurke, Erdbeere, Zitrone." id="metaDesc" name="description"/>
+<meta content="калькулятор гідропоніки, гідропоніка, EC, pH, розрахунок добрив, живильний розчин, hydroponics calculator, nutrient solution, Kristalon, кальцієва селітра" name="keywords"/>
+<meta content="index, follow, max-image-preview:large" name="robots"/>
+<meta content="William" name="author"/>
+<meta content="#0a2017" name="theme-color"/>
+<meta content="light" name="color-scheme"/>
+<meta content="telephone=no" name="format-detection"/>
+<!-- Geo tags (країна — Україна; точні координати/місто додайте за потреби) -->
+<meta content="UA" name="geo.region"/>
+<meta content="Ukraine" name="geo.placename"/>
+<meta content="de" name="content-language"/>
+<meta content="global" name="distribution"/>
+<meta content="general" name="rating"/>
+<!-- Google Search Console: вставте свій код підтвердження замість YOUR_GOOGLE_VERIFICATION_CODE -->
+<meta content="-4BlIIn9srEIcuTULZzLo9UDBr5Sv9FD7X2i005vtII" name="google-site-verification"/>
+
+<!-- Open Graph / Twitter -->
+<meta content="website" property="og:type"/>
+<meta content="Калькулятор гідропоніки" property="og:site_name"/>
+<meta content="Hydroponik-Rechner (EC &amp; pH)" id="ogTitle" property="og:title"/>
+<meta content="Kostenloser Hydroponik-Rechner: Düngermengen pro Tank, EC, pH, Säuredosis und Wassernachfüllung. Profile für Tomate, Gurke, Erdbeere, Zitrone." id="ogDesc" property="og:description"/>
+<meta content="de_DE" property="og:locale"/>
+<meta content="ru_RU" property="og:locale:alternate"/>
+<meta content="en_US" property="og:locale:alternate"/>
+<meta content="summary" name="twitter:card"/>
+<meta content="Hydroponik-Rechner (EC &amp; pH)" id="twTitle" name="twitter:title"/>
+<meta content="Düngerdosierung, EC-Korrektur, Säuredosis für den pH und Wassernachfüllung." id="twDesc" name="twitter:description"/>
+<!-- Icons -->
+<link href="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 64 64%22%3E%3Cdefs%3E%3ClinearGradient id=%22g%22 x1=%220%22 y1=%220%22 x2=%221%22 y2=%221%22%3E%3Cstop offset=%220%22 stop-color=%22%231f8a58%22/%3E%3Cstop offset=%221%22 stop-color=%22%230a2017%22/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width=%2264%22 height=%2264%22 rx=%2214%22 fill=%22url%28%23g%29%22/%3E%3Cpath d=%22M32 9c8 9.5 13 15.6 13 23a13 13 0 0 1-26 0c0-7.4 5-13.5 13-23z%22 fill=%22%23fff%22/%3E%3Cpath d=%22M32 47V30m0 7 6-6m-6 2-5-5%22 fill=%22none%22 stroke=%22%231f8a58%22 stroke-width=%223%22 stroke-linecap=%22round%22 stroke-linejoin=%22round%22/%3E%3C/svg%3E" rel="icon" type="image/svg+xml"/>
+<link href="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 64 64%22%3E%3Cdefs%3E%3ClinearGradient id=%22g%22 x1=%220%22 y1=%220%22 x2=%221%22 y2=%221%22%3E%3Cstop offset=%220%22 stop-color=%22%231f8a58%22/%3E%3Cstop offset=%221%22 stop-color=%22%230a2017%22/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width=%2264%22 height=%2264%22 rx=%2214%22 fill=%22url%28%23g%29%22/%3E%3Cpath d=%22M32 9c8 9.5 13 15.6 13 23a13 13 0 0 1-26 0c0-7.4 5-13.5 13-23z%22 fill=%22%23fff%22/%3E%3Cpath d=%22M32 47V30m0 7 6-6m-6 2-5-5%22 fill=%22none%22 stroke=%22%231f8a58%22 stroke-width=%223%22 stroke-linecap=%22round%22 stroke-linejoin=%22round%22/%3E%3C/svg%3E" rel="apple-touch-icon"/>
+
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="../style.css" rel="stylesheet"/>
+<link href="../manifest.webmanifest" rel="manifest"/>
+<link href="../icons/icon-192.png" rel="icon" sizes="192x192" type="image/png"/>
+<link href="../icons/icon-192.png" rel="apple-touch-icon"/>
+<link rel="canonical" href="https://vilyam2430.github.io/hydroponics-calculator/de/">
+    <meta property="og:url" content="https://vilyam2430.github.io/hydroponics-calculator/de/">
+    <link rel="alternate" hreflang="uk" href="https://vilyam2430.github.io/hydroponics-calculator/">
+    <link rel="alternate" hreflang="ru" href="https://vilyam2430.github.io/hydroponics-calculator/ru/">
+    <link rel="alternate" hreflang="en" href="https://vilyam2430.github.io/hydroponics-calculator/en/">
+    <link rel="alternate" hreflang="fr" href="https://vilyam2430.github.io/hydroponics-calculator/fr/">
+    <link rel="alternate" hreflang="de" href="https://vilyam2430.github.io/hydroponics-calculator/de/">
+    <link rel="alternate" hreflang="es" href="https://vilyam2430.github.io/hydroponics-calculator/es/">
+    <link rel="alternate" hreflang="x-default" href="https://vilyam2430.github.io/hydroponics-calculator/">
+<script>window.__LANG__="de";window.__ROOT__="../";</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebApplication", "name": "Hydroponik-Rechner", "description": "Kostenloser Hydroponik-Rechner: Düngermengen pro Tank, EC, pH, Säuredosis und Wassernachfüllung. Profile für Tomate, Gurke, Erdbeere, Zitrone.", "applicationCategory": "UtilitiesApplication", "operatingSystem": "Any (web browser)", "browserRequirements": "Requires JavaScript", "inLanguage": "de", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "UAH"}, "url": "https://vilyam2430.github.io/hydroponics-calculator/de/"}</script><script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "inLanguage": "de", "mainEntity": [{"@type": "Question", "name": "Welchen EC brauche ich in der Hydroponik?", "acceptedAnswer": {"@type": "Answer", "text": "Sämlinge brauchen etwa 0,8–1,2 mS/cm, Salat und Kräuter 1,2–1,8, fruchtende Tomaten, Gurken und Paprika 2,0–3,0. Beginnen Sie niedrig, steigern Sie nach Pflanzenreaktion und prüfen Sie immer mit einem Leitwertmesser."}}, {"@type": "Question", "name": "Welchen pH sollte die Lösung haben?", "acceptedAnswer": {"@type": "Answer", "text": "Für die meisten Kulturen 5,5–6,5. In diesem Bereich nehmen Pflanzen Nährstoffe am besten auf. Der pH driftet täglich — messen Sie ihn und korrigieren Sie in kleinen Schritten mit Säure oder Base."}}, {"@type": "Question", "name": "Wozu Tank A und B?", "acceptedAnswer": {"@type": "Answer", "text": "Im Konzentrat bildet Calcium mit Sulfaten und Phosphaten einen unlöslichen Niederschlag (Gips, Calciumphosphat). Darum kommt Calciumnitrat in Tank A, Sulfate und Phosphate in Tank B; gemischt wird erst in der verdünnten Arbeitslösung."}}, {"@type": "Question", "name": "Wie finde ich die Alkalität (KH) meines Wassers heraus?", "acceptedAnswer": {"@type": "Answer", "text": "Nutzen Sie einen Aquarien-KH-Test oder fragen Sie Ihr Wasserwerk nach dem Analysebericht. Leitungswasser hat typischerweise 100–250 mg/L CaCO₃ (etwa 6–14 °dH). Die Alkalität bestimmt, wie viel Säure für den Ziel-pH nötig ist."}}, {"@type": "Question", "name": "Wie oft sollte ich die Nährlösung wechseln?", "acceptedAnswer": {"@type": "Answer", "text": "Meist alle 1–2 Wochen. Dazwischen Wasser nachfüllen: Steigt der EC, trinken die Pflanzen mehr Wasser als Salze — nur Wasser nötig; sinkt er, Dünger zugeben. Der Tab „EC“ nennt die Mengen."}}, {"@type": "Question", "name": "Was ist der Unterschied zwischen mS/cm, µS/cm und ppm?", "acceptedAnswer": {"@type": "Answer", "text": "1 mS/cm = 1000 µS/cm. TDS-Geräte zeigen ppm: 1 mS/cm ≈ 500 ppm (NaCl-Skala) oder ≈ 700 ppm (KCl-Skala) — siehe Anleitung. Im Kopf des Rechners können Sie Ihre Einheit wählen."}}]}</script></head>
+<body>
+<header class="app-header">
+<div class="app-header-inner">
+<div class="header-left">
+<div aria-hidden="true" class="brand-logo"><svg fill="none" height="34" viewbox="0 0 64 64" width="34"><path d="M32 7c8.5 10 14 16.6 14 24.5a14 14 0 0 1-28 0C18 23.6 23.5 17 32 7z" fill="url(#lg)"></path><defs><lineargradient gradientunits="userSpaceOnUse" id="lg" x1="20" x2="44" y1="8" y2="50"><stop stop-color="#a6f3c4"></stop><stop offset="1" stop-color="#2fb978"></stop></lineargradient></defs><path d="M32 46V29m0 8 6.5-6.5M32 33l-5.5-5.5" stroke="#0a2017" stroke-linecap="round" stroke-linejoin="round" stroke-width="3.2"></path><path d="M12 54c6-3 10-3 14 0s10 3 14 0 8-3 12 0" opacity=".7" stroke="#86e5ae" stroke-linecap="round" stroke-width="2.5"></path></svg></div>
+<div>
+<h1 data-i18n="mainTitle">Hydroponik-Rechner</h1>
+<p class="app-sub" data-i18n="mainSub">Düngerdosierung, EC-Korrektur und Wassernachfüllung</p>
+<div aria-hidden="true" class="brand-chips"><span>EC</span><span>pH</span><span>NPK</span><span data-i18n="chipProfiles">14+ Profile</span></div>
+</div>
+</div>
+<div style="display: flex; align-items: center; gap: 16px; flex-wrap: wrap;">
+<div class="custom-dropdown" id="langDropdown">
+<div class="dropdown-selected" onclick="toggleLangDropdown(event)">
+<span id="currentFlag"></span>
+<span id="currentLangName">Deutsch</span>
+<span class="arrow">▼</span>
+</div>
+<div class="dropdown-list" id="langList">
+<div class="dropdown-item" onclick="selectLang('uk')">
+<svg class="flag-icon" viewbox="0 0 3 2"><rect fill="#005BBB" height="1" width="3"></rect><rect fill="#FFD500" height="1" width="3" y="1"></rect></svg>
+                        Українська
+                    </div>
+<div class="dropdown-item" onclick="selectLang('ru')">
+<svg class="flag-icon" viewbox="0 0 3 2"><rect fill="#fff" height="1" width="3"></rect><rect fill="#0039A6" height="0.5" width="3" y="1"></rect><rect fill="#D52B1E" height="0.5" width="3" y="1.5"></rect></svg>
+                        Русский
+                    </div>
+<div class="dropdown-item" onclick="selectLang('en')">
+<svg class="flag-icon" viewbox="0 0 60 30"><rect fill="#012169" height="30" width="60"></rect><path d="M0,0 L60,30 M60,0 L0,30" stroke="#fff" stroke-width="6"></path><path d="M0,0 L60,30 M60,0 L0,30" stroke="#C8102E" stroke-width="4"></path><path d="M30,0 V30 M0,15 H60" stroke="#fff" stroke-width="10"></path><path d="M30,0 V30 M0,15 H60" stroke="#C8102E" stroke-width="6"></path></svg>
+                        English
+                    </div>
+<div class="dropdown-item" onclick="selectLang('fr')">
+<svg class="flag-icon" viewbox="0 0 3 2"><rect fill="#002395" height="2" width="1"></rect><rect fill="#fff" height="2" width="1" x="1"></rect><rect fill="#ED2939" height="2" width="1" x="2"></rect></svg>
+                        Français
+                    </div>
+<div class="dropdown-item" onclick="selectLang('de')">
+<svg class="flag-icon" viewbox="0 0 3 2"><rect fill="#000" height="0.66" width="3"></rect><rect fill="#D00" height="0.66" width="3" y="0.66"></rect><rect fill="#FFCE00" height="0.67" width="3" y="1.33"></rect></svg>
+                        Deutsch
+                    </div>
+<div class="dropdown-item" onclick="selectLang('es')">
+<svg class="flag-icon" viewbox="0 0 3 2"><rect fill="#AA151B" height="0.5" width="3"></rect><rect fill="#F1BF00" height="1" width="3" y="0.5"></rect><rect fill="#AA151B" height="0.5" width="3" y="1.5"></rect></svg>
+                        Español
+                    </div>
+</div>
+</div>
+<div class="hdr-tools">
+<label class="hdr-ecunit" data-tip="tipEcUnit"><span data-i18n="ecUnitLabel">EC-Einheit:</span>
+<select aria-label="EC unit" id="ecUnit" onchange="changeEcUnit()">
+<option value="ms">mS/cm</option><option value="us">µS/cm</option>
+<option value="ppm500">ppm (×500)</option><option value="ppm700">ppm (×700)</option>
+</select></label>
+<button class="btn-share" data-i18n="btnShare" data-tip="tipShare" onclick="shareRecipe()" type="button">🔗 Teilen</button>
+</div>
+<div class="readouts">
+<div class="readout">
+<span class="readout-label" data-i18n="totalEcLabel" data-tip="tipTotalEc" tabindex="0">Gesamte Lösungs-EC</span>
+<span class="readout-value"><span id="headerTotalEc">0.00</span><span class="readout-unit ec-unit-label">EC</span></span>
+</div>
+<div class="readout" data-i18n-title="phHeaderHint" data-state="none" id="headerPhBox" title="Erwarteter pH nach der Korrektur (Reiter pH)">
+<span class="readout-label" data-i18n="totalPhLabel" data-tip="tipTotalPh" tabindex="0">End-pH</span>
+<span class="readout-value"><span id="headerTotalPh">—</span><span class="readout-unit">pH</span></span>
+</div>
+</div>
+</div>
+</div>
+</header>
+<div class="container">
+<nav class="tabs" role="tablist">
+<button class="tab-btn t-recipe" data-tabbtn="recipe" onclick="switchTab('recipe')" type="button"><svg aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" viewbox="0 0 24 24"><path d="M9 3h6M10 3v6l-5 9a2 2 0 0 0 1.8 3h10.4A2 2 0 0 0 19 18l-5-9V3"></path><path d="M7.5 14h9"></path></svg> <span data-i18n="tabRecipe">Rezept</span></button>
+<button class="tab-btn t-ph" data-tabbtn="ph" onclick="switchTab('ph')" type="button"><svg aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" viewbox="0 0 24 24"><path d="M12 3c3.5 4 5.5 6.8 5.5 10a5.5 5.5 0 0 1-11 0C6.5 9.8 8.5 7 12 3z"></path></svg> <span>pH</span></button>
+<button class="tab-btn t-ec" data-tabbtn="ec" onclick="switchTab('ec')" type="button"><svg aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" viewbox="0 0 24 24"><path d="M13 2 4 14h7l-1 8 9-12h-7z"></path></svg> <span>EC</span></button>
+<button class="tab-btn t-ab" data-tabbtn="ab" onclick="switchTab('ab')" type="button"><svg aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" viewbox="0 0 24 24"><path d="M7 3h10M9 3v6l-4 9a2 2 0 0 0 2 3h10a2 2 0 0 0 2-3l-4-9V3"></path><path d="M7.5 15h9"></path></svg><span data-i18n="tabAB">A/B</span></button>
+<button class="tab-btn t-log" data-tabbtn="log" onclick="switchTab('log')" type="button"><svg aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" viewbox="0 0 24 24"><path d="M3 3v18h18"></path><path d="m7 15 4-5 3 3 5-7"></path></svg><span data-i18n="tabLog">Protokoll</span></button>
+</nav>
+<section class="card" data-tab="recipe">
+<div class="panel-head">
+<div class="panel-head-left">
+<h2 data-i18n="block1Title">1. Düngerprofil &amp; Nährstoffgehalt</h2>
+<p class="panel-desc" data-i18n="block1Desc">Legen Sie Zielprofil, Düngerzusammensetzung und Normen fest. Die Gewichte werden sofort neu berechnet.</p>
+</div>
+<div class="panel-tools">
+<label data-i18n="presetLabel" data-tip="tipPreset" for="presetProfile">Profil-Basis</label>
+<select id="presetProfile" onchange="applyPresetProfile()">
+<option data-i18n="optManual" value="custom">-- Manuell --</option>
+<option data-i18n="optStart" value="start_general">🌱 Start / Sämling (Universal)</option>
+<option data-i18n="optCucStart" value="cucumber_start">🥒 Gurke: Start (Wachstum)</option>
+<option data-i18n="optCucFruit" value="cucumber_fruit">🥒 Gurke: Fruchtbildung</option>
+<option data-i18n="optTomStart" value="tomato_start">🍅 Tomate: Start (Wachstum / Sämling)</option>
+<option data-i18n="optTomFruit" value="tomato_fruit">🍅 Tomate: Fruchtbildung</option>
+<option data-i18n="optPepStart" value="pepper_start">🫑 Paprika / Auberginen: Start</option>
+<option data-i18n="optPepFruit" value="pepper_fruit">🫑 Paprika: Fruchtbildung</option>
+<option data-i18n="optStrStart" value="strawberry_start">🍓 Erdbeere: Start / Wurzelbildung</option>
+<option data-i18n="optStrFruit" value="strawberry_fruit">🍓 Erdbeere: Fruchtbildung</option>
+<option data-i18n="optSalad" value="salad">🥬 Salat &amp; Kräuter</option>
+<option data-i18n="optLemon" value="lemon">🍋 Zitrone / Zitrusfrüchte</option>
+<option data-i18n="optLemonSub" value="lemon_sub">🍋 Zitrone mit Anstau (Ebbe &amp; Flut)</option>
+<option data-i18n="optLimeWork" value="lime_work">🍋 Limette (Arbeitsprofil 10 L)</option>
+<option data-i18n="optMelon" value="watermelon">🍉 Wassermelone / Melone</option>
+<option data-i18n="optBanana" value="banana">🍌 Banane</option>
+</select>
+<button class="btn-copy" data-i18n="btnSave" data-i18n-title="titleSave" onclick="openSaveModal()" title="Aktuelle Werte unter eigenem Namen speichern">+ Speichern</button>
+<button class="btn-copy" data-i18n="btnDelete" data-i18n-title="titleDelete" onclick="openDeleteModal()" style="color: var(--danger);" title="Benutzerdefiniertes Profil löschen">🗑 Löschen</button>
+</div>
+</div>
+<div class="target-header-bar">
+<h3 style="margin: 0;">
+<span data-i18n="targetProfileHeading">Ziel-Nährstoffprofil</span>
+<span class="muted" data-i18n="targetUnitsPercent" id="targetUnitsSubText">(mg/100 ml, ×10 = mg/L)</span>
+</h3>
+<div class="unit-toggle-container">
+<span class="unit-toggle-label" data-i18n="unitModeLabel" data-tip="tipUnitMode" tabindex="0">Einheit:</span>
+<div class="unit-toggle-switch">
+<button class="unit-toggle-btn active" data-i18n="unitBtnPct" id="modeBtnPercent" onclick="setTargetUnitMode('percent')" type="button">mg/100 ml</button>
+<button class="unit-toggle-btn" data-i18n="unitBtnMgL" id="modeBtnMgL" onclick="setTargetUnitMode('mgl')" type="button">mg/L (ppm)</button>
+</div>
+</div>
+</div>
+<p class="sub-title" data-i18n="macroHeading">Makronährstoffe</p>
+<div class="target-profile-grid-macro">
+<div class="target-profile-item">
+<label data-i18n="lblN" data-tip="tipN" for="targetN">N (gesamt)</label>
+<input id="targetN" min="0" oninput="markCustomProfile(); calculateAll()" step="0.1" type="number" value="0"/>
+</div>
+<div class="target-profile-item">
+<label data-i18n="lblNo3" data-tip="tipNo3" for="targetNo3">N-NO₃ (Nitrat)</label>
+<input id="targetNo3" min="0" oninput="markCustomProfile(); calculateAll()" step="0.1" type="number" value="0"/>
+</div>
+<div class="target-profile-item">
+<label data-i18n="lblNh4" data-tip="tipNh4" for="targetNh4">N-NH₄ (Ammonium)</label>
+<input id="targetNh4" min="0" oninput="markCustomProfile(); calculateAll()" step="0.1" type="number" value="0"/>
+</div>
+<div class="target-profile-item">
+<label data-i18n="lblP" data-tip="tipP" for="targetP">P (Phosphor)</label>
+<input id="targetP" min="0" oninput="markCustomProfile(); calculateAll()" step="0.1" type="number" value="0"/>
+</div>
+<div class="target-profile-item">
+<label data-i18n="lblK" data-tip="tipK" for="targetK">K (Kalium)</label>
+<input id="targetK" min="0" oninput="markCustomProfile(); calculateAll()" step="0.1" type="number" value="0"/>
+</div>
+<div class="target-profile-item">
+<label data-i18n="lblCa" data-tip="tipCa" for="targetCa">Ca (Calcium)</label>
+<input id="targetCa" min="0" oninput="markCustomProfile(); calculateAll()" step="0.1" type="number" value="0"/>
+</div>
+<div class="target-profile-item">
+<label data-i18n="lblMg" data-tip="tipMg" for="targetMg">Mg (Magnesium)</label>
+<input id="targetMg" min="0" oninput="markCustomProfile(); calculateAll()" step="0.1" type="number" value="0"/>
+</div>
+<div class="target-profile-item">
+<label data-i18n="lblS" data-tip="tipS" for="targetS">S (Schwefel)</label>
+<input id="targetS" min="0" oninput="markCustomProfile(); calculateAll()" step="0.1" type="number" value="0"/>
+</div>
+</div>
+<p class="sub-title" data-i18n="microHeading">Mikronährstoffe</p>
+<div class="target-profile-grid-micro">
+<div class="target-profile-item">
+<label data-i18n="lblFe" data-tip="tipFe" for="targetFe">Fe (Eisen)</label>
+<input id="targetFe" min="0" oninput="markCustomProfile(); calculateAll()" step="0.01" type="number" value="0"/>
+</div>
+<div class="target-profile-item">
+<label data-i18n="lblMn" data-tip="tipMn" for="targetMn">Mn (Mangan)</label>
+<input id="targetMn" min="0" oninput="markCustomProfile(); calculateAll()" step="0.001" type="number" value="0"/>
+</div>
+<div class="target-profile-item">
+<label data-i18n="lblB" data-tip="tipB" for="targetB">B (Bor)</label>
+<input id="targetB" min="0" oninput="markCustomProfile(); calculateAll()" step="0.001" type="number" value="0"/>
+</div>
+<div class="target-profile-item">
+<label data-i18n="lblZn" data-tip="tipZn" for="targetZn">Zn (Zink)</label>
+<input id="targetZn" min="0" oninput="markCustomProfile(); calculateAll()" step="0.001" type="number" value="0"/>
+</div>
+<div class="target-profile-item">
+<label data-i18n="lblCu" data-tip="tipCu" for="targetCu">Cu (Kupfer)</label>
+<input id="targetCu" min="0" oninput="markCustomProfile(); calculateAll()" step="0.001" type="number" value="0"/>
+</div>
+<div class="target-profile-item">
+<label data-i18n="lblMo" data-tip="tipMo" for="targetMo">Mo (Molybdän)</label>
+<input id="targetMo" min="0" oninput="markCustomProfile(); calculateAll()" step="0.0001" type="number" value="0"/>
+</div>
+</div>
+<div class="toolbar">
+<div class="field">
+<label data-i18n="labelTankVol" data-tip="tipTankVol" for="tankVolume">Tankvolumen</label>
+<div class="input-unit">
+<input id="tankVolume" min="0" oninput="syncVolumes(); calculateAll()" step="0.5" type="number" value="0"/>
+<span class="unit" data-i18n="unitLiters">L</span>
+</div>
+</div>
+<div class="field">
+<label data-i18n="labelBgEc" data-tip="tipBgEc" for="bgEc">Wasser-Hintergrund-EC</label>
+<div class="input-unit">
+<input id="bgEc" min="0" oninput="calculateAll()" step="0.01" type="number" value="0"/>
+<span class="unit ec-unit-label">EC</span>
+</div>
+</div>
+<div class="push">
+<button class="btn-action" data-i18n="btnExport" onclick="exportReport()">Bericht herunterladen (.txt)</button>
+</div>
+</div>
+<details class="ph-adv tap-water">
+<summary data-i18n="waterTapSummary">Leitungswasser: Calcium und Magnesium (optional)</summary>
+<div class="toolbar">
+<div class="field">
+<label data-i18n="waterCaLabel" data-tip="tipTapWater" for="waterCa">Ca im Wasser</label>
+<div class="input-unit"><input id="waterCa" min="0" oninput="calculateAll()" step="1" type="number" value="0"/><span class="unit" data-i18n="unitMgPerL">mg/L</span></div>
+</div>
+<div class="field">
+<label data-i18n="waterMgLabel" data-tip="tipTapWater" for="waterMg">Mg im Wasser</label>
+<div class="input-unit"><input id="waterMg" min="0" oninput="calculateAll()" step="1" type="number" value="0"/><span class="unit" data-i18n="unitMgPerL">mg/L</span></div>
+</div>
+</div>
+<p class="hint" data-i18n="waterTapHint">Hartes Wasser enthält bereits Calcium und Magnesium. Tragen Sie die Werte aus der Wasseranalyse ein — das Rezept berücksichtigt sie und die Mengenanpassung spart Dünger.</p>
+<p class="hint" id="waterTapNote" style="display:none; font-weight:600; color: var(--ink-2);"></p>
+</details>
+<p class="table-caption" data-i18n="tableCaption">Düngerzusammensetzung: Elementanteile in Prozent (%).</p>
+<div class="table-wrap">
+<table id="fertilizersTable">
+<thead>
+<tr>
+<th data-i18n="thFert">Dünger</th>
+<th data-i18n="thNorm" data-tip="titleNorm" tabindex="0">Norm g/L</th>
+<th data-i18n="thEc" data-tip="titleEc" tabindex="0">EC (1g/L)</th>
+<th>N</th>
+<th>N-NO₃</th>
+<th>N-NH₄</th>
+<th>P</th>
+<th>K</th>
+<th>Ca</th>
+<th>Mg</th>
+<th>S</th>
+<th>Fe</th>
+<th>Mn</th>
+<th>B</th>
+<th>Zn</th>
+<th>Cu</th>
+<th>Mo</th>
+</tr>
+</thead>
+<tbody id="fertilizersBody">
+</tbody>
+</table>
+</div>
+<div class="table-actions">
+<button class="btn-action btn-secondary" data-i18n="btnAddFert" onclick="addFertilizerRow()">+ Dünger hinzufügen</button>
+<button class="btn-action" data-i18n="btnAutoFit" data-tip="tipAutoFit" onclick="autoFitNorms()">✨ Mengen automatisch anpassen</button>
+<p class="hint" data-i18n="hintEc">«EC (1g/L)» Koeffizienten sind Richtwerte. Für eine präzise Berechnung 1 g Dünger in 1 L Wasser lösen und den EC-Anstieg mit einem Leitwertmesser messen (abzüglich des Hintergrund-EC).</p>
+</div>
+<details class="ph-adv calib">
+<summary data-i18n="calibSummary">EC-Wert eines Düngers kalibrieren (per Messung)</summary>
+<p class="hint" data-i18n="calibHint">Lösen Sie genau 1 g Dünger in 1 L Wasser und messen Sie den EC. Tragen Sie das Ergebnis ein — wir ziehen den Hintergrund-EC ab und setzen den genauen Faktor.</p>
+<div class="toolbar">
+<div class="field"><label data-i18n="calibFert" for="calibFert">Dünger</label><select id="calibFert"></select></div>
+<div class="field"><label data-i18n="calibMeasured" data-tip="tipCalib" for="calibEc">Gemessener EC der Lösung (1 g/L)</label>
+<div class="input-unit"><input id="calibEc" min="0" step="0.01" type="number" value=""/><span class="unit ec-unit-label">EC</span></div></div>
+<div class="push"><button class="btn-action" data-i18n="calibApply" onclick="applyEcCalibration()" type="button">Anwenden</button></div>
+</div>
+<p class="hint" id="calibNote" style="display:none; font-weight:600; color: var(--ink-2);"></p>
+</details>
+<p class="hint" id="autoFitNote" style="display: none; margin-top: 10px; font-weight: 600; color: var(--ink-2);"></p>
+<p class="hint" data-i18n="hintOxide" style="margin-top: 10px;">Geben Sie den Gehalt des Elements selbst ein (P, K, Ca, Mg), nicht des Oxids. Vom Etikett: P₂O₅ × 0,436 = P; K₂O × 0,830 = K; CaO × 0,715 = Ca; MgO × 0,603 = Mg.</p>
+<div class="note" data-i18n="abRuleNote"><b>A/B-Tankregel.</b> Mischen Sie konzentrierte Stammlösungen von <b>Calciumnitrat</b> niemals mit sulfathaltigen (Magnesiumsulfat) oder phosphathaltigen (Monokaliumphosphat / Kristalon) Düngern im selben Behälter «A» oder «B» vor der Verdünnung im Arbeitstank, um unlösliche Ausfällungen (Gips und Calciumphosphat) zu vermeiden.</div>
+<div class="results-row" id="mainResults">
+<div class="result">
+<div class="result-head">
+<h3 id="recipeHeaderTitle">Наважка на бак (0 л) та на 1 л</h3>
+<button class="btn-copy" data-i18n="btnCopy" onclick="copyResults('mainTankSaltsList', 'copyTitleMain')">Kopieren</button>
+</div>
+<div class="recipe-table-wrapper">
+<div class="recipe-table-header">
+<div data-i18n="thFert">Dünger</div>
+<div data-i18n="colTank">Tank</div>
+<div data-i18n="colPerL">Pro 1 L</div>
+</div>
+<div id="mainTankSaltsList">
+</div>
+</div>
+</div>
+<div class="result">
+<div class="stats">
+<div class="stat"><span class="stat-label" data-i18n="statEcGain">EC-Zuwachs</span><span class="stat-value" id="resEcGain">0.00</span></div>
+<div class="stat"><span class="stat-label" data-i18n="statTotalEc">Gesamt-EC</span><span class="stat-value"><span id="resTotalEc">0.00</span> <span class="unit-inline ec-unit-label">EC</span></span></div>
+<div class="stat"><span class="stat-label" data-i18n="statRatio">N-NH₄ : N-NO₃ Verhältnis</span><span class="stat-value text" id="resRatio">—</span></div>
+</div>
+<p class="comp-title" data-i18n="actualCompTitlePercent" id="actualCompTitle">Tatsächliche Zusammensetzung pro 1 L vs. Ziel (mg/100 ml)</p>
+<div class="comp-grid comp-macro">
+<div class="comp-cell">
+<div class="comp-el">N</div>
+<div class="comp-val" id="fN">0.0</div>
+<div class="comp-tgt"><span data-i18n="targetWord">Ziel</span> <span id="tN">0</span></div>
+</div>
+<div class="comp-cell">
+<div class="comp-el">N-NO₃</div>
+<div class="comp-val" id="fNo3">0.0</div>
+<div class="comp-tgt"><span data-i18n="targetWord">Ziel</span> <span id="tNo3">0</span></div>
+</div>
+<div class="comp-cell">
+<div class="comp-el">N-NH₄</div>
+<div class="comp-val" id="fNh4">0.0</div>
+<div class="comp-tgt"><span data-i18n="targetWord">Ziel</span> <span id="tNh4">0</span></div>
+</div>
+<div class="comp-cell">
+<div class="comp-el">P</div>
+<div class="comp-val" id="fP">0.0</div>
+<div class="comp-tgt"><span data-i18n="targetWord">Ziel</span> <span id="tP">0</span></div>
+</div>
+<div class="comp-cell">
+<div class="comp-el">K</div>
+<div class="comp-val" id="fK">0.0</div>
+<div class="comp-tgt"><span data-i18n="targetWord">Ziel</span> <span id="tK">0</span></div>
+</div>
+<div class="comp-cell">
+<div class="comp-el">Ca</div>
+<div class="comp-val" id="fCa">0.0</div>
+<div class="comp-tgt"><span data-i18n="targetWord">Ziel</span> <span id="tCa">0</span></div>
+</div>
+<div class="comp-cell">
+<div class="comp-el">Mg</div>
+<div class="comp-val" id="fMg">0.0</div>
+<div class="comp-tgt"><span data-i18n="targetWord">Ziel</span> <span id="tMg">0</span></div>
+</div>
+<div class="comp-cell">
+<div class="comp-el">S</div>
+<div class="comp-val" id="fS">0.0</div>
+<div class="comp-tgt"><span data-i18n="targetWord">Ziel</span> <span id="tS">0</span></div>
+</div>
+</div>
+<div class="comp-grid comp-micro">
+<div class="comp-cell">
+<div class="comp-el">Fe</div>
+<div class="comp-val" id="fFe">0.00</div>
+<div class="comp-tgt"><span data-i18n="targetWord">Ziel</span> <span id="tFe">0</span></div>
+</div>
+<div class="comp-cell">
+<div class="comp-el">Mn</div>
+<div class="comp-val" id="fMn">0.000</div>
+<div class="comp-tgt"><span data-i18n="targetWord">Ziel</span> <span id="tMn">0</span></div>
+</div>
+<div class="comp-cell">
+<div class="comp-el">B</div>
+<div class="comp-val" id="fB">0.000</div>
+<div class="comp-tgt"><span data-i18n="targetWord">Ziel</span> <span id="tB">0</span></div>
+</div>
+<div class="comp-cell">
+<div class="comp-el">Zn</div>
+<div class="comp-val" id="fZn">0.000</div>
+<div class="comp-tgt"><span data-i18n="targetWord">Ziel</span> <span id="tZn">0</span></div>
+</div>
+<div class="comp-cell">
+<div class="comp-el">Cu</div>
+<div class="comp-val" id="fCu">0.000</div>
+<div class="comp-tgt"><span data-i18n="targetWord">Ziel</span> <span id="tCu">0</span></div>
+</div>
+<div class="comp-cell">
+<div class="comp-el">Mo</div>
+<div class="comp-val" id="fMo">0.0000</div>
+<div class="comp-tgt"><span data-i18n="targetWord">Ziel</span> <span id="tMo">0</span></div>
+</div>
+</div>
+<p class="legend" data-i18n="legendText" id="legendText">Abweichung vom Ziel: <span class="val-diff-ok">bis 15%</span><span class="val-diff-warn">15–25%</span><span class="val-diff-danger">über 25%</span></p>
+<p id="validationWarning" style="display: none;"></p>
+</div>
+</div>
+</section>
+<section class="card how-card" data-tab="recipe">
+<h2 data-i18n="howTitle">📖 So nutzen Sie diesen Bereich</h2>
+<div class="how-body" data-i18n="howRecipe"><ol><li>Wählen Sie eine Kultur in der „Profil-Basis“ — Zielwerte und Dünger werden automatisch eingetragen. Oder geben Sie eigene Ziele ein.</li><li>Tragen Sie das <b>Tankvolumen</b> in Litern und den <b>Hintergrund-EC des Wassers</b> ein (EC des Wassers ohne Dünger; wenn unbekannt, 0 lassen).</li><li>Prüfen Sie die Düngertabelle. Eigene Dünger mit „+ Dünger hinzufügen“, gängige über 📚. „✨ Mengen automatisch anpassen“ berechnet die Mengen fürs Ziel.</li><li>Im Block „Tankdosierung“ steht, wie viele <b>Gramm</b> jedes Düngers für den ganzen Tank abzuwiegen sind. Nacheinander auflösen und gut umrühren.</li><li>In „Tatsächliche Zusammensetzung“: grün = in Ordnung, gelb = 15–25 % Abweichung, rot = über 25 %.</li></ol><div class="how-tip">Der oben angezeigte EC ist eine Berechnung — prüfen Sie EC und pH immer mit einem Messgerät.</div></div>
+</section>
+<section class="card" data-tab="ph" id="phCard">
+<div class="panel-head">
+<div class="panel-head-left">
+<h2 data-i18n="phBlockTitle">pH und Säure</h2>
+<p class="panel-desc" data-i18n="phBlockDesc">Senken Sie den pH-Wert in 3 Schritten: Daten eingeben → Säure wählen → Dosis erhalten. Das Tankvolumen kommt aus dem Tab „Rezept“.</p>
+</div>
+</div>
+<div class="ph-need" id="phNeed">
+<span class="ph-need-title" data-i18n="needTitle">Für die Berechnung nötig:</span>
+<span class="ph-need-item" data-i18n="needPh" id="needPh">Aktueller pH</span>
+<span class="ph-need-item" data-i18n="needAlk" id="needAlk">Alkalität des Wassers</span>
+<span class="ph-need-item" data-i18n="needVol" id="needVol">Tankvolumen (Reiter „Rezept“)</span>
+</div>
+<div class="ph-step s-blue">
+<div class="ph-step-title"><span class="ph-num">1</span><span data-i18n="phStep1">Ihr Wasser und das Ziel</span></div>
+<div class="ph-sub">
+<div class="ph-sub-title" data-i18n="phSub1">Was Ihre Tests zeigen</div>
+<div class="ph-grid">
+<div class="field">
+<label data-i18n="labelCurPh" data-tip="tipCurPh" for="curPh">Aktueller pH</label>
+<div class="input-unit">
+<input id="curPh" max="14" min="0" oninput="calculateAll()" step="0.1" type="number" value="0"/>
+<span class="unit">pH</span>
+</div>
+<div class="ph-field-help" data-i18n="helpCurPh">Messen Sie den pH-Wert des Tankwassers mit Test oder pH-Meter.</div>
+</div>
+<div class="field ph-alk">
+<label data-i18n="acidAlk" data-tip="tipAlk" for="acidAlk">Alkalität des Wassers (KH)</label>
+<div class="ph-inline">
+<div class="input-unit">
+<input id="acidAlk" min="0" oninput="calculateAll()" step="0.1" type="number" value="0"/>
+<span class="unit" id="acidAlkUnitText" style="display:none;">мг/л</span>
+</div>
+<select data-i18n-title="alkUnitLabel" id="acidAlkUnit" onchange="changeAlkUnit()" title="Maßeinheit">
+<option data-i18n="alkUnitMg" value="mgl">mg/L CaCO₃</option>
+<option data-i18n="alkUnitDh" value="dh">°dH (Karbonathärte, KH)</option>
+<option data-i18n="alkUnitMeq" value="meq">mval/L</option>
+</select>
+</div>
+<div class="ph-alk-badge" id="phAlkBadge"></div>
+</div>
+</div>
+<div class="ph-field-help ph-help-wide" data-i18n="hintAlk">Die Alkalinität (KH) ist der „Puffer“ des Wassers: je höher, desto mehr Säure wird gebraucht. Leitungswasser liegt typisch bei 100–250 mg/L CaCO₃ (≈ 6–14 °dH). Messen Sie sie mit einem KH-Test (ein Aquarientest genügt) oder fragen Sie Ihren Wasserversorger. Ohne sie lässt sich die Dosis nicht berechnen.</div>
+</div>
+<div class="ph-sub">
+<div class="ph-sub-title" data-i18n="phSub2">Welcher pH-Wert gewünscht ist</div>
+<div class="field ph-target">
+<label data-i18n="labelTargetPh" data-tip="tipTargetPh" for="targetPh">Ziel-pH</label>
+<div class="input-unit">
+<input id="targetPh" max="14" min="0" oninput="calculateAll()" step="0.1" type="number" value="5.8"/>
+<span class="unit">pH</span>
+</div>
+<div class="ph-field-help" data-i18n="helpTargetPh">Die meisten Pflanzen mögen 5,5–6,5. Schnellwahl:</div>
+<div class="ph-chips" id="phChips">
+<button class="ph-chip" data-ph="5.5" onclick="setTargetPhQuick(5.5)" type="button">5.5</button>
+<button class="ph-chip" data-ph="5.8" onclick="setTargetPhQuick(5.8)" type="button">5.8</button>
+<button class="ph-chip" data-ph="6" onclick="setTargetPhQuick(6)" type="button">6.0</button>
+<button class="ph-chip" data-ph="6.5" onclick="setTargetPhQuick(6.5)" type="button">6.5</button>
+</div>
+</div>
+</div>
+</div>
+<div class="ph-step s-orange">
+<div class="ph-step-title"><span class="ph-num">2</span><span data-i18n="phStep2">Säure wählen</span></div>
+<select aria-hidden="true" class="ph-hidden-select" id="acidType" onchange="applyAcidPreset(); calculateAll()" tabindex="-1">
+<option data-i18n="acidPhos" value="phos">H₃PO₄ (Phosphorsäure)</option>
+<option data-i18n="acidNitric" value="nitric">HNO₃ (Salpetersäure)</option>
+<option data-i18n="acidSulf" value="sulf">H₂SO₄ (Schwefelsäure)</option>
+</select>
+<div class="ph-group-title" data-i18n="grpAcid">pH senken — Säure</div>
+<div class="acid-cards" role="radiogroup">
+<button aria-checked="false" class="acid-card" data-acid="phos" onclick="chooseAcid('phos')" role="radio" type="button">
+<b data-i18n="acidPhos">H₃PO₄ (Phosphorsäure)</b><span class="rec-badge" data-i18n="acidRecommended">Empfohlen</span><span class="d" data-i18n="acidDescPhos">Am gängigsten. Liefert Phosphor (P).</span>
+</button>
+<button aria-checked="false" class="acid-card" data-acid="nitric" onclick="chooseAcid('nitric')" role="radio" type="button">
+<b data-i18n="acidNitric">HNO₃ (Salpetersäure)</b><span class="d" data-i18n="acidDescNitric">Liefert Nitratstickstoff (N).</span>
+</button>
+<button aria-checked="false" class="acid-card" data-acid="sulf" onclick="chooseAcid('sulf')" role="radio" type="button">
+<b data-i18n="acidSulf">H₂SO₄ (Schwefelsäure)</b><span class="d" data-i18n="acidDescSulf">Starke Säure. Liefert Schwefel (S).</span>
+</button>
+</div>
+<div class="ph-spec" id="acidSpecLine"></div>
+<details class="ph-adv">
+<summary data-i18n="acidAdvanced">Andere Konzentration oder Säure? Parameter ändern</summary>
+<div class="toolbar">
+<div class="field">
+<label data-i18n="acidPct" data-tip="tipAcidPct" for="acidPct">Säurekonzentration</label>
+<div class="input-unit">
+<input id="acidPct" min="0" oninput="calculateAll()" step="0.1" type="number" value="85"/>
+<span class="unit">%</span>
+</div>
+</div>
+<div class="field">
+<label data-i18n="acidDensity" data-tip="tipDensity" for="acidDensity">Dichte</label>
+<div class="input-unit">
+<input id="acidDensity" min="0" oninput="calculateAll()" step="0.001" type="number" value="1.685"/>
+<span class="unit" data-i18n="unitGml">g/mL</span>
+</div>
+</div>
+<div class="field">
+<label data-i18n="acidMolar" data-tip="tipMolar" for="acidMolar">Molare Masse</label>
+<div class="input-unit">
+<input id="acidMolar" min="0" oninput="calculateAll()" step="0.01" type="number" value="98"/>
+<span class="unit" data-i18n="unitGmol">g/mol</span>
+</div>
+</div>
+<div class="field">
+<label data-i18n="acidBasic" data-tip="tipBasic" for="acidBasic">H⁺ pro Molekül</label>
+<div class="input-unit">
+<input id="acidBasic" min="0" oninput="calculateAll()" step="1" type="number" value="1"/>
+<span class="unit">H⁺</span>
+</div>
+</div>
+</div>
+</details>
+<div class="ph-group-title" data-i18n="grpBase">pH erhöhen — Base</div>
+<select aria-hidden="true" class="ph-hidden-select" id="baseType" onchange="calculateAll()" tabindex="-1">
+<option value="koh">KOH</option><option value="khco3">KHCO3</option>
+</select>
+<div class="acid-cards base-cards" role="radiogroup">
+<button aria-checked="false" class="acid-card" data-base="koh" onclick="chooseBase('koh')" role="radio" type="button">
+<b data-i18n="baseKoh">KOH (Lösung)</b><span class="d" data-i18n="baseKohD">Ätzkali — Basis der meisten „pH-Plus“-Produkte. Liefert Kalium (K).</span>
+</button>
+<button aria-checked="false" class="acid-card" data-base="khco3" onclick="chooseBase('khco3')" role="radio" type="button">
+<b data-i18n="baseKhco3">KHCO₃ (Pulver)</b><span class="d" data-i18n="baseKhco3D">Kaliumbicarbonat — milder als KOH. Liefert Kalium (K).</span>
+</button>
+</div>
+<div class="ph-spec" id="baseSpecLine"></div>
+<details class="ph-adv">
+<summary data-i18n="baseAdvanced">Basen-Parameter (KOH-Konzentration)</summary>
+<div class="toolbar">
+<div class="field"><label data-i18n="basePct" data-tip="tipBasePct" for="basePct">KOH-Konzentration</label>
+<div class="input-unit"><input id="basePct" max="100" min="0" oninput="calculateAll()" step="0.1" type="number" value="45"/><span class="unit">%</span></div></div>
+<div class="field"><label data-i18n="baseDensity" data-tip="tipDensity" for="baseDensity">Dichte der Lösung</label>
+<div class="input-unit"><input id="baseDensity" min="0" oninput="calculateAll()" step="0.001" type="number" value="1.456"/><span class="unit" data-i18n="unitGml">g/mL</span></div></div>
+</div>
+</details>
+</div>
+<div class="ph-step s-green">
+<div class="ph-step-title"><span class="ph-num">3</span><span data-i18n="phStep3">Wie viel zugeben</span></div>
+<div class="ph-empty" id="phEmpty">
+<b data-i18n="phEmptyTitle">Hier erscheint die Berechnung</b>
+<span data-i18n="phEmptyText">Füllen Sie Schritt 1 aus – dann erscheint hier die Säuredosis.</span>
+<span class="ph-missing" id="phMissing"></span>
+</div>
+<div aria-live="polite" data-status="none" id="phCorrectionResult" role="status" style="display:none;">
+<div class="ph-big">
+<div class="ph-big-label" id="phBigLabel"></div>
+<div class="ph-big-num"><span id="phBigNum">—</span> <small id="phBigUnit"></small></div>
+<div class="ph-big-note" data-i18n="phDoseNote">Ungefähre Dosis für den ganzen Tank.</div>
+</div>
+<div class="ph-advice" id="phAdviceText"></div>
+<div class="ph-scale-wrap">
+<div class="ph-scale"><span class="ph-pin now" id="phPinNow"><i data-i18n="phNow">Jetzt</i></span><span class="ph-pin goal" id="phPinGoal"><i data-i18n="phGoal">Ziel</i></span></div>
+<div class="ph-scale-nums"><span>3</span><span>4</span><span>5</span><span>6</span><span>7</span><span>8</span><span>9</span></div>
+</div>
+<div class="ph-howto" id="phSteps" style="display:none;"></div>
+</div>
+<details class="ph-adv ph-more">
+<summary data-i18n="phMoreSummary">Mehr: Wie Dünger den pH beeinflussen</summary>
+<div class="ph-fert" data-trend="none" id="phFertInfo"></div>
+</details>
+<details class="ph-adv" id="phDoseCheck" style="margin-top: 12px;">
+<summary data-i18n="doseCheckSummary">Schon Säure zugegeben? Resultierenden pH prüfen</summary>
+<div class="toolbar">
+<div class="field">
+<label data-i18n="acidDose" data-tip="tipAcidDose" for="acidDose">Wie viel mL Säure zugegeben (oder geplant)</label>
+<div class="input-unit">
+<input id="acidDose" min="0" oninput="calculateAll()" step="0.1" type="number" value="0"/>
+<span class="unit" data-i18n="unitMl">mL</span>
+</div>
+<div class="ph-field-help" data-i18n="hintDose">Wir zeigen den berechneten pH nach dieser Dosis.</div>
+</div>
+</div>
+<div class="ph-dose-result" id="phDoseResult"></div>
+</details>
+</div>
+</section>
+<section class="card how-card" data-tab="ph">
+<h2 data-i18n="howTitle">📖 So nutzen Sie diesen Bereich</h2>
+<div class="how-body" data-i18n="howPh"><ol><li>Messen Sie den pH des Wassers mit Test oder pH-Meter und tragen Sie den <b>aktuellen pH</b> ein.</li><li>Tragen Sie die <b>Alkalität (KH)</b> ein — ein Aquarien-KH-Test zeigt sie, oder fragen Sie das Wasserwerk. Ohne sie ist die Dosis nicht berechenbar.</li><li>Wählen Sie den <b>Ziel-pH</b> (5,5–6,5 für die meisten Pflanzen) und eine <b>Säure</b>. Phosphorsäure passt meist.</li><li>Das Tankvolumen kommt aus dem Tab „Rezept“ — dort ausfüllen.</li><li>Schritt 3 zeigt die Dosis in mL. In Dritteln zugeben, umrühren, 5–10 Min. warten und den pH erneut messen.</li></ol><div class="how-tip">Sicherheit: Handschuhe und Schutzbrille, Säure ins Wasser geben — nie umgekehrt. Liegt der pH unter dem Ziel, berechnet der Rechner die Basendosis (KOH oder KHCO₃).</div></div>
+</section>
+<div class="grid-2" data-tab="ec">
+<section class="card">
+<div class="panel-head">
+<div>
+<h2 data-i18n="block2Title">2. EC-Wert erhöhen</h2>
+<p class="panel-desc" data-i18n="block2Desc">Wie viel Dünger hinzugefügt werden muss, um den Ziel-EC zu erreichen.</p>
+</div>
+</div>
+<div class="field-grid">
+<div class="field">
+<label data-i18n="labelTankVol" data-tip="tipTankVol" for="boostTankVol">Tankvolumen</label>
+<div class="input-unit">
+<input id="boostTankVol" min="0.1" oninput="calculateAll()" step="0.5" type="number" value="0"/>
+<span class="unit" data-i18n="unitLiters">L</span>
+</div>
+</div>
+<div></div>
+<div class="field">
+<label data-i18n="labelCurEc" data-tip="tipCurEc" for="curEc">Aktueller EC</label>
+<div class="input-unit">
+<input id="curEc" min="0" oninput="calculateAll()" step="0.01" type="number" value="0"/>
+<span class="unit ec-unit-label">EC</span>
+</div>
+</div>
+<div class="field">
+<label data-i18n="labelTargetEc" data-tip="tipTargetEc" for="targetEc">Ziel-EC</label>
+<div class="input-unit">
+<input id="targetEc" min="0" oninput="calculateAll()" step="0.01" type="number" value="0"/>
+<span class="unit ec-unit-label">EC</span>
+</div>
+</div>
+</div>
+<div class="key-figure" id="boostStatusBanner">
+<span data-i18n="boostNeededLabel">Erforderlicher EC-Zuwachs</span>
+<span class="figure"><span id="boostEcNeeded">0.00</span> <span class="ec-unit-label">EC</span></span>
+</div>
+<div class="result" style="margin-top: 18px;">
+<div class="result-head">
+<h3 data-i18n="boostAddTitle">Dünger hinzufügen</h3>
+<button class="btn-copy" data-i18n="btnCopy" onclick="copyResults('boostSaltsList', 'copyTitleBoost')">Kopieren</button>
+</div>
+<div class="stats">
+<div class="stat"><span class="stat-label" data-i18n="labelCurEc">Aktueller EC</span><span class="stat-value" id="boostCurrentEcDisplay">0.00</span></div>
+<div class="stat"><span class="stat-label" data-i18n="labelTargetEc">Ziel-EC</span><span class="stat-value" id="boostTargetEcDisplay">0.00</span></div>
+</div>
+<ul class="comfort-list" id="boostSaltsList"></ul>
+</div>
+</section>
+<section class="card">
+<div class="panel-head">
+<div>
+<h2 data-i18n="block3Title">3. Wassernachfüllung &amp; Zielanpassung</h2>
+<p class="panel-desc" data-i18n="block3Desc">Bis zum Zielvolumen auffüllen und Dünger hinzufügen, um den Ziel-EC zu erreichen.</p>
+</div>
+</div>
+<div class="field-grid">
+<div class="field">
+<label data-i18n="labelWaterCurVol" data-tip="tipWaterCurVol" for="waterCurVol">Tankrest</label>
+<div class="input-unit">
+<input id="waterCurVol" min="0.1" oninput="calculateAll()" step="0.5" type="number" value="0"/>
+<span class="unit" data-i18n="unitLiters">L</span>
+</div>
+</div>
+<div class="field">
+<label data-i18n="labelWaterTargetVol" data-tip="tipWaterTargetVol" for="waterTargetVol">Zielvolumen</label>
+<div class="input-unit">
+<input id="waterTargetVol" min="0.1" oninput="calculateAll()" step="0.5" type="number" value="0"/>
+<span class="unit" data-i18n="unitLiters">L</span>
+</div>
+</div>
+<div class="field">
+<label data-i18n="labelCurEc" data-tip="tipCurEc" for="waterCurEc">Aktueller EC</label>
+<div class="input-unit">
+<input id="waterCurEc" min="0" oninput="calculateAll()" step="0.01" type="number" value="0"/>
+<span class="unit ec-unit-label">EC</span>
+</div>
+</div>
+<div class="field">
+<label data-i18n="labelTargetEc" data-tip="tipTargetEc" for="waterTargetEc">Ziel-EC</label>
+<div class="input-unit">
+<input id="waterTargetEc" min="0" oninput="calculateAll()" step="0.01" type="number" value="0"/>
+<span class="unit ec-unit-label">EC</span>
+</div>
+</div>
+</div>
+<div class="key-figure" id="dilutionBanner">
+<span data-i18n="waterAddLabel">Wasser nachfüllen</span>
+<span class="figure" id="waterAddNeededDisplay">0.0 л</span>
+</div>
+<div class="result" style="margin-top: 18px;">
+<div class="result-head">
+<h3 data-i18n="waterPlanTitle">Nachfüllplan</h3>
+<button class="btn-copy" data-i18n="btnCopy" onclick="copyResults('waterSaltsList', 'copyTitleWater')">Kopieren</button>
+</div>
+<div class="stats">
+<div class="stat"><span class="stat-label" data-i18n="waterNewVolLabel">Tankvolumen nach dem Nachfüllen</span><span class="stat-value"><span id="waterNewVolDisplay">0.0</span> <span class="unit-inline" data-i18n="unitLiters">L</span></span></div>
+<div class="stat"><span class="stat-label" data-i18n="labelTargetEc">Ziel-EC</span><span class="stat-value" id="displayTargetEcLabel">0.00</span></div>
+</div>
+<ul class="comfort-list" id="waterSaltsList">
+</ul>
+</div>
+</section>
+</div>
+<section class="card how-card" data-tab="ec">
+<h2 data-i18n="howTitle">📖 So nutzen Sie diesen Bereich</h2>
+<div class="how-body" data-i18n="howEc"><ol><li><b>Block 2 „EC erhöhen“</b> — wenn die Pflanzen die Nährstoffe verbraucht haben und der EC gefallen ist. Tankvolumen, aktuellen und Ziel-EC eintragen — Sie erhalten die Gramm je Dünger.</li><li><b>Block 3 „Wassernachfüllung“</b> — wenn Wasser verdunstet ist. Restmenge, Zielvolumen, aktuellen und Ziel-EC eintragen — Sie erhalten Wasser- und Düngermenge.</li><li>Den aktuellen EC lesen Sie am Messgerät ab; das Ziel ist meist der Gesamt-EC aus dem Tab „Rezept“.</li></ol><div class="how-tip">Die Berechnung nutzt Dünger und Mengen aus dem Tab „Rezept“ — erstellen Sie dort zuerst Ihr Rezept.</div></div>
+</section>
+<section class="card" data-tab="ab">
+<div class="panel-head"><div class="panel-head-left">
+<h2 data-i18n="abTitle">A/B-Stammlösungen</h2>
+<p class="panel-desc" data-i18n="abDesc">Konzentrierte Lösungen, die im Arbeitstank verdünnt werden. Tank A enthält Calcium, Tank B den Rest — so fällt nichts aus. Das Rezept stammt aus dem Tab „Rezept“.</p>
+</div></div>
+<div class="toolbar">
+<div class="field"><label data-i18n="abFactor" data-tip="tipAbFactor" for="abFactor">Konzentrationsfaktor</label>
+<div class="input-unit"><input id="abFactor" min="1" oninput="calculateAll()" step="1" type="number" value="100"/><span class="unit">×</span></div></div>
+<div class="field"><label data-i18n="abStockVol" data-tip="tipAbStockVol" for="abStockVol">Volumen jedes Stammtanks</label>
+<div class="input-unit"><input id="abStockVol" min="0" oninput="calculateAll()" step="1" type="number" value="10"/><span class="unit" data-i18n="unitLiters">L</span></div></div>
+<div class="field"><label data-i18n="abTankVolLabel" for="abTankVol">Arbeitstank (aus Tab „Rezept“)</label>
+<div class="input-unit"><input id="abTankVol" readonly="" tabindex="-1" type="number" value="0"/><span class="unit" data-i18n="unitLiters">L</span></div></div>
+</div>
+<div class="table-wrap" style="margin-top:14px"><table id="abTable">
+<thead><tr><th data-i18n="abColFert">Dünger</th><th data-i18n="abColRate">g/L</th><th data-i18n="abColTank">Tank</th><th data-i18n="abColGrams">Abwiegen</th></tr></thead>
+<tbody id="abBody"></tbody></table></div>
+<div class="ab-warnings" id="abWarnings" role="status"></div>
+<div class="ab-result" id="abResult"></div>
+</section>
+<section class="card how-card" data-tab="ab">
+<h2 data-i18n="howTitle">📖 So nutzen Sie diesen Bereich</h2>
+<div class="how-body" data-i18n="howAb"><ol><li>Stellen Sie den <b>Konzentrationsfaktor</b> (meist ×100) und das <b>Volumen jedes Stammtanks</b> ein.</li><li>Prüfen Sie die Tabelle: Der Rechner verteilt die Dünger auf Tank A und B (Calcium in A, Rest in B). Bei Bedarf Tank manuell ändern.</li><li>Wiegen Sie die angegebenen Gramm ab und lösen Sie sie in Wasser bis zum Stammvolumen. Jeden Tank separat.</li><li>Für den Arbeitstank die angegebenen Milliliter A und B ins Wasser geben — erst A, umrühren, dann B.</li></ol><div class="how-tip">Eine rote Warnung bedeutet: Calcium trifft im selben Tank auf Sulfate oder Phosphate — es fällt ein Niederschlag aus.</div></div>
+</section>
+<section class="card" data-tab="log">
+<div class="panel-head"><div class="panel-head-left">
+<h2 data-i18n="logTitle">Messprotokoll</h2>
+<p class="panel-desc" data-i18n="logDesc">Tragen Sie EC und pH nach jeder Messung ein — so sehen Sie den Nährstoffverbrauch und wann die Lösung gewechselt werden sollte. Die Daten bleiben nur in Ihrem Browser.</p>
+</div></div>
+<div class="toolbar">
+<div class="field"><label data-i18n="logWhen" for="logWhen">Datum &amp; Uhrzeit</label><input id="logWhen" type="datetime-local"/></div>
+<div class="field"><label data-tip="tipLogEc" for="logEc">EC</label>
+<div class="input-unit"><input id="logEc" inputmode="decimal" min="0" step="0.01" type="number"/><span class="unit ec-unit-label">EC</span></div></div>
+<div class="field"><label data-tip="tipLogPh" for="logPh">pH</label>
+<div class="input-unit"><input id="logPh" inputmode="decimal" max="14" min="0" step="0.1" type="number"/><span class="unit">pH</span></div></div>
+<div class="field" style="flex:1 1 200px"><label data-i18n="logNoteLabel" for="logNote">Notiz</label><input data-i18n-placeholder="logNotePh" id="logNote" maxlength="120" placeholder="z. B. 5 L nachgefüllt" type="text"/></div>
+<div class="push"><button class="btn-action" data-i18n="logAdd" onclick="addLogEntry()" type="button">+ Eintrag hinzufügen</button></div>
+</div>
+<p class="hint" id="logMsg" style="margin-top:8px"></p>
+<h3 class="log-chart-title" data-i18n="logChartTitle">Verlauf von EC und pH</h3>
+<div class="log-charts"><div class="log-chart" id="logChartEc"></div><div class="log-chart" id="logChartPh"></div></div>
+<div class="table-wrap" style="margin-top:14px"><table id="logTable">
+<thead><tr><th data-i18n="logWhen">Datum &amp; Uhrzeit</th><th class="ec-unit-head">EC</th><th>pH</th><th data-i18n="logNoteLabel">Notiz</th><th></th></tr></thead>
+<tbody id="logBody"></tbody></table></div>
+<div class="table-actions">
+<button class="btn-action btn-secondary" data-i18n="logExport" onclick="exportLogCsv()" type="button">CSV herunterladen</button>
+<button class="btn-action btn-secondary" data-i18n="logClear" onclick="clearLog()" type="button">Protokoll leeren</button>
+</div>
+</section>
+<section class="card how-card" data-tab="log">
+<h2 data-i18n="howTitle">📖 So nutzen Sie diesen Bereich</h2>
+<div class="how-body" data-i18n="howLog"><ol><li>Messen Sie EC und pH im Tank mit einem Messgerät und tragen Sie die Werte ein (einer von beiden genügt). Das Datum ist änderbar.</li><li>Klicken Sie auf „+ Eintrag hinzufügen“ — er erscheint in der Tabelle und im Diagramm.</li><li>Beachten Sie den Trend: EC steigt = Pflanzen trinken mehr Wasser als Salze (Wasser nachfüllen); EC sinkt = Dünger zugeben.</li><li>„CSV herunterladen“ speichert das Protokoll für Excel oder Google Sheets.</li></ol><div class="how-tip">Das Protokoll liegt nur in diesem Browser. Löschen der Browserdaten entfernt es — exportieren Sie zur Sicherung eine CSV.</div></div>
+</section>
+<section class="card faq-card" id="faq">
+<h2 data-i18n="faqTitle">Häufige Fragen zur Hydroponik</h2>
+<details class="faq-item"><summary data-i18n="faqQ1">Welchen EC brauche ich in der Hydroponik?</summary><p data-i18n="faqA1">Sämlinge brauchen etwa 0,8–1,2 mS/cm, Salat und Kräuter 1,2–1,8, fruchtende Tomaten, Gurken und Paprika 2,0–3,0. Beginnen Sie niedrig, steigern Sie nach Pflanzenreaktion und prüfen Sie immer mit einem Leitwertmesser.</p></details>
+<details class="faq-item"><summary data-i18n="faqQ2">Welchen pH sollte die Lösung haben?</summary><p data-i18n="faqA2">Für die meisten Kulturen 5,5–6,5. In diesem Bereich nehmen Pflanzen Nährstoffe am besten auf. Der pH driftet täglich — messen Sie ihn und korrigieren Sie in kleinen Schritten mit Säure oder Base.</p></details>
+<details class="faq-item"><summary data-i18n="faqQ3">Wozu Tank A und B?</summary><p data-i18n="faqA3">Im Konzentrat bildet Calcium mit Sulfaten und Phosphaten einen unlöslichen Niederschlag (Gips, Calciumphosphat). Darum kommt Calciumnitrat in Tank A, Sulfate und Phosphate in Tank B; gemischt wird erst in der verdünnten Arbeitslösung.</p></details>
+<details class="faq-item"><summary data-i18n="faqQ4">Wie finde ich die Alkalität (KH) meines Wassers heraus?</summary><p data-i18n="faqA4">Nutzen Sie einen Aquarien-KH-Test oder fragen Sie Ihr Wasserwerk nach dem Analysebericht. Leitungswasser hat typischerweise 100–250 mg/L CaCO₃ (etwa 6–14 °dH). Die Alkalität bestimmt, wie viel Säure für den Ziel-pH nötig ist.</p></details>
+<details class="faq-item"><summary data-i18n="faqQ5">Wie oft sollte ich die Nährlösung wechseln?</summary><p data-i18n="faqA5">Meist alle 1–2 Wochen. Dazwischen Wasser nachfüllen: Steigt der EC, trinken die Pflanzen mehr Wasser als Salze — nur Wasser nötig; sinkt er, Dünger zugeben. Der Tab „EC“ nennt die Mengen.</p></details>
+<details class="faq-item"><summary data-i18n="faqQ6">Was ist der Unterschied zwischen mS/cm, µS/cm und ppm?</summary><p data-i18n="faqA6">1 mS/cm = 1000 µS/cm. TDS-Geräte zeigen ppm: 1 mS/cm ≈ 500 ppm (NaCl-Skala) oder ≈ 700 ppm (KCl-Skala) — siehe Anleitung. Im Kopf des Rechners können Sie Ihre Einheit wählen.</p></details>
+</section>
+</div>
+<footer class="app-footer" data-i18n="footerNote">Die Werte sind Richtwerte. Prüfen Sie EC und pH vor der Gabe immer mit Messgeräten.</footer>
+<div class="app-author" data-i18n="authorLine">Rechner von William</div>
+<nav aria-label="Languages" class="lang-links"><a href="../" hreflang="uk">Українська</a> <a href="../ru/" hreflang="ru">Русский</a> <a href="../en/" hreflang="en">English</a> <a href="../fr/" hreflang="fr">Français</a> <a href="../de/" hreflang="de" aria-current="page">Deutsch</a> <a href="../es/" hreflang="es">Español</a></nav>
+<div aria-live="polite" class="toast" id="toast" role="status"></div>
+<div class="modal-overlay" id="saveModalOverlay">
+<div class="modal-card">
+<h3 class="modal-title" data-i18n="modalSaveTitle">Profil speichern</h3>
+<p class="modal-desc" data-i18n="modalSaveDesc">Geben Sie einen Namen für den aktuellen Satz von Elementen und Düngern ein:</p>
+<div class="modal-input">
+<input data-i18n-placeholder="placeholderProfile" id="modalProfileNameInput" onkeydown="if(event.key==='Enter') confirmSaveProfile()" placeholder="Zum Beispiel: Mein neues Profil" type="text"/>
+</div>
+<div class="modal-buttons">
+<button class="btn-copy" data-i18n="btnCancel" onclick="closeSaveModal()">Abbrechen</button>
+<button class="btn-action" data-i18n="btnSaveModal" onclick="confirmSaveProfile()">Speichern</button>
+</div>
+</div>
+</div>
+<div class="modal-overlay" id="deleteModalOverlay">
+<div class="modal-card">
+<h3 class="modal-title" data-i18n="modalDelTitle">Profil löschen</h3>
+<p class="modal-desc" data-i18n="modalDelDesc">Wählen Sie ein benutzerdefiniertes Profil zum Löschen aus:</p>
+<div class="modal-input">
+<select id="modalDeleteSelect">
+</select>
+</div>
+<div class="modal-buttons">
+<button class="btn-copy" data-i18n="btnCancel" onclick="closeDeleteModal()">Abbrechen</button>
+<button class="btn-danger-action" data-i18n="btnDelModal" onclick="confirmDeleteProfile()">Löschen</button>
+</div>
+</div>
+</div>
+<script src="../i18n.js"></script>
+<script src="../i18n.extra.js"></script>
+<script src="../calc.js"></script>
+<script src="../app.js"></script>
+</body>
+</html>
