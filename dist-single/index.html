@@ -1008,6 +1008,31 @@ label[data-tip]::after, th[data-tip]::after, .readout-label[data-tip]::after, .u
 }
 .tip-box.show { opacity: 1; transform: none; visibility: visible; }
 .script-error { position: fixed; z-index: 2000; left: 8px; right: 8px; top: 8px; padding: 10px 14px; border-radius: 10px; background: #fdecea; color: #8c1d18; border: 1px solid #f3b8b3; font: 600 13px/1.4 system-ui, sans-serif; box-shadow: 0 6px 20px rgba(0,0,0,.18); }
+
+/* ---- fertilizer database: list + add/edit form ---- */
+.fert-name { display: block; line-height: 1.3; }
+.fert-sum { display: block; font-size: 11.5px; font-weight: 400; color: var(--ink-3); margin-top: 2px; }
+.fert-actions { display: flex; align-items: center; gap: 6px; flex: 0 0 auto; }
+.fert-edit { width: 30px; height: 26px; padding: 0; font-size: 13px; }
+.fert-addbar { margin-bottom: 14px; padding: 10px 12px; background: var(--accent-soft); border: 1px solid var(--accent-line);
+    border-radius: var(--radius-sm); display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap; }
+.fert-addbar span { font-size: 12.5px; color: var(--ink-2); flex: 1; min-width: 200px; }
+.fert-addbar .btn-action { height: 36px; padding: 0 14px; font-size: 13px; }
+#fertCatalogModalOverlay .modal-card { max-height: 90vh; overflow-y: auto; }
+.cf-name label, .cf-grid label { display: block; font-size: 12px; font-weight: 700; color: var(--ink-2); margin-bottom: 4px; }
+.cf-unit { font-weight: 400; color: var(--ink-3); }
+.cf-name input, .cf-grid input[type="text"] { width: 100%; height: 40px; font-size: 14px; }
+.cf-grid input[type="text"] { text-align: center; }
+.cf-section { margin: 16px 0 6px; font-size: 11.5px; font-weight: 800; letter-spacing: .05em; text-transform: uppercase; color: var(--ink-3); }
+.cf-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px; }
+.cf-grid2 { grid-template-columns: repeat(2, 1fr); }
+.cf-check { display: flex; align-items: flex-start; gap: 8px; margin: 14px 0 0; font-size: 13px; line-height: 1.4; color: var(--ink-2); cursor: pointer; }
+.cf-check input { margin-top: 2px; flex: 0 0 auto; }
+.cf-hint { margin: 8px 0 0; font-size: 12px; color: var(--ink-3); line-height: 1.45; }
+.cf-error { margin: 10px 0 0; min-height: 1.2em; font-size: 13px; font-weight: 700; color: var(--danger); }
+.cf-actions { position: sticky; bottom: -24px; margin: 12px -24px -24px; padding: 12px 24px 16px;
+    background: var(--panel); border-top: 1px solid var(--line); border-radius: 0 0 var(--radius) var(--radius); }
+@media (max-width: 520px) { .cf-grid { grid-template-columns: repeat(2, 1fr); } }
 </style>
 
 
@@ -1258,6 +1283,7 @@ label[data-tip]::after, th[data-tip]::after, .readout-label[data-tip]::after, .u
 </div>
 <div class="table-actions">
 <button class="btn-action btn-secondary" data-i18n="btnAddFert" onclick="addFertilizerRow()">+ Додати добриво</button>
+<button class="btn-action btn-secondary" data-i18n="btnMyBase" onclick="openFertCatalogModal(null)">📚 База добрив</button>
 <button class="btn-action" data-i18n="btnAutoFit" data-tip="tipAutoFit" onclick="autoFitNorms()">✨ Автопідбір норм</button>
 <p class="hint" data-i18n="hintEc">Коефіцієнти «EC (1г/л)» орієнтовні. Для точного розрахунку розчиніть 1 г добрива в 1 л води та виміряйте приріст EC кондуктометром (за вирахуванням фонового EC води).</p>
 </div>
@@ -3546,6 +3572,162 @@ const customFertI18n = {
     }
 };
 Object.keys(customFertI18n).forEach(lang => Object.assign(i18n[lang], customFertI18n[lang]));
+// Fertilizer database: add / edit form.
+const i18nFertForm = {
+    "uk": {
+        "btnMyBase": "📚 База добрив",
+        "addOwnFertBtn": "➕ Додати своє добриво",
+        "addOwnFertHint": "Немає потрібного добрива? Додайте своє та впишіть склад з етикетки.",
+        "addOwnFertTitle": "Нове добриво в базу",
+        "editOwnFertTitle": "Редагувати добриво",
+        "addOwnFertDesc": "Впишіть склад з етикетки у відсотках. Добриво збережеться у «Моїх добривах», і його можна буде вибрати в будь-якому рядку таблиці.",
+        "cfName": "Назва добрива",
+        "cfNamePh": "Наприклад: Нітрат калію",
+        "cfMacro": "Макроелементи, %",
+        "cfMicro": "Мікроелементи, %",
+        "cfOxide": "На етикетці P, K, Ca, Mg вказано в оксидах (P₂O₅, K₂O, CaO, MgO) — перерахувати в елементи",
+        "cfExtra": "Додатково (необов’язково)",
+        "cfNorm": "Норма, г/л",
+        "cfEc": "EC 1 г/л",
+        "cfEcHint": "Норму можна залишити порожньою — її підбере «✨ Автопідбір норм». Якщо EC добрива невідомий, буде взято типове значення 0,9; уточнити можна калібровкою EC під таблицею.",
+        "cfSave": "Зберегти в базу",
+        "cfBack": "← До списку",
+        "cfEditTitle": "Редагувати склад",
+        "cfErrRange": "Поле «{f}»: введіть число від 0 до 100.",
+        "cfErrNum": "Поле «{f}»: введіть число 0 або більше.",
+        "cfErrN": "N-NO₃ + N-NH₄ ({sum}) більше за загальний N ({n}). Перевірте числа.",
+        "cfErrSum": "Сума N, P, K, Ca, Mg, S не може бути більшою за 100 % (зараз {sum}). Перевірте числа.",
+        "cfErrEmpty": "Вкажіть хоча б один елемент більше нуля."
+    },
+    "ru": {
+        "btnMyBase": "📚 База удобрений",
+        "addOwnFertBtn": "➕ Добавить своё удобрение",
+        "addOwnFertHint": "Нет нужного удобрения? Добавьте своё и впишите состав с этикетки.",
+        "addOwnFertTitle": "Новое удобрение в базу",
+        "editOwnFertTitle": "Редактировать удобрение",
+        "addOwnFertDesc": "Впишите состав с этикетки в процентах. Удобрение сохранится в «Моих удобрениях», и его можно будет выбрать в любой строке таблицы.",
+        "cfName": "Название удобрения",
+        "cfNamePh": "Например: Нитрат калия",
+        "cfMacro": "Макроэлементы, %",
+        "cfMicro": "Микроэлементы, %",
+        "cfOxide": "На этикетке P, K, Ca, Mg указаны в оксидах (P₂O₅, K₂O, CaO, MgO) — пересчитать в элементы",
+        "cfExtra": "Дополнительно (необязательно)",
+        "cfNorm": "Норма, г/л",
+        "cfEc": "EC 1 г/л",
+        "cfEcHint": "Норму можно оставить пустой — её подберёт «✨ Автоподбор норм». Если EC удобрения неизвестен, будет взято типовое значение 0,9; уточнить можно калибровкой EC под таблицей.",
+        "cfSave": "Сохранить в базу",
+        "cfBack": "← К списку",
+        "cfEditTitle": "Редактировать состав",
+        "cfErrRange": "Поле «{f}»: введите число от 0 до 100.",
+        "cfErrNum": "Поле «{f}»: введите число 0 или больше.",
+        "cfErrN": "N-NO₃ + N-NH₄ ({sum}) больше общего N ({n}). Проверьте числа.",
+        "cfErrSum": "Сумма N, P, K, Ca, Mg, S не может быть больше 100 % (сейчас {sum}). Проверьте числа.",
+        "cfErrEmpty": "Укажите хотя бы один элемент больше нуля."
+    },
+    "en": {
+        "btnMyBase": "📚 Fertilizer database",
+        "addOwnFertBtn": "➕ Add your own fertilizer",
+        "addOwnFertHint": "Can’t find yours? Add it and enter the composition from the label.",
+        "addOwnFertTitle": "New fertilizer for the database",
+        "editOwnFertTitle": "Edit fertilizer",
+        "addOwnFertDesc": "Enter the composition from the label in percent. It is saved under “My fertilizers” and can be picked in any row of the table.",
+        "cfName": "Fertilizer name",
+        "cfNamePh": "For example: Potassium nitrate",
+        "cfMacro": "Macro elements, %",
+        "cfMicro": "Micro elements, %",
+        "cfOxide": "The label gives P, K, Ca, Mg as oxides (P₂O₅, K₂O, CaO, MgO) — convert to elements",
+        "cfExtra": "Optional",
+        "cfNorm": "Rate, g/L",
+        "cfEc": "EC of 1 g/L",
+        "cfEcHint": "You can leave the rate empty — “✨ Auto-fit rates” will pick it. If the EC of the fertilizer is unknown, a typical 0.9 is used; refine it with the EC calibration under the table.",
+        "cfSave": "Save to database",
+        "cfBack": "← Back to list",
+        "cfEditTitle": "Edit composition",
+        "cfErrRange": "Field “{f}”: enter a number from 0 to 100.",
+        "cfErrNum": "Field “{f}”: enter a number 0 or greater.",
+        "cfErrN": "N-NO₃ + N-NH₄ ({sum}) is more than total N ({n}). Check the numbers.",
+        "cfErrSum": "N, P, K, Ca, Mg and S cannot add up to more than 100 % (now {sum}). Check the numbers.",
+        "cfErrEmpty": "Enter at least one element above zero."
+    },
+    "fr": {
+        "btnMyBase": "📚 Base d’engrais",
+        "addOwnFertBtn": "➕ Ajouter votre engrais",
+        "addOwnFertHint": "Le vôtre n’y est pas ? Ajoutez-le et saisissez la composition de l’étiquette.",
+        "addOwnFertTitle": "Nouvel engrais pour la base",
+        "editOwnFertTitle": "Modifier l’engrais",
+        "addOwnFertDesc": "Saisissez la composition de l’étiquette en pourcentage. L’engrais est enregistré dans « Mes engrais » et peut être choisi dans n’importe quelle ligne du tableau.",
+        "cfName": "Nom de l’engrais",
+        "cfNamePh": "Par exemple : Nitrate de potassium",
+        "cfMacro": "Macroéléments, %",
+        "cfMicro": "Oligoéléments, %",
+        "cfOxide": "L’étiquette indique P, K, Ca, Mg en oxydes (P₂O₅, K₂O, CaO, MgO) — convertir en éléments",
+        "cfExtra": "Facultatif",
+        "cfNorm": "Dose, g/L",
+        "cfEc": "EC de 1 g/L",
+        "cfEcHint": "Vous pouvez laisser la dose vide : « ✨ Ajustement auto » la choisira. Si l’EC de l’engrais est inconnue, la valeur typique 0,9 est utilisée ; affinez-la avec l’étalonnage EC sous le tableau.",
+        "cfSave": "Enregistrer dans la base",
+        "cfBack": "← Retour à la liste",
+        "cfEditTitle": "Modifier la composition",
+        "cfErrRange": "Champ « {f} » : saisissez un nombre de 0 à 100.",
+        "cfErrNum": "Champ « {f} » : saisissez un nombre supérieur ou égal à 0.",
+        "cfErrN": "N-NO₃ + N-NH₄ ({sum}) dépasse le N total ({n}). Vérifiez les nombres.",
+        "cfErrSum": "N, P, K, Ca, Mg et S ne peuvent pas dépasser 100 % au total (actuellement {sum}). Vérifiez les nombres.",
+        "cfErrEmpty": "Indiquez au moins un élément supérieur à zéro."
+    },
+    "de": {
+        "btnMyBase": "📚 Dünger-Datenbank",
+        "addOwnFertBtn": "➕ Eigenen Dünger hinzufügen",
+        "addOwnFertHint": "Ihr Dünger fehlt? Fügen Sie ihn hinzu und tragen Sie die Zusammensetzung vom Etikett ein.",
+        "addOwnFertTitle": "Neuer Dünger für die Datenbank",
+        "editOwnFertTitle": "Dünger bearbeiten",
+        "addOwnFertDesc": "Tragen Sie die Zusammensetzung vom Etikett in Prozent ein. Der Dünger wird unter „Meine Dünger“ gespeichert und lässt sich in jeder Zeile der Tabelle auswählen.",
+        "cfName": "Name des Düngers",
+        "cfNamePh": "Zum Beispiel: Kaliumnitrat",
+        "cfMacro": "Hauptnährstoffe, %",
+        "cfMicro": "Spurenelemente, %",
+        "cfOxide": "Auf dem Etikett sind P, K, Ca, Mg als Oxide angegeben (P₂O₅, K₂O, CaO, MgO) — in Elemente umrechnen",
+        "cfExtra": "Optional",
+        "cfNorm": "Menge, g/L",
+        "cfEc": "EC von 1 g/L",
+        "cfEcHint": "Die Menge kann leer bleiben – „✨ Mengen automatisch anpassen“ wählt sie. Ist die EC des Düngers unbekannt, wird der typische Wert 0,9 verwendet; mit der EC-Kalibrierung unter der Tabelle lässt er sich verfeinern.",
+        "cfSave": "In Datenbank speichern",
+        "cfBack": "← Zurück zur Liste",
+        "cfEditTitle": "Zusammensetzung bearbeiten",
+        "cfErrRange": "Feld „{f}“: Zahl von 0 bis 100 eingeben.",
+        "cfErrNum": "Feld „{f}“: Zahl ab 0 eingeben.",
+        "cfErrN": "N-NO₃ + N-NH₄ ({sum}) ist größer als Gesamt-N ({n}). Zahlen prüfen.",
+        "cfErrSum": "N, P, K, Ca, Mg und S dürfen zusammen nicht über 100 % liegen (jetzt {sum}). Zahlen prüfen.",
+        "cfErrEmpty": "Geben Sie mindestens ein Element größer als null an."
+    },
+    "es": {
+        "btnMyBase": "📚 Base de fertilizantes",
+        "addOwnFertBtn": "➕ Añadir su fertilizante",
+        "addOwnFertHint": "¿No encuentra el suyo? Añádalo e introduzca la composición de la etiqueta.",
+        "addOwnFertTitle": "Nuevo fertilizante para la base",
+        "editOwnFertTitle": "Editar fertilizante",
+        "addOwnFertDesc": "Introduzca la composición de la etiqueta en porcentaje. Se guarda en «Mis fertilizantes» y se puede elegir en cualquier fila de la tabla.",
+        "cfName": "Nombre del fertilizante",
+        "cfNamePh": "Por ejemplo: Nitrato de potasio",
+        "cfMacro": "Macroelementos, %",
+        "cfMicro": "Microelementos, %",
+        "cfOxide": "La etiqueta da P, K, Ca, Mg como óxidos (P₂O₅, K₂O, CaO, MgO) — convertir a elementos",
+        "cfExtra": "Opcional",
+        "cfNorm": "Dosis, g/L",
+        "cfEc": "EC de 1 g/L",
+        "cfEcHint": "Puede dejar la dosis vacía: «✨ Autoajuste de dosis» la elegirá. Si no conoce la EC del fertilizante, se usa el valor típico 0,9; puede afinarlo con la calibración de EC bajo la tabla.",
+        "cfSave": "Guardar en la base",
+        "cfBack": "← Volver a la lista",
+        "cfEditTitle": "Editar composición",
+        "cfErrRange": "Campo «{f}»: introduzca un número de 0 a 100.",
+        "cfErrNum": "Campo «{f}»: introduzca un número mayor o igual a 0.",
+        "cfErrN": "N-NO₃ + N-NH₄ ({sum}) supera el N total ({n}). Revise los números.",
+        "cfErrSum": "N, P, K, Ca, Mg y S no pueden sumar más de 100 % (ahora {sum}). Revise los números.",
+        "cfErrEmpty": "Indique al menos un elemento mayor que cero."
+    }
+};
+Object.keys(i18nFertForm).forEach(lang => Object.assign(i18n[lang], i18nFertForm[lang]));
+const i18nFertForm2 = { "uk": { "cfErrName": "Введіть назву добрива." }, "ru": { "cfErrName": "Введите название удобрения." }, "en": { "cfErrName": "Enter a fertilizer name." }, "fr": { "cfErrName": "Saisissez le nom de l’engrais." }, "de": { "cfErrName": "Geben Sie den Namen des Düngers ein." }, "es": { "cfErrName": "Introduzca el nombre del fertilizante." } };
+Object.keys(i18nFertForm2).forEach(lang => Object.assign(i18n[lang], i18nFertForm2[lang]));
 
 "use strict";
 /* Generated by tools/gen_i18n_extra.py — do not edit by hand. */
@@ -5130,9 +5312,136 @@ function deleteCustomFertilizerFromDB(name, event) {
     const db = getCustomFertilizersDB();
     delete db[name];
     setCustomFertilizersDB(db);
-    if (window._activeFertRow) {
-        openFertCatalogModal(window._activeFertRow);
+    openFertCatalogModal(window._activeFertRow || null);
+}
+// ---------- user fertilizer database: add / edit with a plain form ----------
+const FERT_FORM_FIELDS = {
+    macro: [['n', 'N'], ['no3', 'N-NO₃'], ['nh4', 'N-NH₄'], ['p', 'P'], ['k', 'K'], ['ca', 'Ca'], ['mg', 'Mg'], ['s', 'S']],
+    micro: [['fe', 'Fe'], ['mn', 'Mn'], ['b', 'B'], ['zn', 'Zn'], ['cu', 'Cu'], ['mo', 'Mo']]
+};
+const FERT_SUMMARY_KEYS = [['n', 'N'], ['p', 'P'], ['k', 'K'], ['ca', 'Ca'], ['mg', 'Mg'], ['s', 'S'],
+    ['fe', 'Fe'], ['mn', 'Mn'], ['b', 'B'], ['zn', 'Zn'], ['cu', 'Cu'], ['mo', 'Mo']];
+const OXIDE_FACTORS = { p: 0.436, k: 0.830, ca: 0.715, mg: 0.603 }; // P2O5, K2O, CaO, MgO -> element
+// "N 15.5 · Ca 19" - what a fertilizer contains, shown under its name in the list.
+function fertSummary(d) {
+    const parts = [];
+    FERT_SUMMARY_KEYS.forEach(([k, label]) => {
+        const v = Number(d[k]);
+        if (v > 0)
+            parts.push(label + ' ' + +v.toFixed(3));
+    });
+    return parts.join(' · ');
+}
+// The row a picked fertilizer goes into: the row the catalog was opened from,
+// or a fresh row when it was opened from the "Fertilizer database" button.
+function ensureTargetRow() {
+    let row = window._activeFertRow;
+    if (!row || !row.isConnected) {
+        addFertilizerRow();
+        const rows = document.querySelectorAll('#fertilizersBody tr');
+        row = rows[rows.length - 1];
+        window._activeFertRow = row;
     }
+    return row;
+}
+function editCustomFert(encodedName, event) {
+    if (event)
+        event.stopPropagation();
+    openFertFormModal(decodeURIComponent(encodedName));
+}
+function openFertFormModal(editName) {
+    const overlay = document.getElementById('fertCatalogModalOverlay');
+    if (!overlay)
+        return;
+    const card = overlay.querySelector('.modal-card');
+    const db = getCustomFertilizersDB();
+    const cur = (editName && db[editName]) ? db[editName] : {};
+    const val = k => (cur[k] > 0 ? +Number(cur[k]).toFixed(4) : '');
+    const field = ([k, label]) => `<div><label for="cf_${k}">${label} <span class="cf-unit">%</span></label>` +
+        `<input type="text" inputmode="decimal" autocomplete="off" id="cf_${k}" placeholder="0" value="${val(k)}"></div>`;
+    card.style.maxWidth = '560px';
+    card.innerHTML = `
+        <h3 class="modal-title">${editName ? t('editOwnFertTitle') : t('addOwnFertTitle')}</h3>
+        <p class="modal-desc">${t('addOwnFertDesc')}</p>
+        <div class="cf-name">
+            <label for="cfName">${t('cfName')}</label>
+            <input type="text" id="cfName" maxlength="60" autocomplete="off" placeholder="${t('cfNamePh')}" value="${escapeHtml(editName || '')}">
+        </div>
+        <div class="cf-section">${t('cfMacro')}</div>
+        <div class="cf-grid">${FERT_FORM_FIELDS.macro.map(field).join('')}</div>
+        <div class="cf-section">${t('cfMicro')}</div>
+        <div class="cf-grid">${FERT_FORM_FIELDS.micro.map(field).join('')}</div>
+        <label class="cf-check"><input type="checkbox" id="cfOxide"><span>${t('cfOxide')}</span></label>
+        <div class="cf-section">${t('cfExtra')}</div>
+        <div class="cf-grid cf-grid2">
+            <div><label for="cf_norm">${t('cfNorm')}</label>
+                <input type="text" inputmode="decimal" autocomplete="off" id="cf_norm" placeholder="0" value="${val('norm')}"></div>
+            <div><label for="cf_ec">${t('cfEc')}</label>
+                <input type="text" inputmode="decimal" autocomplete="off" id="cf_ec" placeholder="0.9" value="${val('ecFactor')}"></div>
+        </div>
+        <p class="cf-hint">${t('cfEcHint')}</p>
+        <p class="cf-error" id="cfMsg" role="alert"></p>
+        <div class="modal-buttons cf-actions">
+            <button type="button" class="btn-copy" onclick="openFertCatalogModal(window._activeFertRow)">${t('cfBack')}</button>
+            <button type="button" class="btn-action" onclick="saveFertForm('${editName ? encodeURIComponent(editName) : ''}')">${t('cfSave')}</button>
+        </div>`;
+    card.scrollTop = 0;
+    setTimeout(() => { const n = document.getElementById('cfName'); if (n && !editName)
+        n.focus(); }, 60);
+}
+// Strict: "15,5" and "15.5" are fine; "-3" or "abc" are rejected instead of silently becoming 0.
+function parseFormNumber(raw) {
+    const s = String(raw).trim();
+    if (s === '')
+        return 0;
+    if (!/^(\d+[.,]?\d*|[.,]\d+)$/.test(s))
+        return NaN;
+    return parseFloat(s.replace(',', '.'));
+}
+function saveFertForm(encodedEditName) {
+    const editName = encodedEditName ? decodeURIComponent(encodedEditName) : '';
+    const msg = document.getElementById('cfMsg');
+    const fail = text => { msg.textContent = text; return false; };
+    const name = document.getElementById('cfName').value.trim();
+    if (!name)
+        return fail(t('cfErrName'));
+    const d = {};
+    const all = FERT_FORM_FIELDS.macro.concat(FERT_FORM_FIELDS.micro);
+    for (const [k, label] of all) {
+        const v = parseFormNumber(document.getElementById('cf_' + k).value);
+        if (!isFinite(v) || v < 0 || v > 100)
+            return fail(t('cfErrRange', { f: label }));
+        d[k] = v;
+    }
+    if (document.getElementById('cfOxide').checked) {
+        Object.keys(OXIDE_FACTORS).forEach(k => { d[k] = +(d[k] * OXIDE_FACTORS[k]).toFixed(3); });
+    }
+    if (!(d.n > 0) && (d.no3 + d.nh4) > 0)
+        d.n = +(d.no3 + d.nh4).toFixed(3);
+    if (d.n > 0 && (d.no3 + d.nh4) > d.n + 0.05)
+        return fail(t('cfErrN', { sum: +(d.no3 + d.nh4).toFixed(2), n: d.n }));
+    const macroSum = d.n + d.p + d.k + d.ca + d.mg + d.s;
+    if (macroSum > 100.5)
+        return fail(t('cfErrSum', { sum: +macroSum.toFixed(1) }));
+    if (!all.some(([k]) => d[k] > 0))
+        return fail(t('cfErrEmpty'));
+    const normRaw = document.getElementById('cf_norm').value, ecRaw = document.getElementById('cf_ec').value;
+    const norm = parseFormNumber(normRaw);
+    const ec = ecRaw.trim() === '' ? 0.9 : parseFormNumber(ecRaw);
+    if (!isFinite(norm) || norm < 0 || !isFinite(ec) || ec < 0)
+        return fail(t('cfErrNum', { f: t('cfNorm') + ' / EC' }));
+    d.norm = norm;
+    d.ecFactor = ec;
+    d.name = name;
+    const db = getCustomFertilizersDB();
+    if (db[name] && name !== editName && !confirm(t('overwriteCustomFert', { name })))
+        return;
+    if (editName && editName !== name)
+        delete db[editName];
+    db[name] = d;
+    setCustomFertilizersDB(db);
+    toast(t('savedCustomFertAlert', { name }));
+    openFertCatalogModal(window._activeFertRow);
 }
 function openFertCatalogModal(rowTr) {
     // Rebuilt on every open so the names and texts follow the current language.
@@ -5151,8 +5460,11 @@ function openFertCatalogModal(rowTr) {
             const encodedName = encodeURIComponent(name);
             customHtml += `
                 <div class="dropdown-item" style="color:var(--ink); background:#fff; border-bottom:1px solid var(--line); justify-content: space-between;" onclick="selectCustomCatalogFertilizer(decodeURIComponent('${encodedName}'))">
-                    <span>⭐ ${escapeHtml(name)}</span>
-                    <button type="button" class="btn-danger" style="width:26px; height:26px; font-size:15px;" title="${t('titleDelRow')}" onclick="deleteCustomFertilizerFromDB(decodeURIComponent('${encodedName}'), event)">×</button>
+                    <span class="fert-name">⭐ ${escapeHtml(name)}<small class="fert-sum">${escapeHtml(fertSummary(customDB[name]))}</small></span>
+                    <span class="fert-actions">
+                        <button type="button" class="btn-copy fert-edit" title="${t('cfEditTitle')}" aria-label="${t('cfEditTitle')}" onclick="editCustomFert('${encodedName}', event)">✏️</button>
+                        <button type="button" class="btn-danger" style="width:26px; height:26px; font-size:15px;" title="${t('titleDelRow')}" onclick="deleteCustomFertilizerFromDB(decodeURIComponent('${encodedName}'), event)">×</button>
+                    </span>
                 </div>
             `;
         });
@@ -5161,17 +5473,21 @@ function openFertCatalogModal(rowTr) {
     for (const k in FERTILIZERS_DATABASE) {
         const item = FERTILIZERS_DATABASE[k];
         const titleName = fertNames[item.nameKey] ? (fertNames[item.nameKey][currentLang] || fertNames[item.nameKey].uk) : k;
-        listHtml += `<div class="dropdown-item" style="color:var(--ink); background:#fff; border-bottom:1px solid var(--line);" onclick="selectCatalogFertilizer('${k}')">${escapeHtml(titleName)}</div>`;
+        listHtml += `<div class="dropdown-item" style="color:var(--ink); background:#fff; border-bottom:1px solid var(--line);" onclick="selectCatalogFertilizer('${k}')"><span class="fert-name">${escapeHtml(titleName)}<small class="fert-sum">${escapeHtml(fertSummary(item))}</small></span></div>`;
     }
     overlay.innerHTML = `
         <div class="modal-card" style="max-width: 540px; max-height: 85vh; overflow-y: auto;">
             <h3 class="modal-title">${t('btnSelectFert')}</h3>
             <p class="modal-desc">${t('catalogDesc')}</p>
 
-            <div style="margin-bottom: 14px; padding: 10px 12px; background: var(--panel-2); border: 1px solid var(--line); border-radius: var(--radius-sm); display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap;">
+            <div class="fert-addbar">
+                <span>${t('addOwnFertHint')}</span>
+                <button type="button" class="btn-action" onclick="openFertFormModal()">${t('addOwnFertBtn')}</button>
+            </div>
+            ${rowTr ? `            <div style="margin-bottom: 14px; padding: 10px 12px; background: var(--panel-2); border: 1px solid var(--line); border-radius: var(--radius-sm); display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap;">
                 <span style="font-size: 12.5px; color: var(--ink-2); flex: 1; min-width: 200px;">${t('saveRowToDbHint')}</span>
                 <button type="button" class="btn-action btn-secondary" style="height: 34px; padding: 0 12px; font-size: 12.5px;" onclick="saveActiveRowToFertilizerDB()">${t('saveRowToDbBtn')}</button>
-            </div>
+            </div>` : ''}
 
             <div style="display: flex; flex-direction: column; margin-bottom: 20px; max-height: 46vh; overflow-y: auto; border: 1px solid var(--line); border-radius: var(--radius-sm);">
                 ${customHtml}
@@ -5221,18 +5537,18 @@ function applyFertilizerDataToRow(row, data, displayName, fertKey = '') {
 }
 function selectCatalogFertilizer(key) {
     const data = FERTILIZERS_DATABASE[key];
-    const row = window._activeFertRow;
-    if (!data || !row)
+    if (!data)
         return;
+    const row = ensureTargetRow();
     const titleName = fertNames[data.nameKey] ? (fertNames[data.nameKey][currentLang] || fertNames[data.nameKey].uk) : key;
     applyFertilizerDataToRow(row, data, titleName, data.nameKey);
 }
 function selectCustomCatalogFertilizer(name) {
     const db = getCustomFertilizersDB();
     const data = db[name];
-    const row = window._activeFertRow;
-    if (!data || !row)
+    if (!data)
         return;
+    const row = ensureTargetRow();
     applyFertilizerDataToRow(row, data, name, '');
 }
 // A uk/ru decimal keypad sends "," and <input type="number"> discards any value it

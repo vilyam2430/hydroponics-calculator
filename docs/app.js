@@ -628,9 +628,136 @@ function deleteCustomFertilizerFromDB(name, event) {
     const db = getCustomFertilizersDB();
     delete db[name];
     setCustomFertilizersDB(db);
-    if (window._activeFertRow) {
-        openFertCatalogModal(window._activeFertRow);
+    openFertCatalogModal(window._activeFertRow || null);
+}
+// ---------- user fertilizer database: add / edit with a plain form ----------
+const FERT_FORM_FIELDS = {
+    macro: [['n', 'N'], ['no3', 'N-NO₃'], ['nh4', 'N-NH₄'], ['p', 'P'], ['k', 'K'], ['ca', 'Ca'], ['mg', 'Mg'], ['s', 'S']],
+    micro: [['fe', 'Fe'], ['mn', 'Mn'], ['b', 'B'], ['zn', 'Zn'], ['cu', 'Cu'], ['mo', 'Mo']]
+};
+const FERT_SUMMARY_KEYS = [['n', 'N'], ['p', 'P'], ['k', 'K'], ['ca', 'Ca'], ['mg', 'Mg'], ['s', 'S'],
+    ['fe', 'Fe'], ['mn', 'Mn'], ['b', 'B'], ['zn', 'Zn'], ['cu', 'Cu'], ['mo', 'Mo']];
+const OXIDE_FACTORS = { p: 0.436, k: 0.830, ca: 0.715, mg: 0.603 }; // P2O5, K2O, CaO, MgO -> element
+// "N 15.5 · Ca 19" - what a fertilizer contains, shown under its name in the list.
+function fertSummary(d) {
+    const parts = [];
+    FERT_SUMMARY_KEYS.forEach(([k, label]) => {
+        const v = Number(d[k]);
+        if (v > 0)
+            parts.push(label + ' ' + +v.toFixed(3));
+    });
+    return parts.join(' · ');
+}
+// The row a picked fertilizer goes into: the row the catalog was opened from,
+// or a fresh row when it was opened from the "Fertilizer database" button.
+function ensureTargetRow() {
+    let row = window._activeFertRow;
+    if (!row || !row.isConnected) {
+        addFertilizerRow();
+        const rows = document.querySelectorAll('#fertilizersBody tr');
+        row = rows[rows.length - 1];
+        window._activeFertRow = row;
     }
+    return row;
+}
+function editCustomFert(encodedName, event) {
+    if (event)
+        event.stopPropagation();
+    openFertFormModal(decodeURIComponent(encodedName));
+}
+function openFertFormModal(editName) {
+    const overlay = document.getElementById('fertCatalogModalOverlay');
+    if (!overlay)
+        return;
+    const card = overlay.querySelector('.modal-card');
+    const db = getCustomFertilizersDB();
+    const cur = (editName && db[editName]) ? db[editName] : {};
+    const val = k => (cur[k] > 0 ? +Number(cur[k]).toFixed(4) : '');
+    const field = ([k, label]) => `<div><label for="cf_${k}">${label} <span class="cf-unit">%</span></label>` +
+        `<input type="text" inputmode="decimal" autocomplete="off" id="cf_${k}" placeholder="0" value="${val(k)}"></div>`;
+    card.style.maxWidth = '560px';
+    card.innerHTML = `
+        <h3 class="modal-title">${editName ? t('editOwnFertTitle') : t('addOwnFertTitle')}</h3>
+        <p class="modal-desc">${t('addOwnFertDesc')}</p>
+        <div class="cf-name">
+            <label for="cfName">${t('cfName')}</label>
+            <input type="text" id="cfName" maxlength="60" autocomplete="off" placeholder="${t('cfNamePh')}" value="${escapeHtml(editName || '')}">
+        </div>
+        <div class="cf-section">${t('cfMacro')}</div>
+        <div class="cf-grid">${FERT_FORM_FIELDS.macro.map(field).join('')}</div>
+        <div class="cf-section">${t('cfMicro')}</div>
+        <div class="cf-grid">${FERT_FORM_FIELDS.micro.map(field).join('')}</div>
+        <label class="cf-check"><input type="checkbox" id="cfOxide"><span>${t('cfOxide')}</span></label>
+        <div class="cf-section">${t('cfExtra')}</div>
+        <div class="cf-grid cf-grid2">
+            <div><label for="cf_norm">${t('cfNorm')}</label>
+                <input type="text" inputmode="decimal" autocomplete="off" id="cf_norm" placeholder="0" value="${val('norm')}"></div>
+            <div><label for="cf_ec">${t('cfEc')}</label>
+                <input type="text" inputmode="decimal" autocomplete="off" id="cf_ec" placeholder="0.9" value="${val('ecFactor')}"></div>
+        </div>
+        <p class="cf-hint">${t('cfEcHint')}</p>
+        <p class="cf-error" id="cfMsg" role="alert"></p>
+        <div class="modal-buttons cf-actions">
+            <button type="button" class="btn-copy" onclick="openFertCatalogModal(window._activeFertRow)">${t('cfBack')}</button>
+            <button type="button" class="btn-action" onclick="saveFertForm('${editName ? encodeURIComponent(editName) : ''}')">${t('cfSave')}</button>
+        </div>`;
+    card.scrollTop = 0;
+    setTimeout(() => { const n = document.getElementById('cfName'); if (n && !editName)
+        n.focus(); }, 60);
+}
+// Strict: "15,5" and "15.5" are fine; "-3" or "abc" are rejected instead of silently becoming 0.
+function parseFormNumber(raw) {
+    const s = String(raw).trim();
+    if (s === '')
+        return 0;
+    if (!/^(\d+[.,]?\d*|[.,]\d+)$/.test(s))
+        return NaN;
+    return parseFloat(s.replace(',', '.'));
+}
+function saveFertForm(encodedEditName) {
+    const editName = encodedEditName ? decodeURIComponent(encodedEditName) : '';
+    const msg = document.getElementById('cfMsg');
+    const fail = text => { msg.textContent = text; return false; };
+    const name = document.getElementById('cfName').value.trim();
+    if (!name)
+        return fail(t('cfErrName'));
+    const d = {};
+    const all = FERT_FORM_FIELDS.macro.concat(FERT_FORM_FIELDS.micro);
+    for (const [k, label] of all) {
+        const v = parseFormNumber(document.getElementById('cf_' + k).value);
+        if (!isFinite(v) || v < 0 || v > 100)
+            return fail(t('cfErrRange', { f: label }));
+        d[k] = v;
+    }
+    if (document.getElementById('cfOxide').checked) {
+        Object.keys(OXIDE_FACTORS).forEach(k => { d[k] = +(d[k] * OXIDE_FACTORS[k]).toFixed(3); });
+    }
+    if (!(d.n > 0) && (d.no3 + d.nh4) > 0)
+        d.n = +(d.no3 + d.nh4).toFixed(3);
+    if (d.n > 0 && (d.no3 + d.nh4) > d.n + 0.05)
+        return fail(t('cfErrN', { sum: +(d.no3 + d.nh4).toFixed(2), n: d.n }));
+    const macroSum = d.n + d.p + d.k + d.ca + d.mg + d.s;
+    if (macroSum > 100.5)
+        return fail(t('cfErrSum', { sum: +macroSum.toFixed(1) }));
+    if (!all.some(([k]) => d[k] > 0))
+        return fail(t('cfErrEmpty'));
+    const normRaw = document.getElementById('cf_norm').value, ecRaw = document.getElementById('cf_ec').value;
+    const norm = parseFormNumber(normRaw);
+    const ec = ecRaw.trim() === '' ? 0.9 : parseFormNumber(ecRaw);
+    if (!isFinite(norm) || norm < 0 || !isFinite(ec) || ec < 0)
+        return fail(t('cfErrNum', { f: t('cfNorm') + ' / EC' }));
+    d.norm = norm;
+    d.ecFactor = ec;
+    d.name = name;
+    const db = getCustomFertilizersDB();
+    if (db[name] && name !== editName && !confirm(t('overwriteCustomFert', { name })))
+        return;
+    if (editName && editName !== name)
+        delete db[editName];
+    db[name] = d;
+    setCustomFertilizersDB(db);
+    toast(t('savedCustomFertAlert', { name }));
+    openFertCatalogModal(window._activeFertRow);
 }
 function openFertCatalogModal(rowTr) {
     // Rebuilt on every open so the names and texts follow the current language.
@@ -649,8 +776,11 @@ function openFertCatalogModal(rowTr) {
             const encodedName = encodeURIComponent(name);
             customHtml += `
                 <div class="dropdown-item" style="color:var(--ink); background:#fff; border-bottom:1px solid var(--line); justify-content: space-between;" onclick="selectCustomCatalogFertilizer(decodeURIComponent('${encodedName}'))">
-                    <span>⭐ ${escapeHtml(name)}</span>
-                    <button type="button" class="btn-danger" style="width:26px; height:26px; font-size:15px;" title="${t('titleDelRow')}" onclick="deleteCustomFertilizerFromDB(decodeURIComponent('${encodedName}'), event)">×</button>
+                    <span class="fert-name">⭐ ${escapeHtml(name)}<small class="fert-sum">${escapeHtml(fertSummary(customDB[name]))}</small></span>
+                    <span class="fert-actions">
+                        <button type="button" class="btn-copy fert-edit" title="${t('cfEditTitle')}" aria-label="${t('cfEditTitle')}" onclick="editCustomFert('${encodedName}', event)">✏️</button>
+                        <button type="button" class="btn-danger" style="width:26px; height:26px; font-size:15px;" title="${t('titleDelRow')}" onclick="deleteCustomFertilizerFromDB(decodeURIComponent('${encodedName}'), event)">×</button>
+                    </span>
                 </div>
             `;
         });
@@ -659,17 +789,21 @@ function openFertCatalogModal(rowTr) {
     for (const k in FERTILIZERS_DATABASE) {
         const item = FERTILIZERS_DATABASE[k];
         const titleName = fertNames[item.nameKey] ? (fertNames[item.nameKey][currentLang] || fertNames[item.nameKey].uk) : k;
-        listHtml += `<div class="dropdown-item" style="color:var(--ink); background:#fff; border-bottom:1px solid var(--line);" onclick="selectCatalogFertilizer('${k}')">${escapeHtml(titleName)}</div>`;
+        listHtml += `<div class="dropdown-item" style="color:var(--ink); background:#fff; border-bottom:1px solid var(--line);" onclick="selectCatalogFertilizer('${k}')"><span class="fert-name">${escapeHtml(titleName)}<small class="fert-sum">${escapeHtml(fertSummary(item))}</small></span></div>`;
     }
     overlay.innerHTML = `
         <div class="modal-card" style="max-width: 540px; max-height: 85vh; overflow-y: auto;">
             <h3 class="modal-title">${t('btnSelectFert')}</h3>
             <p class="modal-desc">${t('catalogDesc')}</p>
 
-            <div style="margin-bottom: 14px; padding: 10px 12px; background: var(--panel-2); border: 1px solid var(--line); border-radius: var(--radius-sm); display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap;">
+            <div class="fert-addbar">
+                <span>${t('addOwnFertHint')}</span>
+                <button type="button" class="btn-action" onclick="openFertFormModal()">${t('addOwnFertBtn')}</button>
+            </div>
+            ${rowTr ? `            <div style="margin-bottom: 14px; padding: 10px 12px; background: var(--panel-2); border: 1px solid var(--line); border-radius: var(--radius-sm); display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap;">
                 <span style="font-size: 12.5px; color: var(--ink-2); flex: 1; min-width: 200px;">${t('saveRowToDbHint')}</span>
                 <button type="button" class="btn-action btn-secondary" style="height: 34px; padding: 0 12px; font-size: 12.5px;" onclick="saveActiveRowToFertilizerDB()">${t('saveRowToDbBtn')}</button>
-            </div>
+            </div>` : ''}
 
             <div style="display: flex; flex-direction: column; margin-bottom: 20px; max-height: 46vh; overflow-y: auto; border: 1px solid var(--line); border-radius: var(--radius-sm);">
                 ${customHtml}
@@ -719,18 +853,18 @@ function applyFertilizerDataToRow(row, data, displayName, fertKey = '') {
 }
 function selectCatalogFertilizer(key) {
     const data = FERTILIZERS_DATABASE[key];
-    const row = window._activeFertRow;
-    if (!data || !row)
+    if (!data)
         return;
+    const row = ensureTargetRow();
     const titleName = fertNames[data.nameKey] ? (fertNames[data.nameKey][currentLang] || fertNames[data.nameKey].uk) : key;
     applyFertilizerDataToRow(row, data, titleName, data.nameKey);
 }
 function selectCustomCatalogFertilizer(name) {
     const db = getCustomFertilizersDB();
     const data = db[name];
-    const row = window._activeFertRow;
-    if (!data || !row)
+    if (!data)
         return;
+    const row = ensureTargetRow();
     applyFertilizerDataToRow(row, data, name, '');
 }
 // A uk/ru decimal keypad sends "," and <input type="number"> discards any value it
