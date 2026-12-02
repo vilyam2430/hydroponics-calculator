@@ -719,6 +719,17 @@ td { padding: 6px 3px; border-bottom: 1px solid var(--line); background: var(--p
     .target-profile-item input, .target-profile-item select { font-size: 16px !important; }
 }
 
+/* Phones: the +/- arrows ate the room for the digits in the fertilizer table.
+   Typing on the numeric keypad is easier, so hide them there and give the fields real width. */
+@media (pointer: coarse), (max-width: 700px) {
+    #fertilizersTable { min-width: 1300px; }
+    #fertilizersTable td .stepper-btns { display: none; }
+    #fertilizersTable td .stepper input { padding: 0 6px; }
+    #fertilizersTable td input[type="number"],
+    #fertilizersTable td input[type="text"]:not(.input-name) { min-width: 72px; height: 42px; }
+    #fertilizersTable td input.norm-input { min-width: 84px; }
+}
+
 @media (prefers-reduced-motion: reduce) {
     * { transition: none !important; }
 }
@@ -855,7 +866,7 @@ label { letter-spacing: .01em; }
 }
     
 /* ---- header polish ---- */
-.app-header { position: relative; z-index: 30; }
+.app-header { position: relative; z-index: 40; }
 .app-header::before { content: ""; position: absolute; inset: 0; pointer-events: none;
     background: radial-gradient(520px 180px at 8% 0%, rgba(134,229,174,.20), transparent 70%),
                 radial-gradient(420px 160px at 95% 100%, rgba(66,133,244,.16), transparent 70%); }

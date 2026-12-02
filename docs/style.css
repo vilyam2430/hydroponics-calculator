@@ -719,6 +719,17 @@ td { padding: 6px 3px; border-bottom: 1px solid var(--line); background: var(--p
     .target-profile-item input, .target-profile-item select { font-size: 16px !important; }
 }
 
+/* Phones: the +/- arrows ate the room for the digits in the fertilizer table.
+   Typing on the numeric keypad is easier, so hide them there and give the fields real width. */
+@media (pointer: coarse), (max-width: 700px) {
+    #fertilizersTable { min-width: 1300px; }
+    #fertilizersTable td .stepper-btns { display: none; }
+    #fertilizersTable td .stepper input { padding: 0 6px; }
+    #fertilizersTable td input[type="number"],
+    #fertilizersTable td input[type="text"]:not(.input-name) { min-width: 72px; height: 42px; }
+    #fertilizersTable td input.norm-input { min-width: 84px; }
+}
+
 @media (prefers-reduced-motion: reduce) {
     * { transition: none !important; }
 }
