@@ -1,3 +1,6 @@
+// Set by tools/build.py (<meta name="app-version">); shown in the footer and in the downloaded report.
+const APP_VERSION = (document.querySelector('meta[name="app-version"]') || {}).content || '';
+
 const fertNames = {
     generic:        { ru: 'Удобрение', uk: 'Добриво', en: 'Fertilizer', fr: 'Engrais', de: 'Dünger', es: 'Fertilizante' },
     calciumNitrate: { ru: 'Кальциевая селитра (техническая / YaraLiva)', uk: 'Кальцієва селітра (технічна / YaraLiva)', en: 'Calcium nitrate', fr: 'Nitrate de calcium', de: 'Calciumnitrat', es: 'Nitrato de calcio' },
@@ -615,34 +618,6 @@ function readFertilizerFromRow(row) {
     };
 }
 
-function saveActiveRowToFertilizerDB() {
-    const row = window._activeFertRow;
-    if (!row) return;
-    const rowData = readFertilizerFromRow(row);
-    const entered = prompt(t('enterCustomFertName'), rowData.name || '');
-    if (entered === null) return;
-    const cleanName = entered.trim();
-    if (!cleanName) {
-        alert(t('alertEnterName'));
-        return;
-    }
-
-    const db = getCustomFertilizersDB();
-    if (db[cleanName] && !confirm(t('overwriteCustomFert', { name: cleanName }))) {
-        return;
-    }
-
-    rowData.name = cleanName;
-    db[cleanName] = rowData;
-    setCustomFertilizersDB(db);
-
-    row.querySelector('.input-name').value = cleanName;
-    row.querySelector('.input-name').removeAttribute('data-fert-key');
-    calculateAll();
-
-    openFertCatalogModal(row);
-}
-
 function deleteCustomFertilizerFromDB(name, event) {
     if (event) event.stopPropagation();
     if (!confirm(t('deleteCustomFertConfirm', { name }))) return;
@@ -819,10 +794,6 @@ function openFertCatalogModal(rowTr) {
                 <span>${t('addOwnFertHint')}</span>
                 <button type="button" class="btn-action" onclick="openFertFormModal()">${t('addOwnFertBtn')}</button>
             </div>
-            ${rowTr ? `            <div style="margin-bottom: 14px; padding: 10px 12px; background: var(--panel-2); border: 1px solid var(--line); border-radius: var(--radius-sm); display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap;">
-                <span style="font-size: 12.5px; color: var(--ink-2); flex: 1; min-width: 200px;">${t('saveRowToDbHint')}</span>
-                <button type="button" class="btn-action btn-secondary" style="height: 34px; padding: 0 12px; font-size: 12.5px;" onclick="saveActiveRowToFertilizerDB()">${t('saveRowToDbBtn')}</button>
-            </div>` : ''}
 
             <div style="display: flex; flex-direction: column; margin-bottom: 20px; max-height: 46vh; overflow-y: auto; border: 1px solid var(--line); border-radius: var(--radius-sm);">
                 ${customHtml}
@@ -1179,6 +1150,7 @@ function exportReport() {
     const volume = parseVal(document.getElementById('tankVolume').value);
 
     let report = `=== ${t('repTitle')} ===\n\n`;
+    if (APP_VERSION) report += `${t('versionLabel')}: ${APP_VERSION}\n\n`;
     report += `${t('repTank')}: ${document.getElementById('tankVolume').value} ${unitL}\n`;
     report += `${t('repBgEc')}: ${document.getElementById('bgEc').value} ${ecUnitKey === 'ms' ? 'EC' : Calc.ecUnit(ecUnitKey).label}\n`;
     report += `pH: ${document.getElementById('curPh').value} (${t('targetWord')}: ${document.getElementById('targetPh').value})\n`;

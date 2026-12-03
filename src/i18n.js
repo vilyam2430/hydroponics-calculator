@@ -1719,8 +1719,6 @@ const customFertI18n = {
     uk: {
         myFertsHeading: '⭐ Мої добрива',
         baseFertsHeading: '📚 Стандартна база',
-        saveRowToDbBtn: '+ Зберегти поточний рядок у базу',
-        saveRowToDbHint: 'Збереже назву, норму, EC та весь склад із цього рядка в базу.',
         enterCustomFertName: 'Введіть назву добрива для збереження в базу:',
         overwriteCustomFert: 'Добриво «{name}» вже є у вашій базі. Перезаписати?',
         deleteCustomFertConfirm: 'Видалити «{name}» з вашої бази добрив?',
@@ -1729,8 +1727,6 @@ const customFertI18n = {
     ru: {
         myFertsHeading: '⭐ Мои удобрения',
         baseFertsHeading: '📚 Стандартная база',
-        saveRowToDbBtn: '+ Сохранить текущую строку в базу',
-        saveRowToDbHint: 'Сохранит название, норму, EC и весь состав из этой строки в базу.',
         enterCustomFertName: 'Введите название удобрения для сохранения в базу:',
         overwriteCustomFert: 'Удобрение «{name}» уже есть в вашей базе. Перезаписать?',
         deleteCustomFertConfirm: 'Удалить «{name}» из вашей базы удобрений?',
@@ -1739,8 +1735,6 @@ const customFertI18n = {
     en: {
         myFertsHeading: '⭐ My Fertilizers',
         baseFertsHeading: '📚 Standard Database',
-        saveRowToDbBtn: '+ Save current row to database',
-        saveRowToDbHint: 'Saves the name, rate, EC, and full composition from this row.',
         enterCustomFertName: 'Enter fertilizer name to save to database:',
         overwriteCustomFert: 'Fertilizer "{name}" already exists in your database. Overwrite?',
         deleteCustomFertConfirm: 'Delete "{name}" from your fertilizer database?',
@@ -1749,8 +1743,6 @@ const customFertI18n = {
     fr: {
         myFertsHeading: '⭐ Mes engrais',
         baseFertsHeading: '📚 Base standard',
-        saveRowToDbBtn: '+ Enregistrer cette ligne dans la base',
-        saveRowToDbHint: 'Enregistre le nom, la dose, l’EC et toute la composition de cette ligne.',
         enterCustomFertName: 'Entrez le nom de l’engrais à enregistrer :',
         overwriteCustomFert: 'L’engrais « {name} » existe déjà. Le remplacer ?',
         deleteCustomFertConfirm: 'Supprimer « {name} » de votre base d’engrais ?',
@@ -1759,8 +1751,6 @@ const customFertI18n = {
     de: {
         myFertsHeading: '⭐ Meine Dünger',
         baseFertsHeading: '📚 Standard-Datenbank',
-        saveRowToDbBtn: '+ Aktuelle Zeile in Datenbank speichern',
-        saveRowToDbHint: 'Speichert Name, Menge, EC und die gesamte Zusammensetzung dieser Zeile.',
         enterCustomFertName: 'Düngernamen zum Speichern eingeben:',
         overwriteCustomFert: 'Dünger „{name}“ existiert bereits. Überschreiben?',
         deleteCustomFertConfirm: '„{name}“ aus Ihrer Düngerdatenbank löschen?',
@@ -1769,8 +1759,6 @@ const customFertI18n = {
     es: {
         myFertsHeading: '⭐ Mis fertilizantes',
         baseFertsHeading: '📚 Base estándar',
-        saveRowToDbBtn: '+ Guardar fila actual en la base',
-        saveRowToDbHint: 'Guarda el nombre, dosis, EC y toda la composición de esta fila.',
         enterCustomFertName: 'Ingrese el nombre del fertilizante para guardar:',
         overwriteCustomFert: 'El fertilizante «{name}» ya existe. ¿Sobrescribir?',
         deleteCustomFertConfirm: '¿Eliminar «{name}» de su base de fertilizantes?',
@@ -1935,3 +1923,6 @@ const i18nFertForm = {
 Object.keys(i18nFertForm).forEach(lang => Object.assign(i18n[lang], i18nFertForm[lang]));
 const i18nFertForm2 = {"uk": {"cfErrName": "Введіть назву добрива."}, "ru": {"cfErrName": "Введите название удобрения."}, "en": {"cfErrName": "Enter a fertilizer name."}, "fr": {"cfErrName": "Saisissez le nom de l’engrais."}, "de": {"cfErrName": "Geben Sie den Namen des Düngers ein."}, "es": {"cfErrName": "Introduzca el nombre del fertilizante."}};
 Object.keys(i18nFertForm2).forEach(lang => Object.assign(i18n[lang], i18nFertForm2[lang]));
+
+const i18nVersion = {"uk": {"versionLabel": "Версія"}, "ru": {"versionLabel": "Версия"}, "en": {"versionLabel": "Version"}, "fr": {"versionLabel": "Version"}, "de": {"versionLabel": "Version"}, "es": {"versionLabel": "Versión"}};
+Object.keys(i18nVersion).forEach(lang => Object.assign(i18n[lang], i18nVersion[lang]));
