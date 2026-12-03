@@ -2262,40 +2262,79 @@ function registerServiceWorker() {
     window.addEventListener('resize', () => { if (current) place(current); });
 })();
 
-// ---------- "Check for update": asks the server for the newest service worker and reloads onto it ----------
+// ---------- Updates: tell the user a newer version is live, and install it on request ----------
+const UPDATE_RECHECK_MS = 30 * 60 * 1000;   // look again when the tab comes back after this long
+const UPDATE_SNOOZE_MS = 12 * 60 * 60 * 1000; // "Later" hides the notice for this long
+let lastUpdateCheck = 0;
+
+const sleep = ms => new Promise(r => setTimeout(r, ms));
+
+function versionNewer(a, b) {               // true when a > b ("1.10.0" > "1.9.0")
+    const pa = String(a).split('.').map(Number), pb = String(b).split('.').map(Number);
+    for (let i = 0; i < 3; i++) {
+        const x = pa[i] || 0, y = pb[i] || 0;
+        if (x !== y) return x > y;
+    }
+    return false;
+}
+
+async function fetchLatestVersion() {       // version.json is never cached (the service worker skips it)
+    const res = await fetch((window.__ROOT__ || './') + 'version.json?t=' + Date.now(), { cache: 'no-store' });
+    if (!res.ok) throw new Error('HTTP ' + res.status);
+    const data = await res.json();
+    if (!data || !/^\d+\.\d+\.\d+$/.test(data.version || '')) throw new Error('bad version.json');
+    return data.version;
+}
+
 function setUpdateMsg(text) {
     const el = document.getElementById('updateMsg');
     if (el) el.textContent = text || '';
 }
 
+function clearHydroCaches() {
+    if (!window.caches) return Promise.resolve();
+    return caches.keys().then(ks => Promise.all(ks.filter(k => k.startsWith('hydro-')).map(k => caches.delete(k))));
+}
+
+// Asks the server for the newest service worker. Resolves true when a new one was installed (page then reloads),
+// false when there is nothing new. Rejects when the server cannot be reached.
+async function installNewWorker(report) {
+    if (!('serviceWorker' in navigator)) return false;
+    const reg = await navigator.serviceWorker.getRegistration();
+    if (!reg) return false;
+    let worker = null;                      // a new worker can install and activate very fast, so listen for the event
+    reg.addEventListener('updatefound', () => { worker = reg.installing || worker; });
+    await reg.update();                     // fetches sw.js from the server, bypassing caches
+    await sleep(700);
+    worker = worker || reg.installing || reg.waiting;
+    if (!worker) return false;
+    report(t('updDownloading'));
+    await new Promise(resolve => {
+        if (worker.state === 'activated') return resolve();
+        worker.addEventListener('statechange', () => { if (worker.state === 'activated') resolve(); });
+        setTimeout(resolve, 20000);
+    });
+    return true;
+}
+
+async function reloadOnto(report) {
+    report(t('updDone'));
+    await sleep(900);
+    location.reload();
+}
+
+// Footer button.
 async function checkForUpdate() {
     const btn = document.getElementById('updateBtn');
     if (btn) btn.disabled = true;
     setUpdateMsg(t('updChecking'));
     try {
-        if (!('serviceWorker' in navigator)) { location.reload(); return; }
-        const reg = await navigator.serviceWorker.getRegistration();
-        if (!reg) {                                  // no worker: just drop any leftover caches and reload
-            if (window.caches) (await caches.keys()).filter(k => k.startsWith('hydro-')).forEach(k => caches.delete(k));
-            location.reload(); return;
-        }
-        let worker = null;                           // a new worker may install and activate very fast, so listen for the event
-        reg.addEventListener('updatefound', () => { worker = reg.installing || worker; });
-        await reg.update();                          // fetches sw.js from the server, bypassing caches
-        await new Promise(r => setTimeout(r, 700));
-        worker = worker || reg.installing || reg.waiting;
-        if (!worker) {
-            setUpdateMsg(t('updLatest', { v: APP_VERSION }));
-            return;
-        }
-        setUpdateMsg(t('updDownloading'));
-        await new Promise(resolve => {
-            if (worker.state === 'activated') return resolve();
-            worker.addEventListener('statechange', () => { if (worker.state === 'activated') resolve(); });
-            setTimeout(resolve, 20000);
-        });
-        setUpdateMsg(t('updDone'));
-        setTimeout(() => location.reload(), 900);
+        const latest = await fetchLatestVersion().catch(() => null);
+        const newer = latest && versionNewer(latest, APP_VERSION);
+        if (newer) setUpdateMsg(t('updFoundVersion', { cur: APP_VERSION, new: latest }));
+        if (await installNewWorker(setUpdateMsg)) { await reloadOnto(setUpdateMsg); return; }
+        if (newer) { await clearHydroCaches(); await reloadOnto(setUpdateMsg); return; }
+        setUpdateMsg(t('updLatest', { v: APP_VERSION }));
     } catch (e) {
         setUpdateMsg(t('updOffline'));
     } finally {
@@ -2303,7 +2342,76 @@ async function checkForUpdate() {
     }
 }
 
-(function showUpdateButton() {
+// ---- notice shown automatically when a newer version is live
+function isUpdateSnoozed(version) {
+    try {
+        const s = JSON.parse(localStorage.getItem('hydro_update_snooze') || 'null');
+        return !!s && s.v === version && (Date.now() - s.t) < UPDATE_SNOOZE_MS;
+    } catch (e) { return false; }
+}
+
+function snoozeUpdate(version) {
+    try { localStorage.setItem('hydro_update_snooze', JSON.stringify({ v: version, t: Date.now() })); } catch (e) {}
+    hideUpdateBanner();
+}
+
+function hideUpdateBanner() {
+    const box = document.getElementById('updateBanner');
+    if (box) box.hidden = true;
+}
+
+function showUpdateBanner(latest) {
+    let box = document.getElementById('updateBanner');
+    if (!box) {
+        box = document.createElement('div');
+        box.id = 'updateBanner';
+        box.className = 'update-banner';
+        box.setAttribute('role', 'status');
+        document.body.appendChild(box);
+    }
+    box.innerHTML = `
+        <div class="update-banner-text">
+            <strong>🔔 ${t('updNewTitle')}</strong>
+            <span id="updateBannerMsg">${t('updNewVersions', { cur: escapeHtml(APP_VERSION), new: escapeHtml(latest) })}</span>
+        </div>
+        <div class="update-banner-actions">
+            <button type="button" class="btn-action" id="updateNowBtn" onclick="installUpdate()">${t('updNow')}</button>
+            <button type="button" class="btn-copy" id="updateLaterBtn" onclick="snoozeUpdate('${latest}')">${t('updLater')}</button>
+        </div>`;
+    box.hidden = false;
+}
+
+async function installUpdate() {
+    const msg = document.getElementById('updateBannerMsg');
+    const report = text => { if (msg) msg.textContent = text; };
+    ['updateNowBtn', 'updateLaterBtn'].forEach(id => { const b = document.getElementById(id); if (b) b.disabled = true; });
+    report(t('updChecking'));
+    try {
+        if (!(await installNewWorker(report))) await clearHydroCaches();   // nothing to install: fall back to a clean reload
+        await reloadOnto(report);
+    } catch (e) {
+        report(t('updOffline'));
+        ['updateNowBtn', 'updateLaterBtn'].forEach(id => { const b = document.getElementById(id); if (b) b.disabled = false; });
+    }
+}
+
+async function checkForNewVersion(force) {
+    if (!/^https?:$/.test(location.protocol) || !APP_VERSION) return null;
+    lastUpdateCheck = Date.now();
+    try {
+        const latest = await fetchLatestVersion();
+        if (!versionNewer(latest, APP_VERSION)) { hideUpdateBanner(); return null; }
+        if (force || !isUpdateSnoozed(latest)) showUpdateBanner(latest);
+        return latest;
+    } catch (e) { return null; }           // offline or no version.json yet: stay silent
+}
+
+(function initUpdates() {
     const btn = document.getElementById('updateBtn');
     if (btn && /^https?:$/.test(location.protocol) && 'serviceWorker' in navigator) btn.hidden = false;
+    setTimeout(() => checkForNewVersion(false), 3000);
+    document.addEventListener('visibilitychange', () => {
+        if (document.visibilityState === 'visible' && Date.now() - lastUpdateCheck > UPDATE_RECHECK_MS) checkForNewVersion(false);
+    });
+    setInterval(() => checkForNewVersion(false), UPDATE_RECHECK_MS);
 })();

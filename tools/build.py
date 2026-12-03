@@ -272,6 +272,7 @@ self.addEventListener('activate', e => e.waitUntil(
 self.addEventListener('fetch', e => {{
   const r = e.request;
   if (r.method !== 'GET' || new URL(r.url).origin !== location.origin) return;
+  if (new URL(r.url).pathname.endsWith('/version.json')) return;   // always asked from the network: it tells whether a newer version exists
   e.respondWith(caches.match(r, {{ ignoreSearch: true }}).then(hit => {{
     const net = fetch(r).then(res => {{ if (res.ok) {{ const cp = res.clone(); caches.open(CACHE).then(c => c.put(r, cp)); }} return res; }}).catch(() => hit);
     return hit || net;
@@ -279,6 +280,7 @@ self.addEventListener('fetch', e => {{
 }});
 """
     write(os.path.join(args.out, 'sw.js'), sw)
+    write(os.path.join(args.out, 'version.json'), json.dumps({'version': APP['version'], 'date': APP['date']}))
 
     # robots + sitemap
     robots = 'User-agent: *\nAllow: /\n'
