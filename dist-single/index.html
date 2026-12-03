@@ -3,7 +3,7 @@
 <html lang="uk">
 <head>
 <meta charset="utf-8"/>
-<meta content="width=device-width, initial-scale=1.0, viewport-fit=cover" name="viewport"/><meta content="1.3.0" name="app-version"/>
+<meta content="width=device-width, initial-scale=1.0, viewport-fit=cover" name="viewport"/><meta content="1.4.0" name="app-version"/>
 <title id="pageTitle">Калькулятор гідропоніки (EC &amp; pH) — наважки добрив, pH, EC</title>
 <meta content="Безкоштовний онлайн-калькулятор гідропоніки: наважки добрив на бак, EC, pH, доза кислоти, долив води. Профілі для томатів, огірків, полуниці, лимона." id="metaDesc" name="description"/>
 <meta content="калькулятор гідропоніки, гідропоніка, EC, pH, розрахунок добрив, живильний розчин, hydroponics calculator, nutrient solution, Kristalon, кальцієва селітра" name="keywords"/>
@@ -1044,13 +1044,18 @@ label[data-tip]::after, th[data-tip]::after, .readout-label[data-tip]::after, .u
 /* app version line in the footer */
 .app-version { text-align: center; padding: 0 24px 10px; font-size: 12px; color: var(--ink-3); letter-spacing: .02em; }
 .app-version-num { font-variant-numeric: tabular-nums; }
+.update-btn { background: none; border: 0; padding: 4px 6px; margin-left: 4px; font: inherit; font-weight: 700; color: var(--accent);
+    text-decoration: underline; text-underline-offset: 2px; cursor: pointer; }
+.update-btn:disabled { opacity: .6; cursor: default; }
+.update-msg { display: block; margin-top: 4px; font-size: 12.5px; color: var(--ink-2); min-height: 1em; }
+@media (pointer: coarse) { .update-btn { padding: 10px 8px; } }
 </style>
 
 
 
 
 <script>window.__LANG__="uk";window.__ROOT__="";</script>
-<script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebApplication", "name": "Калькулятор гідропоніки", "description": "Безкоштовний онлайн-калькулятор гідропоніки: наважки добрив на бак, EC, pH, доза кислоти, долив води. Профілі для томатів, огірків, полуниці, лимона.", "applicationCategory": "UtilitiesApplication", "operatingSystem": "Any (web browser)", "browserRequirements": "Requires JavaScript", "inLanguage": "uk", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "UAH"}, "softwareVersion": "1.3.0"}</script><script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "inLanguage": "uk", "mainEntity": [{"@type": "Question", "name": "Який EC потрібен для гідропоніки?", "acceptedAnswer": {"@type": "Answer", "text": "Розсада — 0,8–1,2 mS/см, салат і зелень — 1,2–1,8, томати, огірки та перець у плодоношенні — 2,0–3,0. Починайте з нижчих значень і підвищуйте за станом рослин, завжди перевіряючи кондуктометром."}}, {"@type": "Question", "name": "Який pH потрібен розчину?", "acceptedAnswer": {"@type": "Answer", "text": "Для більшості культур — 5,5–6,5. У цьому діапазоні рослини краще засвоюють поживні елементи. pH «пливе» щодня, тож перевіряйте його і підкисляйте або підлужуйте малими порціями."}}, {"@type": "Question", "name": "Навіщо потрібні баки A і B?", "acceptedAnswer": {"@type": "Answer", "text": "У концентрованому вигляді кальцій утворює нерозчинний осад із сульфатами та фосфатами (гіпс, фосфат кальцію). Тому кальцієву селітру тримають у баку A, а сульфати й фосфати — у баку B, а змішують їх лише в розведеному робочому розчині."}}, {"@type": "Question", "name": "Як дізнатися лужність (KH) води?", "acceptedAnswer": {"@type": "Answer", "text": "Використайте акваріумний тест KH або запитайте протокол аналізу води у водоканалі. Для водопровідної води типово 100–250 мг/л CaCO₃ (приблизно 6–14 °dH). Від лужності залежить, скільки кислоти потрібно для потрібного pH."}}, {"@type": "Question", "name": "Як часто міняти живильний розчин?", "acceptedAnswer": {"@type": "Answer", "text": "Зазвичай раз на 1–2 тижні. Між замінами доливайте воду: якщо EC росте — рослини п'ють більше води, ніж солей, і потрібна лише вода; якщо EC падає — додайте добрива. Вкладка «EC» підкаже кількості."}}, {"@type": "Question", "name": "Чим відрізняються mS/см, µS/см і ppm?", "acceptedAnswer": {"@type": "Answer", "text": "1 mS/см = 1000 µS/см. TDS-прилади показують ppm: 1 mS/см ≈ 500 ppm (шкала NaCl) або ≈ 700 ppm (шкала KCl) — подивіться в інструкції приладу. У шапці калькулятора можна обрати свою одиницю."}}]}</script></head>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebApplication", "name": "Калькулятор гідропоніки", "description": "Безкоштовний онлайн-калькулятор гідропоніки: наважки добрив на бак, EC, pH, доза кислоти, долив води. Профілі для томатів, огірків, полуниці, лимона.", "applicationCategory": "UtilitiesApplication", "operatingSystem": "Any (web browser)", "browserRequirements": "Requires JavaScript", "inLanguage": "uk", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "UAH"}, "softwareVersion": "1.4.0"}</script><script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "inLanguage": "uk", "mainEntity": [{"@type": "Question", "name": "Який EC потрібен для гідропоніки?", "acceptedAnswer": {"@type": "Answer", "text": "Розсада — 0,8–1,2 mS/см, салат і зелень — 1,2–1,8, томати, огірки та перець у плодоношенні — 2,0–3,0. Починайте з нижчих значень і підвищуйте за станом рослин, завжди перевіряючи кондуктометром."}}, {"@type": "Question", "name": "Який pH потрібен розчину?", "acceptedAnswer": {"@type": "Answer", "text": "Для більшості культур — 5,5–6,5. У цьому діапазоні рослини краще засвоюють поживні елементи. pH «пливе» щодня, тож перевіряйте його і підкисляйте або підлужуйте малими порціями."}}, {"@type": "Question", "name": "Навіщо потрібні баки A і B?", "acceptedAnswer": {"@type": "Answer", "text": "У концентрованому вигляді кальцій утворює нерозчинний осад із сульфатами та фосфатами (гіпс, фосфат кальцію). Тому кальцієву селітру тримають у баку A, а сульфати й фосфати — у баку B, а змішують їх лише в розведеному робочому розчині."}}, {"@type": "Question", "name": "Як дізнатися лужність (KH) води?", "acceptedAnswer": {"@type": "Answer", "text": "Використайте акваріумний тест KH або запитайте протокол аналізу води у водоканалі. Для водопровідної води типово 100–250 мг/л CaCO₃ (приблизно 6–14 °dH). Від лужності залежить, скільки кислоти потрібно для потрібного pH."}}, {"@type": "Question", "name": "Як часто міняти живильний розчин?", "acceptedAnswer": {"@type": "Answer", "text": "Зазвичай раз на 1–2 тижні. Між замінами доливайте воду: якщо EC росте — рослини п'ють більше води, ніж солей, і потрібна лише вода; якщо EC падає — додайте добрива. Вкладка «EC» підкаже кількості."}}, {"@type": "Question", "name": "Чим відрізняються mS/см, µS/см і ppm?", "acceptedAnswer": {"@type": "Answer", "text": "1 mS/см = 1000 µS/см. TDS-прилади показують ppm: 1 mS/см ≈ 500 ppm (шкала NaCl) або ≈ 700 ppm (шкала KCl) — подивіться в інструкції приладу. У шапці калькулятора можна обрати свою одиницю."}}]}</script></head>
 <body>
 <header class="app-header">
 <div class="app-header-inner">
@@ -1771,7 +1776,9 @@ label[data-tip]::after, th[data-tip]::after, .readout-label[data-tip]::after, .u
 </div>
 <footer class="app-footer" data-i18n="footerNote">Розрахунки є орієнтовними. Перед внесенням у систему завжди перевіряйте EC та pH приладами.</footer>
 <div class="app-author" data-i18n="authorLine">Автор калькулятора — Вільям</div>
-<div class="app-version" id="appVersion"><span data-i18n="versionLabel">Версія</span> <span class="app-version-num">1.3.0 · 2026-12-03</span></div>
+<div class="app-version" id="appVersion"><span data-i18n="versionLabel">Версія</span> <span class="app-version-num">1.4.0 · 2026-12-03</span>
+<button class="update-btn" data-i18n="updBtn" hidden="" id="updateBtn" onclick="checkForUpdate()" type="button">🔄 Перевірити оновлення</button>
+<span aria-live="polite" class="update-msg" id="updateMsg" role="status"></span></div>
 <nav class="lang-links" aria-label="Languages"><a href="#" onclick="selectLang('uk');return false" hreflang="uk">Українська</a> <a href="#" onclick="selectLang('ru');return false" hreflang="ru">Русский</a> <a href="#" onclick="selectLang('en');return false" hreflang="en">English</a> <a href="#" onclick="selectLang('fr');return false" hreflang="fr">Français</a> <a href="#" onclick="selectLang('de');return false" hreflang="de">Deutsch</a> <a href="#" onclick="selectLang('es');return false" hreflang="es">Español</a></nav>
 <div aria-live="polite" class="toast" id="toast" role="status"></div>
 <div class="modal-overlay" id="saveModalOverlay">
@@ -3730,6 +3737,8 @@ const i18nFertForm2 = { "uk": { "cfErrName": "Введіть назву добр
 Object.keys(i18nFertForm2).forEach(lang => Object.assign(i18n[lang], i18nFertForm2[lang]));
 const i18nVersion = { "uk": { "versionLabel": "Версія" }, "ru": { "versionLabel": "Версия" }, "en": { "versionLabel": "Version" }, "fr": { "versionLabel": "Version" }, "de": { "versionLabel": "Version" }, "es": { "versionLabel": "Versión" } };
 Object.keys(i18nVersion).forEach(lang => Object.assign(i18n[lang], i18nVersion[lang]));
+const i18nUpdate = { "uk": { "updBtn": "🔄 Перевірити оновлення", "updChecking": "Перевіряю…", "updLatest": "Встановлено актуальну версію ({v}).", "updDownloading": "Знайдено нову версію, завантажую…", "updDone": "Готово! Перезавантажую…", "updOffline": "Немає зв’язку з сервером. Перевірте інтернет і спробуйте ще раз." }, "ru": { "updBtn": "🔄 Проверить обновление", "updChecking": "Проверяю…", "updLatest": "Установлена актуальная версия ({v}).", "updDownloading": "Найдена новая версия, скачиваю…", "updDone": "Готово! Перезагружаю…", "updOffline": "Нет связи с сервером. Проверьте интернет и попробуйте ещё раз." }, "en": { "updBtn": "🔄 Check for updates", "updChecking": "Checking…", "updLatest": "You have the latest version ({v}).", "updDownloading": "New version found, downloading…", "updDone": "Done! Reloading…", "updOffline": "Cannot reach the server. Check your internet and try again." }, "fr": { "updBtn": "🔄 Vérifier les mises à jour", "updChecking": "Vérification…", "updLatest": "Vous avez la dernière version ({v}).", "updDownloading": "Nouvelle version trouvée, téléchargement…", "updDone": "Terminé ! Rechargement…", "updOffline": "Serveur injoignable. Vérifiez votre connexion et réessayez." }, "de": { "updBtn": "🔄 Nach Updates suchen", "updChecking": "Prüfe…", "updLatest": "Sie haben die neueste Version ({v}).", "updDownloading": "Neue Version gefunden, wird geladen…", "updDone": "Fertig! Seite wird neu geladen…", "updOffline": "Server nicht erreichbar. Prüfen Sie Ihre Verbindung und versuchen Sie es erneut." }, "es": { "updBtn": "🔄 Buscar actualizaciones", "updChecking": "Comprobando…", "updLatest": "Tiene la última versión ({v}).", "updDownloading": "Nueva versión encontrada, descargando…", "updDone": "¡Listo! Recargando…", "updOffline": "No se puede conectar con el servidor. Compruebe su conexión e inténtelo de nuevo." } };
+Object.keys(i18nUpdate).forEach(lang => Object.assign(i18n[lang], i18nUpdate[lang]));
 
 "use strict";
 /* Generated by tools/gen_i18n_extra.py — do not edit by hand. */
@@ -6945,6 +6954,62 @@ function registerServiceWorker() {
         place(current); }, true);
     window.addEventListener('resize', () => { if (current)
         place(current); });
+})();
+// ---------- "Check for update": asks the server for the newest service worker and reloads onto it ----------
+function setUpdateMsg(text) {
+    const el = document.getElementById('updateMsg');
+    if (el)
+        el.textContent = text || '';
+}
+async function checkForUpdate() {
+    const btn = document.getElementById('updateBtn');
+    if (btn)
+        btn.disabled = true;
+    setUpdateMsg(t('updChecking'));
+    try {
+        if (!('serviceWorker' in navigator)) {
+            location.reload();
+            return;
+        }
+        const reg = await navigator.serviceWorker.getRegistration();
+        if (!reg) { // no worker: just drop any leftover caches and reload
+            if (window.caches)
+                (await caches.keys()).filter(k => k.startsWith('hydro-')).forEach(k => caches.delete(k));
+            location.reload();
+            return;
+        }
+        let worker = null; // a new worker may install and activate very fast, so listen for the event
+        reg.addEventListener('updatefound', () => { worker = reg.installing || worker; });
+        await reg.update(); // fetches sw.js from the server, bypassing caches
+        await new Promise(r => setTimeout(r, 700));
+        worker = worker || reg.installing || reg.waiting;
+        if (!worker) {
+            setUpdateMsg(t('updLatest', { v: APP_VERSION }));
+            return;
+        }
+        setUpdateMsg(t('updDownloading'));
+        await new Promise(resolve => {
+            if (worker.state === 'activated')
+                return resolve();
+            worker.addEventListener('statechange', () => { if (worker.state === 'activated')
+                resolve(); });
+            setTimeout(resolve, 20000);
+        });
+        setUpdateMsg(t('updDone'));
+        setTimeout(() => location.reload(), 900);
+    }
+    catch (e) {
+        setUpdateMsg(t('updOffline'));
+    }
+    finally {
+        if (btn)
+            btn.disabled = false;
+    }
+}
+(function showUpdateButton() {
+    const btn = document.getElementById('updateBtn');
+    if (btn && /^https?:$/.test(location.protocol) && 'serviceWorker' in navigator)
+        btn.hidden = false;
 })();
 
 </script>

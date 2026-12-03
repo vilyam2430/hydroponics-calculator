@@ -2261,3 +2261,49 @@ function registerServiceWorker() {
     window.addEventListener('scroll', () => { if (current) place(current); }, true);
     window.addEventListener('resize', () => { if (current) place(current); });
 })();
+
+// ---------- "Check for update": asks the server for the newest service worker and reloads onto it ----------
+function setUpdateMsg(text) {
+    const el = document.getElementById('updateMsg');
+    if (el) el.textContent = text || '';
+}
+
+async function checkForUpdate() {
+    const btn = document.getElementById('updateBtn');
+    if (btn) btn.disabled = true;
+    setUpdateMsg(t('updChecking'));
+    try {
+        if (!('serviceWorker' in navigator)) { location.reload(); return; }
+        const reg = await navigator.serviceWorker.getRegistration();
+        if (!reg) {                                  // no worker: just drop any leftover caches and reload
+            if (window.caches) (await caches.keys()).filter(k => k.startsWith('hydro-')).forEach(k => caches.delete(k));
+            location.reload(); return;
+        }
+        let worker = null;                           // a new worker may install and activate very fast, so listen for the event
+        reg.addEventListener('updatefound', () => { worker = reg.installing || worker; });
+        await reg.update();                          // fetches sw.js from the server, bypassing caches
+        await new Promise(r => setTimeout(r, 700));
+        worker = worker || reg.installing || reg.waiting;
+        if (!worker) {
+            setUpdateMsg(t('updLatest', { v: APP_VERSION }));
+            return;
+        }
+        setUpdateMsg(t('updDownloading'));
+        await new Promise(resolve => {
+            if (worker.state === 'activated') return resolve();
+            worker.addEventListener('statechange', () => { if (worker.state === 'activated') resolve(); });
+            setTimeout(resolve, 20000);
+        });
+        setUpdateMsg(t('updDone'));
+        setTimeout(() => location.reload(), 900);
+    } catch (e) {
+        setUpdateMsg(t('updOffline'));
+    } finally {
+        if (btn) btn.disabled = false;
+    }
+}
+
+(function showUpdateButton() {
+    const btn = document.getElementById('updateBtn');
+    if (btn && /^https?:$/.test(location.protocol) && 'serviceWorker' in navigator) btn.hidden = false;
+})();
