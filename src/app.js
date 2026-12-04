@@ -146,6 +146,7 @@ function changeLanguage(lang) {
     } catch(e) {}
 
     calculateAll();
+    if (typeof refreshUpdateTexts === 'function') refreshUpdateTexts();
 }
 
 const presetProfilesData = {
@@ -2287,9 +2288,30 @@ async function fetchLatestVersion() {       // version.json is never cached (the
     return data.version;
 }
 
-function setUpdateMsg(text) {
+// Messages are kept as translation keys, so they can be re-translated when the user switches language.
+var footerMsg = null, bannerMsg = null, updateLatest = null, updateBusy = false;   // "var": changeLanguage() may call refreshUpdateTexts() early
+
+function renderFooterMsg() {
     const el = document.getElementById('updateMsg');
-    if (el) el.textContent = text || '';
+    if (el) el.textContent = footerMsg ? t(footerMsg.key, footerMsg.vars) : '';
+}
+function setFooterMsg(key, vars) { footerMsg = key ? { key, vars } : null; renderFooterMsg(); }
+
+function renderBannerMsg() {
+    const el = document.getElementById('updateBannerMsg');
+    if (!el) return;
+    const m = bannerMsg || { key: 'updNewVersions', vars: { cur: APP_VERSION, new: updateLatest } };
+    el.textContent = t(m.key, m.vars);
+}
+function setBannerMsg(key, vars) { bannerMsg = { key, vars }; renderBannerMsg(); }
+
+// Called by changeLanguage(): re-translate the open notice and the footer message.
+function refreshUpdateTexts() {
+    try {
+        renderFooterMsg();
+        const box = document.getElementById('updateBanner');
+        if (box && !box.hidden) renderUpdateBanner(false);
+    } catch (e) {}
 }
 
 function clearHydroCaches() {
@@ -2308,7 +2330,7 @@ async function installNewWorker(report) {
     await sleep(700);
     worker = worker || reg.installing || reg.waiting;
     if (!worker) return false;
-    report(t('updDownloading'));
+    report('updDownloading');
     await new Promise(resolve => {
         if (worker.state === 'activated') return resolve();
         worker.addEventListener('statechange', () => { if (worker.state === 'activated') resolve(); });
@@ -2331,7 +2353,7 @@ async function approveLatestVersion() {
 }
 
 async function reloadOnto(report) {
-    report(t('updDone'));
+    report('updDone');
     await sleep(900);
     location.reload();
 }
@@ -2349,14 +2371,14 @@ async function applyUpdate(report) {
 async function checkForUpdate() {
     const btn = document.getElementById('updateBtn');
     if (btn) btn.disabled = true;
-    setUpdateMsg(t('updChecking'));
+    setFooterMsg('updChecking');
     try {
         const latest = await fetchLatestVersion();          // offline -> throws -> "no connection"
-        if (!versionNewer(latest, APP_VERSION)) { setUpdateMsg(t('updLatest', { v: APP_VERSION })); return; }
-        setUpdateMsg(t('updFoundVersion', { cur: APP_VERSION, new: latest }));
-        await applyUpdate(setUpdateMsg);
+        if (!versionNewer(latest, APP_VERSION)) { setFooterMsg('updLatest', { v: APP_VERSION }); return; }
+        setFooterMsg('updFoundVersion', { cur: APP_VERSION, new: latest });
+        await applyUpdate(setFooterMsg);
     } catch (e) {
-        setUpdateMsg(t('updOffline'));
+        setFooterMsg('updOffline');
     } finally {
         if (btn) btn.disabled = false;
     }
@@ -2380,7 +2402,7 @@ function hideUpdateBanner() {
     if (box) box.hidden = true;
 }
 
-function showUpdateBanner(latest) {
+function renderUpdateBanner(focusNow) {
     let box = document.getElementById('updateBanner');
     if (!box) {
         box = document.createElement('div');
@@ -2393,32 +2415,38 @@ function showUpdateBanner(latest) {
             if (ev.key === 'Escape' && b && !b.hidden && later && !later.disabled) later.click();
         });
     }
+    const dis = updateBusy ? ' disabled' : '';
     box.innerHTML = `
         <div class="update-card" role="alertdialog" aria-modal="true" aria-labelledby="updateTitle" aria-describedby="updateBannerMsg">
             <div class="update-card-icon" aria-hidden="true">🔔</div>
             <h2 id="updateTitle">${t('updNewTitle')}</h2>
-            <p id="updateBannerMsg">${t('updNewVersions', { cur: escapeHtml(APP_VERSION), new: escapeHtml(latest) })}</p>
+            <p id="updateBannerMsg"></p>
             <div class="update-card-actions">
-                <button type="button" class="btn-action" id="updateNowBtn" onclick="installUpdate()">${t('updNow')}</button>
-                <button type="button" class="btn-copy" id="updateLaterBtn" onclick="snoozeUpdate('${latest}')">${t('updLater')}</button>
+                <button type="button" class="btn-action" id="updateNowBtn" onclick="installUpdate()"${dis}>${t('updNow')}</button>
+                <button type="button" class="btn-copy" id="updateLaterBtn" onclick="snoozeUpdate('${updateLatest}')"${dis}>${t('updLater')}</button>
             </div>
         </div>`;
+    renderBannerMsg();
     box.hidden = false;
     const now = document.getElementById('updateNowBtn');
-    if (now) now.focus();
+    if (focusNow && now && !updateBusy) now.focus();
+}
+
+function showUpdateBanner(latest) {
+    updateLatest = latest; bannerMsg = null; updateBusy = false;
+    renderUpdateBanner(true);
 }
 
 async function installUpdate() {
-    const msg = document.getElementById('updateBannerMsg');
-    const report = text => { if (msg) msg.textContent = text; };
-    const setBusy = busy => ['updateNowBtn', 'updateLaterBtn'].forEach(id => { const b = document.getElementById(id); if (b) b.disabled = busy; });
-    setBusy(true);
-    report(t('updChecking'));
+    updateBusy = true;
+    renderUpdateBanner(false);
+    setBannerMsg('updChecking');
     try {
-        await applyUpdate(report);
+        await applyUpdate(setBannerMsg);
     } catch (e) {
-        report(t('updOffline'));
-        setBusy(false);
+        updateBusy = false;
+        renderUpdateBanner(false);
+        setBannerMsg('updOffline');
     }
 }
 
