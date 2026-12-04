@@ -2260,7 +2260,8 @@ function registerServiceWorker() {
     window.addEventListener('resize', () => { if (current)
         place(current); });
 })();
-// ---------- Updates: tell the user a newer version is live, and install it on request ----------
+// ---------- Updates: the calculator switches to a new version ONLY when the user presses "Update" in the notice ----------
+// (the service worker keeps serving the approved version on refresh / reopening the app; see sw.js)
 const UPDATE_RECHECK_MS = 30 * 60 * 1000; // look again when the tab comes back after this long
 const UPDATE_SNOOZE_MS = 12 * 60 * 60 * 1000; // "Later" hides the notice for this long
 let lastUpdateCheck = 0;
@@ -2293,8 +2294,7 @@ function clearHydroCaches() {
         return Promise.resolve();
     return caches.keys().then(ks => Promise.all(ks.filter(k => k.startsWith('hydro-')).map(k => caches.delete(k))));
 }
-// Asks the server for the newest service worker. Resolves true when a new one was installed (page then reloads),
-// false when there is nothing new. Rejects when the server cannot be reached.
+// Make sure the newest service worker is installed (it downloads the new files). Resolves true when one was installed now.
 async function installNewWorker(report) {
     if (!('serviceWorker' in navigator))
         return false;
@@ -2318,10 +2318,32 @@ async function installNewWorker(report) {
     });
     return true;
 }
+// Tell the active service worker to switch the app over to its (newest) files. Resolves true when it confirmed.
+async function approveLatestVersion() {
+    const reg = await navigator.serviceWorker.getRegistration();
+    const sw = reg && (reg.active || reg.waiting);
+    if (!sw)
+        return false;
+    return new Promise(resolve => {
+        const ch = new MessageChannel();
+        const timer = setTimeout(() => resolve(false), 8000);
+        ch.port1.onmessage = ev => { clearTimeout(timer); resolve(!!(ev.data && ev.data.ok)); };
+        sw.postMessage({ type: 'APPROVE_LATEST' }, [ch.port2]);
+    });
+}
 async function reloadOnto(report) {
     report(t('updDone'));
     await sleep(900);
     location.reload();
+}
+// Download the new files, switch to them, reload. Used by the notice and by the footer button.
+async function applyUpdate(report) {
+    if ('serviceWorker' in navigator) {
+        await installNewWorker(report);
+        if (!(await approveLatestVersion()))
+            await clearHydroCaches(); // an old worker without the switch: start clean
+    }
+    await reloadOnto(report);
 }
 // Footer button.
 async function checkForUpdate() {
@@ -2330,20 +2352,13 @@ async function checkForUpdate() {
         btn.disabled = true;
     setUpdateMsg(t('updChecking'));
     try {
-        const latest = await fetchLatestVersion().catch(() => null);
-        const newer = latest && versionNewer(latest, APP_VERSION);
-        if (newer)
-            setUpdateMsg(t('updFoundVersion', { cur: APP_VERSION, new: latest }));
-        if (await installNewWorker(setUpdateMsg)) {
-            await reloadOnto(setUpdateMsg);
+        const latest = await fetchLatestVersion(); // offline -> throws -> "no connection"
+        if (!versionNewer(latest, APP_VERSION)) {
+            setUpdateMsg(t('updLatest', { v: APP_VERSION }));
             return;
         }
-        if (newer) {
-            await clearHydroCaches();
-            await reloadOnto(setUpdateMsg);
-            return;
-        }
-        setUpdateMsg(t('updLatest', { v: APP_VERSION }));
+        setUpdateMsg(t('updFoundVersion', { cur: APP_VERSION, new: latest }));
+        await applyUpdate(setUpdateMsg);
     }
     catch (e) {
         setUpdateMsg(t('updOffline'));
@@ -2408,18 +2423,16 @@ async function installUpdate() {
     const msg = document.getElementById('updateBannerMsg');
     const report = text => { if (msg)
         msg.textContent = text; };
-    ['updateNowBtn', 'updateLaterBtn'].forEach(id => { const b = document.getElementById(id); if (b)
-        b.disabled = true; });
+    const setBusy = busy => ['updateNowBtn', 'updateLaterBtn'].forEach(id => { const b = document.getElementById(id); if (b)
+        b.disabled = busy; });
+    setBusy(true);
     report(t('updChecking'));
     try {
-        if (!(await installNewWorker(report)))
-            await clearHydroCaches(); // nothing to install: fall back to a clean reload
-        await reloadOnto(report);
+        await applyUpdate(report);
     }
     catch (e) {
         report(t('updOffline'));
-        ['updateNowBtn', 'updateLaterBtn'].forEach(id => { const b = document.getElementById(id); if (b)
-            b.disabled = false; });
+        setBusy(false);
     }
 }
 async function checkForNewVersion(force) {
@@ -2440,10 +2453,26 @@ async function checkForNewVersion(force) {
         return null;
     } // offline or no version.json yet: stay silent
 }
+// A hard refresh (Ctrl+F5) loads the page straight from the network, past the service worker, and no site can stop that.
+// The page is then already the newest version, so keep the stored copy in step with it instead of flipping back later.
+async function syncAfterHardReload() {
+    try {
+        if (!('serviceWorker' in navigator) || navigator.serviceWorker.controller)
+            return;
+        const reg = await navigator.serviceWorker.getRegistration();
+        if (!reg || !reg.active)
+            return; // first visit: the worker installs itself
+        await installNewWorker(() => { });
+        await approveLatestVersion();
+    }
+    catch (e) { }
+}
 (function initUpdates() {
     const btn = document.getElementById('updateBtn');
     if (btn && /^https?:$/.test(location.protocol) && 'serviceWorker' in navigator)
         btn.hidden = false;
+    if (/^https?:$/.test(location.protocol))
+        setTimeout(syncAfterHardReload, 1500);
     setTimeout(() => checkForNewVersion(false), 3000);
     document.addEventListener('visibilitychange', () => {
         if (document.visibilityState === 'visible' && Date.now() - lastUpdateCheck > UPDATE_RECHECK_MS)
