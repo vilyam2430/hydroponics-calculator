@@ -3,7 +3,7 @@
 <html lang="uk">
 <head>
 <meta charset="utf-8"/>
-<meta content="width=device-width, initial-scale=1.0, viewport-fit=cover" name="viewport"/><meta content="1.5.0" name="app-version"/>
+<meta content="width=device-width, initial-scale=1.0, viewport-fit=cover" name="viewport"/><meta content="1.5.1" name="app-version"/>
 <title id="pageTitle">Калькулятор гідропоніки (EC &amp; pH) — наважки добрив, pH, EC</title>
 <meta content="Безкоштовний онлайн-калькулятор гідропоніки: наважки добрив на бак, EC, pH, доза кислоти, долив води. Профілі для томатів, огірків, полуниці, лимона." id="metaDesc" name="description"/>
 <meta content="калькулятор гідропоніки, гідропоніка, EC, pH, розрахунок добрив, живильний розчин, hydroponics calculator, nutrient solution, Kristalon, кальцієва селітра" name="keywords"/>
@@ -1050,24 +1050,26 @@ label[data-tip]::after, th[data-tip]::after, .readout-label[data-tip]::after, .u
 .update-msg { display: block; margin-top: 4px; font-size: 12.5px; color: var(--ink-2); min-height: 1em; }
 @media (pointer: coarse) { .update-btn { padding: 10px 8px; } }
 
-/* "A newer version is available" notice */
-.update-banner { position: fixed; left: 12px; right: 12px; bottom: 12px; z-index: 2500; max-width: 560px; margin: 0 auto;
-    display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap;
-    padding: 14px 16px; background: #fff; border: 1px solid var(--accent-line); border-left: 5px solid var(--accent);
-    border-radius: 14px; box-shadow: 0 10px 34px rgba(10, 32, 23, .28); }
+/* "A newer version is available": centered card over the dimmed calculator */
+.update-banner { position: fixed; inset: 0; z-index: 3000; display: flex; align-items: center; justify-content: center; padding: 20px;
+    background: rgba(10, 32, 23, .55); -webkit-backdrop-filter: blur(3px); backdrop-filter: blur(3px); }
 .update-banner[hidden] { display: none; }
-.update-banner-text { display: flex; flex-direction: column; gap: 3px; flex: 1 1 220px; min-width: 0; }
-.update-banner-text strong { font-size: 14.5px; color: var(--ink); }
-.update-banner-text span { font-size: 13px; color: var(--ink-2); line-height: 1.4; }
-.update-banner-actions { display: flex; gap: 8px; flex: 0 0 auto; }
-.update-banner-actions button { height: 40px; padding: 0 16px; font-size: 14px; }
+.update-card { width: 100%; max-width: 420px; padding: 28px 24px 22px; text-align: center; background: #fff;
+    border: 1px solid var(--accent-line); border-top: 5px solid var(--accent); border-radius: 18px;
+    box-shadow: 0 24px 70px rgba(0, 0, 0, .38); animation: updatePop .18s ease-out; }
+@keyframes updatePop { from { transform: scale(.94); opacity: 0; } to { transform: scale(1); opacity: 1; } }
+.update-card-icon { font-size: 38px; line-height: 1; margin-bottom: 10px; }
+.update-card h2 { margin: 0 0 10px; font-size: 19px; line-height: 1.3; color: var(--ink); }
+.update-card p { margin: 0; font-size: 15px; line-height: 1.5; color: var(--ink-2); }
+.update-card-actions { display: flex; gap: 10px; justify-content: center; flex-wrap: wrap; margin-top: 20px; }
+.update-card-actions button { height: 44px; min-width: 130px; padding: 0 20px; font-size: 15px; }
 </style>
 
 
 
 
 <script>window.__LANG__="uk";window.__ROOT__="";</script>
-<script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebApplication", "name": "Калькулятор гідропоніки", "description": "Безкоштовний онлайн-калькулятор гідропоніки: наважки добрив на бак, EC, pH, доза кислоти, долив води. Профілі для томатів, огірків, полуниці, лимона.", "applicationCategory": "UtilitiesApplication", "operatingSystem": "Any (web browser)", "browserRequirements": "Requires JavaScript", "inLanguage": "uk", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "UAH"}, "softwareVersion": "1.5.0"}</script><script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "inLanguage": "uk", "mainEntity": [{"@type": "Question", "name": "Який EC потрібен для гідропоніки?", "acceptedAnswer": {"@type": "Answer", "text": "Розсада — 0,8–1,2 mS/см, салат і зелень — 1,2–1,8, томати, огірки та перець у плодоношенні — 2,0–3,0. Починайте з нижчих значень і підвищуйте за станом рослин, завжди перевіряючи кондуктометром."}}, {"@type": "Question", "name": "Який pH потрібен розчину?", "acceptedAnswer": {"@type": "Answer", "text": "Для більшості культур — 5,5–6,5. У цьому діапазоні рослини краще засвоюють поживні елементи. pH «пливе» щодня, тож перевіряйте його і підкисляйте або підлужуйте малими порціями."}}, {"@type": "Question", "name": "Навіщо потрібні баки A і B?", "acceptedAnswer": {"@type": "Answer", "text": "У концентрованому вигляді кальцій утворює нерозчинний осад із сульфатами та фосфатами (гіпс, фосфат кальцію). Тому кальцієву селітру тримають у баку A, а сульфати й фосфати — у баку B, а змішують їх лише в розведеному робочому розчині."}}, {"@type": "Question", "name": "Як дізнатися лужність (KH) води?", "acceptedAnswer": {"@type": "Answer", "text": "Використайте акваріумний тест KH або запитайте протокол аналізу води у водоканалі. Для водопровідної води типово 100–250 мг/л CaCO₃ (приблизно 6–14 °dH). Від лужності залежить, скільки кислоти потрібно для потрібного pH."}}, {"@type": "Question", "name": "Як часто міняти живильний розчин?", "acceptedAnswer": {"@type": "Answer", "text": "Зазвичай раз на 1–2 тижні. Між замінами доливайте воду: якщо EC росте — рослини п'ють більше води, ніж солей, і потрібна лише вода; якщо EC падає — додайте добрива. Вкладка «EC» підкаже кількості."}}, {"@type": "Question", "name": "Чим відрізняються mS/см, µS/см і ppm?", "acceptedAnswer": {"@type": "Answer", "text": "1 mS/см = 1000 µS/см. TDS-прилади показують ppm: 1 mS/см ≈ 500 ppm (шкала NaCl) або ≈ 700 ppm (шкала KCl) — подивіться в інструкції приладу. У шапці калькулятора можна обрати свою одиницю."}}]}</script></head>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebApplication", "name": "Калькулятор гідропоніки", "description": "Безкоштовний онлайн-калькулятор гідропоніки: наважки добрив на бак, EC, pH, доза кислоти, долив води. Профілі для томатів, огірків, полуниці, лимона.", "applicationCategory": "UtilitiesApplication", "operatingSystem": "Any (web browser)", "browserRequirements": "Requires JavaScript", "inLanguage": "uk", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "UAH"}, "softwareVersion": "1.5.1"}</script><script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "inLanguage": "uk", "mainEntity": [{"@type": "Question", "name": "Який EC потрібен для гідропоніки?", "acceptedAnswer": {"@type": "Answer", "text": "Розсада — 0,8–1,2 mS/см, салат і зелень — 1,2–1,8, томати, огірки та перець у плодоношенні — 2,0–3,0. Починайте з нижчих значень і підвищуйте за станом рослин, завжди перевіряючи кондуктометром."}}, {"@type": "Question", "name": "Який pH потрібен розчину?", "acceptedAnswer": {"@type": "Answer", "text": "Для більшості культур — 5,5–6,5. У цьому діапазоні рослини краще засвоюють поживні елементи. pH «пливе» щодня, тож перевіряйте його і підкисляйте або підлужуйте малими порціями."}}, {"@type": "Question", "name": "Навіщо потрібні баки A і B?", "acceptedAnswer": {"@type": "Answer", "text": "У концентрованому вигляді кальцій утворює нерозчинний осад із сульфатами та фосфатами (гіпс, фосфат кальцію). Тому кальцієву селітру тримають у баку A, а сульфати й фосфати — у баку B, а змішують їх лише в розведеному робочому розчині."}}, {"@type": "Question", "name": "Як дізнатися лужність (KH) води?", "acceptedAnswer": {"@type": "Answer", "text": "Використайте акваріумний тест KH або запитайте протокол аналізу води у водоканалі. Для водопровідної води типово 100–250 мг/л CaCO₃ (приблизно 6–14 °dH). Від лужності залежить, скільки кислоти потрібно для потрібного pH."}}, {"@type": "Question", "name": "Як часто міняти живильний розчин?", "acceptedAnswer": {"@type": "Answer", "text": "Зазвичай раз на 1–2 тижні. Між замінами доливайте воду: якщо EC росте — рослини п'ють більше води, ніж солей, і потрібна лише вода; якщо EC падає — додайте добрива. Вкладка «EC» підкаже кількості."}}, {"@type": "Question", "name": "Чим відрізняються mS/см, µS/см і ppm?", "acceptedAnswer": {"@type": "Answer", "text": "1 mS/см = 1000 µS/см. TDS-прилади показують ppm: 1 mS/см ≈ 500 ppm (шкала NaCl) або ≈ 700 ppm (шкала KCl) — подивіться в інструкції приладу. У шапці калькулятора можна обрати свою одиницю."}}]}</script></head>
 <body>
 <header class="app-header">
 <div class="app-header-inner">
@@ -1788,7 +1790,7 @@ label[data-tip]::after, th[data-tip]::after, .readout-label[data-tip]::after, .u
 </div>
 <footer class="app-footer" data-i18n="footerNote">Розрахунки є орієнтовними. Перед внесенням у систему завжди перевіряйте EC та pH приладами.</footer>
 <div class="app-author" data-i18n="authorLine">Автор калькулятора — Вільям</div>
-<div class="app-version" id="appVersion"><span data-i18n="versionLabel">Версія</span> <span class="app-version-num">1.5.0 · 2026-12-03</span>
+<div class="app-version" id="appVersion"><span data-i18n="versionLabel">Версія</span> <span class="app-version-num">1.5.1 · 2026-12-03</span>
 <button class="update-btn" data-i18n="updBtn" hidden="" id="updateBtn" onclick="checkForUpdate()" type="button">🔄 Перевірити оновлення</button>
 <span aria-live="polite" class="update-msg" id="updateMsg" role="status"></span></div>
 <nav class="lang-links" aria-label="Languages"><a href="#" onclick="selectLang('uk');return false" hreflang="uk">Українська</a> <a href="#" onclick="selectLang('ru');return false" hreflang="ru">Русский</a> <a href="#" onclick="selectLang('en');return false" hreflang="en">English</a> <a href="#" onclick="selectLang('fr');return false" hreflang="fr">Français</a> <a href="#" onclick="selectLang('de');return false" hreflang="de">Deutsch</a> <a href="#" onclick="selectLang('es');return false" hreflang="es">Español</a></nav>
@@ -7090,19 +7092,28 @@ function showUpdateBanner(latest) {
         box = document.createElement('div');
         box.id = 'updateBanner';
         box.className = 'update-banner';
-        box.setAttribute('role', 'status');
         document.body.appendChild(box);
+        document.addEventListener('keydown', ev => {
+            const b = document.getElementById('updateBanner');
+            const later = document.getElementById('updateLaterBtn');
+            if (ev.key === 'Escape' && b && !b.hidden && later && !later.disabled)
+                later.click();
+        });
     }
     box.innerHTML = `
-        <div class="update-banner-text">
-            <strong>🔔 ${t('updNewTitle')}</strong>
-            <span id="updateBannerMsg">${t('updNewVersions', { cur: escapeHtml(APP_VERSION), new: escapeHtml(latest) })}</span>
-        </div>
-        <div class="update-banner-actions">
-            <button type="button" class="btn-action" id="updateNowBtn" onclick="installUpdate()">${t('updNow')}</button>
-            <button type="button" class="btn-copy" id="updateLaterBtn" onclick="snoozeUpdate('${latest}')">${t('updLater')}</button>
+        <div class="update-card" role="alertdialog" aria-modal="true" aria-labelledby="updateTitle" aria-describedby="updateBannerMsg">
+            <div class="update-card-icon" aria-hidden="true">🔔</div>
+            <h2 id="updateTitle">${t('updNewTitle')}</h2>
+            <p id="updateBannerMsg">${t('updNewVersions', { cur: escapeHtml(APP_VERSION), new: escapeHtml(latest) })}</p>
+            <div class="update-card-actions">
+                <button type="button" class="btn-action" id="updateNowBtn" onclick="installUpdate()">${t('updNow')}</button>
+                <button type="button" class="btn-copy" id="updateLaterBtn" onclick="snoozeUpdate('${latest}')">${t('updLater')}</button>
+            </div>
         </div>`;
     box.hidden = false;
+    const now = document.getElementById('updateNowBtn');
+    if (now)
+        now.focus();
 }
 async function installUpdate() {
     const msg = document.getElementById('updateBannerMsg');

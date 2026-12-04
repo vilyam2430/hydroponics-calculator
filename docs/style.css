@@ -1008,14 +1008,16 @@ label[data-tip]::after, th[data-tip]::after, .readout-label[data-tip]::after, .u
 .update-msg { display: block; margin-top: 4px; font-size: 12.5px; color: var(--ink-2); min-height: 1em; }
 @media (pointer: coarse) { .update-btn { padding: 10px 8px; } }
 
-/* "A newer version is available" notice */
-.update-banner { position: fixed; left: 12px; right: 12px; bottom: 12px; z-index: 2500; max-width: 560px; margin: 0 auto;
-    display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap;
-    padding: 14px 16px; background: #fff; border: 1px solid var(--accent-line); border-left: 5px solid var(--accent);
-    border-radius: 14px; box-shadow: 0 10px 34px rgba(10, 32, 23, .28); }
+/* "A newer version is available": centered card over the dimmed calculator */
+.update-banner { position: fixed; inset: 0; z-index: 3000; display: flex; align-items: center; justify-content: center; padding: 20px;
+    background: rgba(10, 32, 23, .55); -webkit-backdrop-filter: blur(3px); backdrop-filter: blur(3px); }
 .update-banner[hidden] { display: none; }
-.update-banner-text { display: flex; flex-direction: column; gap: 3px; flex: 1 1 220px; min-width: 0; }
-.update-banner-text strong { font-size: 14.5px; color: var(--ink); }
-.update-banner-text span { font-size: 13px; color: var(--ink-2); line-height: 1.4; }
-.update-banner-actions { display: flex; gap: 8px; flex: 0 0 auto; }
-.update-banner-actions button { height: 40px; padding: 0 16px; font-size: 14px; }
+.update-card { width: 100%; max-width: 420px; padding: 28px 24px 22px; text-align: center; background: #fff;
+    border: 1px solid var(--accent-line); border-top: 5px solid var(--accent); border-radius: 18px;
+    box-shadow: 0 24px 70px rgba(0, 0, 0, .38); animation: updatePop .18s ease-out; }
+@keyframes updatePop { from { transform: scale(.94); opacity: 0; } to { transform: scale(1); opacity: 1; } }
+.update-card-icon { font-size: 38px; line-height: 1; margin-bottom: 10px; }
+.update-card h2 { margin: 0 0 10px; font-size: 19px; line-height: 1.3; color: var(--ink); }
+.update-card p { margin: 0; font-size: 15px; line-height: 1.5; color: var(--ink-2); }
+.update-card-actions { display: flex; gap: 10px; justify-content: center; flex-wrap: wrap; margin-top: 20px; }
+.update-card-actions button { height: 44px; min-width: 130px; padding: 0 20px; font-size: 15px; }

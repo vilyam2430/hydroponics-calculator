@@ -2366,19 +2366,26 @@ function showUpdateBanner(latest) {
         box = document.createElement('div');
         box.id = 'updateBanner';
         box.className = 'update-banner';
-        box.setAttribute('role', 'status');
         document.body.appendChild(box);
+        document.addEventListener('keydown', ev => {          // Esc = "Later"
+            const b = document.getElementById('updateBanner');
+            const later = document.getElementById('updateLaterBtn');
+            if (ev.key === 'Escape' && b && !b.hidden && later && !later.disabled) later.click();
+        });
     }
     box.innerHTML = `
-        <div class="update-banner-text">
-            <strong>🔔 ${t('updNewTitle')}</strong>
-            <span id="updateBannerMsg">${t('updNewVersions', { cur: escapeHtml(APP_VERSION), new: escapeHtml(latest) })}</span>
-        </div>
-        <div class="update-banner-actions">
-            <button type="button" class="btn-action" id="updateNowBtn" onclick="installUpdate()">${t('updNow')}</button>
-            <button type="button" class="btn-copy" id="updateLaterBtn" onclick="snoozeUpdate('${latest}')">${t('updLater')}</button>
+        <div class="update-card" role="alertdialog" aria-modal="true" aria-labelledby="updateTitle" aria-describedby="updateBannerMsg">
+            <div class="update-card-icon" aria-hidden="true">🔔</div>
+            <h2 id="updateTitle">${t('updNewTitle')}</h2>
+            <p id="updateBannerMsg">${t('updNewVersions', { cur: escapeHtml(APP_VERSION), new: escapeHtml(latest) })}</p>
+            <div class="update-card-actions">
+                <button type="button" class="btn-action" id="updateNowBtn" onclick="installUpdate()">${t('updNow')}</button>
+                <button type="button" class="btn-copy" id="updateLaterBtn" onclick="snoozeUpdate('${latest}')">${t('updLater')}</button>
+            </div>
         </div>`;
     box.hidden = false;
+    const now = document.getElementById('updateNowBtn');
+    if (now) now.focus();
 }
 
 async function installUpdate() {
