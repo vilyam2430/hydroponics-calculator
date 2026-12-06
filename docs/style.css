@@ -1021,3 +1021,9 @@ label[data-tip]::after, th[data-tip]::after, .readout-label[data-tip]::after, .u
 .update-card p { margin: 0; font-size: 15px; line-height: 1.5; color: var(--ink-2); }
 .update-card-actions { display: flex; gap: 10px; justify-content: center; flex-wrap: wrap; margin-top: 20px; }
 .update-card-actions button { height: 44px; min-width: 130px; padding: 0 20px; font-size: 15px; }
+
+/* "EC, mS/cm per 1 g/L" is longer than the old "EC (1g/L)": let it wrap into two lines instead of overlapping the next column */
+#fertilizersTable th[data-i18n="thEc"] { min-width: 108px; white-space: normal; line-height: 1.25; text-align: center; }
+
+/* EC inputs: the unit name ("mS/cm", "ppm (×500)") is longer than the old "EC", so keep the number clear of it */
+.input-unit-ec input, .input-unit-ec .stepper input { padding-right: var(--ec-unit-pad, 66px) !important; }

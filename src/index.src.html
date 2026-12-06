@@ -254,7 +254,7 @@
             </div>
             <div class="field">
                 <label for="bgEc" data-tip="tipBgEc" data-i18n="labelBgEc">Фоновий EC води</label>
-                <div class="input-unit">
+                <div class="input-unit input-unit-ec">
                     <input type="number" id="bgEc" value="0" min="0" step="0.01" oninput="calculateAll()">
                     <span class="unit ec-unit-label">EC</span>
                 </div>
@@ -288,7 +288,7 @@
                     <tr>
                         <th data-i18n="thFert">Добриво</th>
                         <th data-tip="titleNorm" tabindex="0" data-i18n="thNorm">Норма г/л</th>
-                        <th data-tip="titleEc" tabindex="0" data-i18n="thEc">EC (1г/л)</th>
+                        <th data-tip="titleEc" tabindex="0" data-i18n="thEc">EC, mS/cm на 1 г/л</th>
                         <th>N</th>
                         <th>N-NO₃</th>
                         <th>N-NH₄</th>
@@ -314,7 +314,7 @@
             <button class="btn-action btn-secondary" onclick="addFertilizerRow()" data-i18n="btnAddFert">+ Додати добриво</button>
             <button class="btn-action btn-secondary" onclick="openFertCatalogModal(null)" data-i18n="btnMyBase">📚 База добрив</button>
             <button class="btn-action" onclick="autoFitNorms()" data-tip="tipAutoFit" data-i18n="btnAutoFit">✨ Автопідбір норм</button>
-            <p class="hint" data-i18n="hintEc">Коефіцієнти «EC (1г/л)» орієнтовні. Для точного розрахунку розчиніть 1 г добрива в 1 л води та виміряйте приріст EC кондуктометром (за вирахуванням фонового EC води).</p>
+            <p class="hint" data-i18n="hintEc">Коефіцієнти «EC, mS/cm на 1 г/л» орієнтовні. Для точного розрахунку розчиніть 1 г добрива в 1 л води та виміряйте приріст EC кондуктометром (за вирахуванням фонового EC води).</p>
         </div>
 
         <details class="ph-adv calib">
@@ -323,7 +323,7 @@
             <div class="toolbar">
                 <div class="field"><label for="calibFert" data-i18n="calibFert">Добриво</label><select id="calibFert"></select></div>
                 <div class="field"><label for="calibEc" data-tip="tipCalib" data-i18n="calibMeasured">Виміряний EC розчину (1 г/л)</label>
-                    <div class="input-unit"><input type="number" id="calibEc" value="" min="0" step="0.01"><span class="unit ec-unit-label">EC</span></div></div>
+                    <div class="input-unit input-unit-ec"><input type="number" id="calibEc" value="" min="0" step="0.01"><span class="unit ec-unit-label">EC</span></div></div>
                 <div class="push"><button type="button" class="btn-action" onclick="applyEcCalibration()" data-i18n="calibApply">Застосувати</button></div>
             </div>
             <p class="hint" id="calibNote" style="display:none; font-weight:600; color: var(--ink-2);"></p>
@@ -356,7 +356,7 @@
 
             <div class="result">
                 <div class="stats">
-                    <div class="stat"><span class="stat-label" data-i18n="statEcGain">Приріст EC</span><span class="stat-value" id="resEcGain">0.00</span></div>
+                    <div class="stat"><span class="stat-label" data-i18n="statEcGain">Приріст EC</span><span class="stat-value"><span id="resEcGain">0.00</span> <span class="unit-inline ec-unit-label">EC</span></span></div>
                     <div class="stat"><span class="stat-label" data-i18n="statTotalEc">Підсумковий EC</span><span class="stat-value"><span id="resTotalEc">0.00</span> <span class="unit-inline ec-unit-label">EC</span></span></div>
                     <div class="stat"><span class="stat-label" data-i18n="statRatio">Співвідношення N-NH₄ : N-NO₃</span><span class="stat-value text" id="resRatio">—</span></div>
                 </div>
@@ -658,14 +658,14 @@
                 <div></div>
                 <div class="field">
                     <label for="curEc" data-tip="tipCurEc" data-i18n="labelCurEc">Поточний EC</label>
-                    <div class="input-unit">
+                    <div class="input-unit input-unit-ec">
                         <input type="number" id="curEc" value="0" min="0" step="0.01" oninput="calculateAll()">
                         <span class="unit ec-unit-label">EC</span>
                     </div>
                 </div>
                 <div class="field">
                     <label for="targetEc" data-tip="tipTargetEc" data-i18n="labelTargetEc">Цільовий EC</label>
-                    <div class="input-unit">
+                    <div class="input-unit input-unit-ec">
                         <input type="number" id="targetEc" value="0" min="0" step="0.01" oninput="calculateAll()">
                         <span class="unit ec-unit-label">EC</span>
                     </div>
@@ -683,8 +683,8 @@
                     <button class="btn-copy" onclick="copyResults('boostSaltsList', 'copyTitleBoost')" data-i18n="btnCopy">Копіювати</button>
                 </div>
                 <div class="stats">
-                    <div class="stat"><span class="stat-label" data-i18n="labelCurEc">Поточний EC</span><span class="stat-value" id="boostCurrentEcDisplay">0.00</span></div>
-                    <div class="stat"><span class="stat-label" data-i18n="labelTargetEc">Цільовий EC</span><span class="stat-value" id="boostTargetEcDisplay">0.00</span></div>
+                    <div class="stat"><span class="stat-label" data-i18n="labelCurEc">Поточний EC</span><span class="stat-value"><span id="boostCurrentEcDisplay">0.00</span> <span class="unit-inline ec-unit-label">EC</span></span></div>
+                    <div class="stat"><span class="stat-label" data-i18n="labelTargetEc">Цільовий EC</span><span class="stat-value"><span id="boostTargetEcDisplay">0.00</span> <span class="unit-inline ec-unit-label">EC</span></span></div>
                 </div>
                 <ul id="boostSaltsList" class="comfort-list"></ul>
             </div>
@@ -714,14 +714,14 @@
                 </div>
                 <div class="field">
                     <label for="waterCurEc" data-tip="tipCurEc" data-i18n="labelCurEc">Поточний EC</label>
-                    <div class="input-unit">
+                    <div class="input-unit input-unit-ec">
                         <input type="number" id="waterCurEc" value="0" min="0" step="0.01" oninput="calculateAll()">
                         <span class="unit ec-unit-label">EC</span>
                     </div>
                 </div>
                 <div class="field">
                     <label for="waterTargetEc" data-tip="tipTargetEc" data-i18n="labelTargetEc">Цільовий EC</label>
-                    <div class="input-unit">
+                    <div class="input-unit input-unit-ec">
                         <input type="number" id="waterTargetEc" value="0" min="0" step="0.01" oninput="calculateAll()">
                         <span class="unit ec-unit-label">EC</span>
                     </div>
@@ -740,7 +740,7 @@
                 </div>
                 <div class="stats">
                     <div class="stat"><span class="stat-label" data-i18n="waterNewVolLabel">Об'єм у баку після доливу</span><span class="stat-value"><span id="waterNewVolDisplay">0.0</span> <span class="unit-inline" data-i18n="unitLiters">л</span></span></div>
-                    <div class="stat"><span class="stat-label" data-i18n="labelTargetEc">Цільовий EC</span><span class="stat-value" id="displayTargetEcLabel">0.00</span></div>
+                    <div class="stat"><span class="stat-label" data-i18n="labelTargetEc">Цільовий EC</span><span class="stat-value"><span id="displayTargetEcLabel">0.00</span> <span class="unit-inline ec-unit-label">EC</span></span></div>
                 </div>
                 <ul id="waterSaltsList" class="comfort-list">
                 </ul>
@@ -785,7 +785,7 @@
         <div class="toolbar">
             <div class="field"><label for="logWhen" data-i18n="logWhen">Дата й час</label><input type="datetime-local" id="logWhen"></div>
             <div class="field"><label for="logEc" data-tip="tipLogEc">EC</label>
-                <div class="input-unit"><input type="number" id="logEc" min="0" step="0.01" inputmode="decimal"><span class="unit ec-unit-label">EC</span></div></div>
+                <div class="input-unit input-unit-ec"><input type="number" id="logEc" min="0" step="0.01" inputmode="decimal"><span class="unit ec-unit-label">EC</span></div></div>
             <div class="field"><label for="logPh" data-tip="tipLogPh">pH</label>
                 <div class="input-unit"><input type="number" id="logPh" min="0" max="14" step="0.1" inputmode="decimal"><span class="unit">pH</span></div></div>
             <div class="field" style="flex:1 1 200px"><label for="logNote" data-i18n="logNoteLabel">Нотатка</label><input type="text" id="logNote" maxlength="120" data-i18n-placeholder="logNotePh" placeholder="Наприклад: долив 5 л"></div>

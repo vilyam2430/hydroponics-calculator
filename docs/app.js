@@ -215,9 +215,11 @@ function writeEc(id, ms) {
 }
 function fmtEc(ms) { return Calc.ecToUnit(ms, ecUnitKey).toFixed(Calc.ecUnit(ecUnitKey).dec); }
 function ecShort() { return EC_SHORT[ecUnitKey] || 'mS'; }
+function ecLabel() { return Calc.ecUnit(ecUnitKey).label; } // always the full unit name, e.g. "mS/cm"
 function updateEcUnitUi() {
     const u = Calc.ecUnit(ecUnitKey);
-    document.querySelectorAll('.ec-unit-label').forEach(el => { el.textContent = ecUnitKey === 'ms' ? 'EC' : ecShort(); });
+    document.querySelectorAll('.ec-unit-label').forEach(el => { el.textContent = ecLabel(); });
+    document.documentElement.style.setProperty('--ec-unit-pad', (ecUnitKey.indexOf('ppm') === 0 ? 98 : 68) + 'px'); // room for the unit name inside the field
     document.querySelectorAll('.ec-unit-head').forEach(el => { el.textContent = 'EC, ' + u.label; });
     EC_INPUT_IDS.forEach(id => { const el = $(id); if (el)
         el.step = u.step; });
@@ -1126,10 +1128,10 @@ function exportReport() {
     if (APP_VERSION)
         report += `${t('versionLabel')}: ${APP_VERSION}\n\n`;
     report += `${t('repTank')}: ${document.getElementById('tankVolume').value} ${unitL}\n`;
-    report += `${t('repBgEc')}: ${document.getElementById('bgEc').value} ${ecUnitKey === 'ms' ? 'EC' : Calc.ecUnit(ecUnitKey).label}\n`;
+    report += `${t('repBgEc')}: ${document.getElementById('bgEc').value} ${ecLabel()}\n`;
     report += `pH: ${document.getElementById('curPh').value} (${t('targetWord')}: ${document.getElementById('targetPh').value})\n`;
     report += `${t('acidType')}: ${document.getElementById('acidType').selectedOptions[0].textContent} (${document.getElementById('acidPct').value}%), ${t('acidAlk')}: ${document.getElementById('acidAlk').value} ${alkUnitText()}\n`;
-    report += `${t('repTotalEc')}: ${document.getElementById('resTotalEc').textContent} ${ecUnitKey === 'ms' ? 'EC' : Calc.ecUnit(ecUnitKey).label}\n\n`;
+    report += `${t('repTotalEc')}: ${document.getElementById('resTotalEc').textContent} ${ecLabel()}\n\n`;
     report += `--- ${t('repDoses')} ---\n`;
     document.querySelectorAll('#fertilizersBody tr').forEach(row => {
         const name = row.querySelector('.input-name').value;
@@ -1145,7 +1147,7 @@ function exportReport() {
         report += adviceText.split('\n').map(l => l.replace(/\s+/g, ' ').trim()).filter(Boolean).join('\n') + '\n';
     }
     report += `\n--- ${t('repBlock2')} ---\n`;
-    report += t('repCurTarget', { cur: document.getElementById('curEc').value, target: document.getElementById('targetEc').value }) + '\n';
+    report += t('repCurTarget', { cur: document.getElementById('curEc').value + ' ' + ecLabel(), target: document.getElementById('targetEc').value + ' ' + ecLabel() }) + '\n';
     document.querySelectorAll('#boostSaltsList li').forEach(li => {
         report += `${li.textContent.replace(/\s+/g, ' ').trim()}\n`;
     });
@@ -1676,7 +1678,7 @@ function renderWaterTopUp(ctx, recipe) {
     if (ecNeededDiff <= 0) {
         if (waterTargetEc > 0) {
             waterListHtml += (-ecNeededDiff > 0.05)
-                ? `<li>${t('waterTooHigh', { ec: fmtEc(ecAfterWater) })}</li>`
+                ? `<li>${t('waterTooHigh', { ec: fmtEc(ecAfterWater) + ' ' + ecLabel() })}</li>`
                 : `<li>${t('waterReach')}</li>`;
         }
     }
