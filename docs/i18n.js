@@ -1,4 +1,3 @@
-"use strict";
 /* Safety net for strict browsers (iOS Quick Look, private mode): fall back to in-memory storage
    when localStorage is blocked, and show script errors on screen instead of a blank page. */
 (function () {

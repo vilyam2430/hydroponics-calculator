@@ -1,4 +1,3 @@
-"use strict";
 // Set by tools/build.py (<meta name="app-version">); shown in the footer and in the downloaded report.
 const APP_VERSION = (document.querySelector('meta[name="app-version"]') || {}).content || '';
 const fertNames = {
@@ -2314,59 +2313,134 @@ function refreshUpdateTexts() {
     }
     catch (e) { }
 }
-function clearHydroCaches() {
-    if (!window.caches)
-        return Promise.resolve();
-    return caches.keys().then(ks => Promise.all(ks.filter(k => k.startsWith('hydro-')).map(k => caches.delete(k))));
+// Communicate with a specific service worker and validate its identity.
+async function requestWorker(worker, type, timeoutMs = 5000) {
+    if (!worker)
+        throw new Error('Service worker unavailable');
+    return new Promise((resolve, reject) => {
+        const channel = new MessageChannel();
+        let finished = false;
+        const timer = setTimeout(() => {
+            if (finished)
+                return;
+            finished = true;
+            channel.port1.close();
+            reject(new Error('Service worker response timeout'));
+        }, timeoutMs);
+        channel.port1.onmessage = event => {
+            if (finished)
+                return;
+            finished = true;
+            clearTimeout(timer);
+            channel.port1.close();
+            resolve(event.data || {});
+        };
+        try {
+            worker.postMessage({ type }, [channel.port2]);
+        }
+        catch (error) {
+            clearTimeout(timer);
+            finished = true;
+            channel.port1.close();
+            reject(error);
+        }
+    });
 }
-// Make sure the newest service worker is installed (it downloads the new files). Resolves true when one was installed now.
-async function installNewWorker(report) {
-    if (!('serviceWorker' in navigator))
-        return false;
+async function getWorkerVersion(worker) {
+    const result = await requestWorker(worker, 'GET_VERSION');
+    if (!result.ok || !/^\d+\.\d+\.\d+$/.test(result.version || '')) {
+        throw new Error('Cannot verify service worker version');
+    }
+    return result.version;
+}
+async function isWorkerApproved(worker) {
+    const result = await requestWorker(worker, 'GET_VERSION');
+    return result.ok === true && result.approved === true;
+}
+// Install the newest worker immediately; keep the old approved cache until explicit user approval.
+async function installNewWorker(report, expectedVersion) {
+    if (!('serviceWorker' in navigator)) {
+        throw new Error('Service workers are not supported');
+    }
     const reg = await navigator.serviceWorker.getRegistration();
     if (!reg)
-        return false;
-    let worker = null; // a new worker can install and activate very fast, so listen for the event
-    reg.addEventListener('updatefound', () => { worker = reg.installing || worker; });
-    await reg.update(); // fetches sw.js from the server, bypassing caches
-    await sleep(700);
-    worker = worker || reg.installing || reg.waiting;
-    if (!worker)
-        return false;
+        throw new Error('Service worker registration not found');
     report('updDownloading');
-    await new Promise(resolve => {
-        if (worker.state === 'activated')
-            return resolve();
-        worker.addEventListener('statechange', () => { if (worker.state === 'activated')
-            resolve(); });
-        setTimeout(resolve, 20000);
-    });
-    return true;
+    await reg.update();
+    const deadline = Date.now() + 30000;
+    while (Date.now() < deadline) {
+        const candidate = reg.waiting || reg.installing;
+        if (candidate && candidate.state === 'installed') {
+            const version = await getWorkerVersion(candidate);
+            if (version !== expectedVersion) {
+                throw new Error('Downloaded worker version mismatch');
+            }
+            return { reg, worker: candidate };
+        }
+        // The requested version may already be active after a previous approval.
+        if (reg.active && reg.active.state === 'activated') {
+            const version = await getWorkerVersion(reg.active);
+            if (version === expectedVersion) {
+                return { reg, worker: reg.active };
+            }
+        }
+        await sleep(200);
+    }
+    throw new Error('New service worker installation timed out');
 }
-// Tell the active service worker to switch the app over to its (newest) files. Resolves true when it confirmed.
-async function approveLatestVersion() {
-    const reg = await navigator.serviceWorker.getRegistration();
-    const sw = reg && (reg.active || reg.waiting);
-    if (!sw)
+// Approve only the exact worker whose version was checked above.
+async function approveLatestVersion(reg, worker, expectedVersion) {
+    if (!reg || !worker)
         return false;
-    return new Promise(resolve => {
-        const ch = new MessageChannel();
-        const timer = setTimeout(() => resolve(false), 8000);
-        ch.port1.onmessage = ev => { clearTimeout(timer); resolve(!!(ev.data && ev.data.ok)); };
-        sw.postMessage({ type: 'APPROVE_LATEST' }, [ch.port2]);
-    });
+    try {
+        const version = await getWorkerVersion(worker);
+        if (version !== expectedVersion)
+            return false;
+        if (worker === reg.active && worker.state === 'activated') {
+            if (await isWorkerApproved(worker))
+                return true;
+            const result = await requestWorker(worker, 'APPROVE_LATEST', 10000);
+            return result.ok === true &&
+                result.version === expectedVersion &&
+                result.approved === true;
+        }
+        if (worker !== reg.waiting || worker.state !== 'installed') {
+            return false;
+        }
+        const result = await requestWorker(worker, 'APPROVE_LATEST', 10000);
+        if (!result.ok || result.version !== expectedVersion)
+            return false;
+        const deadline = Date.now() + 15000;
+        while (Date.now() < deadline) {
+            const active = reg.active;
+            if (active && active.state === 'activated') {
+                const activeVersion = await getWorkerVersion(active);
+                if (activeVersion === expectedVersion &&
+                    await isWorkerApproved(active))
+                    return true;
+            }
+            await sleep(200);
+        }
+    }
+    catch (error) {
+        return false;
+    }
+    return false;
 }
 async function reloadOnto(report) {
     report('updDone');
     await sleep(900);
     location.reload();
 }
-// Download the new files, switch to them, reload. Used by the notice and by the footer button.
-async function applyUpdate(report) {
-    if ('serviceWorker' in navigator) {
-        await installNewWorker(report);
-        if (!(await approveLatestVersion()))
-            await clearHydroCaches(); // an old worker without the switch: start clean
+// The old approved cache is never deleted as a fallback for a failed update.
+async function applyUpdate(report, expectedVersion) {
+    if (!('serviceWorker' in navigator)) {
+        throw new Error('Service workers are not supported');
+    }
+    const result = await installNewWorker(report, expectedVersion);
+    const approved = await approveLatestVersion(result.reg, result.worker, expectedVersion);
+    if (!approved) {
+        throw new Error('Could not approve the new application version');
     }
     await reloadOnto(report);
 }
@@ -2383,7 +2457,7 @@ async function checkForUpdate() {
             return;
         }
         setFooterMsg('updFoundVersion', { cur: APP_VERSION, new: latest });
-        await applyUpdate(setFooterMsg);
+        await applyUpdate(setFooterMsg, latest);
     }
     catch (e) {
         setFooterMsg('updOffline');
@@ -2457,7 +2531,7 @@ async function installUpdate() {
     renderUpdateBanner(false);
     setBannerMsg('updChecking');
     try {
-        await applyUpdate(setBannerMsg);
+        await applyUpdate(setBannerMsg, updateLatest);
     }
     catch (e) {
         updateBusy = false;
@@ -2483,26 +2557,10 @@ async function checkForNewVersion(force) {
         return null;
     } // offline or no version.json yet: stay silent
 }
-// A hard refresh (Ctrl+F5) loads the page straight from the network, past the service worker, and no site can stop that.
-// The page is then already the newest version, so keep the stored copy in step with it instead of flipping back later.
-async function syncAfterHardReload() {
-    try {
-        if (!('serviceWorker' in navigator) || navigator.serviceWorker.controller)
-            return;
-        const reg = await navigator.serviceWorker.getRegistration();
-        if (!reg || !reg.active)
-            return; // first visit: the worker installs itself
-        await installNewWorker(() => { });
-        await approveLatestVersion();
-    }
-    catch (e) { }
-}
 (function initUpdates() {
     const btn = document.getElementById('updateBtn');
     if (btn && /^https?:$/.test(location.protocol) && 'serviceWorker' in navigator)
         btn.hidden = false;
-    if (/^https?:$/.test(location.protocol))
-        setTimeout(syncAfterHardReload, 1500);
     setTimeout(() => checkForNewVersion(false), 3000);
     document.addEventListener('visibilitychange', () => {
         if (document.visibilityState === 'visible' && Date.now() - lastUpdateCheck > UPDATE_RECHECK_MS)

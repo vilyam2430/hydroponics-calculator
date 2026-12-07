@@ -1,4 +1,3 @@
-"use strict";
 /* Pure calculation helpers (no DOM). Used by app.js in the browser and by tests/calc.test.js in Node. */
 (function (root) {
     'use strict';
