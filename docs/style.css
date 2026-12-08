@@ -1487,3 +1487,17 @@ h3 { font-size: 15px; line-height: 1.5; }
 @media (prefers-reduced-motion: reduce) {
     .tabs .tab-btn.active::before { animation: none; }
 }
+
+
+/* Replace the tab bar photo with a dark gradient that supports the neon edge. */
+.tabs {
+    background-color: #0a281b;
+    background-image:
+        radial-gradient(ellipse at 12% 50%, rgba(52, 166, 103, .28), transparent 44%),
+        radial-gradient(ellipse at 88% 50%, rgba(75, 107, 173, .22), transparent 48%),
+        linear-gradient(115deg, rgba(7, 37, 25, .98), rgba(13, 58, 40, .96) 52%, rgba(9, 39, 43, .97));
+    background-size: cover;
+    background-position: center;
+    border-color: rgba(170, 221, 190, .34);
+    box-shadow: 0 8px 24px rgba(10, 36, 23, .2), inset 0 1px 0 rgba(255, 255, 255, .06);
+}
