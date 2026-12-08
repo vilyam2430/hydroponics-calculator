@@ -1027,3 +1027,60 @@ label[data-tip]::after, th[data-tip]::after, .readout-label[data-tip]::after, .u
 
 /* EC inputs: the unit name ("mS/cm", "ppm (×500)") is longer than the old "EC", so keep the number clear of it */
 .input-unit-ec input, .input-unit-ec .stepper input { padding-right: var(--ec-unit-pad, 66px) !important; }
+
+/* ---- readability refinements ---- */
+:root {
+    --ink-2: #35483d;
+    --ink-3: #53665b;
+    --bg: #f2f6f3;
+    --line: #d7e1da;
+    --line-strong: #adbbb1;
+    --accent: #176b43;
+    --accent-hover: #105333;
+    --shadow: 0 5px 22px rgba(16, 34, 24, .055);
+}
+body { font-size: 15px; line-height: 1.6; }
+.container { padding-top: 28px; padding-bottom: 28px; }
+.app-header-inner { padding-top: 26px; padding-bottom: 26px; }
+h1 { font-size: clamp(1.45rem, 2.2vw, 1.8rem); line-height: 1.25; }
+h2 { font-size: 1.25rem; line-height: 1.35; }
+h3 { font-size: 1rem; line-height: 1.4; }
+.app-sub, .panel-desc, .hint, .ph-field-help, .cf-hint, .update-msg,
+.faq-card p, .how-body ol, .ph-howto ol { color: var(--ink-2); }
+.panel-desc, .hint { font-size: 14px; line-height: 1.65; }
+.sub-title, .ph-group-title, .cf-section, .ph-details-title { color: var(--ink-2) !important; font-size: 13px !important; letter-spacing: .035em; }
+.stat-label, .readout-label { font-size: 13px; }
+.readout-label { color: #d0e0d6; }
+.card { padding: 28px; margin-bottom: 24px; }
+.panel-head { margin-bottom: 20px; }
+input, select, textarea {
+    min-height: 44px;
+    font-size: 15px;
+    line-height: 1.4;
+}
+button, .btn, .btn-action, .tab-btn { line-height: 1.35; }
+input:focus-visible, select:focus-visible, textarea:focus-visible,
+button:focus-visible, a:focus-visible, [tabindex]:focus-visible {
+    outline: 3px solid rgba(23, 107, 67, .35);
+    outline-offset: 2px;
+}
+th, .recipe-table-header { color: #35483d; font-size: 13px; line-height: 1.4; }
+td { line-height: 1.5; }
+.fert-sum, .cf-hint, .app-version { font-size: 13px; }
+.target-profile-item { padding: 14px 8px 16px; }
+.target-profile-item label, .cf-name label, .cf-grid label { font-size: 13px; line-height: 1.45; }
+.brand-chips span { font-size: 12px; }
+@media (max-width: 650px) {
+    .container { padding: 16px 14px 24px; }
+    .app-header-inner { padding: 20px 16px; }
+    .card { padding: 20px 16px; margin-bottom: 16px; }
+    .panel-head { gap: 10px; margin-bottom: 16px; }
+    .panel-head-left { min-width: 0; }
+    .panel-tools { width: 100%; justify-content: stretch; }
+    .panel-tools select { width: 100%; }
+    .app-sub { font-size: 14px; }
+}
+@media (prefers-contrast: more) {
+    :root { --ink-2: #26392e; --ink-3: #35483d; --line: #aab9af; --line-strong: #788a7e; }
+}
+
