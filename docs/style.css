@@ -1570,3 +1570,35 @@ h3 { font-size: 15px; line-height: 1.5; }
     .app-header-inner > div:nth-child(2) > .hdr-tools { gap: 8px; }
     .app-header-inner .readout { min-width: 0; flex: 1 1 140px; }
 }
+
+/* Keep header controls on the right while ensuring the language menu stays visible. */
+@media (min-width: 1101px) {
+    .app-header-inner > .header-left {
+        width: 100%;
+        justify-content: center;
+        text-align: center;
+    }
+    .header-left > div:not(.brand-logo) { text-align: center; }
+    .brand-chips { justify-content: center; }
+    .app-header-inner > div:nth-child(2) {
+        display: flex !important;
+        width: 100%;
+        justify-content: flex-end;
+        align-items: center;
+        flex-wrap: wrap;
+        gap: 12px;
+    }
+    .app-header-inner > div:nth-child(2) > .hdr-tools {
+        width: auto;
+        justify-content: center;
+        margin: 0;
+    }
+    .app-header-inner > div:nth-child(2) > .readouts { justify-content: flex-end; }
+}
+.app-header { position: relative; overflow: visible; z-index: 20; }
+.app-header-inner { overflow: visible; }
+.app-header-inner > div:nth-child(2) { position: relative; z-index: 30; }
+.custom-dropdown { z-index: 40; }
+.custom-dropdown.open { z-index: 1000; }
+.dropdown-list { z-index: 1001; }
+.app-header-inner .readouts { position: relative; z-index: 1; }
