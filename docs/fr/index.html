@@ -158,8 +158,6 @@
 <button class="btn-copy" data-i18n="btnDelete" data-i18n-title="titleDelete" onclick="openDeleteModal()" style="color: var(--danger);" title="Supprimer un profil personnalisé">🗑 Supprimer</button>
 </div>
 </div>
-<div class="recipe-dashboard">
-<div class="dashboard-profile">
 <div class="target-header-bar">
 <h3 style="margin: 0;">
 <span data-i18n="targetProfileHeading">Profil nutritionnel cible</span>
@@ -235,8 +233,6 @@
 <input id="targetMo" min="0" oninput="markCustomProfile(); calculateAll()" step="0.0001" type="number" value="0"/>
 </div>
 </div>
-</div>
-<div class="dashboard-inputs">
 <div class="toolbar">
 <div class="field">
 <label data-i18n="labelTankVol" data-tip="tipTankVol" for="tankVolume">Volume du réservoir</label>
@@ -319,8 +315,6 @@
 <p class="hint" id="autoFitNote" style="display: none; margin-top: 10px; font-weight: 600; color: var(--ink-2);"></p>
 <p class="hint" data-i18n="hintOxide" style="margin-top: 10px;">Saisissez la teneur de l'élément lui-même (P, K, Ca, Mg), pas celle de l'oxyde. D'après l'étiquette : P₂O₅ × 0,436 = P ; K₂O × 0,830 = K ; CaO × 0,715 = Ca ; MgO × 0,603 = Mg.</p>
 <div class="note" data-i18n="abRuleNote"><b>Règle des réservoirs A/B.</b> Ne mélangez pas les solutions mères concentrées de <b>nitrate de calcium</b> avec des engrais contenant des sulfates (sulfate de magnésium) ou des phosphates (phosphate monopotassique / Kristalon) dans le même récipient « A » ou « B » avant leur dilution dans le réservoir de travail, afin d'éviter la formation d'un précipité insoluble (gypse et phosphate de calcium).</div>
-</div>
-<div class="dashboard-results">
 <div class="results-row" id="mainResults">
 <div class="result">
 <div class="result-head">
@@ -420,8 +414,6 @@
 </div>
 <p class="legend" data-i18n="legendText" id="legendText">Écart par rapport à la cible : <span class="val-diff-ok">jusqu'à 15%</span><span class="val-diff-warn">15–25%</span><span class="val-diff-danger">plus de 25%</span></p>
 <p id="validationWarning" style="display: none;"></p>
-</div>
-</div>
 </div>
 </div>
 </section>
