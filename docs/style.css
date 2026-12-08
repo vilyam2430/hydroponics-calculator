@@ -1447,3 +1447,31 @@ h3 { font-size: 15px; line-height: 1.5; }
 @media (prefers-reduced-motion: reduce) {
     .tabs .tab-btn.active::before { animation: none; }
 }
+
+
+/* Keep the rainbow rim while a brighter neon streak glides around it. */
+@property --tab-run-angle {
+    syntax: "<angle>";
+    inherits: false;
+    initial-value: 0deg;
+}
+.tabs .tab-btn.active::before {
+    background:
+        conic-gradient(from var(--tab-run-angle),
+            transparent 0deg 300deg,
+            rgba(95, 255, 194, .28) 318deg,
+            #f7ffff 330deg,
+            #66f5ff 342deg,
+            #c17aff 352deg,
+            transparent 360deg),
+        conic-gradient(from var(--tab-neon-angle),
+            #49ffb0, #45eaff, #6682ff, #bd62ff, #ff55b8, #ffb84a, #faff57, #49ffb0);
+    animation: tabNeonShift 12s linear infinite, tabNeonTravel 3s linear infinite;
+}
+@keyframes tabNeonTravel {
+    from { --tab-run-angle: 0deg; }
+    to { --tab-run-angle: 360deg; }
+}
+@media (prefers-reduced-motion: reduce) {
+    .tabs .tab-btn.active::before { animation: none; }
+}
