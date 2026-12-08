@@ -1,5 +1,6 @@
 // Set by tools/build.py (<meta name="app-version">); shown in the footer and in the downloaded report.
 const APP_VERSION = (document.querySelector('meta[name="app-version"]') || {}).content || '';
+const APP_BUILD = (document.querySelector('meta[name="app-build"]') || {}).content || '';
 
 const fertNames = {
     generic:        { ru: 'Удобрение', uk: 'Добриво', en: 'Fertilizer', fr: 'Engrais', de: 'Dünger', es: 'Fertilizante' },
@@ -2286,8 +2287,17 @@ async function fetchLatestVersion() {       // version.json is never cached (the
     const res = await fetch((window.__ROOT__ || './') + 'version.json?t=' + Date.now(), { cache: 'no-store' });
     if (!res.ok) throw new Error('HTTP ' + res.status);
     const data = await res.json();
-    if (!data || !/^\d+\.\d+\.\d+$/.test(data.version || '')) throw new Error('bad version.json');
-    return data.version;
+    if (!data || !/^\d+\.\d+\.\d+$/.test(data.version || '') || !/^[a-f0-9]{10}$/.test(data.build || '')) {
+        throw new Error('bad version.json');
+    }
+    return { version: data.version, build: data.build };
+}
+
+function updateIsNewer(latest) {
+    return !!latest && (
+        versionNewer(latest.version, APP_VERSION) ||
+        (latest.version === APP_VERSION && latest.build !== APP_BUILD)
+    );
 }
 
 // Messages are kept as translation keys, so they can be re-translated when the user switches language.
@@ -2302,7 +2312,7 @@ function setFooterMsg(key, vars) { footerMsg = key ? { key, vars } : null; rende
 function renderBannerMsg() {
     const el = document.getElementById('updateBannerMsg');
     if (!el) return;
-    const m = bannerMsg || { key: 'updNewVersions', vars: { cur: APP_VERSION, new: updateLatest } };
+    const m = bannerMsg || { key: 'updNewVersions', vars: { cur: APP_VERSION, new: updateLatest.version } };
     el.textContent = t(m.key, m.vars);
 }
 function setBannerMsg(key, vars) { bannerMsg = { key, vars }; renderBannerMsg(); }
@@ -2352,15 +2362,28 @@ async function requestWorker(worker, type, timeoutMs = 5000) {
 
 async function getWorkerVersion(worker) {
     const result = await requestWorker(worker, 'GET_VERSION');
-    if (!result.ok || !/^\d+\.\d+\.\d+$/.test(result.version || '')) {
-        throw new Error('Cannot verify service worker version');
+    if (
+        !result.ok ||
+        !/^\d+\.\d+\.\d+$/.test(result.version || '') ||
+        !/^[a-f0-9]{10}$/.test(result.build || '')
+    ) {
+        throw new Error('Cannot verify service worker identity');
     }
-    return result.version;
+    return { version: result.version, build: result.build };
 }
 
-async function isWorkerApproved(worker) {
+function workerMatchesExpected(actual, expected) {
+    return !!actual && !!expected &&
+        actual.version === expected.version &&
+        actual.build === expected.build;
+}
+
+async function isWorkerApproved(worker, expected) {
     const result = await requestWorker(worker, 'GET_VERSION');
-    return result.ok === true && result.approved === true;
+    return result.ok === true &&
+        result.approved === true &&
+        result.version === expected.version &&
+        result.build === expected.build;
 }
 
 // Install the newest worker immediately; keep the old approved cache until explicit user approval.
@@ -2381,17 +2404,17 @@ async function installNewWorker(report, expectedVersion) {
         const candidate = reg.waiting || reg.installing;
 
         if (candidate && candidate.state === 'installed') {
-            const version = await getWorkerVersion(candidate);
-            if (version !== expectedVersion) {
-                throw new Error('Downloaded worker version mismatch');
+            const identity = await getWorkerVersion(candidate);
+            if (!workerMatchesExpected(identity, expectedVersion)) {
+                throw new Error('Downloaded worker identity mismatch');
             }
             return { reg, worker: candidate };
         }
 
         // The requested version may already be active after a previous approval.
         if (reg.active && reg.active.state === 'activated') {
-            const version = await getWorkerVersion(reg.active);
-            if (version === expectedVersion) {
+            const identity = await getWorkerVersion(reg.active);
+            if (workerMatchesExpected(identity, expectedVersion)) {
                 return { reg, worker: reg.active };
             }
         }
@@ -2407,15 +2430,16 @@ async function approveLatestVersion(reg, worker, expectedVersion) {
     if (!reg || !worker) return false;
 
     try {
-        const version = await getWorkerVersion(worker);
-        if (version !== expectedVersion) return false;
+        const identity = await getWorkerVersion(worker);
+        if (!workerMatchesExpected(identity, expectedVersion)) return false;
 
         if (worker === reg.active && worker.state === 'activated') {
-            if (await isWorkerApproved(worker)) return true;
+            if (await isWorkerApproved(worker, expectedVersion)) return true;
 
             const result = await requestWorker(worker, 'APPROVE_LATEST', 10000);
             return result.ok === true &&
-                result.version === expectedVersion &&
+                result.version === expectedVersion.version &&
+                result.build === expectedVersion.build &&
                 result.approved === true;
         }
 
@@ -2424,17 +2448,21 @@ async function approveLatestVersion(reg, worker, expectedVersion) {
         }
 
         const result = await requestWorker(worker, 'APPROVE_LATEST', 10000);
-        if (!result.ok || result.version !== expectedVersion) return false;
+        if (
+            !result.ok ||
+            result.version !== expectedVersion.version ||
+            result.build !== expectedVersion.build
+        ) return false;
 
         const deadline = Date.now() + 15000;
 
         while (Date.now() < deadline) {
             const active = reg.active;
             if (active && active.state === 'activated') {
-                const activeVersion = await getWorkerVersion(active);
+                const activeIdentity = await getWorkerVersion(active);
                 if (
-                    activeVersion === expectedVersion &&
-                    await isWorkerApproved(active)
+                    workerMatchesExpected(activeIdentity, expectedVersion) &&
+                    await isWorkerApproved(active, expectedVersion)
                 ) return true;
             }
             await sleep(200);
@@ -2479,8 +2507,8 @@ async function checkForUpdate() {
     setFooterMsg('updChecking');
     try {
         const latest = await fetchLatestVersion();          // offline -> throws -> "no connection"
-        if (!versionNewer(latest, APP_VERSION)) { setFooterMsg('updLatest', { v: APP_VERSION }); return; }
-        setFooterMsg('updFoundVersion', { cur: APP_VERSION, new: latest });
+        if (!updateIsNewer(latest)) { setFooterMsg('updLatest', { v: APP_VERSION }); return; }
+        setFooterMsg('updFoundVersion', { cur: APP_VERSION, new: latest.version });
         await applyUpdate(setFooterMsg, latest);
     } catch (e) {
         setFooterMsg('updOffline');
@@ -2490,15 +2518,24 @@ async function checkForUpdate() {
 }
 
 // ---- notice shown automatically when a newer version is live
-function isUpdateSnoozed(version) {
+function updateKey(identity) {
+    return identity ? identity.version + ':' + identity.build : '';
+}
+
+function isUpdateSnoozed(identity) {
     try {
         const s = JSON.parse(localStorage.getItem('hydro_update_snooze') || 'null');
-        return !!s && s.v === version && (Date.now() - s.t) < UPDATE_SNOOZE_MS;
+        return !!s && s.v === updateKey(identity) && (Date.now() - s.t) < UPDATE_SNOOZE_MS;
     } catch (e) { return false; }
 }
 
-function snoozeUpdate(version) {
-    try { localStorage.setItem('hydro_update_snooze', JSON.stringify({ v: version, t: Date.now() })); } catch (e) {}
+function snoozeUpdate() {
+    try {
+        localStorage.setItem('hydro_update_snooze', JSON.stringify({
+            v: updateKey(updateLatest),
+            t: Date.now()
+        }));
+    } catch (e) {}
     hideUpdateBanner();
 }
 
@@ -2528,7 +2565,7 @@ function renderUpdateBanner(focusNow) {
             <p id="updateBannerMsg"></p>
             <div class="update-card-actions">
                 <button type="button" class="btn-action" id="updateNowBtn" onclick="installUpdate()"${dis}>${t('updNow')}</button>
-                <button type="button" class="btn-copy" id="updateLaterBtn" onclick="snoozeUpdate('${updateLatest}')"${dis}>${t('updLater')}</button>
+                <button type="button" class="btn-copy" id="updateLaterBtn" onclick="snoozeUpdate()"${dis}>${t('updLater')}</button>
             </div>
         </div>`;
     renderBannerMsg();
@@ -2560,7 +2597,7 @@ async function checkForNewVersion(force) {
     lastUpdateCheck = Date.now();
     try {
         const latest = await fetchLatestVersion();
-        if (!versionNewer(latest, APP_VERSION)) { hideUpdateBanner(); return null; }
+        if (!updateIsNewer(latest)) { hideUpdateBanner(); return null; }
         if (force || !isUpdateSnoozed(latest)) showUpdateBanner(latest);
         return latest;
     } catch (e) { return null; }           // offline or no version.json yet: stay silent
