@@ -1114,6 +1114,20 @@ h3 { font-size: 15px; line-height: 1.5; }
 .sub-title { margin: 12px 0 6px !important; padding: 0; font-size: 12px !important; line-height: 1.5; }
 .panel-desc, .hint, .ph-field-help, .cf-hint, .update-msg, .faq-card p, .how-body ol, .ph-howto ol { font-size: 14px; line-height: 1.5; }
 .tab-btn { line-height: 1.5; }
+
+#fertilizersTable th:nth-child(n+4) {
+    min-width: 48px;
+    white-space: normal;
+    padding: 6px 2px;
+    line-height: 1.2;
+}
+#fertilizersTable th:nth-child(n+4) small {
+    display: block;
+    margin-top: 2px;
+    font-size: 9px;
+    line-height: 1.1;
+    white-space: nowrap;
+}
 </style>
 
 
@@ -1342,20 +1356,20 @@ h3 { font-size: 15px; line-height: 1.5; }
 <th data-i18n="thFert">Добриво</th>
 <th data-i18n="thNorm" data-tip="titleNorm" tabindex="0">Норма г/л</th>
 <th data-i18n="thEc" data-tip="titleEc" tabindex="0">EC, mS/cm на 1 г/л</th>
-<th>N <small>(%)</small></th>
-<th>N-NO₃ <small>(%)</small></th>
-<th>N-NH₄ <small>(%)</small></th>
-<th>P <small>(%)</small></th>
-<th>K <small>(%)</small></th>
-<th>Ca <small>(%)</small></th>
-<th>Mg <small>(%)</small></th>
-<th>S <small>(%)</small></th>
-<th>Fe <small>(%)</small></th>
-<th>Mn <small>(%)</small></th>
-<th>B <small>(%)</small></th>
-<th>Zn <small>(%)</small></th>
-<th>Cu <small>(%)</small></th>
-<th>Mo <small>(%)</small></th>
+<th>N <small>%</small></th>
+<th>N-NO₃ <small>%</small></th>
+<th>N-NH₄ <small>%</small></th>
+<th>P <small>%</small></th>
+<th>K <small>%</small></th>
+<th>Ca <small>%</small></th>
+<th>Mg <small>%</small></th>
+<th>S <small>%</small></th>
+<th>Fe <small>%</small></th>
+<th>Mn <small>%</small></th>
+<th>B <small>%</small></th>
+<th>Zn <small>%</small></th>
+<th>Cu <small>%</small></th>
+<th>Mo <small>%</small></th>
 </tr>
 </thead>
 <tbody id="fertilizersBody">
