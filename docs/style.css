@@ -1277,3 +1277,24 @@ h3 { font-size: 15px; line-height: 1.5; }
     background-size: cover;
     background-position: center 50%;
 }
+
+
+/* Make the same header photograph clearly visible behind the tabs. */
+.tabs {
+    background-color: #16452f;
+    background-image: linear-gradient(90deg, rgba(5, 34, 20, .24) 0%, rgba(5, 34, 20, .18) 48%, rgba(5, 34, 20, .14) 100%),
+        url("https://images.unsplash.com/photo-1772187633909-d5f59071cbf2?auto=format&fit=crop&w=1600&h=500&q=75");
+    background-size: cover;
+    background-position: center 50%;
+}
+.tabs .tab-btn:not(.active) {
+    background-color: rgba(8, 38, 24, .28);
+    color: #fff;
+    text-shadow: 0 1px 3px rgba(0, 0, 0, .65);
+}
+.tabs .tab-btn:not(.active):hover { background-color: rgba(8, 38, 24, .42); }
+.tabs .tab-btn.t-recipe.active { background-color: rgba(82, 190, 122, .22); color: #f2fff6; }
+.tabs .tab-btn.t-ph.active { background-color: rgba(242, 153, 0, .18); color: #fff7e9; }
+.tabs .tab-btn.t-ec.active { background-color: rgba(66, 133, 244, .18); color: #f2f7ff; }
+.tabs .tab-btn.t-ab.active { background-color: rgba(168, 92, 249, .18); color: #fbf5ff; }
+.tabs .tab-btn.t-log.active { background-color: rgba(42, 193, 176, .18); color: #effffd; }
