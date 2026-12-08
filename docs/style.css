@@ -1165,7 +1165,7 @@ td { padding-top: 10px; padding-bottom: 10px; }
 }
 
 
-/* Photo-inspired dashboard layout. This only rearranges presentation; form IDs and handlers stay intact. */
+/* Photo-inspired dashboard layout. Form IDs and calculation handlers remain unchanged. */
 .app-header .app-sub {
     color: #d8ebe0;
     font-size: 15px;
@@ -1174,87 +1174,55 @@ td { padding-top: 10px; padding-bottom: 10px; }
     margin-top: 8px;
 }
 .brand-chips span { color: #e0f2e7; background: rgba(220, 248, 231, .14); border-color: rgba(220, 248, 231, .24); }
+.recipe-dashboard { display: grid; gap: 16px; align-items: start; margin-top: 18px; }
+.dashboard-profile, .dashboard-inputs, .dashboard-results { min-width: 0; }
+.dashboard-profile {
+    padding: 16px;
+    border: 1px solid #cfe2d5;
+    border-radius: 14px;
+    background: #f1f8f3;
+}
+.dashboard-inputs { display: flex; flex-direction: column; gap: 12px; }
+.dashboard-inputs > .toolbar { margin: 0; padding: 14px; border: 1px solid #cfe2d5; border-radius: 12px; background: #f4faf5; }
+.dashboard-inputs > .table-caption { margin: 0; }
+.dashboard-inputs > .note { margin-top: 0; }
+.dashboard-results { min-width: 0; }
+.dashboard-results .results-row { display: grid; grid-template-columns: minmax(0, 1fr); gap: 14px; margin-top: 0; }
+.dashboard-results .result:nth-child(2) { border-color: #c9dced; background: #f2f8ff; }
+.dashboard-results .result:nth-child(2) .stats {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 10px;
+    padding: 12px;
+    border-color: #d4e3f1;
+    background: #eaf3fc;
+}
+.dashboard-results .result:nth-child(2) .stat { min-width: 0; padding: 10px; border: 1px solid #d3e2f0; border-radius: 9px; background: #fff; }
+.dashboard-results .result:nth-child(2) .stat:nth-child(3) { grid-column: 1 / -1; }
+.dashboard-results .comp-macro { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+.dashboard-results .comp-micro { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+.dashboard-results .comp-cell { padding: 9px 8px; }
+.dashboard-inputs #fertilizersTable { min-width: 980px; }
 
+@media (min-width: 900px) and (max-width: 1199px) {
+    .recipe-dashboard { grid-template-columns: minmax(220px, .72fr) minmax(0, 1.28fr); }
+    .dashboard-profile { grid-column: 1; grid-row: 1; }
+    .dashboard-results { grid-column: 2; grid-row: 1; }
+    .dashboard-inputs { grid-column: 1 / -1; grid-row: 2; }
+    .dashboard-profile .target-profile-grid-macro { grid-template-columns: repeat(2, minmax(0, 1fr)) !important; }
+    .dashboard-profile .target-profile-grid-micro { grid-template-columns: repeat(2, minmax(0, 1fr)) !important; }
+    .dashboard-profile .target-header-bar { display: flex; flex-direction: column; align-items: stretch; gap: 10px; padding: 12px; border: 1px solid #cfe2d5; border-radius: 12px; background: #f0f8f2; }
+    .dashboard-profile .unit-toggle-container { justify-content: space-between; flex-wrap: wrap; gap: 8px; }
+}
 @media (min-width: 1200px) {
-    section.card[data-tab="recipe"] {
-        display: grid;
-        grid-template-columns: minmax(220px, .72fr) minmax(370px, 1.4fr) minmax(330px, 1.25fr);
-        gap: 14px;
-        align-items: start;
-        padding: 24px;
-    }
-    section.card[data-tab="recipe"] > .panel-head { grid-column: 1 / -1; margin-bottom: 4px; }
-    section.card[data-tab="recipe"] > .target-header-bar,
-    section.card[data-tab="recipe"] > .sub-title[data-i18n="macroHeading"],
-    section.card[data-tab="recipe"] > .target-profile-grid-macro,
-    section.card[data-tab="recipe"] > .sub-title[data-i18n="microHeading"],
-    section.card[data-tab="recipe"] > .target-profile-grid-micro { grid-column: 1; min-width: 0; }
-    section.card[data-tab="recipe"] > .target-header-bar {
-        display: flex;
-        flex-direction: column;
-        align-items: stretch;
-        gap: 10px;
-        padding: 14px;
-        border: 1px solid #cfe2d5;
-        border-radius: 12px;
-        background: #f0f8f2;
-    }
-    section.card[data-tab="recipe"] > .target-header-bar h3 { font-size: 15px; line-height: 1.4; }
-    section.card[data-tab="recipe"] .unit-toggle-container { justify-content: space-between; flex-wrap: wrap; gap: 8px; }
-    section.card[data-tab="recipe"] .target-profile-grid-macro { grid-template-columns: repeat(2, minmax(0, 1fr)) !important; }
-    section.card[data-tab="recipe"] .target-profile-grid-micro { grid-template-columns: repeat(2, minmax(0, 1fr)) !important; }
-    section.card[data-tab="recipe"] > .sub-title[data-i18n="macroHeading"],
-    section.card[data-tab="recipe"] > .sub-title[data-i18n="microHeading"] { margin: 2px 0 0 !important; }
-    section.card[data-tab="recipe"] > .toolbar,
-    section.card[data-tab="recipe"] > .tap-water,
-    section.card[data-tab="recipe"] > .table-caption,
-    section.card[data-tab="recipe"] > .table-wrap,
-    section.card[data-tab="recipe"] > .table-actions,
-    section.card[data-tab="recipe"] > .calib,
-    section.card[data-tab="recipe"] > #autoFitNote,
-    section.card[data-tab="recipe"] > .note { grid-column: 2; min-width: 0; }
-    section.card[data-tab="recipe"] > .toolbar {
-        margin: 0;
-        padding: 14px;
-        border: 1px solid #cfe2d5;
-        border-radius: 12px;
-        background: #f4faf5;
-    }
-    section.card[data-tab="recipe"] > .toolbar .field { width: 150px; }
-    section.card[data-tab="recipe"] > .table-caption { margin: 0; }
-    section.card[data-tab="recipe"] > .table-actions { display: flex; align-items: flex-start; gap: 8px; }
-    section.card[data-tab="recipe"] > .table-actions .hint { flex: 1 0 100%; margin-top: 2px; }
-    section.card[data-tab="recipe"] > .note { margin-top: 0; }
-    section.card[data-tab="recipe"] #mainResults { display: contents; }
-    section.card[data-tab="recipe"] #mainResults > .result:first-child { grid-column: 2; min-width: 0; margin-top: 0; }
-    section.card[data-tab="recipe"] #mainResults > .result:nth-child(2) {
-        grid-column: 3;
-        grid-row: 2 / span 12;
-        min-width: 0;
-        margin-top: 0;
-        padding: 18px;
-        border-color: #c9dced;
-        background: #f2f8ff;
-    }
-    section.card[data-tab="recipe"] #mainResults > .result:nth-child(2) .stats {
-        display: grid;
-        grid-template-columns: repeat(2, minmax(0, 1fr));
-        gap: 10px;
-        padding: 12px;
-        border-color: #d4e3f1;
-        background: #eaf3fc;
-    }
-    section.card[data-tab="recipe"] #mainResults > .result:nth-child(2) .stat {
-        min-width: 0;
-        padding: 10px;
-        border: 1px solid #d3e2f0;
-        border-radius: 9px;
-        background: #fff;
-    }
-    section.card[data-tab="recipe"] #mainResults > .result:nth-child(2) .stat:nth-child(3) { grid-column: 1 / -1; }
-    section.card[data-tab="recipe"] .comp-macro { grid-template-columns: repeat(4, minmax(0, 1fr)); }
-    section.card[data-tab="recipe"] .comp-micro { grid-template-columns: repeat(3, minmax(0, 1fr)); }
-    section.card[data-tab="recipe"] .comp-cell { padding: 9px 8px; }
-    section.card[data-tab="recipe"] #fertilizersTable { min-width: 980px; }
+    .recipe-dashboard { grid-template-columns: minmax(220px, .72fr) minmax(370px, 1.4fr) minmax(330px, 1.25fr); }
+    .dashboard-profile { grid-column: 1; grid-row: 1; }
+    .dashboard-inputs { grid-column: 2; grid-row: 1; }
+    .dashboard-results { grid-column: 3; grid-row: 1; position: sticky; top: 74px; }
+    .dashboard-profile .target-profile-grid-macro { grid-template-columns: repeat(2, minmax(0, 1fr)) !important; }
+    .dashboard-profile .target-profile-grid-micro { grid-template-columns: repeat(2, minmax(0, 1fr)) !important; }
+    .dashboard-profile .target-header-bar { display: flex; flex-direction: column; align-items: stretch; gap: 10px; padding: 12px; border: 1px solid #cfe2d5; border-radius: 12px; background: #f0f8f2; }
+    .dashboard-profile .target-header-bar h3 { font-size: 15px; line-height: 1.4; }
+    .dashboard-profile .unit-toggle-container { justify-content: space-between; flex-wrap: wrap; gap: 8px; }
 }
 
