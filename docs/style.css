@@ -1656,3 +1656,8 @@ h3 { font-size: 15px; line-height: 1.5; }
     overflow-y: auto;
 }
 .app-header-inner > div:nth-child(2) > .readouts { position: relative; z-index: 1; }
+
+/* Expand the header while the language list is open so tabs cannot cover its last items. */
+.app-header:has(#langDropdown.open) {
+    padding-bottom: 120px;
+}
