@@ -24,7 +24,7 @@ def read(name):
         return f.read()
 
 
-TS_CANDIDATES = [os.environ.get('TS_PATH', ''), 'typescript', '/home/claude/.npm-global/lib/node_modules/typescript']
+TS_CANDIDATES = [os.environ.get('TS_PATH', ''), 'typescript', os.path.join(os.environ.get('APPDATA', ''), 'npm', 'node_modules', 'typescript'), '/home/claude/.npm-global/lib/node_modules/typescript']
 
 
 def transpile(code):
