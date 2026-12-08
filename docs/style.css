@@ -1643,3 +1643,16 @@ h3 { font-size: 15px; line-height: 1.5; }
     }
     .app-header-inner .readout { min-width: 138px; }
 }
+
+/* Keep the right-side controls in place and show the full language menu above the cards. */
+.app-header { position: relative; overflow: visible; z-index: 20; }
+.app-header-inner { overflow: visible; }
+.app-header-inner > div:nth-child(2) { position: relative; z-index: 30; }
+.app-header-inner > div:nth-child(2) > .custom-dropdown { position: relative; z-index: 100; }
+.app-header-inner > div:nth-child(2) > .custom-dropdown.open { z-index: 1000; }
+.app-header-inner > div:nth-child(2) > .custom-dropdown .dropdown-list {
+    z-index: 1001;
+    max-height: min(70vh, 360px);
+    overflow-y: auto;
+}
+.app-header-inner > div:nth-child(2) > .readouts { position: relative; z-index: 1; }
