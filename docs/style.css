@@ -1661,3 +1661,38 @@ h3 { font-size: 15px; line-height: 1.5; }
 .app-header:has(#langDropdown.open) {
     padding-bottom: 120px;
 }
+
+/* Keep the brand centered; align the utility controls and readout cards to the right. */
+@media (min-width: 1101px) {
+    .app-header-inner {
+        justify-content: center;
+        flex-wrap: wrap;
+    }
+    .app-header-inner > .header-left {
+        width: 100%;
+        flex: 0 0 100%;
+        justify-content: center;
+        text-align: center;
+    }
+    .header-left > div:not(.brand-logo) { text-align: center; }
+    .brand-chips { justify-content: center; }
+    .app-header-inner > div:nth-child(2) {
+        display: flex !important;
+        width: 100%;
+        flex: 0 0 100%;
+        justify-content: flex-end;
+        align-items: center;
+        flex-wrap: wrap;
+        gap: 12px;
+        margin-left: 0;
+    }
+    .app-header-inner > div:nth-child(2) > .hdr-tools {
+        width: auto;
+        justify-content: center;
+        margin: 0;
+    }
+    .app-header-inner > div:nth-child(2) > .readouts {
+        justify-content: flex-end;
+        flex-wrap: nowrap;
+    }
+}
