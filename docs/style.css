@@ -1475,3 +1475,15 @@ h3 { font-size: 15px; line-height: 1.5; }
 @media (prefers-reduced-motion: reduce) {
     .tabs .tab-btn.active::before { animation: none; }
 }
+
+
+/* Calm the neon effect: slow travel and a softer halo, only on the active tab. */
+.tabs .tab-btn.active::before {
+    animation: tabNeonShift 18s linear infinite, tabNeonTravel 5s linear infinite;
+    filter: drop-shadow(0 0 3px rgba(67, 255, 173, .5))
+            drop-shadow(0 0 5px rgba(105, 98, 255, .28));
+}
+.tabs .tab-btn.active::after { background: rgba(14, 41, 29, .52); }
+@media (prefers-reduced-motion: reduce) {
+    .tabs .tab-btn.active::before { animation: none; }
+}
