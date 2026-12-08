@@ -1197,3 +1197,17 @@ h3 { font-size: 15px; line-height: 1.5; }
 .sub-title { margin: 12px 0 6px !important; padding: 0; font-size: 12px !important; line-height: 1.5; }
 .panel-desc, .hint, .ph-field-help, .cf-hint, .update-msg, .faq-card p, .how-body ol, .ph-howto ol { font-size: 14px; line-height: 1.5; }
 .tab-btn { line-height: 1.5; }
+
+#fertilizersTable th:nth-child(n+4) {
+    min-width: 48px;
+    white-space: normal;
+    padding: 6px 2px;
+    line-height: 1.2;
+}
+#fertilizersTable th:nth-child(n+4) small {
+    display: block;
+    margin-top: 2px;
+    font-size: 9px;
+    line-height: 1.1;
+    white-space: nowrap;
+}
