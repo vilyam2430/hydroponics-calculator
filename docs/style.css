@@ -1625,3 +1625,21 @@ h3 { font-size: 15px; line-height: 1.5; }
         justify-content: center;
     }
 }
+
+/* Preserve the centered brand while placing utility controls at the far right. */
+@media (min-width: 1101px) {
+    .app-header-inner > .header-left {
+        flex: 1 1 auto;
+        min-width: 390px;
+        justify-content: center;
+    }
+    .header-left > div:not(.brand-logo) { text-align: center; }
+    .header-left h1 { white-space: nowrap; }
+    .brand-chips { justify-content: center; }
+    .app-header-inner > div:nth-child(2) {
+        flex: 0 1 auto;
+        margin-left: auto;
+        gap: 10px;
+    }
+    .app-header-inner .readout { min-width: 138px; }
+}
