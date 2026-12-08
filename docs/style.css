@@ -1322,3 +1322,8 @@ h3 { font-size: 15px; line-height: 1.5; }
     text-shadow: 0 1px 2px rgba(0, 0, 0, .25);
 }
 .tabs .tab-btn.active svg { color: #fff !important; }
+
+
+/* Slightly stronger glass fill on inactive tabs for clearer contrast over the photo. */
+.tabs .tab-btn:not(.active) { background-color: rgba(14, 41, 29, .38) !important; }
+.tabs .tab-btn:hover:not(.active) { background-color: rgba(14, 41, 29, .52) !important; }
