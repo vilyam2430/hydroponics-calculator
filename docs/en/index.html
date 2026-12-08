@@ -158,8 +158,6 @@
 <button class="btn-copy" data-i18n="btnDelete" data-i18n-title="titleDelete" onclick="openDeleteModal()" style="color: var(--danger);" title="Delete a custom profile">🗑 Delete</button>
 </div>
 </div>
-<div class="recipe-dashboard">
-<div class="dashboard-profile">
 <div class="target-header-bar">
 <h3 style="margin: 0;">
 <span data-i18n="targetProfileHeading">Target Nutrient Profile</span>
@@ -235,8 +233,6 @@
 <input id="targetMo" min="0" oninput="markCustomProfile(); calculateAll()" step="0.0001" type="number" value="0"/>
 </div>
 </div>
-</div>
-<div class="dashboard-inputs">
 <div class="toolbar">
 <div class="field">
 <label data-i18n="labelTankVol" data-tip="tipTankVol" for="tankVolume">Tank Volume</label>
@@ -319,8 +315,6 @@
 <p class="hint" id="autoFitNote" style="display: none; margin-top: 10px; font-weight: 600; color: var(--ink-2);"></p>
 <p class="hint" data-i18n="hintOxide" style="margin-top: 10px;">Enter the content of the element itself (P, K, Ca, Mg), not of its oxide. From the label: P₂O₅ × 0.436 = P; K₂O × 0.830 = K; CaO × 0.715 = Ca; MgO × 0.603 = Mg.</p>
 <div class="note" data-i18n="abRuleNote"><b>A/B Tank Rule.</b> Do not mix concentrated stock solutions of <b>calcium nitrate</b> with fertilizers containing sulfates (magnesium sulfate) or phosphates (monopotassium phosphate / Kristalon) in the same tank «A» or «B» before dilution to prevent insoluble precipitate (gypsum and calcium phosphate).</div>
-</div>
-<div class="dashboard-results">
 <div class="results-row" id="mainResults">
 <div class="result">
 <div class="result-head">
@@ -420,8 +414,6 @@
 </div>
 <p class="legend" data-i18n="legendText" id="legendText">Deviation from target: <span class="val-diff-ok">up to 15%</span><span class="val-diff-warn">15–25%</span><span class="val-diff-danger">over 25%</span></p>
 <p id="validationWarning" style="display: none;"></p>
-</div>
-</div>
 </div>
 </div>
 </section>
