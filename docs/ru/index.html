@@ -158,6 +158,8 @@
 <button class="btn-copy" data-i18n="btnDelete" data-i18n-title="titleDelete" onclick="openDeleteModal()" style="color: var(--danger);" title="Удалить пользовательский профиль">🗑 Удалить</button>
 </div>
 </div>
+<div class="recipe-dashboard">
+<div class="dashboard-profile">
 <div class="target-header-bar">
 <h3 style="margin: 0;">
 <span data-i18n="targetProfileHeading">Целевой профиль питания</span>
@@ -233,6 +235,8 @@
 <input id="targetMo" min="0" oninput="markCustomProfile(); calculateAll()" step="0.0001" type="number" value="0"/>
 </div>
 </div>
+</div>
+<div class="dashboard-inputs">
 <div class="toolbar">
 <div class="field">
 <label data-i18n="labelTankVol" data-tip="tipTankVol" for="tankVolume">Объем бака</label>
@@ -315,6 +319,8 @@
 <p class="hint" id="autoFitNote" style="display: none; margin-top: 10px; font-weight: 600; color: var(--ink-2);"></p>
 <p class="hint" data-i18n="hintOxide" style="margin-top: 10px;">Указывайте содержание самого элемента (P, K, Ca, Mg), а не оксида. С упаковки: P₂O₅ × 0,436 = P; K₂O × 0,830 = K; CaO × 0,715 = Ca; MgO × 0,603 = Mg.</p>
 <div class="note" data-i18n="abRuleNote"><b>Правило баков A/B.</b> Не смешивайте концентрированные маточные растворы <b>кальциевой селитры</b> с удобрениями, содержащими сульфаты (сульфат магния) или фосфаты (монокалийфосфат / Кристалоны), в одной емкости «А» или «B» до их разбавления в рабочем баке во избежание выпадения нерастворимого осадка (гипса и фосфата кальция).</div>
+</div>
+<div class="dashboard-results">
 <div class="results-row" id="mainResults">
 <div class="result">
 <div class="result-head">
@@ -414,6 +420,8 @@
 </div>
 <p class="legend" data-i18n="legendText" id="legendText">Отклонение от цели: <span class="val-diff-ok">до 15%</span><span class="val-diff-warn">15–25%</span><span class="val-diff-danger">более 25%</span></p>
 <p id="validationWarning" style="display: none;"></p>
+</div>
+</div>
 </div>
 </div>
 </section>
