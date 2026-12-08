@@ -1530,3 +1530,43 @@ h3 { font-size: 15px; line-height: 1.5; }
 .readouts { justify-content: center; }
 .readout { align-items: center; text-align: center; }
 .readout-value { justify-content: center; }
+
+/* Arrange all utility controls and readouts neatly within the header. */
+.app-header-inner > div:nth-child(2) {
+    display: grid !important;
+    grid-template-columns: auto auto auto;
+    align-items: center;
+    justify-content: center;
+    gap: 12px 18px;
+}
+.app-header-inner > div:nth-child(2) > .custom-dropdown { justify-self: center; }
+.app-header-inner > div:nth-child(2) > .hdr-tools {
+    width: auto;
+    justify-content: center;
+    margin: 0;
+}
+.app-header-inner > div:nth-child(2) > .readouts {
+    justify-content: center;
+    gap: 10px;
+}
+.app-header-inner .readout { min-width: 190px; padding: 10px 16px; }
+@media (max-width: 900px) {
+    .app-header-inner > div:nth-child(2) {
+        grid-template-columns: repeat(2, minmax(0, auto));
+        justify-content: center;
+    }
+    .app-header-inner > div:nth-child(2) > .readouts { grid-column: 1 / -1; }
+}
+@media (max-width: 560px) {
+    .app-header-inner > div:nth-child(2) {
+        grid-template-columns: minmax(0, 1fr);
+        width: 100%;
+    }
+    .app-header-inner > div:nth-child(2) > .hdr-tools,
+    .app-header-inner > div:nth-child(2) > .readouts {
+        grid-column: 1;
+        flex-wrap: wrap;
+    }
+    .app-header-inner > div:nth-child(2) > .hdr-tools { gap: 8px; }
+    .app-header-inner .readout { min-width: 0; flex: 1 1 140px; }
+}
