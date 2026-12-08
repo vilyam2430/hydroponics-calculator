@@ -1251,13 +1251,19 @@ h3 { font-size: 15px; line-height: 1.5; }
     background-position: center 50%;
 }
 
+/* Glass-like tabs: let the page show through the bar and every tab, including the selected one. */
 .tabs {
-    background: rgba(14, 41, 29, .8);
-    -webkit-backdrop-filter: blur(12px);
-    backdrop-filter: blur(12px);
-    border-color: rgba(207, 230, 216, .28);
-    box-shadow: 0 8px 24px rgba(16, 43, 29, .16);
+    background: rgba(14, 41, 29, .42);
+    -webkit-backdrop-filter: blur(16px) saturate(145%);
+    backdrop-filter: blur(16px) saturate(145%);
+    border-color: rgba(207, 230, 216, .4);
+    box-shadow: 0 8px 24px rgba(16, 43, 29, .14);
 }
-.tab-btn:not(.active) { color: #e7f2eb; }
-.tab-btn:not(.active) svg { color: currentColor; }
-.tab-btn:not(.active):hover { background: rgba(255, 255, 255, .14); color: #fff; }
+.tabs .tab-btn { background-color: rgba(255, 255, 255, .08); }
+.tabs .tab-btn:not(.active) { color: #f0f7f2; }
+.tabs .tab-btn:not(.active):hover { background-color: rgba(255, 255, 255, .17); color: #fff; }
+.tabs .tab-btn.t-recipe.active { background-color: rgba(82, 190, 122, .32); color: #f2fff6; }
+.tabs .tab-btn.t-ph.active { background-color: rgba(242, 153, 0, .28); color: #fff7e9; }
+.tabs .tab-btn.t-ec.active { background-color: rgba(66, 133, 244, .28); color: #f2f7ff; }
+.tabs .tab-btn.t-ab.active { background-color: rgba(168, 92, 249, .27); color: #fbf5ff; }
+.tabs .tab-btn.t-log.active { background-color: rgba(42, 193, 176, .26); color: #effffd; }
