@@ -1142,3 +1142,15 @@ td { padding-top: 10px; padding-bottom: 10px; }
     input, select, textarea { min-height: 46px; }
 }
 
+/* Keep fertilizer amount and EC headings inside their own table columns. */
+#fertilizersTable th:nth-child(2), #fertilizersTable td:nth-child(2) { width: 7.5%; }
+#fertilizersTable th:nth-child(3), #fertilizersTable td:nth-child(3) { width: 9.5%; }
+#fertilizersTable th:nth-child(2), #fertilizersTable th:nth-child(3) {
+    padding-right: 6px;
+    padding-left: 6px;
+    white-space: normal;
+    overflow-wrap: anywhere;
+    line-height: 1.25;
+}
+#fertilizersTable th[data-i18n="thEc"] { min-width: 120px; }
+
