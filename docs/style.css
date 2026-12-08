@@ -1410,3 +1410,40 @@ h3 { font-size: 15px; line-height: 1.5; }
 .tabs .tab-btn.active > * { z-index: 2; }
 .tabs .tab-btn.active:focus-visible::before { animation-duration: 1.5s; }
 @keyframes tabNeonRun { to { transform: rotate(1turn); } }
+
+
+/* Stable multicolor neon around the whole active-tab edge; only the colors shift smoothly. */
+@property --tab-neon-angle {
+    syntax: "<angle>";
+    inherits: false;
+    initial-value: 0deg;
+}
+.tabs .tab-btn.active {
+    overflow: visible;
+    background: transparent !important;
+    border-color: transparent !important;
+    box-shadow: none !important;
+}
+.tabs .tab-btn.active::before {
+    inset: 0;
+    z-index: 0;
+    padding: 2px;
+    background: conic-gradient(from var(--tab-neon-angle),
+        #49ffb0, #45eaff, #6682ff, #bd62ff, #ff55b8, #ffb84a, #faff57, #49ffb0);
+    filter: drop-shadow(0 0 4px rgba(67, 255, 173, .8))
+            drop-shadow(0 0 7px rgba(105, 98, 255, .55));
+    animation: tabNeonShift 9s linear infinite;
+}
+.tabs .tab-btn.active::after {
+    inset: 2px;
+    z-index: 1;
+    background: rgba(14, 41, 29, .48);
+}
+.tabs .tab-btn.active > * { z-index: 2; }
+@keyframes tabNeonShift {
+    from { --tab-neon-angle: 0deg; }
+    to { --tab-neon-angle: 360deg; }
+}
+@media (prefers-reduced-motion: reduce) {
+    .tabs .tab-btn.active::before { animation: none; }
+}
