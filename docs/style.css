@@ -1378,3 +1378,35 @@ h3 { font-size: 15px; line-height: 1.5; }
 @media (prefers-reduced-motion: reduce) {
     .tabs .tab-btn.active::before { animation-duration: 12s; }
 }
+
+
+/* A short neon snake that runs continuously around the active tab's perimeter. */
+.tabs .tab-btn.active {
+    overflow: visible;
+    background: transparent !important;
+    border-color: transparent !important;
+    box-shadow: none !important;
+}
+.tabs .tab-btn.active::before {
+    z-index: 0;
+    padding: 2px;
+    background: conic-gradient(from 0deg,
+        transparent 0deg 306deg,
+        rgba(67, 255, 173, .12) 318deg,
+        rgba(67, 255, 173, .58) 330deg,
+        #43ffad 340deg,
+        #48eaff 350deg,
+        #bd62ff 357deg,
+        transparent 360deg);
+    filter: drop-shadow(0 0 4px rgba(67, 255, 173, .95))
+            drop-shadow(0 0 8px rgba(72, 234, 255, .62))
+            drop-shadow(0 0 12px rgba(189, 98, 255, .36));
+    animation: tabNeonRun 2.2s linear infinite;
+}
+.tabs .tab-btn.active::after {
+    z-index: 1;
+    background: rgba(14, 41, 29, .48);
+}
+.tabs .tab-btn.active > * { z-index: 2; }
+.tabs .tab-btn.active:focus-visible::before { animation-duration: 1.5s; }
+@keyframes tabNeonRun { to { transform: rotate(1turn); } }
