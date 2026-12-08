@@ -1084,3 +1084,61 @@ td { line-height: 1.5; }
     :root { --ink-2: #26392e; --ink-3: #35483d; --line: #aab9af; --line-strong: #788a7e; }
 }
 
+/* ---- stronger visual hierarchy ---- */
+:root {
+    --ink: #102b1d;
+    --ink-2: #304b3a;
+    --ink-3: #4b6655;
+    --bg: #edf4ef;
+    --panel: #fff;
+    --panel-2: #f5faf6;
+    --line: #d4e2d8;
+    --line-strong: #9fb6a7;
+    --accent: #137447;
+    --accent-hover: #0d5834;
+    --accent-soft: #e3f4e9;
+    --accent-line: #9dccad;
+    --shadow: 0 10px 30px rgba(16, 43, 29, .08);
+}
+body { font-size: 16px; line-height: 1.65; }
+.app-header { background: linear-gradient(115deg, #0b271a 0%, #10452d 62%, #17613e 100%); }
+.app-header-inner { max-width: 1400px; padding-top: 30px; padding-bottom: 30px; }
+.container { max-width: 1400px; padding-top: 30px; padding-bottom: 34px; }
+h1 { font-size: clamp(1.75rem, 2.7vw, 2.15rem); line-height: 1.2; }
+h2 { font-size: 1.4rem; line-height: 1.3; }
+h3 { font-size: 1.1rem; }
+.brand-logo { width: 54px; height: 54px; border-radius: 15px; }
+.readout { min-width: 178px; padding: 14px 20px; border-color: rgba(255,255,255,.2); background: rgba(255,255,255,.1); }
+.readout-label { font-size: 13px; color: #e1f0e7; }
+#headerTotalEc, #headerTotalPh { font-size: 2.45rem; }
+.tabs { top: 8px; gap: 6px; padding: 6px; border: 1px solid #c7d8cd; border-radius: 18px; background: rgba(248, 252, 249, .97); box-shadow: 0 10px 24px rgba(16,43,29,.13); }
+.tab-btn { min-height: 48px; border-radius: 13px; padding: 12px 18px; font-size: 15px; }
+.tab-btn.t-recipe.active { background: #e4f4e9; color: #0c6138; box-shadow: inset 0 -3px 0 #17804d; }
+.tab-btn.t-ph.active { background: #fff3df; color: #784500; box-shadow: inset 0 -3px 0 #e08a00; }
+.tab-btn.t-ec.active { background: #e9f1ff; color: #18458f; box-shadow: inset 0 -3px 0 #3b78e7; }
+.tab-btn.t-ab.active { background: #f0eaff; color: #55339f; box-shadow: inset 0 -3px 0 #7a4fd6; }
+.tab-btn.t-log.active { background: #e1f4f5; color: #0b6670; box-shadow: inset 0 -3px 0 #0f8f9f; }
+.card { padding: 30px; margin-bottom: 26px; border: 1px solid #d5e2d9; border-top: 4px solid var(--tab-c, #18804e); border-radius: 18px; box-shadow: 0 10px 30px rgba(16,43,29,.075); }
+.panel-head { margin-bottom: 22px; }
+.panel-desc, .hint, .ph-field-help, .cf-hint, .update-msg, .faq-card p, .how-body ol, .ph-howto ol { font-size: 15px; line-height: 1.7; color: #304b3a; }
+.panel-desc { max-width: 72ch; }
+label, .panel-tools label, .target-profile-item label, .cf-name label, .cf-grid label { font-size: 14px; line-height: 1.5; color: #243f2f; }
+input, select, textarea { min-height: 48px; font-size: 16px; border-color: #aebfb3; }
+button, .btn, .btn-action { min-height: 42px; }
+th, .recipe-table-header { padding-top: 12px; padding-bottom: 12px; background: #edf5ef; color: #223d2c; font-size: 13.5px; }
+td { padding-top: 10px; padding-bottom: 10px; }
+.target-profile-grid-macro, .target-profile-grid-micro { gap: 5px !important; border: 0; border-radius: 0; background: transparent; overflow: visible; }
+.target-profile-item { padding: 14px 10px 16px; border: 1px solid #d6e4da; border-radius: 10px; background: #fff !important; }
+.sub-title { display: block; margin: 18px 0 10px !important; padding: 8px 12px; border-left: 4px solid var(--accent); border-radius: 0 8px 8px 0; background: #e9f5ed; }
+.how-tip, .ph-help-wide, .ph-safety { padding: 14px 16px; border-radius: 12px; font-size: 14px; line-height: 1.6; }
+@media (max-width: 650px) {
+    .app-header-inner { padding: 22px 16px; }
+    .container { padding: 16px 14px 26px; }
+    .card { padding: 22px 16px; margin-bottom: 18px; border-radius: 15px; }
+    .tabs { top: 4px; padding: 4px; gap: 2px; border-radius: 14px; }
+    .tab-btn { min-height: 44px; padding: 10px 8px; font-size: 13.5px; }
+    .target-profile-grid-macro, .target-profile-grid-micro { gap: 4px !important; }
+    .target-profile-item { padding: 10px 6px 12px; }
+    input, select, textarea { min-height: 46px; }
+}
+
