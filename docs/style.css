@@ -1511,3 +1511,22 @@ h3 { font-size: 15px; line-height: 1.5; }
         radial-gradient(ellipse at 88% 50%, rgba(90, 126, 190, .28), transparent 48%),
         linear-gradient(115deg, rgba(14, 54, 36, .98), rgba(25, 83, 57, .96) 52%, rgba(18, 58, 61, .97));
 }
+
+
+/* Center the brand, controls, and readout labels across the header. */
+.app-header-inner { justify-content: center; }
+.app-header-inner > .header-left {
+    width: 100%;
+    justify-content: center;
+    text-align: center;
+}
+.header-left > div:not(.brand-logo) { text-align: center; }
+.brand-chips { justify-content: center; }
+.app-header-inner > div:nth-child(2) {
+    width: 100%;
+    justify-content: center;
+}
+.hdr-tools { justify-content: center; }
+.readouts { justify-content: center; }
+.readout { align-items: center; text-align: center; }
+.readout-value { justify-content: center; }
