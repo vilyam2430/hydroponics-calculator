@@ -1420,3 +1420,164 @@ td { border-bottom-color: #edf1ee; }
     *, *::before, *::after { animation-duration: .01ms !important; transition-duration: .01ms !important; }
 }
 
+
+
+/* ==========================================================================
+   Professional form and data-surface refinement
+   Consistent controls, clear hierarchy, and accessible interaction states.
+   ========================================================================== */
+:root {
+    --control-bg: #fbfdfc;
+    --control-border: #d4e0d8;
+    --control-border-hover: #9abdaa;
+    --control-focus: #168653;
+    --control-ring: rgba(22,134,83,.14);
+    --control-disabled: #f0f3f1;
+}
+.field, .form-group, .input-group, .cf-name, .cf-grid > div {
+    min-width: 0;
+}
+.field > label, .form-group > label, .input-group > label {
+    display: block;
+    margin: 0 0 7px;
+    color: #405449;
+    font-size: 12px;
+    line-height: 1.35;
+    font-weight: 700;
+    letter-spacing: .01em;
+}
+.field .hint, .field small, .form-group small, .input-hint {
+    display: block;
+    margin-top: 6px;
+    color: #77877e;
+    font-size: 11.5px;
+    line-height: 1.45;
+}
+input:not([type="checkbox"]):not([type="radio"]):not([type="range"]),
+select,
+textarea {
+    color: #1c3025;
+    background: var(--control-bg);
+    border: 1px solid var(--control-border);
+    border-radius: 10px;
+    outline: none;
+    transition: border-color .16s ease, box-shadow .16s ease, background .16s ease;
+}
+input:not([type="checkbox"]):not([type="radio"]):not([type="range"]):hover,
+select:hover,
+textarea:hover {
+    border-color: var(--control-border-hover);
+    background: #fff;
+}
+input:not([type="checkbox"]):not([type="radio"]):not([type="range"]):focus,
+select:focus,
+textarea:focus {
+    border-color: var(--control-focus);
+    background: #fff;
+    box-shadow: 0 0 0 3px var(--control-ring);
+}
+input::placeholder, textarea::placeholder { color: #9aa79f; opacity: 1; }
+input:disabled, select:disabled, textarea:disabled {
+    color: #89968e;
+    background: var(--control-disabled);
+    border-color: #e2e8e4;
+    cursor: not-allowed;
+    box-shadow: none;
+}
+input[readonly], textarea[readonly] {
+    color: #52645a;
+    background: #f3f7f4;
+    border-style: dashed;
+}
+input[aria-invalid="true"], input.invalid, select.invalid, textarea.invalid {
+    border-color: #d66b60;
+    background: #fffafa;
+    box-shadow: 0 0 0 3px rgba(180,35,24,.08);
+}
+select {
+    padding-right: 36px;
+    cursor: pointer;
+}
+input[type="number"], input[type="text"], input[type="datetime-local"] {
+    padding-left: 12px;
+    padding-right: 12px;
+    font-variant-numeric: tabular-nums;
+}
+input[type="checkbox"], input[type="radio"] {
+    width: 17px;
+    height: 17px;
+    accent-color: #168653;
+    cursor: pointer;
+}
+input[type="range"] {
+    width: 100%;
+    accent-color: #168653;
+    cursor: pointer;
+}
+textarea { min-height: 88px; padding: 10px 12px; line-height: 1.5; resize: vertical; }
+.field:focus-within > label { color: #176b42; }
+.field:has(input:disabled) > label,
+.field:has(select:disabled) > label { color: #89968e; }
+.stepper {
+    border: 1px solid var(--control-border);
+    border-radius: 11px;
+    background: #fbfdfc;
+    overflow: hidden;
+    transition: border-color .16s ease, box-shadow .16s ease;
+}
+.stepper:focus-within {
+    border-color: var(--control-focus);
+    box-shadow: 0 0 0 3px var(--control-ring);
+}
+.stepper input {
+    border: 0 !important;
+    border-radius: 0 !important;
+    box-shadow: none !important;
+    background: transparent !important;
+}
+.stepper button {
+    color: #527060;
+    background: #f1f7f3;
+    border: 0;
+    transition: background .15s ease, color .15s ease;
+}
+.stepper button:hover { color: #176b42; background: #e3f1e8; }
+.field-grid > .field, .cf-grid > div {
+    padding: 12px;
+    border: 1px solid #e7eee9;
+    border-radius: 12px;
+    background: #fcfefd;
+}
+.target-profile-item {
+    transition: background .15s ease, box-shadow .15s ease;
+}
+.target-profile-item:focus-within {
+    background: #f5fbf7 !important;
+    box-shadow: inset 0 0 0 1px #b8dfc8;
+}
+.target-profile-item input[type="number"] {
+    text-align: center;
+    font-variant-numeric: tabular-nums;
+    background: #fff;
+}
+button:focus-visible, a:focus-visible, summary:focus-visible,
+input[type="checkbox"]:focus-visible, input[type="radio"]:focus-visible,
+input[type="range"]:focus-visible {
+    outline: 3px solid rgba(22,134,83,.3);
+    outline-offset: 2px;
+}
+.btn-action:focus-visible, .btn-secondary:focus-visible {
+    box-shadow: 0 0 0 4px var(--control-ring);
+}
+.table-wrap { overflow: auto; }
+tbody tr { transition: background-color .12s ease; }
+tbody tr:hover td { background-color: #f7fbf8; }
+tbody td { font-variant-numeric: tabular-nums; }
+#fertilizersTable tbody tr:hover td:first-child { background: #f7fbf8; }
+@media (max-width: 760px) {
+    .field-grid > .field, .cf-grid > div { padding: 10px; }
+    .field > label, .form-group > label { font-size: 11.5px; }
+}
+@media (prefers-reduced-motion: reduce) {
+    input, select, textarea, button, .stepper, .target-profile-item { transition: none !important; }
+}
