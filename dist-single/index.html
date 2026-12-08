@@ -1069,6 +1069,36 @@ label[data-tip]::after, th[data-tip]::after, .readout-label[data-tip]::after, .u
 
 /* EC inputs: the unit name ("mS/cm", "ppm (×500)") is longer than the old "EC", so keep the number clear of it */
 .input-unit-ec input, .input-unit-ec .stepper input { padding-right: var(--ec-unit-pad, 66px) !important; }
+
+/* ---- compact display scale for desktop ---- */
+@media (min-width: 651px) {
+    body { font-size: 14px; line-height: 1.5; }
+    .app-header-inner { padding-top: 20px; padding-bottom: 20px; gap: 12px 24px; }
+    .container { padding-top: 20px; padding-bottom: 24px; }
+    h1 { font-size: clamp(1.5rem, 2.3vw, 1.85rem); }
+    h2 { font-size: 1.2rem; }
+    h3 { font-size: 1rem; }
+    .brand-logo { width: 46px; height: 46px; border-radius: 13px; }
+    .readout { min-width: 158px; padding: 10px 16px; }
+    .readout-label { font-size: 12px; }
+    #headerTotalEc, #headerTotalPh { font-size: 2.1rem; }
+    .tabs { gap: 4px; padding: 4px; border-radius: 15px; }
+    .tab-btn { min-height: 40px; padding: 9px 14px; font-size: 13.5px; border-radius: 11px; }
+    .card { padding: 22px; margin-bottom: 20px; border-radius: 15px; }
+    .panel-head { margin-bottom: 16px; }
+    .panel-desc, .hint, .ph-field-help, .cf-hint, .update-msg,
+    .faq-card p, .how-body ol, .ph-howto ol { font-size: 13.5px; line-height: 1.55; }
+    label, .panel-tools label, .target-profile-item label,
+    .cf-name label, .cf-grid label { font-size: 12.5px; line-height: 1.4; }
+    input, select, textarea { min-height: 40px; font-size: 14px; }
+    button, .btn, .btn-action { min-height: 38px; }
+    th, .recipe-table-header { padding-top: 9px; padding-bottom: 9px; font-size: 12.5px; }
+    td { padding-top: 8px; padding-bottom: 8px; }
+    .target-profile-item { padding: 10px 7px 12px; }
+    .sub-title { margin-top: 14px !important; margin-bottom: 8px !important; padding: 6px 10px; }
+    .how-tip, .ph-help-wide, .ph-safety { padding: 11px 13px; font-size: 13px; }
+}
+
 </style>
 
 
