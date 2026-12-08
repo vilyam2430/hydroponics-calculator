@@ -1069,6 +1069,115 @@ label[data-tip]::after, th[data-tip]::after, .readout-label[data-tip]::after, .u
 
 /* EC inputs: the unit name ("mS/cm", "ppm (×500)") is longer than the old "EC", so keep the number clear of it */
 .input-unit-ec input, .input-unit-ec .stepper input { padding-right: var(--ec-unit-pad, 66px) !important; }
+
+
+
+/* Keep the app subtitle readable on the dark header. */
+.app-header .app-sub {
+    color: #d8ebe0;
+    font-size: 15px;
+    font-weight: 500;
+    line-height: 1.5;
+    margin-top: 8px;
+}
+
+
+/* Keep the preview at the same standard display scale as the main site. */
+body { font-size: 14px; line-height: 1.5; }
+.app-header-inner { max-width: 1550px; padding: 24px; }
+.container { max-width: 1550px; padding: 24px; }
+h1 { font-size: 1.55rem; line-height: 1.5; }
+h2 { font-size: 1.15rem; line-height: 1.5; }
+.app-sub { font-size: 13.5px; line-height: 1.5; margin-top: 4px; }
+.panel-desc { font-size: 13.5px; line-height: 1.5; }
+.hint { font-size: 13px; line-height: 1.5; }
+.card { padding: 26px; margin-bottom: 20px; border-radius: 14px; }
+.panel-head { margin-bottom: 16px; }
+label, .panel-tools label, .target-profile-item label, .cf-name label, .cf-grid label {
+    font-size: 12.5px;
+    line-height: 1.5;
+}
+input, select, textarea { min-height: 0; font-size: 13.5px; }
+.tabs { gap: 4px; padding: 4px; border-radius: 14px; }
+.tab-btn { min-height: 0; border-radius: 10px; padding: 11px 18px; font-size: 14px; }
+th, .recipe-table-header { padding-top: 10px; padding-bottom: 10px; font-size: 11px; }
+td { padding-top: 6px; padding-bottom: 6px; }
+
+.app-header .app-sub { font-size: 13.5px; font-weight: 400; line-height: 1.5; margin-top: 4px; }
+.brand-logo { width: 58px; height: 58px; }
+.readout { padding: 10px 18px; }
+.readout-label { font-size: 11px; }
+#headerTotalEc, #headerTotalPh { font-size: 2.2rem; }
+h3 { font-size: 15px; line-height: 1.5; }
+.target-profile-grid-macro, .target-profile-grid-micro { gap: 1px !important; }
+.target-profile-item { padding: 12px 6px 14px; }
+.sub-title { margin: 12px 0 6px !important; padding: 0; font-size: 12px !important; line-height: 1.5; }
+.panel-desc, .hint, .ph-field-help, .cf-hint, .update-msg, .faq-card p, .how-body ol, .ph-howto ol { font-size: 14px; line-height: 1.5; }
+.tab-btn { line-height: 1.5; }
+
+#fertilizersTable th:nth-child(n+4) {
+    min-width: 48px;
+    white-space: normal;
+    padding: 6px 2px;
+    line-height: 1.2;
+}
+#fertilizersTable th:nth-child(n+4) small {
+    display: block;
+    margin-top: 2px;
+    font-size: 9px;
+    line-height: 1.1;
+    white-space: nowrap;
+}
+
+#fertilizersTable td:nth-child(n+4) .stepper-btns { width: 10px; }
+#fertilizersTable td:nth-child(n+4) .stepper input {
+    padding-right: 12px;
+    padding-left: 2px;
+    font-size: 10.5px;
+}
+
+.brand-chips span:nth-child(1) { color: #b5f3ec; background: rgba(44, 190, 176, .17); border-color: rgba(115, 231, 218, .3); }
+.brand-chips span:nth-child(2) { color: #ffe0b3; background: rgba(242, 164, 59, .16); border-color: rgba(255, 205, 130, .3); }
+.brand-chips span:nth-child(3) { color: #d8ef9e; background: rgba(145, 190, 70, .17); border-color: rgba(197, 224, 122, .3); }
+.brand-chips span:nth-child(4) { color: #c8efcf; background: rgba(92, 180, 112, .15); border-color: rgba(154, 222, 165, .28); }
+.app-header {
+    background-color: var(--band);
+    background-image: linear-gradient(90deg, rgba(5, 34, 20, .92) 0%, rgba(7, 47, 27, .8) 48%, rgba(7, 55, 31, .58) 100%),
+        url("https://images.unsplash.com/photo-1772187633909-d5f59071cbf2?auto=format&fit=crop&w=1600&q=75");
+    background-size: cover;
+    background-position: center 44%;
+}
+
+.app-header { position: relative; overflow: hidden; background-image: none; }
+.app-header::before {
+    content: ""; position: absolute; top: 0; left: auto; right: 0; bottom: 0; width: min(34vw, 390px);
+    background-image: linear-gradient(90deg, rgba(14, 41, 29, .82) 0%, rgba(14, 41, 29, .36) 42%, rgba(14, 41, 29, .12) 100%),
+        url("https://images.unsplash.com/photo-1772187633909-d5f59071cbf2?auto=format&fit=crop&w=1600&q=75");
+    background-size: cover; background-position: center 56%; pointer-events: none;
+}
+.app-header-inner { position: relative; z-index: 1; }
+@media (max-width: 650px) { .app-header::before { width: 44%; } }
+
+.app-header::before {
+    left: 0;
+    right: 0;
+    width: auto;
+    background-image: linear-gradient(90deg, rgba(5, 34, 20, .88) 0%, rgba(5, 34, 20, .7) 48%, rgba(5, 34, 20, .54) 100%),
+        url("https://images.unsplash.com/photo-1772187633909-d5f59071cbf2?auto=format&fit=crop&w=1600&h=500&q=75");
+    background-size: cover;
+    background-position: center 50%;
+}
+
+.tabs {
+    background: rgba(14, 41, 29, .8);
+    -webkit-backdrop-filter: blur(12px);
+    backdrop-filter: blur(12px);
+    border-color: rgba(207, 230, 216, .28);
+    box-shadow: 0 8px 24px rgba(16, 43, 29, .16);
+}
+.tab-btn:not(.active) { color: #e7f2eb; }
+.tab-btn:not(.active) svg { color: currentColor; }
+.tab-btn:not(.active):hover { background: rgba(255, 255, 255, .14); color: #fff; }
 </style>
 
 
@@ -1085,6 +1194,8 @@ label[data-tip]::after, th[data-tip]::after, .readout-label[data-tip]::after, .u
 <h1 data-i18n="mainTitle">Калькулятор гідропоніки</h1>
 <p class="app-sub" data-i18n="mainSub">Наважки добрив, корекція EC та долив води</p>
 <div aria-hidden="true" class="brand-chips"><span>EC</span><span>pH</span><span>NPK</span><span data-i18n="chipProfiles">14+ профілів</span></div>
+
+
 </div>
 </div>
 <div style="display: flex; align-items: center; gap: 16px; flex-wrap: wrap;">
@@ -1297,20 +1408,20 @@ label[data-tip]::after, th[data-tip]::after, .readout-label[data-tip]::after, .u
 <th data-i18n="thFert">Добриво</th>
 <th data-i18n="thNorm" data-tip="titleNorm" tabindex="0">Норма г/л</th>
 <th data-i18n="thEc" data-tip="titleEc" tabindex="0">EC, mS/cm на 1 г/л</th>
-<th>N</th>
-<th>N-NO₃</th>
-<th>N-NH₄</th>
-<th>P</th>
-<th>K</th>
-<th>Ca</th>
-<th>Mg</th>
-<th>S</th>
-<th>Fe</th>
-<th>Mn</th>
-<th>B</th>
-<th>Zn</th>
-<th>Cu</th>
-<th>Mo</th>
+<th>N <small>%</small></th>
+<th>N-NO₃ <small>%</small></th>
+<th>N-NH₄ <small>%</small></th>
+<th>P <small>%</small></th>
+<th>K <small>%</small></th>
+<th>Ca <small>%</small></th>
+<th>Mg <small>%</small></th>
+<th>S <small>%</small></th>
+<th>Fe <small>%</small></th>
+<th>Mn <small>%</small></th>
+<th>B <small>%</small></th>
+<th>Zn <small>%</small></th>
+<th>Cu <small>%</small></th>
+<th>Mo <small>%</small></th>
 </tr>
 </thead>
 <tbody id="fertilizersBody">

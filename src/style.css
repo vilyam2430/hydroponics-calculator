@@ -1027,3 +1027,237 @@ label[data-tip]::after, th[data-tip]::after, .readout-label[data-tip]::after, .u
 
 /* EC inputs: the unit name ("mS/cm", "ppm (×500)") is longer than the old "EC", so keep the number clear of it */
 .input-unit-ec input, .input-unit-ec .stepper input { padding-right: var(--ec-unit-pad, 66px) !important; }
+
+/* ---- readability refinements ---- */
+:root {
+    --ink-2: #35483d;
+    --ink-3: #53665b;
+    --bg: #f2f6f3;
+    --line: #d7e1da;
+    --line-strong: #adbbb1;
+    --accent: #176b43;
+    --accent-hover: #105333;
+    --shadow: 0 5px 22px rgba(16, 34, 24, .055);
+}
+body { font-size: 15px; line-height: 1.6; }
+.container { padding-top: 28px; padding-bottom: 28px; }
+.app-header-inner { padding-top: 26px; padding-bottom: 26px; }
+h1 { font-size: clamp(1.45rem, 2.2vw, 1.8rem); line-height: 1.25; }
+h2 { font-size: 1.25rem; line-height: 1.35; }
+h3 { font-size: 1rem; line-height: 1.4; }
+.app-sub, .panel-desc, .hint, .ph-field-help, .cf-hint, .update-msg,
+.faq-card p, .how-body ol, .ph-howto ol { color: var(--ink-2); }
+.panel-desc, .hint { font-size: 14px; line-height: 1.65; }
+.sub-title, .ph-group-title, .cf-section, .ph-details-title { color: var(--ink-2) !important; font-size: 13px !important; letter-spacing: .035em; }
+.stat-label, .readout-label { font-size: 13px; }
+.readout-label { color: #d0e0d6; }
+.card { padding: 28px; margin-bottom: 24px; }
+.panel-head { margin-bottom: 20px; }
+input, select, textarea {
+    min-height: 44px;
+    font-size: 15px;
+    line-height: 1.4;
+}
+button, .btn, .btn-action, .tab-btn { line-height: 1.35; }
+input:focus-visible, select:focus-visible, textarea:focus-visible,
+button:focus-visible, a:focus-visible, [tabindex]:focus-visible {
+    outline: 3px solid rgba(23, 107, 67, .35);
+    outline-offset: 2px;
+}
+th, .recipe-table-header { color: #35483d; font-size: 13px; line-height: 1.4; }
+td { line-height: 1.5; }
+.fert-sum, .cf-hint, .app-version { font-size: 13px; }
+.target-profile-item { padding: 14px 8px 16px; }
+.target-profile-item label, .cf-name label, .cf-grid label { font-size: 13px; line-height: 1.45; }
+.brand-chips span { font-size: 12px; }
+@media (max-width: 650px) {
+    .container { padding: 16px 14px 24px; }
+    .app-header-inner { padding: 20px 16px; }
+    .card { padding: 20px 16px; margin-bottom: 16px; }
+    .panel-head { gap: 10px; margin-bottom: 16px; }
+    .panel-head-left { min-width: 0; }
+    .panel-tools { width: 100%; justify-content: stretch; }
+    .panel-tools select { width: 100%; }
+    .app-sub { font-size: 14px; }
+}
+@media (prefers-contrast: more) {
+    :root { --ink-2: #26392e; --ink-3: #35483d; --line: #aab9af; --line-strong: #788a7e; }
+}
+
+/* ---- stronger visual hierarchy ---- */
+:root {
+    --ink: #102b1d;
+    --ink-2: #304b3a;
+    --ink-3: #4b6655;
+    --bg: #edf4ef;
+    --panel: #fff;
+    --panel-2: #f5faf6;
+    --line: #d4e2d8;
+    --line-strong: #9fb6a7;
+    --accent: #137447;
+    --accent-hover: #0d5834;
+    --accent-soft: #e3f4e9;
+    --accent-line: #9dccad;
+    --shadow: 0 10px 30px rgba(16, 43, 29, .08);
+}
+body { font-size: 16px; line-height: 1.65; }
+.app-header { background: linear-gradient(115deg, #0b271a 0%, #10452d 62%, #17613e 100%); }
+.app-header-inner { max-width: 1400px; padding-top: 30px; padding-bottom: 30px; }
+.container { max-width: 1400px; padding-top: 30px; padding-bottom: 34px; }
+h1 { font-size: clamp(1.75rem, 2.7vw, 2.15rem); line-height: 1.2; }
+h2 { font-size: 1.4rem; line-height: 1.3; }
+h3 { font-size: 1.1rem; }
+.brand-logo { width: 54px; height: 54px; border-radius: 15px; }
+.readout { min-width: 178px; padding: 14px 20px; border-color: rgba(255,255,255,.2); background: rgba(255,255,255,.1); }
+.readout-label { font-size: 13px; color: #e1f0e7; }
+#headerTotalEc, #headerTotalPh { font-size: 2.45rem; }
+.tabs { top: 8px; gap: 6px; padding: 6px; border: 1px solid #c7d8cd; border-radius: 18px; background: rgba(248, 252, 249, .97); box-shadow: 0 10px 24px rgba(16,43,29,.13); }
+.tab-btn { min-height: 48px; border-radius: 13px; padding: 12px 18px; font-size: 15px; }
+.tab-btn.t-recipe.active { background: #e4f4e9; color: #0c6138; box-shadow: inset 0 -3px 0 #17804d; }
+.tab-btn.t-ph.active { background: #fff3df; color: #784500; box-shadow: inset 0 -3px 0 #e08a00; }
+.tab-btn.t-ec.active { background: #e9f1ff; color: #18458f; box-shadow: inset 0 -3px 0 #3b78e7; }
+.tab-btn.t-ab.active { background: #f0eaff; color: #55339f; box-shadow: inset 0 -3px 0 #7a4fd6; }
+.tab-btn.t-log.active { background: #e1f4f5; color: #0b6670; box-shadow: inset 0 -3px 0 #0f8f9f; }
+.card { padding: 30px; margin-bottom: 26px; border: 1px solid #d5e2d9; border-top: 4px solid var(--tab-c, #18804e); border-radius: 18px; box-shadow: 0 10px 30px rgba(16,43,29,.075); }
+.panel-head { margin-bottom: 22px; }
+.panel-desc, .hint, .ph-field-help, .cf-hint, .update-msg, .faq-card p, .how-body ol, .ph-howto ol { font-size: 15px; line-height: 1.7; color: #304b3a; }
+.panel-desc { max-width: 72ch; }
+label, .panel-tools label, .target-profile-item label, .cf-name label, .cf-grid label { font-size: 14px; line-height: 1.5; color: #243f2f; }
+input, select, textarea { min-height: 48px; font-size: 16px; border-color: #aebfb3; }
+button, .btn, .btn-action { min-height: 42px; }
+th, .recipe-table-header { padding-top: 12px; padding-bottom: 12px; background: #edf5ef; color: #223d2c; font-size: 13.5px; }
+td { padding-top: 10px; padding-bottom: 10px; }
+.target-profile-grid-macro, .target-profile-grid-micro { gap: 5px !important; border: 0; border-radius: 0; background: transparent; overflow: visible; }
+.target-profile-item { padding: 14px 10px 16px; border: 1px solid #d6e4da; border-radius: 10px; background: #fff !important; }
+.sub-title { display: block; margin: 18px 0 10px !important; padding: 8px 12px; border-left: 4px solid var(--accent); border-radius: 0 8px 8px 0; background: #e9f5ed; }
+.how-tip, .ph-help-wide, .ph-safety { padding: 14px 16px; border-radius: 12px; font-size: 14px; line-height: 1.6; }
+@media (max-width: 650px) {
+    .app-header-inner { padding: 22px 16px; }
+    .container { padding: 16px 14px 26px; }
+    .card { padding: 22px 16px; margin-bottom: 18px; border-radius: 15px; }
+    .tabs { top: 4px; padding: 4px; gap: 2px; border-radius: 14px; }
+    .tab-btn { min-height: 44px; padding: 10px 8px; font-size: 13.5px; }
+    .target-profile-grid-macro, .target-profile-grid-micro { gap: 4px !important; }
+    .target-profile-item { padding: 10px 6px 12px; }
+    input, select, textarea { min-height: 46px; }
+}
+
+/* Keep fertilizer amount and EC headings inside their own table columns. */
+#fertilizersTable th:nth-child(2), #fertilizersTable td:nth-child(2) { width: 7.5%; }
+#fertilizersTable th:nth-child(3), #fertilizersTable td:nth-child(3) { width: 9.5%; }
+#fertilizersTable th:nth-child(2), #fertilizersTable th:nth-child(3) {
+    padding-right: 6px;
+    padding-left: 6px;
+    white-space: normal;
+    overflow-wrap: anywhere;
+    line-height: 1.25;
+}
+#fertilizersTable th[data-i18n="thEc"] { min-width: 120px; }
+
+
+/* Keep the app subtitle readable on the dark header. */
+.app-header .app-sub {
+    color: #d8ebe0;
+    font-size: 15px;
+    font-weight: 500;
+    line-height: 1.5;
+    margin-top: 8px;
+}
+
+
+/* Keep the preview at the same standard display scale as the main site. */
+body { font-size: 14px; line-height: 1.5; }
+.app-header-inner { max-width: 1550px; padding: 24px; }
+.container { max-width: 1550px; padding: 24px; }
+h1 { font-size: 1.55rem; line-height: 1.5; }
+h2 { font-size: 1.15rem; line-height: 1.5; }
+.app-sub { font-size: 13.5px; line-height: 1.5; margin-top: 4px; }
+.panel-desc { font-size: 13.5px; line-height: 1.5; }
+.hint { font-size: 13px; line-height: 1.5; }
+.card { padding: 26px; margin-bottom: 20px; border-radius: 14px; }
+.panel-head { margin-bottom: 16px; }
+label, .panel-tools label, .target-profile-item label, .cf-name label, .cf-grid label {
+    font-size: 12.5px;
+    line-height: 1.5;
+}
+input, select, textarea { min-height: 0; font-size: 13.5px; }
+.tabs { gap: 4px; padding: 4px; border-radius: 14px; }
+.tab-btn { min-height: 0; border-radius: 10px; padding: 11px 18px; font-size: 14px; }
+th, .recipe-table-header { padding-top: 10px; padding-bottom: 10px; font-size: 11px; }
+td { padding-top: 6px; padding-bottom: 6px; }
+
+.app-header .app-sub { font-size: 13.5px; font-weight: 400; line-height: 1.5; margin-top: 4px; }
+.brand-logo { width: 58px; height: 58px; }
+.readout { padding: 10px 18px; }
+.readout-label { font-size: 11px; }
+#headerTotalEc, #headerTotalPh { font-size: 2.2rem; }
+h3 { font-size: 15px; line-height: 1.5; }
+.target-profile-grid-macro, .target-profile-grid-micro { gap: 1px !important; }
+.target-profile-item { padding: 12px 6px 14px; }
+.sub-title { margin: 12px 0 6px !important; padding: 0; font-size: 12px !important; line-height: 1.5; }
+.panel-desc, .hint, .ph-field-help, .cf-hint, .update-msg, .faq-card p, .how-body ol, .ph-howto ol { font-size: 14px; line-height: 1.5; }
+.tab-btn { line-height: 1.5; }
+
+#fertilizersTable th:nth-child(n+4) {
+    min-width: 48px;
+    white-space: normal;
+    padding: 6px 2px;
+    line-height: 1.2;
+}
+#fertilizersTable th:nth-child(n+4) small {
+    display: block;
+    margin-top: 2px;
+    font-size: 9px;
+    line-height: 1.1;
+    white-space: nowrap;
+}
+
+#fertilizersTable td:nth-child(n+4) .stepper-btns { width: 10px; }
+#fertilizersTable td:nth-child(n+4) .stepper input {
+    padding-right: 12px;
+    padding-left: 2px;
+    font-size: 10.5px;
+}
+
+.brand-chips span:nth-child(1) { color: #b5f3ec; background: rgba(44, 190, 176, .17); border-color: rgba(115, 231, 218, .3); }
+.brand-chips span:nth-child(2) { color: #ffe0b3; background: rgba(242, 164, 59, .16); border-color: rgba(255, 205, 130, .3); }
+.brand-chips span:nth-child(3) { color: #d8ef9e; background: rgba(145, 190, 70, .17); border-color: rgba(197, 224, 122, .3); }
+.brand-chips span:nth-child(4) { color: #c8efcf; background: rgba(92, 180, 112, .15); border-color: rgba(154, 222, 165, .28); }
+.app-header {
+    background-color: var(--band);
+    background-image: linear-gradient(90deg, rgba(5, 34, 20, .92) 0%, rgba(7, 47, 27, .8) 48%, rgba(7, 55, 31, .58) 100%),
+        url("https://images.unsplash.com/photo-1772187633909-d5f59071cbf2?auto=format&fit=crop&w=1600&q=75");
+    background-size: cover;
+    background-position: center 44%;
+}
+
+.app-header { position: relative; overflow: hidden; background-image: none; }
+.app-header::before {
+    content: ""; position: absolute; top: 0; left: auto; right: 0; bottom: 0; width: min(34vw, 390px);
+    background-image: linear-gradient(90deg, rgba(14, 41, 29, .82) 0%, rgba(14, 41, 29, .36) 42%, rgba(14, 41, 29, .12) 100%),
+        url("https://images.unsplash.com/photo-1772187633909-d5f59071cbf2?auto=format&fit=crop&w=1600&q=75");
+    background-size: cover; background-position: center 56%; pointer-events: none;
+}
+.app-header-inner { position: relative; z-index: 1; }
+@media (max-width: 650px) { .app-header::before { width: 44%; } }
+
+.app-header::before {
+    left: 0;
+    right: 0;
+    width: auto;
+    background-image: linear-gradient(90deg, rgba(5, 34, 20, .88) 0%, rgba(5, 34, 20, .7) 48%, rgba(5, 34, 20, .54) 100%),
+        url("https://images.unsplash.com/photo-1772187633909-d5f59071cbf2?auto=format&fit=crop&w=1600&h=500&q=75");
+    background-size: cover;
+    background-position: center 50%;
+}
+
+.tabs {
+    background: rgba(14, 41, 29, .8);
+    -webkit-backdrop-filter: blur(12px);
+    backdrop-filter: blur(12px);
+    border-color: rgba(207, 230, 216, .28);
+    box-shadow: 0 8px 24px rgba(16, 43, 29, .16);
+}
+.tab-btn:not(.active) { color: #e7f2eb; }
+.tab-btn:not(.active) svg { color: currentColor; }
+.tab-btn:not(.active):hover { background: rgba(255, 255, 255, .14); color: #fff; }
