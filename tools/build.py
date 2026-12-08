@@ -91,6 +91,16 @@ def build_page(src_html, lang, d, args, rel_root):
     setc('#ogTitle', d['mainTitle'] + ' (EC & pH)')
     setc('#twTitle', d['mainTitle'] + ' (EC & pH)')
     setc('meta[property="og:locale"]', OG[lang])
+    # Keep Open Graph alternate locales synchronized with all generated language pages.
+    for tag in soup.select('meta[property="og:locale:alternate"]'):
+        tag.decompose()
+    og_anchor = soup.select_one('meta[property="og:locale"]')
+    if og_anchor is not None:
+        for locale in LANGS:
+            if locale != lang:
+                tag = soup.new_tag('meta', attrs={'property': 'og:locale:alternate', 'content': OG[locale]})
+                og_anchor.insert_after(tag)
+                og_anchor = tag
     setc('meta[name="content-language"]', lang)
     for c in soup.find_all(string=lambda s: isinstance(s, Comment) and 'YOUR-DOMAIN' in s):
         c.extract()
