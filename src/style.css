@@ -2915,7 +2915,7 @@ body{overflow-x:hidden}
 .custom-tooltip {
     border: 1.5px solid transparent !important;
     background:
-        linear-gradient(135deg, #dcffea, #def3ff 70%, #eee0ff) padding-box,
+        linear-gradient(135deg, #edf6f0, #edf4f8 70%, #f2eef7) padding-box,
         conic-gradient(from 35deg, #39f5a4, #28d9ef, #588bff, #b66cff, #ff69b4, #ffbd59, #39f5a4) border-box !important;
     color: #254437 !important;
     box-shadow:
