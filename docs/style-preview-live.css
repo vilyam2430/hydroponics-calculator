@@ -1923,3 +1923,30 @@ tbody td { font-variant-numeric: tabular-nums; }
     -webkit-backdrop-filter: blur(18px) saturate(135%);
     backdrop-filter: blur(18px) saturate(135%);
 }
+
+
+/* Live preview 1218: translucent inner surfaces, not only outer cards */
+.card {
+    background: rgba(255, 255, 255, .42) !important;
+    border-color: rgba(255, 255, 255, .68) !important;
+}
+.card .stats,
+.card .table-wrap,
+.card .field-grid > .field,
+.card .cf-grid > div,
+.card .how-card,
+.card .acid-card,
+.card .log-chart,
+.card .target-profile-grid-macro,
+.card .target-profile-grid-micro,
+.card .target-profile-item {
+    background-color: rgba(255, 255, 255, .34) !important;
+    background-image: none !important;
+    border-color: rgba(255, 255, 255, .58) !important;
+    box-shadow: none;
+}
+.card input:not([type="checkbox"]):not([type="radio"]):not([type="range"]),
+.card select,
+.card textarea {
+    background-color: rgba(255, 255, 255, .48) !important;
+}
