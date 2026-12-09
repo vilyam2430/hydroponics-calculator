@@ -265,7 +265,8 @@ const i18nExtra2 = {
   "faqQ5": "Как часто менять питательный раствор?",
   "faqA5": "Обычно раз в 1–2 недели. Между заменами доливайте воду: если EC растёт — растения пьют больше воды, чем солей, и нужна только вода; если EC падает — добавьте удобрения. Вкладка «EC» подскажет количества.",
   "faqQ6": "Чем отличаются mS/см, µS/см и ppm?",
-  "faqA6": "1 mS/см = 1000 µS/см. TDS-приборы показывают ppm: 1 mS/см ≈ 500 ppm (шкала NaCl) или ≈ 700 ppm (шкала KCl) — смотрите в инструкции прибора. В шапке калькулятора можно выбрать свою единицу."
+  "faqA6": "1 mS/см = 1000 µS/см. TDS-приборы показывают ppm: 1 mS/см ≈ 500 ppm (шкала NaCl) или ≈ 700 ppm (шкала KCl) — смотрите в инструкции прибора. В шапке калькулятора можно выбрать свою единицу.",
+  "unitTimes": "раз"
  },
  "en": {
   "tabAB": "A/B",
@@ -398,7 +399,8 @@ const i18nExtra2 = {
   "faqQ5": "How often should I replace the nutrient solution?",
   "faqA5": "Usually every 1–2 weeks. Between changes top up with water: if EC rises, plants are drinking more water than salts and you only need water; if EC falls, add nutrients. The “EC” tab gives the amounts.",
   "faqQ6": "What is the difference between mS/cm, µS/cm and ppm?",
-  "faqA6": "1 mS/cm = 1000 µS/cm. TDS meters show ppm: 1 mS/cm ≈ 500 ppm (NaCl scale) or ≈ 700 ppm (KCl scale) — check your meter’s manual. You can pick your unit in the calculator header."
+  "faqA6": "1 mS/cm = 1000 µS/cm. TDS meters show ppm: 1 mS/cm ≈ 500 ppm (NaCl scale) or ≈ 700 ppm (KCl scale) — check your meter’s manual. You can pick your unit in the calculator header.",
+  "unitTimes": "times"
  },
  "fr": {
   "tabAB": "A/B",
@@ -531,7 +533,8 @@ const i18nExtra2 = {
   "faqQ5": "À quelle fréquence changer la solution nutritive ?",
   "faqA5": "En général toutes les 1–2 semaines. Entre deux changements, complétez avec de l'eau : si l'EC monte, les plantes boivent plus d'eau que de sels, il faut de l'eau ; si elle baisse, ajoutez des engrais. L'onglet « EC » donne les quantités.",
   "faqQ6": "Quelle différence entre mS/cm, µS/cm et ppm ?",
-  "faqA6": "1 mS/cm = 1000 µS/cm. Les appareils TDS affichent des ppm : 1 mS/cm ≈ 500 ppm (échelle NaCl) ou ≈ 700 ppm (échelle KCl) — voir la notice. Choisissez votre unité dans l'en-tête du calculateur."
+  "faqA6": "1 mS/cm = 1000 µS/cm. Les appareils TDS affichent des ppm : 1 mS/cm ≈ 500 ppm (échelle NaCl) ou ≈ 700 ppm (échelle KCl) — voir la notice. Choisissez votre unité dans l'en-tête du calculateur.",
+  "unitTimes": "fois"
  },
  "de": {
   "tabAB": "A/B",
@@ -664,7 +667,8 @@ const i18nExtra2 = {
   "faqQ5": "Wie oft sollte ich die Nährlösung wechseln?",
   "faqA5": "Meist alle 1–2 Wochen. Dazwischen Wasser nachfüllen: Steigt der EC, trinken die Pflanzen mehr Wasser als Salze — nur Wasser nötig; sinkt er, Dünger zugeben. Der Tab „EC“ nennt die Mengen.",
   "faqQ6": "Was ist der Unterschied zwischen mS/cm, µS/cm und ppm?",
-  "faqA6": "1 mS/cm = 1000 µS/cm. TDS-Geräte zeigen ppm: 1 mS/cm ≈ 500 ppm (NaCl-Skala) oder ≈ 700 ppm (KCl-Skala) — siehe Anleitung. Im Kopf des Rechners können Sie Ihre Einheit wählen."
+  "faqA6": "1 mS/cm = 1000 µS/cm. TDS-Geräte zeigen ppm: 1 mS/cm ≈ 500 ppm (NaCl-Skala) oder ≈ 700 ppm (KCl-Skala) — siehe Anleitung. Im Kopf des Rechners können Sie Ihre Einheit wählen.",
+  "unitTimes": "Mal"
  },
  "es": {
   "tabAB": "A/B",
@@ -797,7 +801,8 @@ const i18nExtra2 = {
   "faqQ5": "¿Cada cuánto cambiar la solución nutritiva?",
   "faqA5": "Normalmente cada 1–2 semanas. Entre cambios recargue con agua: si el EC sube, las plantas beben más agua que sales y basta con agua; si baja, añada fertilizante. La pestaña «EC» indica las cantidades.",
   "faqQ6": "¿Qué diferencia hay entre mS/cm, µS/cm y ppm?",
-  "faqA6": "1 mS/cm = 1000 µS/cm. Los medidores TDS muestran ppm: 1 mS/cm ≈ 500 ppm (escala NaCl) o ≈ 700 ppm (escala KCl); consulte el manual. En la cabecera puede elegir su unidad."
+  "faqA6": "1 mS/cm = 1000 µS/cm. Los medidores TDS muestran ppm: 1 mS/cm ≈ 500 ppm (escala NaCl) o ≈ 700 ppm (escala KCl); consulte el manual. En la cabecera puede elegir su unidad.",
+  "unitTimes": "veces"
  }
 };
 Object.keys(i18nExtra2).forEach(lang => Object.assign(i18n[lang], i18nExtra2[lang]));
