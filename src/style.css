@@ -247,6 +247,8 @@ input:focus, select:focus { border-color: var(--accent); }
 .field > label { font-size: 12.5px; font-weight: 600; color: var(--ink-2); }
 .input-unit { position: relative; }
 .input-unit input { padding-right: 36px; }
+/* Reserve a clear suffix area so the litre unit never overlaps the numeric value. */
+.input-unit:has(> .unit[data-i18n="unitLiters"]) > input[type="number"] { padding-right: 48px !important; }
 .input-unit .unit {
     position: absolute;
     right: 12px;
