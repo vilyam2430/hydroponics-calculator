@@ -66,8 +66,8 @@ self.addEventListener('fetch', e => {
   const r = e.request;
   if (r.method !== 'GET' || new URL(r.url).origin !== location.origin) return;
   if (new URL(r.url).pathname.endsWith('/version.json')) return;
-  // Test preview: always fetch the stylesheet from the network, never the approved offline cache.
-  if (new URL(r.url).pathname.endsWith('/style.css')) {
+  // Test preview only: bypass the offline stylesheet cache on raw.githack.com.
+  if (self.location.hostname === 'raw.githack.com' && new URL(r.url).pathname.endsWith('/style.css')) {
     e.respondWith(fetch(r, { cache: 'reload' }));
     return;
   }
