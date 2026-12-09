@@ -3178,3 +3178,29 @@ body{overflow-x:hidden}
         transition: none !important;
     }
 }
+
+
+/* No motion in hints or tooltips: instant state changes, no hover movement. */
+.hint,
+.ph-field-help,
+.ph-hint,
+.cf-hint,
+.tip-box,
+.custom-tooltip,
+.hint::before,
+.ph-field-help::before,
+.ph-hint::before,
+.cf-hint::before,
+[data-tip]::after {
+    animation: none !important;
+    transition: none !important;
+    scroll-behavior: auto !important;
+}
+.hint:hover,
+.ph-field-help:hover,
+.ph-hint:hover,
+.cf-hint:hover,
+.tip-box.show,
+.custom-tooltip {
+    transform: none !important;
+}
