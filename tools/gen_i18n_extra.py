@@ -10,6 +10,7 @@ def tip(t): return '<div class="how-tip">' + t + '</div>'
 
 # ---- tabs / header ----
 T('tabAB','A/B','A/B','A/B','A/B','A/B','A/B')
+T('unitTimes','разів','раз','times','fois','Mal','veces')
 T('tabLog','Журнал','Журнал','Log','Journal','Protokoll','Registro')
 T('ecUnitLabel','Одиниця EC:','Единица EC:','EC unit:','Unité EC :','EC-Einheit:','Unidad EC:')
 T('btnShare','🔗 Поділитися','🔗 Поделиться','🔗 Share','🔗 Partager','🔗 Teilen','🔗 Compartir')
