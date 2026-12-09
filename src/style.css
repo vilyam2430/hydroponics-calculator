@@ -3336,3 +3336,46 @@ th[data-tip]::after,
         padding: 10px 12px !important;
     }
 }
+
+
+/* Darker Frosted Glass hint backgrounds — preserve clear text contrast. */
+.hint,
+.ph-field-help,
+.ph-hint,
+.cf-hint {
+    background: linear-gradient(115deg, #203b30 0%, #263f38 62%, #303747 100%) !important;
+    color: #e5f1e9 !important;
+    border-color: rgba(116, 190, 151, .34) !important;
+    border-left-color: #78c49a !important;
+    box-shadow: 0 4px 14px rgba(8, 24, 17, .20), inset 0 1px 0 rgba(255,255,255,.07) !important;
+}
+.hint strong,
+.ph-field-help strong,
+.ph-hint strong,
+.cf-hint strong {
+    color: #b9f0ce !important;
+}
+.hint a,
+.ph-field-help a,
+.ph-hint a,
+.cf-hint a {
+    color: #9fe6bd !important;
+}
+.tip-box,
+.custom-tooltip {
+    background: linear-gradient(125deg, #1c342a 0%, #243b36 65%, #2d3445 100%) !important;
+    color: #e8f4ec !important;
+    border-color: rgba(116, 190, 151, .38) !important;
+    border-left-color: #78c49a !important;
+    box-shadow: 0 10px 28px rgba(5, 18, 12, .34), inset 0 1px 0 rgba(255,255,255,.08) !important;
+}
+@media (hover: hover) {
+    .hint:hover,
+    .ph-field-help:hover,
+    .ph-hint:hover,
+    .cf-hint:hover {
+        background: linear-gradient(115deg, #29483a 0%, #2e4a40 62%, #394253 100%) !important;
+        border-color: rgba(132, 207, 166, .48) !important;
+        border-left-color: #8bd4aa !important;
+    }
+}
