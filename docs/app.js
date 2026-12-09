@@ -2565,6 +2565,11 @@ async function installUpdate() {
     }
 }
 async function checkForNewVersion(force) {
+    // raw.githack is a branch preview, not a released app: never show release-update prompts there.
+    if (location.hostname === 'raw.githack.com') {
+        hideUpdateBanner();
+        return null;
+    }
     if (!/^https?:$/.test(location.protocol) || !APP_VERSION)
         return null;
     lastUpdateCheck = Date.now();
@@ -2584,7 +2589,7 @@ async function checkForNewVersion(force) {
 }
 (function initUpdates() {
     const btn = document.getElementById('updateBtn');
-    if (btn && /^https?:$/.test(location.protocol) && 'serviceWorker' in navigator)
+    if (btn && location.hostname !== 'raw.githack.com' && /^https?:$/.test(location.protocol) && 'serviceWorker' in navigator)
         btn.hidden = false;
     setTimeout(() => checkForNewVersion(false), 3000);
     document.addEventListener('visibilitychange', () => {
