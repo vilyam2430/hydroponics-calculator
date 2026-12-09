@@ -2894,3 +2894,45 @@ body{overflow-x:hidden}
     .ph-hint,
     .cf-hint { transition: none; }
 }
+
+
+/* Multicolor neon contour for every calculator hint. */
+.hint,
+.ph-field-help,
+.ph-hint,
+.cf-hint {
+    border: 1.5px solid transparent !important;
+    background:
+        linear-gradient(112deg, rgba(26,190,126,.075), rgba(52,155,224,.055) 58%, rgba(157,102,230,.055)) padding-box,
+        conic-gradient(from 35deg, #39f5a4, #28d9ef, #588bff, #b66cff, #ff69b4, #ffbd59, #39f5a4) border-box !important;
+    box-shadow:
+        inset 0 0 0 1px rgba(255,255,255,.48),
+        0 0 8px rgba(48,235,166,.28),
+        0 0 13px rgba(45,190,238,.20),
+        0 0 19px rgba(158,101,255,.15) !important;
+}
+.tip-box,
+.custom-tooltip {
+    border: 1.5px solid transparent !important;
+    background:
+        linear-gradient(135deg, #102b20, #102b38 70%, #251b38) padding-box,
+        conic-gradient(from 35deg, #39f5a4, #28d9ef, #588bff, #b66cff, #ff69b4, #ffbd59, #39f5a4) border-box !important;
+    box-shadow:
+        0 0 8px rgba(48,235,166,.32),
+        0 0 15px rgba(45,190,238,.23),
+        0 0 22px rgba(158,101,255,.18),
+        0 10px 28px rgba(0,0,0,.24) !important;
+}
+@media (hover: hover) {
+    .hint:hover,
+    .ph-field-help:hover,
+    .ph-hint:hover,
+    .cf-hint:hover {
+        box-shadow:
+            inset 0 0 0 1px rgba(255,255,255,.58),
+            0 0 10px rgba(48,235,166,.38),
+            0 0 18px rgba(45,190,238,.29),
+            0 0 25px rgba(158,101,255,.23),
+            0 0 30px rgba(255,105,180,.14) !important;
+    }
+}
