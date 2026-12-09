@@ -66,8 +66,12 @@ self.addEventListener('fetch', e => {
   const r = e.request;
   if (r.method !== 'GET' || new URL(r.url).origin !== location.origin) return;
   if (new URL(r.url).pathname.endsWith('/version.json')) return;
-  // Test preview only: bypass the offline stylesheet cache on raw.githack.com.
-  if (self.location.hostname === 'raw.githack.com' && new URL(r.url).pathname.endsWith('/style.css')) {
+  // Test preview only: always load the current page/scripts/styles from raw.githack.
+  // This prevents an old approved cache from serving stale HTML/JS and triggering
+  // a false same-version update notice (for example, 1.7.3 -> 1.7.3).
+  if (self.location.hostname === 'raw.githack.com' &&
+      (r.mode === 'navigate' || new URL(r.url).pathname.endsWith('/app.js') ||
+       new URL(r.url).pathname.endsWith('/style.css'))) {
     e.respondWith(fetch(r, { cache: 'reload' }));
     return;
   }
