@@ -2629,3 +2629,17 @@ body{overflow-x:hidden}
 .container>nav.tabs>.tab-btn svg{width:14px;height:14px;flex-basis:14px}
 .comp-micro{grid-template-columns:repeat(2,minmax(0,1fr))!important}
 }
+
+
+/* Mobile navigation: keep all five tabs in one row without horizontal scrolling */
+@media (max-width:760px){
+.container>nav.tabs{display:grid!important;grid-template-columns:repeat(5,minmax(0,1fr))!important;gap:3px!important;padding:5px!important;overflow:hidden!important;}
+.container>nav.tabs>.tab-btn{display:flex!important;flex-direction:column!important;align-items:center!important;justify-content:center!important;gap:3px!important;width:100%!important;min-width:0!important;min-height:48px!important;padding:5px 1px!important;white-space:nowrap!important;font-size:10px!important;line-height:1.1!important;}
+.container>nav.tabs>.tab-btn svg{width:15px!important;height:15px!important;flex:0 0 15px!important;}
+.container>nav.tabs>.tab-btn span{display:block!important;max-width:100%;overflow:hidden;text-overflow:clip;}
+}
+@media (max-width:360px){
+.container>nav.tabs{gap:2px!important;padding:4px!important;}
+.container>nav.tabs>.tab-btn{min-height:44px!important;font-size:9px!important;gap:2px!important;}
+.container>nav.tabs>.tab-btn svg{width:13px!important;height:13px!important;flex-basis:13px!important;}
+}
