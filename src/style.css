@@ -3424,3 +3424,127 @@ th[data-tip]::after,
         background: linear-gradient(112deg, #1b4b32 0%, #326d43 48%, #579762 100%) !important;
     }
 }
+
+
+/* Unified neon perimeter for all inline help and floating tooltips. */
+.hint,
+.ph-field-help,
+.ph-hint,
+.cf-hint,
+.tip-box,
+.custom-tooltip {
+    box-sizing: border-box;
+    border: 2px solid transparent !important;
+    border-left: 2px solid transparent !important;
+    border-radius: 13px !important;
+    background:
+        linear-gradient(112deg, #153f2b 0%, #285f3a 48%, #344d55 100%) padding-box,
+        conic-gradient(
+            from 35deg,
+            #39f5a4 0deg,
+            #28d9ef 60deg,
+            #588bff 120deg,
+            #b66cff 180deg,
+            #ff69b4 240deg,
+            #ffbd59 300deg,
+            #39f5a4 360deg
+        ) border-box !important;
+    color: #f3fff5 !important;
+    box-shadow:
+        0 0 0 1px rgba(57, 245, 164, .16),
+        0 0 9px rgba(48, 235, 166, .38),
+        0 0 17px rgba(45, 190, 238, .25),
+        0 0 25px rgba(158, 101, 255, .17),
+        inset 0 1px 0 rgba(255,255,255,.10) !important;
+    animation: hint-neon-glow 3.6s ease-in-out infinite !important;
+}
+.hint,
+.ph-field-help,
+.ph-hint,
+.cf-hint {
+    padding: 12px 15px !important;
+    font-size: 13px !important;
+    line-height: 1.62 !important;
+    letter-spacing: .006em;
+}
+.tip-box,
+.custom-tooltip {
+    max-width: min(340px, calc(100vw - 24px)) !important;
+    padding: 11px 14px !important;
+    font-size: 12.5px !important;
+    line-height: 1.55 !important;
+}
+.hint strong,
+.ph-field-help strong,
+.ph-hint strong,
+.cf-hint strong,
+.tip-box strong,
+.custom-tooltip strong {
+    color: #c8ffdc !important;
+    font-weight: 750 !important;
+}
+.hint a,
+.ph-field-help a,
+.ph-hint a,
+.cf-hint a,
+.tip-box a,
+.custom-tooltip a {
+    color: #b8f5ff !important;
+    text-decoration-thickness: 1px;
+    text-underline-offset: 2px;
+}
+@keyframes hint-neon-glow {
+    0%, 100% {
+        box-shadow:
+            0 0 0 1px rgba(57, 245, 164, .14),
+            0 0 8px rgba(48, 235, 166, .30),
+            0 0 14px rgba(45, 190, 238, .20),
+            0 0 20px rgba(158, 101, 255, .13),
+            inset 0 1px 0 rgba(255,255,255,.10);
+    }
+    50% {
+        box-shadow:
+            0 0 0 1px rgba(57, 245, 164, .26),
+            0 0 12px rgba(48, 235, 166, .48),
+            0 0 21px rgba(45, 190, 238, .34),
+            0 0 29px rgba(158, 101, 255, .22),
+            inset 0 1px 0 rgba(255,255,255,.15);
+    }
+}
+@media (hover: hover) {
+    .hint:hover,
+    .ph-field-help:hover,
+    .ph-hint:hover,
+    .cf-hint:hover,
+    .tip-box:hover,
+    .custom-tooltip:hover {
+        filter: brightness(1.08);
+    }
+}
+@media (max-width: 520px) {
+    .hint,
+    .ph-field-help,
+    .ph-hint,
+    .cf-hint {
+        padding: 10px 12px !important;
+        font-size: 12.5px !important;
+        line-height: 1.56 !important;
+        border-radius: 11px !important;
+    }
+    .tip-box,
+    .custom-tooltip {
+        max-width: min(88vw, 340px) !important;
+        padding: 10px 12px !important;
+        border-radius: 11px !important;
+    }
+}
+@media (prefers-reduced-motion: reduce) {
+    .hint,
+    .ph-field-help,
+    .ph-hint,
+    .cf-hint,
+    .tip-box,
+    .custom-tooltip {
+        animation: none !important;
+    }
+}
