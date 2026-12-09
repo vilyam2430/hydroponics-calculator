@@ -2903,7 +2903,7 @@ body{overflow-x:hidden}
 .cf-hint {
     border: 1.5px solid transparent !important;
     background:
-        linear-gradient(112deg, #e4fff0, #e5f5ff 58%, #f2e8ff) padding-box,
+        linear-gradient(112deg, #f1f7f3, #eef5f8 58%, #f3eff8) padding-box,
         conic-gradient(from 35deg, #39f5a4, #28d9ef, #588bff, #b66cff, #ff69b4, #ffbd59, #39f5a4) border-box !important;
     box-shadow:
         inset 0 0 0 1px rgba(255,255,255,.48),
