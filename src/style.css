@@ -3204,3 +3204,36 @@ body{overflow-x:hidden}
 .custom-tooltip {
     transform: none !important;
 }
+
+/* Desktop + mobile: hard-disable every animated layer of hint components. */
+.hint,
+.ph-field-help,
+.ph-hint,
+.cf-hint,
+.hint::before,
+.hint::after,
+.ph-field-help::before,
+.ph-field-help::after,
+.ph-hint::before,
+.ph-hint::after,
+.cf-hint::before,
+.cf-hint::after,
+.tip-box,
+.tip-box::before,
+.tip-box::after,
+.custom-tooltip,
+.custom-tooltip::before,
+.custom-tooltip::after,
+[data-tip]::after {
+    animation: none !important;
+    animation-name: none !important;
+    transition: none !important;
+    transform: none !important;
+}
+.hint::before,
+.ph-field-help::before,
+.ph-hint::before,
+.cf-hint::before {
+    content: none !important;
+    display: none !important;
+}
