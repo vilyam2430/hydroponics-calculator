@@ -3379,3 +3379,43 @@ th[data-tip]::after,
         border-left-color: #8bd4aa !important;
     }
 }
+
+
+/* Smooth dark-green to light-green gradient for hint surfaces. */
+.hint,
+.ph-field-help,
+.ph-hint,
+.cf-hint {
+    background: linear-gradient(112deg, #153f2b 0%, #285f3a 48%, #4b8956 100%) !important;
+    color: #f3fff5 !important;
+    border-color: rgba(119, 197, 139, .42) !important;
+    border-left-color: #9cdbab !important;
+    box-shadow: 0 4px 15px rgba(8, 30, 17, .22), inset 0 1px 0 rgba(255,255,255,.10) !important;
+}
+.hint strong,
+.ph-field-help strong,
+.ph-hint strong,
+.cf-hint strong {
+    color: #d0f7d8 !important;
+}
+.hint a,
+.ph-field-help a,
+.ph-hint a,
+.cf-hint a {
+    color: #d2f7dc !important;
+}
+.tip-box,
+.custom-tooltip {
+    background: linear-gradient(120deg, #153f2b 0%, #285f3a 52%, #4b8956 100%) !important;
+    color: #f3fff5 !important;
+    border-color: rgba(119, 197, 139, .46) !important;
+    border-left-color: #9cdbab !important;
+}
+@media (hover: hover) {
+    .hint:hover,
+    .ph-field-help:hover,
+    .ph-hint:hover,
+    .cf-hint:hover {
+        background: linear-gradient(112deg, #1b4b32 0%, #326d43 48%, #579762 100%) !important;
+    }
+}
