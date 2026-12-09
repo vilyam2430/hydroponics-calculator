@@ -3063,3 +3063,22 @@ body{overflow-x:hidden}
         will-change: auto;
     }
 }
+
+
+/* Restore the pre-green-gradient hint backgrounds; keep the neon animation and contour. */
+.hint,
+.ph-field-help,
+.ph-hint,
+.cf-hint {
+    background:
+        linear-gradient(112deg, #f1f7f3, #eef5f8 58%, #f3eff8) padding-box,
+        conic-gradient(from 35deg, #39f5a4, #28d9ef, #588bff, #b66cff, #ff69b4, #ffbd59, #39f5a4) border-box !important;
+    color: #52685d !important;
+}
+.tip-box,
+.custom-tooltip {
+    background:
+        linear-gradient(135deg, #dcffea, #def3ff 70%, #eee0ff) padding-box,
+        conic-gradient(from 35deg, #39f5a4, #28d9ef, #588bff, #b66cff, #ff69b4, #ffbd59, #39f5a4) border-box !important;
+    color: #254437 !important;
+}
