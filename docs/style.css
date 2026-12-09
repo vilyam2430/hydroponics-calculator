@@ -2995,25 +2995,34 @@ body{overflow-x:hidden}
     .cf-hint { transform: none !important; }
 }
 
-/* Subtle ambient animation for help cards: a slow neon breathing glow. */
+/* Visible animated neon contour: the rainbow border continuously travels around each help card. */
+@property --hint-neon-angle {
+    syntax: "<angle>";
+    inherits: false;
+    initial-value: 35deg;
+}
 .hint,
 .ph-field-help,
 .ph-hint,
 .cf-hint {
-    animation: hint-neon-breathe 5.2s ease-in-out infinite;
+    --hint-neon-angle: 35deg;
+    background:
+        linear-gradient(112deg, #063b25 0%, #167a3d 52%, #58b957 100%) padding-box,
+        conic-gradient(from var(--hint-neon-angle), #39f5a4, #28d9ef, #588bff, #b66cff, #ff69b4, #ffbd59, #39f5a4) border-box !important;
+    animation: hint-neon-orbit 3.8s linear infinite, hint-neon-breathe 3.8s ease-in-out infinite;
     will-change: filter;
 }
-.hint:nth-of-type(2n),
-.ph-field-help:nth-of-type(2n),
-.cf-hint:nth-of-type(2n) { animation-delay: -2.6s; }
-
+@keyframes hint-neon-orbit {
+    to { --hint-neon-angle: 395deg; }
+}
 @keyframes hint-neon-breathe {
     0%, 100% {
-        filter: saturate(1) drop-shadow(0 0 1px rgba(57,245,164,.08));
+        filter: saturate(1) brightness(1);
     }
     50% {
-        filter: saturate(1.12) drop-shadow(0 0 4px rgba(57,245,164,.22))
-                drop-shadow(0 0 6px rgba(88,139,255,.10));
+        filter: saturate(1.35) brightness(1.12)
+                drop-shadow(0 0 7px rgba(57,245,164,.48))
+                drop-shadow(0 0 10px rgba(88,139,255,.28));
     }
 }
 @media (hover: hover) {
@@ -3022,7 +3031,7 @@ body{overflow-x:hidden}
     .ph-hint:hover,
     .cf-hint:hover {
         animation-play-state: paused;
-        filter: saturate(1.18) brightness(1.035);
+        filter: saturate(1.2) brightness(1.08);
     }
 }
 @media (prefers-reduced-motion: reduce) {
