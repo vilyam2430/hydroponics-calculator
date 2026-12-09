@@ -2994,3 +2994,43 @@ body{overflow-x:hidden}
     .ph-hint,
     .cf-hint { transform: none !important; }
 }
+
+/* Subtle ambient animation for help cards: a slow neon breathing glow. */
+.hint,
+.ph-field-help,
+.ph-hint,
+.cf-hint {
+    animation: hint-neon-breathe 5.2s ease-in-out infinite;
+    will-change: filter;
+}
+.hint:nth-of-type(2n),
+.ph-field-help:nth-of-type(2n),
+.cf-hint:nth-of-type(2n) { animation-delay: -2.6s; }
+
+@keyframes hint-neon-breathe {
+    0%, 100% {
+        filter: saturate(1) drop-shadow(0 0 1px rgba(57,245,164,.08));
+    }
+    50% {
+        filter: saturate(1.12) drop-shadow(0 0 4px rgba(57,245,164,.22))
+                drop-shadow(0 0 6px rgba(88,139,255,.10));
+    }
+}
+@media (hover: hover) {
+    .hint:hover,
+    .ph-field-help:hover,
+    .ph-hint:hover,
+    .cf-hint:hover {
+        animation-play-state: paused;
+        filter: saturate(1.18) brightness(1.035);
+    }
+}
+@media (prefers-reduced-motion: reduce) {
+    .hint,
+    .ph-field-help,
+    .ph-hint,
+    .cf-hint {
+        animation: none !important;
+        will-change: auto;
+    }
+}
