@@ -2768,3 +2768,86 @@ body{overflow-x:hidden}
         box-sizing: border-box !important;
     }
 }
+
+
+/* Neon help system: readable guidance with a restrained multicolor glow. */
+.hint,
+.ph-field-help,
+.ph-hint,
+.cf-hint {
+    position: relative;
+    box-sizing: border-box;
+    padding: 9px 12px;
+    border: 1px solid rgba(45, 190, 125, .42);
+    border-radius: 10px;
+    background:
+        linear-gradient(112deg, rgba(26, 190, 126, .075), rgba(52, 155, 224, .055) 58%, rgba(157, 102, 230, .055));
+    color: #52685d;
+    box-shadow:
+        inset 0 0 0 1px rgba(255,255,255,.68),
+        0 0 9px rgba(36, 190, 125, .10),
+        0 0 15px rgba(73, 145, 220, .055);
+    overflow-wrap: anywhere;
+}
+.hint { line-height: 1.55; }
+.ph-field-help { line-height: 1.5; }
+.cf-hint { line-height: 1.5; }
+.ph-hint { line-height: 1.5; }
+.hint:empty,
+.ph-field-help:empty,
+.ph-hint:empty,
+.cf-hint:empty { display: none; }
+
+/* Interactive, anchored tooltips. */
+.tip-box {
+    border: 1px solid rgba(91, 226, 164, .58);
+    background: linear-gradient(135deg, rgba(8, 35, 27, .98), rgba(12, 34, 48, .98) 68%, rgba(35, 25, 55, .98));
+    color: #effff5;
+    box-shadow:
+        0 0 0 1px rgba(75, 220, 160, .12),
+        0 0 13px rgba(46, 214, 145, .24),
+        0 0 22px rgba(77, 151, 235, .14),
+        0 10px 28px rgba(0,0,0,.24);
+}
+[data-tip]:hover::after,
+[data-tip]:focus-within::after,
+[data-tip]:focus::after {
+    opacity: 1;
+    color: #16a66a;
+    text-shadow: 0 0 5px rgba(43, 219, 146, .55), 0 0 10px rgba(74, 157, 237, .32);
+    filter: drop-shadow(0 0 3px rgba(35, 197, 126, .35));
+}
+.custom-tooltip {
+    border-color: rgba(63, 205, 145, .62);
+    background: linear-gradient(135deg, #102b20, #102b38 70%, #251b38);
+    color: #effff5;
+    box-shadow:
+        0 0 10px rgba(42, 211, 142, .22),
+        0 0 18px rgba(80, 143, 226, .13),
+        0 8px 22px rgba(0,0,0,.22);
+}
+@media (hover: hover) {
+    .hint:hover,
+    .ph-field-help:hover,
+    .ph-hint:hover,
+    .cf-hint:hover {
+        border-color: rgba(42, 190, 129, .62);
+        box-shadow:
+            inset 0 0 0 1px rgba(255,255,255,.72),
+            0 0 12px rgba(36, 190, 125, .16),
+            0 0 19px rgba(73, 145, 220, .09);
+    }
+}
+@media (max-width: 520px) {
+    .hint,
+    .ph-field-help,
+    .ph-hint,
+    .cf-hint {
+        padding: 8px 10px;
+        border-radius: 9px;
+        font-size: 12px;
+        box-shadow:
+            inset 0 0 0 1px rgba(255,255,255,.65),
+            0 0 8px rgba(36, 190, 125, .09);
+    }
+}
