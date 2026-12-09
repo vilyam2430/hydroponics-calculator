@@ -3550,19 +3550,24 @@ th[data-tip]::after,
 }
 
 
-/* A/B desktop volume fields: reserve a fixed lane for the litre suffix. */
-@media (min-width: 769px) {
-  .card[data-tab="ab"] .toolbar .input-unit {
+/* A/B toolbar: keep units in their own flex lane instead of overlaying inputs. */
+.card[data-tab="ab"] .toolbar .input-unit {
+    display: flex;
+    align-items: center;
+    gap: 8px;
     width: 100%;
     min-width: 0;
-  }
-  .card[data-tab="ab"] .toolbar .input-unit > input[type="number"] {
+}
+.card[data-tab="ab"] .toolbar .input-unit > input[type="number"] {
+    flex: 1 1 0;
+    width: 0;
+    min-width: 0;
     box-sizing: border-box;
-    width: 100%;
-    padding-right: 48px !important;
-  }
-  .card[data-tab="ab"] .toolbar .input-unit > .unit {
-    right: 14px;
+    padding-right: 12px !important;
+}
+.card[data-tab="ab"] .toolbar .input-unit > .unit {
+    position: static;
+    flex: 0 0 auto;
+    transform: none;
     white-space: nowrap;
-  }
 }
