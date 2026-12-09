@@ -2567,6 +2567,8 @@ async function installUpdate() {
 async function checkForNewVersion(force) {
     // raw.githack is a branch preview, not a released app: never show release-update prompts there.
     if (location.hostname === 'raw.githack.com') {
+        const previewUpdateButton = document.getElementById('updateBtn');
+        if (previewUpdateButton) previewUpdateButton.hidden = true;
         hideUpdateBanner();
         return null;
     }
