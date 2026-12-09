@@ -3548,3 +3548,21 @@ th[data-tip]::after,
         animation: none !important;
     }
 }
+
+
+/* A/B desktop volume fields: reserve a fixed lane for the litre suffix. */
+@media (min-width: 769px) {
+  .card[data-tab="ab"] .toolbar .input-unit {
+    width: 100%;
+    min-width: 0;
+  }
+  .card[data-tab="ab"] .toolbar .input-unit > input[type="number"] {
+    box-sizing: border-box;
+    width: 100%;
+    padding-right: 48px !important;
+  }
+  .card[data-tab="ab"] .toolbar .input-unit > .unit {
+    right: 14px;
+    white-space: nowrap;
+  }
+}
