@@ -2995,50 +2995,70 @@ body{overflow-x:hidden}
     .cf-hint { transform: none !important; }
 }
 
-/* Visible animated neon contour: the rainbow border continuously travels around each help card. */
-@property --hint-neon-angle {
-    syntax: "<angle>";
-    inherits: false;
-    initial-value: 35deg;
-}
+/* Animated neon perimeter: a rotating gradient layer, independent of @property support. */
 .hint,
 .ph-field-help,
 .ph-hint,
 .cf-hint {
-    --hint-neon-angle: 35deg;
+    position: relative;
+    isolation: isolate;
+    border: 2px solid transparent !important;
     background:
         linear-gradient(112deg, #063b25 0%, #167a3d 52%, #58b957 100%) padding-box,
-        conic-gradient(from var(--hint-neon-angle), #39f5a4, #28d9ef, #588bff, #b66cff, #ff69b4, #ffbd59, #39f5a4) border-box !important;
-    animation: hint-neon-orbit 3.8s linear infinite, hint-neon-breathe 3.8s ease-in-out infinite;
-    will-change: filter;
+        transparent border-box !important;
+    animation: hint-neon-breathe 3.2s ease-in-out infinite;
 }
-@keyframes hint-neon-orbit {
-    to { --hint-neon-angle: 395deg; }
+.hint::before,
+.ph-field-help::before,
+.ph-hint::before,
+.cf-hint::before {
+    content: "";
+    position: absolute;
+    inset: -2px;
+    z-index: -1;
+    border-radius: inherit;
+    background: conic-gradient(
+        #39f5a4 0deg,
+        #28d9ef 60deg,
+        #588bff 120deg,
+        #b66cff 180deg,
+        #ff69b4 240deg,
+        #ffbd59 300deg,
+        #39f5a4 360deg
+    );
+    transform-origin: center;
+    animation: hint-neon-spin 3.2s linear infinite;
+    pointer-events: none;
+}
+@keyframes hint-neon-spin {
+    to { transform: rotate(1turn); }
 }
 @keyframes hint-neon-breathe {
     0%, 100% {
-        filter: saturate(1) brightness(1);
+        box-shadow:
+            inset 0 1px 0 rgba(255,255,255,.22),
+            inset 0 -10px 18px rgba(0,24,14,.10),
+            0 0 8px rgba(48,235,166,.28),
+            0 0 13px rgba(45,190,238,.20);
     }
     50% {
-        filter: saturate(1.35) brightness(1.12)
-                drop-shadow(0 0 7px rgba(57,245,164,.48))
-                drop-shadow(0 0 10px rgba(88,139,255,.28));
-    }
-}
-@media (hover: hover) {
-    .hint:hover,
-    .ph-field-help:hover,
-    .ph-hint:hover,
-    .cf-hint:hover {
-        animation-play-state: paused;
-        filter: saturate(1.2) brightness(1.08);
+        box-shadow:
+            inset 0 1px 0 rgba(255,255,255,.28),
+            inset 0 -10px 18px rgba(0,24,14,.10),
+            0 0 12px rgba(57,245,164,.46),
+            0 0 20px rgba(88,139,255,.30),
+            0 0 26px rgba(255,105,180,.16);
     }
 }
 @media (prefers-reduced-motion: reduce) {
     .hint,
     .ph-field-help,
     .ph-hint,
-    .cf-hint {
+    .cf-hint,
+    .hint::before,
+    .ph-field-help::before,
+    .ph-hint::before,
+    .cf-hint::before {
         animation: none !important;
         will-change: auto;
     }
