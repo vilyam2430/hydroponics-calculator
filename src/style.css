@@ -2851,3 +2851,46 @@ body{overflow-x:hidden}
             0 0 8px rgba(36, 190, 125, .09);
     }
 }
+
+
+/* Stronger neon edge for calculator help blocks. */
+.hint,
+.ph-field-help,
+.ph-hint,
+.cf-hint {
+    border: 1px solid rgba(48, 231, 157, .72) !important;
+    box-shadow:
+        inset 0 0 0 1px rgba(255,255,255,.58),
+        0 0 7px rgba(35, 235, 151, .30),
+        0 0 16px rgba(35, 210, 170, .22),
+        0 0 25px rgba(69, 157, 244, .13) !important;
+    transition: border-color .2s ease, box-shadow .2s ease;
+}
+.tip-box,
+.custom-tooltip {
+    border-color: rgba(71, 239, 171, .82) !important;
+    box-shadow:
+        0 0 0 1px rgba(60, 235, 164, .22),
+        0 0 12px rgba(39, 230, 151, .38),
+        0 0 24px rgba(53, 172, 235, .22),
+        0 10px 28px rgba(0,0,0,.24) !important;
+}
+@media (hover: hover) {
+    .hint:hover,
+    .ph-field-help:hover,
+    .ph-hint:hover,
+    .cf-hint:hover {
+        border-color: rgba(53, 239, 166, .95) !important;
+        box-shadow:
+            inset 0 0 0 1px rgba(255,255,255,.66),
+            0 0 9px rgba(35, 235, 151, .42),
+            0 0 21px rgba(35, 210, 170, .31),
+            0 0 31px rgba(69, 157, 244, .19) !important;
+    }
+}
+@media (prefers-reduced-motion: reduce) {
+    .hint,
+    .ph-field-help,
+    .ph-hint,
+    .cf-hint { transition: none; }
+}
