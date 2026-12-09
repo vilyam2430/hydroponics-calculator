@@ -2902,8 +2902,9 @@ body{overflow-x:hidden}
 .ph-hint,
 .cf-hint {
     border: 1.5px solid transparent !important;
+    color: #f4fff6 !important;
     background:
-        linear-gradient(112deg, #e4fff0, #e5f5ff 58%, #f2e8ff) padding-box,
+        linear-gradient(112deg, #123d2a 0%, #245f3b 52%, #3b8f54 100%) padding-box,
         conic-gradient(from 35deg, #39f5a4, #28d9ef, #588bff, #b66cff, #ff69b4, #ffbd59, #39f5a4) border-box !important;
     box-shadow:
         inset 0 0 0 1px rgba(255,255,255,.48),
@@ -2915,9 +2916,9 @@ body{overflow-x:hidden}
 .custom-tooltip {
     border: 1.5px solid transparent !important;
     background:
-        linear-gradient(135deg, #edf6f0, #edf4f8 70%, #f2eef7) padding-box,
+        linear-gradient(135deg, #123d2a 0%, #286b42 58%, #3b8f54 100%) padding-box,
         conic-gradient(from 35deg, #39f5a4, #28d9ef, #588bff, #b66cff, #ff69b4, #ffbd59, #39f5a4) border-box !important;
-    color: #254437 !important;
+    color: #f4fff6 !important;
     box-shadow:
         0 0 8px rgba(48,235,166,.32),
         0 0 15px rgba(45,190,238,.23),
