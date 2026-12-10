@@ -2856,3 +2856,13 @@ tbody td { font-variant-numeric: tabular-nums; }
         padding-right: 24px !important;
     }
 }
+
+/* Rounded outer corners on compact macro/micro steppers */
+.target-profile-grid-macro .target-profile-item .stepper-btn:first-child,
+.target-profile-grid-micro .target-profile-item .stepper-btn:first-child {
+    border-radius: 0 4px 0 0;
+}
+.target-profile-grid-macro .target-profile-item .stepper-btn:last-child,
+.target-profile-grid-micro .target-profile-item .stepper-btn:last-child {
+    border-radius: 0 0 4px 0;
+}
