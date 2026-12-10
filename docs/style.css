@@ -2737,3 +2737,49 @@ tbody td { font-variant-numeric: tabular-nums; }
 @media (prefers-reduced-motion: reduce) {
     #presetProfile { animation: none; }
 }
+
+
+/* Animated multicolor neon perimeter for macro- and micro-element cards */
+.target-profile-grid-macro .target-profile-item,
+.target-profile-grid-micro .target-profile-item {
+    position: relative;
+    isolation: isolate;
+    border-radius: 6px;
+    box-shadow:
+        0 0 7px rgba(0, 220, 190, .12),
+        0 0 13px rgba(129, 75, 255, .10);
+}
+.target-profile-grid-macro .target-profile-item::after,
+.target-profile-grid-micro .target-profile-item::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: 0;
+    padding: 2px;
+    border-radius: inherit;
+    background: conic-gradient(
+        from var(--tab-neon-angle, 0deg),
+        #00e5ff 0deg,
+        #477bff 72deg,
+        #bd4dff 144deg,
+        #ff4da6 216deg,
+        #ffb347 288deg,
+        #00e5ff 360deg
+    );
+    -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+    -webkit-mask-composite: xor;
+    mask-composite: exclude;
+    pointer-events: none;
+    animation: tabNeonOrbit 3.2s linear infinite;
+    filter: drop-shadow(0 0 3px rgba(91, 112, 255, .42))
+            drop-shadow(0 0 5px rgba(0, 220, 190, .26));
+}
+.target-profile-grid-macro .target-profile-item > *,
+.target-profile-grid-micro .target-profile-item > * {
+    position: relative;
+    z-index: 1;
+}
+@media (prefers-reduced-motion: reduce) {
+    .target-profile-grid-macro .target-profile-item::after,
+    .target-profile-grid-micro .target-profile-item::after { animation: none; }
+}
