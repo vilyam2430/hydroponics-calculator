@@ -519,10 +519,12 @@ function initTable() {
     loadAcid();
     loadCustomProfilesToSelect();
     
+    let hasSavedLang = false;
     try {
         const savedLang = localStorage.getItem('hydro_calc_lang');
         if (savedLang && i18n[savedLang]) {
             currentLang = savedLang;
+            hasSavedLang = true;
         }
         const savedEcUnit = localStorage.getItem('hydro_ec_unit');
         if (savedEcUnit && Calc.EC_UNITS[savedEcUnit]) ecUnitKey = savedEcUnit;
@@ -531,7 +533,7 @@ function initTable() {
             targetUnitMode = 'mgl';
         }
     } catch(e) {}
-    if (window.__LANG__ && i18n[window.__LANG__]) currentLang = window.__LANG__;
+    if (!hasSavedLang && window.__LANG__ && i18n[window.__LANG__]) currentLang = window.__LANG__;
     updateEcUnitUi();
     loadAb();
     changeLanguage(currentLang);
