@@ -2587,3 +2587,72 @@ tbody td { font-variant-numeric: tabular-nums; }
     white-space: normal;
     overflow-wrap: anywhere;
 }
+
+/* Mobile tabs: fit all five controls and give every active tab a visible accent. */
+.container > nav.tabs > .tab-btn.t-recipe { --tab-accent: #39c982; }
+.container > nav.tabs > .tab-btn.t-ph { --tab-accent: #f0a43a; }
+.container > nav.tabs > .tab-btn.t-ec { --tab-accent: #69a5ff; }
+.container > nav.tabs > .tab-btn.t-ab { --tab-accent: #b58aff; }
+.container > nav.tabs > .tab-btn.t-log { --tab-accent: #54c6d1; }
+.container > nav.tabs > .tab-btn.t-recipe.active,
+.container > nav.tabs > .tab-btn.t-ph.active,
+.container > nav.tabs > .tab-btn.t-ec.active,
+.container > nav.tabs > .tab-btn.t-ab.active,
+.container > nav.tabs > .tab-btn.t-log.active {
+    background: color-mix(in srgb, var(--tab-accent) 22%, #0e291d) !important;
+    background-color: color-mix(in srgb, var(--tab-accent) 22%, #0e291d) !important;
+    color: #ffffff !important;
+    box-shadow:
+        inset 0 -3px 0 var(--tab-accent),
+        0 0 9px color-mix(in srgb, var(--tab-accent) 28%, transparent) !important;
+}
+.container > nav.tabs > .tab-btn.active svg {
+    color: var(--tab-accent) !important;
+}
+
+@media (max-width: 760px) {
+    .container > nav.tabs {
+        display: grid !important;
+        grid-template-columns: repeat(5, minmax(0, 1fr)) !important;
+        gap: 3px !important;
+        width: 100% !important;
+        min-width: 0 !important;
+        overflow: hidden !important;
+    }
+    .container > nav.tabs > .tab-btn {
+        display: flex !important;
+        flex-direction: column !important;
+        justify-content: center !important;
+        align-items: center !important;
+        gap: 3px !important;
+        min-width: 0 !important;
+        width: 100% !important;
+        min-height: 48px !important;
+        padding: 5px 1px !important;
+        white-space: normal !important;
+        font-size: clamp(8px, 2.5vw, 11px) !important;
+        line-height: 1.1 !important;
+    }
+    .container > nav.tabs > .tab-btn svg {
+        width: 16px !important;
+        height: 16px !important;
+        flex: 0 0 16px !important;
+    }
+    .container > nav.tabs > .tab-btn span {
+        display: block !important;
+        max-width: 100% !important;
+        overflow-wrap: anywhere !important;
+        text-align: center !important;
+    }
+}
+@media (max-width: 360px) {
+    .container > nav.tabs > .tab-btn {
+        min-height: 44px !important;
+        font-size: 8px !important;
+    }
+    .container > nav.tabs > .tab-btn svg {
+        width: 13px !important;
+        height: 13px !important;
+        flex-basis: 13px !important;
+    }
+}
