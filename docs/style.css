@@ -2995,3 +2995,12 @@ tbody td { font-variant-numeric: tabular-nums; }
     .target-profile-grid-micro .target-profile-item .stepper:has(input[id^="target"]),
     #fertilizersTable td .stepper:has(input[class^="val-"]) { animation: none; }
 }
+
+/* Keep the litre suffix clear of numeric values in the recipe and EC tank fields. */
+#tankVolume,
+#boostTankVol {
+    box-sizing: border-box;
+    padding-right: 56px !important;
+    text-align: left;
+    font-variant-numeric: tabular-nums;
+}
