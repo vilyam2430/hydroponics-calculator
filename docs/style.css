@@ -2778,3 +2778,39 @@ tbody td { font-variant-numeric: tabular-nums; }
     #fertilizersTable input[type="number"],
     #fertilizersTable input[type="text"]:not(.input-name) { animation: none; }
 }
+
+/* Matching animated neon perimeter for editable macro- and micro-element targets */
+.target-profile-grid-macro .target-profile-item input[type="number"],
+.target-profile-grid-macro .target-profile-item input[type="text"],
+.target-profile-grid-micro .target-profile-item input[type="number"],
+.target-profile-grid-micro .target-profile-item input[type="text"] {
+    border: 2px solid transparent !important;
+    background:
+        linear-gradient(#ffffff, #ffffff) padding-box,
+        conic-gradient(
+            from var(--dose-neon-angle, 0deg),
+            #00e5ff 0deg,
+            #477bff 72deg,
+            #bd4dff 144deg,
+            #ff4da6 216deg,
+            #ffb347 288deg,
+            #00e5ff 360deg
+        ) border-box !important;
+    box-shadow:
+        0 0 5px rgba(0, 220, 190, .20),
+        0 0 10px rgba(129, 75, 255, .14) !important;
+    animation: doseNeonOrbit 3.2s linear infinite;
+}
+.target-profile-grid-macro .target-profile-item input[type="number"]:focus,
+.target-profile-grid-macro .target-profile-item input[type="text"]:focus,
+.target-profile-grid-micro .target-profile-item input[type="number"]:focus,
+.target-profile-grid-micro .target-profile-item input[type="text"]:focus {
+    outline: none !important;
+    box-shadow:
+        0 0 7px rgba(0, 220, 190, .32),
+        0 0 14px rgba(129, 75, 255, .24) !important;
+}
+@media (prefers-reduced-motion: reduce) {
+    .target-profile-grid-macro .target-profile-item input,
+    .target-profile-grid-micro .target-profile-item input { animation: none; }
+}
