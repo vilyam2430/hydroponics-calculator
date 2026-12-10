@@ -7,6 +7,16 @@
     const KHCO3_EQ_WEIGHT = 100.115;   // g/eq
     const K_MG_PER_EQ = 39098;         // mg of potassium per equivalent of K-base
 
+    // Parse user-entered non-negative numbers without allowing NaN or Infinity into calculations.
+    function nonNegativeFinite(value) {
+        if (typeof value === 'string') {
+            const normalized = value.trim().replace(',', '.');
+            if (!normalized || !/^[+]?([0-9]+(?:[.][0-9]*)?|[.][0-9]+)(?:[eE][+-]?[0-9]+)?$/.test(normalized)) return 0;
+            value = Number(normalized);
+        }
+        return Number.isFinite(value) && value >= 0 ? value : 0;
+    }
+
     // Everything inside the app is stored in mS/cm; other units are display-only.
     const EC_UNITS = {
         ms:     { f: 1,    dec: 2, step: 0.01, label: 'mS/cm' },
@@ -128,7 +138,7 @@
 
     const defaultTank = f => ((f.ca || 0) > 0 ? 'A' : 'B');
 
-    const api = { PKA1, EC_UNITS, ecUnit, ecToUnit, ecFromUnit, phosLoadEq, signedEq, acidNeededMl, baseNeeded, phAfterDose, fitRates, stockPlan, defaultTank, KOH_EQ_WEIGHT, KHCO3_EQ_WEIGHT, K_MG_PER_EQ };
+    const api = { PKA1, EC_UNITS, nonNegativeFinite, ecUnit, ecToUnit, ecFromUnit, phosLoadEq, signedEq, acidNeededMl, baseNeeded, phAfterDose, fitRates, stockPlan, defaultTank, KOH_EQ_WEIGHT, KHCO3_EQ_WEIGHT, K_MG_PER_EQ };
     if (typeof module !== 'undefined' && module.exports) module.exports = api;
     else root.Calc = api;
 })(typeof window !== 'undefined' ? window : this);

@@ -91,3 +91,26 @@ test('stockPlan warns when a stock is too concentrated and defaultTank puts calc
     assert.equal(C.defaultTank({ ca: 19 }), 'A');
     assert.equal(C.defaultTank({ ca: 0 }), 'B');
 });
+
+
+test('nonNegativeFinite accepts ordinary and comma-decimal input', () => {
+    assert.equal(C.nonNegativeFinite(12.5), 12.5);
+    assert.equal(C.nonNegativeFinite('12.5'), 12.5);
+    assert.equal(C.nonNegativeFinite(' 10,5 '), 10.5);
+    assert.equal(C.nonNegativeFinite('1e3'), 1000);
+    assert.equal(C.nonNegativeFinite(''), 0);
+    assert.equal(C.nonNegativeFinite('   '), 0);
+});
+
+test('nonNegativeFinite blocks negative, malformed, NaN and infinite input', () => {
+    for (const value of [-1, '-1', NaN, Infinity, -Infinity, 'NaN', 'Infinity', '-Infinity', '1e400', '12abc', '1,2,3', '0x10']) {
+        assert.equal(C.nonNegativeFinite(value), 0, 'value=' + String(value));
+    }
+});
+
+test('nonNegativeFinite never returns a non-finite number for extreme input', () => {
+    for (const value of [Number.MAX_VALUE, '1e308', '1e309', '9'.repeat(400)]) {
+        assert.ok(Number.isFinite(C.nonNegativeFinite(value)));
+        assert.ok(C.nonNegativeFinite(value) >= 0);
+    }
+});
