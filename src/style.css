@@ -2949,3 +2949,15 @@ tbody td { font-variant-numeric: tabular-nums; }
         animation: none;
     }
 }
+
+/* Precisely aligned rounded neon corners for fertilizer percentage inputs */
+#fertilizersTable tbody input[type="number"]:not(.norm-input):not(.ec-factor-input) {
+    border-radius: 7px !important;
+    background-clip: padding-box, border-box !important;
+}
+#fertilizersTable td .stepper:has(input[class^="val-"]) .stepper-btn:first-child {
+    border-top-right-radius: 4px;
+}
+#fertilizersTable td .stepper:has(input[class^="val-"]) .stepper-btn:last-child {
+    border-bottom-right-radius: 4px;
+}
