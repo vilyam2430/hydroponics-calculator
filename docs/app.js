@@ -548,6 +548,11 @@ function initTable() {
         tbody.innerHTML = '';
         const ferts = loadedData.fertilizers || [];
         ferts.forEach(f => addFertilizerRow(f));
+
+        const profileSelect = document.getElementById('presetProfile');
+        const savedProfile = loadedData.selectedProfile || 'custom';
+        profileSelect.value = Array.from(profileSelect.options).some(opt => opt.value === savedProfile) ? savedProfile : 'custom';
+        profileSelect.dataset.prev = profileSelect.value;
     }
     else {
         document.getElementById('presetProfile').value = 'custom';
@@ -1030,7 +1035,8 @@ function saveToStorage() {
     const waterTargetVol = parseVal(document.getElementById('waterTargetVol').value);
     const targetElements = getTargetElementsBase();
     const fertilizers = getFertilizersFromTable();
-    const data = { tankVolume: volume, boostTankVol, bgEc, curPh, targetPh, curEc, targetEc, waterCurEc, waterTargetEc, waterCurVol, waterTargetVol, waterCa, waterMg, targetElements, fertilizers };
+    const selectedProfile = document.getElementById('presetProfile').value || 'custom';
+    const data = { tankVolume: volume, boostTankVol, bgEc, curPh, targetPh, curEc, targetEc, waterCurEc, waterTargetEc, waterCurVol, waterTargetVol, waterCa, waterMg, targetElements, fertilizers, selectedProfile };
     try {
         localStorage.setItem('hydro_calc_data', JSON.stringify(data));
     }
