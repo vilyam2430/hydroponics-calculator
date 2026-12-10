@@ -370,7 +370,7 @@ def main():
 
     i18n = load_i18n()
     src_html = read('index.src.html')
-    ver = hashlib.sha1((''.join(read(a) for a in ASSETS + ['index.src.html']) + SW_TEMPLATE).encode()).hexdigest()[:10]
+    ver = hashlib.sha1((''.join(read(a) for a in ASSETS + ['index.src.html']) + read('VERSION') + SW_TEMPLATE).encode()).hexdigest()[:10]
     APP['build'] = ver
 
     shutil.rmtree(args.out, ignore_errors=True)
