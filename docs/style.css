@@ -2694,3 +2694,46 @@ tbody td { font-variant-numeric: tabular-nums; }
     .custom-tooltip::before,
     .tip-box::before { animation: none; }
 }
+
+
+/* Neon profile database selector — matches the active-tab perimeter */
+@property --profile-neon-angle {
+    syntax: "<angle>";
+    inherits: false;
+    initial-value: 0deg;
+}
+@keyframes profileNeonOrbit {
+    to { --profile-neon-angle: 360deg; }
+}
+#presetProfile {
+    border: 2px solid transparent !important;
+    background:
+        linear-gradient(#fafffc, #fafffc) padding-box,
+        conic-gradient(
+            from var(--profile-neon-angle, 0deg),
+            #00e5ff 0deg,
+            #477bff 72deg,
+            #bd4dff 144deg,
+            #ff4da6 216deg,
+            #ffb347 288deg,
+            #00e5ff 360deg
+        ) border-box !important;
+    box-shadow:
+        0 0 7px rgba(0, 220, 190, .22),
+        0 0 15px rgba(129, 75, 255, .16) !important;
+    animation: profileNeonOrbit 3.2s linear infinite;
+}
+#presetProfile:hover,
+#presetProfile:focus {
+    outline: none !important;
+    box-shadow:
+        0 0 8px rgba(0, 220, 190, .30),
+        0 0 18px rgba(129, 75, 255, .22) !important;
+}
+#presetProfile option {
+    background: #ffffff;
+    color: var(--ink);
+}
+@media (prefers-reduced-motion: reduce) {
+    #presetProfile { animation: none; }
+}
