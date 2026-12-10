@@ -2656,12 +2656,41 @@ tbody td { font-variant-numeric: tabular-nums; }
         flex-basis: 13px !important;
     }
 }
-/* Subtle neon accent for popup tooltips only */
-.custom-tooltip {
-    border-color: rgba(74, 222, 128, .42);
-    box-shadow: 0 0 0 1px rgba(74, 222, 128, .08), 0 0 10px rgba(34, 197, 94, .16), 0 6px 16px rgba(25, 105, 68, .12);
+/* Animated multicolor neon perimeter for popup tooltips; keep tooltip fills unchanged */
+.custom-tooltip,
+.tip-box {
+    isolation: isolate;
+    border-color: transparent !important;
 }
 .tip-box {
-    border: 1px solid rgba(74, 222, 128, .42);
-    box-shadow: 0 0 9px rgba(34, 197, 94, .18), 0 0 18px rgba(34, 211, 238, .08), 0 10px 28px rgba(0, 0, 0, .28);
+    border: 1px solid transparent;
+}
+.custom-tooltip::before,
+.tip-box::before {
+    content: "";
+    position: absolute;
+    inset: -1px;
+    z-index: -1;
+    padding: 2px;
+    border-radius: inherit;
+    background: conic-gradient(
+        from var(--tab-neon-angle, 0deg),
+        #00e5ff 0deg,
+        #477bff 72deg,
+        #bd4dff 144deg,
+        #ff4da6 216deg,
+        #ffb347 288deg,
+        #00e5ff 360deg
+    );
+    -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+    -webkit-mask-composite: xor;
+    mask-composite: exclude;
+    pointer-events: none;
+    animation: tabNeonOrbit 3.2s linear infinite;
+    filter: drop-shadow(0 0 3px rgba(91, 112, 255, .58))
+            drop-shadow(0 0 6px rgba(0, 220, 190, .34));
+}
+@media (prefers-reduced-motion: reduce) {
+    .custom-tooltip::before,
+    .tip-box::before { animation: none; }
 }
