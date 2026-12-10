@@ -2739,47 +2739,39 @@ tbody td { font-variant-numeric: tabular-nums; }
 }
 
 
-/* Animated multicolor neon perimeter for macro- and micro-element cards */
-.target-profile-grid-macro .target-profile-item,
-.target-profile-grid-micro .target-profile-item {
-    position: relative;
-    isolation: isolate;
-    border-radius: 6px;
+/* Animated multicolor neon perimeter for the directly editable fertilizer rate inputs */
+@property --dose-neon-angle {
+    syntax: "<angle>";
+    inherits: false;
+    initial-value: 0deg;
+}
+@keyframes doseNeonOrbit {
+    to { --dose-neon-angle: 360deg; }
+}
+#fertilizersTable .norm-input {
+    border: 2px solid transparent !important;
+    background:
+        linear-gradient(#ffffff, #ffffff) padding-box,
+        conic-gradient(
+            from var(--dose-neon-angle, 0deg),
+            #00e5ff 0deg,
+            #477bff 72deg,
+            #bd4dff 144deg,
+            #ff4da6 216deg,
+            #ffb347 288deg,
+            #00e5ff 360deg
+        ) border-box !important;
     box-shadow:
-        0 0 7px rgba(0, 220, 190, .12),
-        0 0 13px rgba(129, 75, 255, .10);
+        0 0 5px rgba(0, 220, 190, .20),
+        0 0 10px rgba(129, 75, 255, .14) !important;
+    animation: doseNeonOrbit 3.2s linear infinite;
 }
-.target-profile-grid-macro .target-profile-item::after,
-.target-profile-grid-micro .target-profile-item::after {
-    content: "";
-    position: absolute;
-    inset: 0;
-    z-index: 0;
-    padding: 2px;
-    border-radius: inherit;
-    background: conic-gradient(
-        from var(--tab-neon-angle, 0deg),
-        #00e5ff 0deg,
-        #477bff 72deg,
-        #bd4dff 144deg,
-        #ff4da6 216deg,
-        #ffb347 288deg,
-        #00e5ff 360deg
-    );
-    -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
-    -webkit-mask-composite: xor;
-    mask-composite: exclude;
-    pointer-events: none;
-    animation: tabNeonOrbit 3.2s linear infinite;
-    filter: drop-shadow(0 0 3px rgba(91, 112, 255, .42))
-            drop-shadow(0 0 5px rgba(0, 220, 190, .26));
-}
-.target-profile-grid-macro .target-profile-item > *,
-.target-profile-grid-micro .target-profile-item > * {
-    position: relative;
-    z-index: 1;
+#fertilizersTable .norm-input:focus {
+    outline: none !important;
+    box-shadow:
+        0 0 7px rgba(0, 220, 190, .32),
+        0 0 14px rgba(129, 75, 255, .24) !important;
 }
 @media (prefers-reduced-motion: reduce) {
-    .target-profile-grid-macro .target-profile-item::after,
-    .target-profile-grid-micro .target-profile-item::after { animation: none; }
+    #fertilizersTable .norm-input { animation: none; }
 }
