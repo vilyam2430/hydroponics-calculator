@@ -3911,3 +3911,11 @@ input, select, textarea, button { max-width: 100%; }
         transition-duration: .01ms !important;
     }
 }
+
+/* Fix mobile wrapping of EC status text */
+#boostSaltsList li b {
+    min-width: 0;
+    max-width: 100%;
+    white-space: normal;
+    overflow-wrap: anywhere;
+}
