@@ -266,10 +266,7 @@ function toast(msg) {
 }
 
 function parseVal(val) {
-    if (typeof val === 'number') return val < 0 ? 0 : val;
-    if (!val) return 0;
-    let parsed = parseFloat(val.toString().replace(',', '.')) || 0;
-    return parsed < 0 ? 0 : parsed;
+    return Calc.nonNegativeFinite(val);
 }
 
 function escapeHtml(str) {
