@@ -2767,7 +2767,7 @@ tbody td { font-variant-numeric: tabular-nums; }
         0 0 10px rgba(129, 75, 255, .14) !important;
     animation: doseNeonOrbit 3.2s linear infinite;
 }
-#fertilizersTable input[type="number"],
+#fertilizersTable input[type="number"]:focus,
 #fertilizersTable input[type="text"]:not(.input-name):focus {
     outline: none !important;
     box-shadow:
@@ -2776,5 +2776,5 @@ tbody td { font-variant-numeric: tabular-nums; }
 }
 @media (prefers-reduced-motion: reduce) {
     #fertilizersTable input[type="number"],
-#fertilizersTable input[type="text"]:not(.input-name) { animation: none; }
+    #fertilizersTable input[type="text"]:not(.input-name) { animation: none; }
 }
