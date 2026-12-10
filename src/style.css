@@ -2917,3 +2917,35 @@ tbody td { font-variant-numeric: tabular-nums; }
         padding-right: 24px !important;
     }
 }
+
+/* Rounded animated neon perimeter for fertilizer element-percentage fields */
+#fertilizersTable tbody input[type="number"]:not(.norm-input):not(.ec-factor-input) {
+    border-radius: var(--radius-sm) !important;
+    border: 2px solid transparent !important;
+    background:
+        linear-gradient(#ffffff, #ffffff) padding-box,
+        conic-gradient(
+            from var(--dose-neon-angle, 0deg),
+            #00e5ff 0deg,
+            #477bff 72deg,
+            #bd4dff 144deg,
+            #ff4da6 216deg,
+            #ffb347 288deg,
+            #00e5ff 360deg
+        ) border-box !important;
+    box-shadow:
+        0 0 5px rgba(0, 220, 190, .20),
+        0 0 10px rgba(129, 75, 255, .14) !important;
+    animation: doseNeonOrbit 3.2s linear infinite;
+}
+#fertilizersTable tbody input[type="number"]:not(.norm-input):not(.ec-factor-input):focus {
+    outline: none !important;
+    box-shadow:
+        0 0 7px rgba(0, 220, 190, .32),
+        0 0 14px rgba(129, 75, 255, .24) !important;
+}
+@media (prefers-reduced-motion: reduce) {
+    #fertilizersTable tbody input[type="number"]:not(.norm-input):not(.ec-factor-input) {
+        animation: none;
+    }
+}
