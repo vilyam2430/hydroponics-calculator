@@ -2949,3 +2949,49 @@ tbody td { font-variant-numeric: tabular-nums; }
         animation: none;
     }
 }
+
+/* Correct neon geometry: draw the perimeter on the stepper shell, not on
+   the inner input. This keeps the same rounded contour on desktop and touch. */
+.target-profile-grid-macro .target-profile-item .stepper:has(input[id^="target"]),
+.target-profile-grid-micro .target-profile-item .stepper:has(input[id^="target"]),
+#fertilizersTable td .stepper:has(input[class^="val-"]) {
+    box-sizing: border-box;
+    border: 2px solid transparent !important;
+    border-radius: var(--radius-sm) !important;
+    background:
+        linear-gradient(#ffffff, #ffffff) padding-box,
+        conic-gradient(
+            from var(--dose-neon-angle, 0deg),
+            #00e5ff 0deg,
+            #477bff 72deg,
+            #bd4dff 144deg,
+            #ff4da6 216deg,
+            #ffb347 288deg,
+            #00e5ff 360deg
+        ) border-box !important;
+    box-shadow:
+        0 0 5px rgba(0, 220, 190, .20),
+        0 0 10px rgba(129, 75, 255, .14) !important;
+    animation: doseNeonOrbit 3.2s linear infinite;
+}
+.target-profile-grid-macro .target-profile-item .stepper:has(input[id^="target"]):focus-within,
+.target-profile-grid-micro .target-profile-item .stepper:has(input[id^="target"]):focus-within,
+#fertilizersTable td .stepper:has(input[class^="val-"]):focus-within {
+    box-shadow:
+        0 0 7px rgba(0, 220, 190, .32),
+        0 0 14px rgba(129, 75, 255, .24) !important;
+}
+.target-profile-grid-macro .target-profile-item .stepper input[id^="target"],
+.target-profile-grid-micro .target-profile-item .stepper input[id^="target"],
+#fertilizersTable td .stepper:has(input[class^="val-"]) input[class^="val-"] {
+    border: 0 !important;
+    border-radius: 0 !important;
+    background: transparent !important;
+    box-shadow: none !important;
+    animation: none !important;
+}
+@media (prefers-reduced-motion: reduce) {
+    .target-profile-grid-macro .target-profile-item .stepper:has(input[id^="target"]),
+    .target-profile-grid-micro .target-profile-item .stepper:has(input[id^="target"]),
+    #fertilizersTable td .stepper:has(input[class^="val-"]) { animation: none; }
+}
