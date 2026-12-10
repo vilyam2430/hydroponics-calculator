@@ -2579,3 +2579,11 @@ tbody td { font-variant-numeric: tabular-nums; }
         padding-right: 12px !important;
     }
 }
+
+/* Fix mobile wrapping of EC status text */
+#boostSaltsList li b {
+    min-width: 0;
+    max-width: 100%;
+    white-space: normal;
+    overflow-wrap: anywhere;
+}
