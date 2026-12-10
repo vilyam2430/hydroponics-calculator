@@ -2876,3 +2876,44 @@ tbody td { font-variant-numeric: tabular-nums; }
 .target-profile-grid-micro .target-profile-item .stepper-btn:last-child {
     border-radius: 0 0 4px 0;
 }
+
+
+/* Compact inset steppers for fertilizer composition percentage fields */
+#fertilizersTable td .stepper:has(input[class^="val-"]) .stepper-btns {
+    top: 3px;
+    right: 3px;
+    bottom: 3px;
+    width: 15px;
+    border: 0;
+    border-radius: 0 5px 5px 0;
+    background: transparent;
+}
+#fertilizersTable td .stepper:has(input[class^="val-"]) .stepper-btn {
+    padding: 0;
+    background: rgba(245, 249, 247, .92);
+    color: #687b70;
+}
+#fertilizersTable td .stepper:has(input[class^="val-"]) .stepper-btn svg {
+    width: 6px;
+    height: 4px;
+}
+#fertilizersTable td .stepper:has(input[class^="val-"]) .stepper-btn + .stepper-btn {
+    border-top: 1px solid rgba(120, 145, 130, .22);
+}
+#fertilizersTable td .stepper:has(input[class^="val-"]) input {
+    padding-right: 22px !important;
+}
+#fertilizersTable td .stepper:has(input[class^="val-"]) .stepper-btn:first-child {
+    border-radius: 0 4px 0 0;
+}
+#fertilizersTable td .stepper:has(input[class^="val-"]) .stepper-btn:last-child {
+    border-radius: 0 0 4px 0;
+}
+@media (pointer: coarse) {
+    #fertilizersTable td .stepper:has(input[class^="val-"]) .stepper-btns {
+        width: 17px;
+    }
+    #fertilizersTable td .stepper:has(input[class^="val-"]) input {
+        padding-right: 24px !important;
+    }
+}
