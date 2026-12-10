@@ -2656,3 +2656,12 @@ tbody td { font-variant-numeric: tabular-nums; }
         flex-basis: 13px !important;
     }
 }
+/* Subtle neon accent for popup tooltips only */
+.custom-tooltip {
+    border-color: rgba(74, 222, 128, .42);
+    box-shadow: 0 0 0 1px rgba(74, 222, 128, .08), 0 0 10px rgba(34, 197, 94, .16), 0 6px 16px rgba(25, 105, 68, .12);
+}
+.tip-box {
+    border: 1px solid rgba(74, 222, 128, .42);
+    box-shadow: 0 0 9px rgba(34, 197, 94, .18), 0 0 18px rgba(34, 211, 238, .08), 0 10px 28px rgba(0, 0, 0, .28);
+}
