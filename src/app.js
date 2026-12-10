@@ -530,7 +530,9 @@ function initTable() {
             targetUnitMode = 'mgl';
         }
     } catch(e) {}
-    if (!hasSavedLang && window.__LANG__ && i18n[window.__LANG__]) currentLang = window.__LANG__;
+    // A generated language page is authoritative: its URL and static HTML must stay in sync.
+    // Saved language is used only by the self-contained single-file build (which has no __LANG__).
+    if (window.__LANG__ && i18n[window.__LANG__]) currentLang = window.__LANG__;
     updateEcUnitUi();
     loadAb();
     changeLanguage(currentLang);
