@@ -2784,6 +2784,7 @@ tbody td { font-variant-numeric: tabular-nums; }
 .target-profile-grid-macro .target-profile-item input[type="text"],
 .target-profile-grid-micro .target-profile-item input[type="number"],
 .target-profile-grid-micro .target-profile-item input[type="text"] {
+    border-radius: var(--radius-sm) !important;
     border: 2px solid transparent !important;
     background:
         linear-gradient(#ffffff, #ffffff) padding-box,
