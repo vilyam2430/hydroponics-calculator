@@ -11,7 +11,7 @@
     function nonNegativeFinite(value) {
         if (typeof value === 'string') {
             const normalized = value.trim().replace(',', '.');
-            if (!normalized) return 0;
+            if (!normalized || !/^\\+?(?:\\d+(?:\\.\\d*)?|\\.\\d+)(?:[eE][+-]?\\d+)?$/.test(normalized)) return 0;
             value = Number(normalized);
         }
         return Number.isFinite(value) && value >= 0 ? value : 0;
