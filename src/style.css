@@ -2996,11 +2996,13 @@ tbody td { font-variant-numeric: tabular-nums; }
     #fertilizersTable td .stepper:has(input[class^="val-"]) { animation: none; }
 }
 
-/* Keep the litre suffix clear of numeric values in the recipe and EC tank fields. */
+/* Reserve a dedicated suffix area so litre labels never overlap tank values. */
 #tankVolume,
-#boostTankVol {
+#boostTankVol,
+#waterCurVol,
+#waterTargetVol {
     box-sizing: border-box;
-    padding-right: 56px !important;
-    text-align: left;
+    padding-right: 64px !important;
+    text-align: left !important;
     font-variant-numeric: tabular-nums;
 }
