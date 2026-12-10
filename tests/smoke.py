@@ -250,7 +250,9 @@ with sync_playwright() as p:
     # blocked localStorage (iOS Quick Look / strict privacy): the app must still start
     bl = b.new_context(); bl.add_init_script("Object.defineProperty(window, 'localStorage', { configurable: true, get() { throw new DOMException('denied', 'SecurityError'); } });")
     blp = bl.new_page(); bl_errs = []; blp.on('pageerror', lambda e: bl_errs.append(str(e))); blp.route('**/fonts.g*/**', lambda r: r.abort())
-    blp.goto(BASE)
+    # Do not wait for every resource: restricted storage can interfere with browser lifecycle events.
+    blp.goto(BASE, wait_until='domcontentloaded', timeout=10000)
+    blp.wait_for_selector('h1', state='visible', timeout=5000)
     blp.select_option('#presetProfile', 'lemon_sub')
     check('works with blocked localStorage', bl_errs == [] and blp.is_visible('h1') and float(blp.inner_text('#resTotalEc')) >= 0, bl_errs[:2])
     bl.close()
