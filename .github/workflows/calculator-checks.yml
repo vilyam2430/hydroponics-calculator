@@ -43,6 +43,19 @@ jobs:
         run: python tests/smoke.py
       - name: Run deep calculation and behaviour audit
         run: python tests/audit.py
+      - name: Build isolated soil test preview
+        if: github.event_name == 'pull_request' && github.event.pull_request.head.ref == 'feature/soil-module-v1'
+        run: |
+          git fetch origin feature/soil-module-v1
+          git checkout -B feature/soil-module-v1 origin/feature/soil-module-v1
+          python tools/build.py --out preview-soil --site https://raw.githack.com/vilyam2430/hydroponics-calculator/feature/soil-module-v1/preview-soil/
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add preview-soil
+          if ! git diff --cached --quiet; then
+            git commit -m "Build soil module test preview"
+            git push origin HEAD:feature/soil-module-v1
+          fi
       - name: Build production site files
         if: github.event_name == 'push' && github.ref == 'refs/heads/main'
         run: python tools/build.py --out docs --site https://vilyam2430.github.io/hydroponics-calculator/
