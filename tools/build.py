@@ -16,7 +16,7 @@ SRC = os.path.join(ROOT, 'src')
 LANGS = ['uk', 'ru', 'en', 'fr', 'de', 'es']
 NAMES = {'uk': 'Українська', 'ru': 'Русский', 'en': 'English', 'fr': 'Français', 'de': 'Deutsch', 'es': 'Español'}
 OG = {'uk': 'uk_UA', 'ru': 'ru_RU', 'en': 'en_US', 'fr': 'fr_FR', 'de': 'de_DE', 'es': 'es_ES'}
-ASSETS = ['style.css', 'i18n.js', 'i18n.extra.js', 'calc.js', 'app.js']
+ASSETS = ['style.css', 'i18n.js', 'i18n.extra.js', 'calc.js', 'app.js', 'soil.js']
 
 
 def read(name):
@@ -428,8 +428,8 @@ def main():
     page, n_css = re.subn(r'<link\b(?=[^>]*\brel="stylesheet")(?=[^>]*\bhref="(?:\{\{ROOT\}\})?style\.css(?:\?[^"]*)?")[^>]*>', lambda m: '<style>\n' + read('style.css') + '</style>', page)
     assert n_css == 1, 'style.css link not found for inlining'
     page = re.sub(r'<link\b(?=[^>]*\brel="(?:manifest|apple-touch-icon)")[^>]*>|<link\b(?=[^>]*\brel="icon")(?=[^>]*type="image/png")[^>]*>', '', page)
-    scripts = ''.join(read_js(a) + '\n' for a in ['i18n.js', 'i18n.extra.js', 'calc.js', 'app.js'])
-    page, n_js = re.subn(r'<script src="(?:\{\{ROOT\}\})?i18n\.js(?:\?[^"]*)?"></script>\s*<script src="(?:\{\{ROOT\}\})?i18n\.extra\.js(?:\?[^"]*)?"></script>\s*<script src="(?:\{\{ROOT\}\})?calc\.js(?:\?[^"]*)?"></script>\s*<script src="(?:\{\{ROOT\}\})?app\.js(?:\?[^"]*)?"></script>',
+    scripts = ''.join(read_js(a) + '\n' for a in ['i18n.js', 'i18n.extra.js', 'calc.js', 'app.js', 'soil.js'])
+    page, n_js = re.subn(r'<script src="(?:\{\{ROOT\}\})?i18n\.js(?:\?[^"]*)?"></script>\s*<script src="(?:\{\{ROOT\}\})?i18n\.extra\.js(?:\?[^"]*)?"></script>\s*<script src="(?:\{\{ROOT\}\})?calc\.js(?:\?[^"]*)?"></script>\s*<script src="(?:\{\{ROOT\}\})?app\.js(?:\?[^"]*)?"></script>\s*<script src="(?:\{\{ROOT\}\})?soil\.js(?:\?[^"]*)?"></script>',
                          lambda m: '<script>\n' + scripts.replace('</script>', '<\\/script>') + '</script>', page)
     assert n_js == 1, 'script tags not found for inlining'
     # one file has no sub-pages, so the footer links switch the language in place

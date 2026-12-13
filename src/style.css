@@ -3012,3 +3012,20 @@ tbody td { font-variant-numeric: tabular-nums; }
 .log-system-select{flex:1 1 220px;max-width:420px}.log-system-toolbar .btn-action{min-height:38px}
 #logTable{min-width:760px}
 @media(max-width:600px){.log-system-toolbar{align-items:stretch}.log-system-select{max-width:none;flex-basis:100%}.log-system-toolbar .btn-action{flex:1 1 auto}}
+
+
+/* Independent soil module */
+.tab-btn.t-soil{border-color:#a6b88c}
+.soil-hero{display:flex;align-items:center;justify-content:space-between;gap:18px;padding:24px 26px;margin:0 0 18px;border-radius:16px;color:#24351f;background:linear-gradient(120deg,#edf5e8,#f8f5e9);border:1px solid #dce8d2}
+.soil-hero h2{margin:3px 0 5px;font-size:1.45rem}.soil-hero p,.soil-hint{color:var(--ink-2);margin:4px 0 0}.soil-mark{font-size:42px}
+.soil-card{margin-bottom:16px}.soil-card h3,.soil-warning h3{margin:0 0 10px;font-size:1.05rem}.soil-wide{width:100%;max-width:420px;min-height:42px}
+.soil-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin-top:16px}
+.soil-field{display:flex;flex-direction:column;gap:6px;min-width:0;font-weight:600}.soil-input-unit{display:flex;align-items:center;min-width:0}.soil-input-unit input{min-width:0;width:100%}.soil-input-unit small{padding:0 9px;color:var(--ink-3);white-space:nowrap}
+.soil-fert-row{display:grid;grid-template-columns:minmax(160px,1.2fr) minmax(190px,1fr) minmax(130px,.7fr) 36px;gap:10px;align-items:end;padding:12px 0;border-bottom:1px solid var(--line)}
+.soil-fert-row label{display:flex;flex-direction:column;gap:6px;min-width:0;font-weight:600}.soil-fert-row input,.soil-fert-row select,.soil-field input,.soil-field select{width:100%;min-width:0;min-height:40px;border:1px solid var(--line-strong);border-radius:8px;padding:8px 10px;background:#fff;color:var(--ink);font:inherit}
+.soil-grade{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:5px}.soil-remove{height:40px;border:1px solid var(--danger-line);border-radius:8px;color:var(--danger);background:var(--danger-bg);font-size:20px;cursor:pointer}
+.soil-result-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}.soil-result{padding:14px;border:1px solid var(--line);border-radius:10px;background:var(--panel-2);display:flex;flex-direction:column;gap:6px;min-width:0}
+.soil-result span,.soil-result small{color:var(--ink-2)}.soil-result strong{font-size:1.15rem;font-variant-numeric:tabular-nums;overflow-wrap:anywhere}.soil-footnote{color:var(--ink-2);font-size:12px;margin:12px 0 0}
+.soil-warning{background:#fff9ed;border-color:#f0dfba}.soil-warning p{margin:0;color:#604c2a}
+@media(max-width:760px){.soil-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.soil-result-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.soil-fert-row{grid-template-columns:1fr 1fr}.soil-fert-row label:first-child{grid-column:1/-1}}
+@media(max-width:420px){.soil-grid{grid-template-columns:1fr}.soil-hero{padding:18px}.soil-fert-row{grid-template-columns:1fr}.soil-fert-row label:first-child{grid-column:auto}.soil-result strong{font-size:1rem}}

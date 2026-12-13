@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://raw.githack.com/vilyam2430/hydroponics-calculator/feature/soil-module-v1/preview-soil/sitemap.xml
