@@ -65,7 +65,7 @@ with sync_playwright() as p:
     pg.fill('[data-id="2"] [data-rate]', '50')
     pg.fill('[data-id="3"] [data-rate]', '30')
     vals = pg.locator('#soilResults .soil-result strong').all_inner_texts()
-    check('soil nutrient mass balance N-P2O5-K2O', len(vals) == 4 and abs(float(vals[1].split()[0].replace(',', '.')) - 55) < 0.01 and abs(float(vals[2].split()[0].replace(',', '.')) - 23) < 0.01 and abs(float(vals[3].split()[0].replace(',', '.')) - 15) < 0.01, vals)
+    check('soil nutrient mass balance N-P2O5-K2O', len(vals) == 5 and abs(float(vals[2].split()[0].replace(',', '.')) - 55) < 0.01 and abs(float(vals[3].split()[0].replace(',', '.')) - 23) < 0.01 and abs(float(vals[4].split()[0].replace(',', '.')) - 15) < 0.01, vals)
     check('soil plot product total scales by area', '90' in pg.inner_text('#soilResults'), pg.inner_text('#soilResults'))
     check('soil state uses isolated storage key', pg.evaluate("localStorage.getItem('soil_module_v1') !== null && localStorage.getItem('hydro_log_systems_v1') === null"))
     pg.evaluate("changeLanguage('en')")
