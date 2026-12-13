@@ -129,7 +129,7 @@ with sync_playwright() as p:
     with pg.expect_download() as dl:
         pg.click('button[onclick="exportLogCsv()"]')
     csv = open(dl.value.path(), encoding='utf-8-sig').read()
-    check('CSV export', csv.startswith('datetime,EC_mS_cm,pH,note') and csv.count('\n') >= 3, csv[:80])
+    check('CSV export uses extended diary schema', csv.startswith('system,datetime,EC_mS_cm,pH,temperature_C,volume_L,fertilizer,note') and csv.count('\n') >= 3, csv[:120])
     pg.click('#logBody tr:first-child .log-del')
     check('delete entry', pg.evaluate("document.querySelectorAll('#logBody tr').length") == 2)
     pg.screenshot(path='/tmp/shot_log.png', full_page=False)
