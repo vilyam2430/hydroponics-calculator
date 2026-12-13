@@ -855,11 +855,33 @@
 </div>
 </div>
 <script>if(new URLSearchParams(location.search).has("recipe")){try{localStorage.setItem("hydro_tab","soil")}catch(e){}}</script>
-<script>(function(){if(!location.pathname.includes("/preview-soil/"))return;if("serviceWorker" in navigator){navigator.serviceWorker.getRegistration().then(function(r){if(r)r.unregister()}).catch(function(){});try{navigator.serviceWorker.register=function(){return Promise.resolve(null)}}catch(e){}}})();</script>
-<script src="./i18n.js"></script>
-<script src="./i18n.extra.js"></script>
-<script src="./calc.js"></script>
-<script src="./app.js"></script>
-<script src="./soil.js?v=liquid-recipe-v3-20261213"></script>
+<script>
+(function(){
+  var key='soil-preview-sw-reset-v1';
+  try {
+    if (!sessionStorage.getItem(key)) {
+      sessionStorage.setItem(key,'1');
+      if ('serviceWorker' in navigator) {
+        navigator.serviceWorker.getRegistration().then(function(reg){
+          return reg ? reg.unregister() : false;
+        }).catch(function(){}).then(function(){ location.replace(location.href); });
+        return;
+      }
+      location.replace(location.href);
+      return;
+    }
+  } catch(e) {}
+  var files=['./i18n.js','./i18n.extra.js','./calc.js','./app.js','./soil.js?v=soil-preview-fix-20261214'];
+  function load(i){
+    if(i>=files.length)return;
+    var s=document.createElement('script');
+    s.src=files[i];
+    s.onload=function(){load(i+1)};
+    s.onerror=function(){console.error('Failed to load '+files[i])};
+    document.body.appendChild(s);
+  }
+  load(0);
+})();
+</script>
 </body>
 </html>
