@@ -2043,10 +2043,17 @@ function saveLogSystems() {
 function activeLogSystem() { return logSystems.find(s => s.id === activeLogSystemId) || logSystems[0]; }
 function getLog() { const system = activeLogSystem(); return system ? system.entries : []; }
 function setLog(entries) { const system = activeLogSystem(); if (system) { system.entries = entries; saveLogSystems(); } }
+function logSystemDisplayName(system) {
+    const defaultNames = Object.values(LOG_DEFAULT_NAME);
+    return system && system.id === 'system-default' && defaultNames.includes(system.name)
+        ? (LOG_DEFAULT_NAME[currentLang] || LOG_DEFAULT_NAME.en)
+        : (system ? system.name : '');
+}
+
 function renderLogSystems() {
     const select = $('logSystemSelect');
     if (!select) return;
-    select.innerHTML = logSystems.map(s => '<option value="' + escapeHtml(s.id) + '">' + escapeHtml(s.name) + '</option>').join('');
+    select.innerHTML = logSystems.map(s => '<option value="' + escapeHtml(s.id) + '">' + escapeHtml(logSystemDisplayName(s)) + '</option>').join('');
     select.value = activeLogSystemId;
     const ui = LOG_UI_TEXT[currentLang] || LOG_UI_TEXT.en;
     $('logSystemAdd').textContent = '＋ ' + ui.add;
@@ -2075,7 +2082,7 @@ function addLogSystem() {
 }
 function renameLogSystem() {
     const system = activeLogSystem(); if (!system) return;
-    const name = prompt(logUiText('renameSystemPrompt'), system.name);
+    const name = prompt(logUiText('renameSystemPrompt'), logSystemDisplayName(system));
     if (name === null) return;
     const clean = name.trim().slice(0, 60); if (!clean) return;
     system.name = clean; saveLogSystems(); renderLogSystems();
