@@ -2045,6 +2045,15 @@ function renderLogSystems() {
     if (!select) return;
     select.innerHTML = logSystems.map(s => '<option value="' + escapeHtml(s.id) + '">' + escapeHtml(s.name) + '</option>').join('');
     select.value = activeLogSystemId;
+    const ui = LOG_UI_TEXT[currentLang] || LOG_UI_TEXT.en;
+    $('logSystemAdd').textContent = '＋ ' + ui.add;
+    $('logSystemRename').textContent = '✎ ' + ui.rename;
+    $('logSystemDelete').textContent = '× ' + ui.remove;
+    $('logSystemLabel').textContent = ui.system;
+    $('logTempLabel').textContent = ui.temp;
+    $('logVolumeLabel').textContent = ui.volume;
+    $('logFertilizerLabel').textContent = ui.fertilizer;
+    $('logFertilizer').placeholder = ui.fertilizerHint;
 }
 function changeLogSystem(id) {
     if (!logSystems.some(s => s.id === id)) return;
@@ -2072,12 +2081,12 @@ function deleteLogSystem() {
     saveLogSystems(); renderLogSystems(); renderLog();
 }
 const LOG_UI_TEXT = {
-    uk: { add:'Додати систему', rename:'Перейменувати', remove:'Видалити', newSystemPrompt:'Назва нової системи:', renameSystemPrompt:'Нова назва системи:', keepOneSystem:'Потрібна щонайменше одна система.', deleteSystemConfirm:'Видалити систему разом з усіма її записами' },
-    ru: { add:'Добавить систему', rename:'Переименовать', remove:'Удалить', newSystemPrompt:'Название новой системы:', renameSystemPrompt:'Новое название системы:', keepOneSystem:'Нужна как минимум одна система.', deleteSystemConfirm:'Удалить систему вместе со всеми её записями' },
-    en: { add:'Add system', rename:'Rename', remove:'Delete', newSystemPrompt:'New system name:', renameSystemPrompt:'System name:', keepOneSystem:'At least one system is required.', deleteSystemConfirm:'Delete this system and all its entries', invalidTemp:'Температура має бути від 0 до 60 °C.', invalidVolume:'Об’єм не може бути від’ємним.' },
-    fr: { add:'Ajouter un système', rename:'Renommer', remove:'Supprimer', newSystemPrompt:'Nom du nouveau système :', renameSystemPrompt:'Nom du système :', keepOneSystem:'Au moins un système est requis.', deleteSystemConfirm:'Supprimer ce système et toutes ses mesures', invalidTemp:'La température doit être comprise entre 0 et 60 °C.', invalidVolume:'Le volume ne peut pas être négatif.' },
-    de: { add:'System hinzufügen', rename:'Umbenennen', remove:'Löschen', newSystemPrompt:'Name des neuen Systems:', renameSystemPrompt:'Systemname:', keepOneSystem:'Mindestens ein System ist erforderlich.', deleteSystemConfirm:'Dieses System mit allen Einträgen löschen', invalidTemp:'Die Temperatur muss zwischen 0 und 60 °C liegen.', invalidVolume:'Das Volumen darf nicht negativ sein.' },
-    es: { add:'Añadir sistema', rename:'Renombrar', remove:'Eliminar', newSystemPrompt:'Nombre del nuevo sistema:', renameSystemPrompt:'Nombre del sistema:', keepOneSystem:'Se requiere al menos un sistema.', deleteSystemConfirm:'Eliminar este sistema y todas sus mediciones', invalidTemp:'La temperatura debe estar entre 0 y 60 °C.', invalidVolume:'El volumen no puede ser negativo.' }
+    uk: { add:'Додати систему', rename:'Перейменувати', remove:'Видалити', system:'Система / резервуар', temp:'Температура, °C', volume:'Об’єм у баку, л', fertilizer:'Внесені добрива', fertilizerHint:'Назва та кількість', newSystemPrompt:'Назва нової системи:', renameSystemPrompt:'Нова назва системи:', keepOneSystem:'Потрібна щонайменше одна система.', deleteSystemConfirm:'Видалити систему разом з усіма її записами?', invalidTemp:'Температура має бути від 0 до 60 °C.', invalidVolume:'Об’єм не може бути від’ємним.' },
+    ru: { add:'Добавить систему', rename:'Переименовать', remove:'Удалить', system:'Система / резервуар', temp:'Температура, °C', volume:'Объём в баке, л', fertilizer:'Внесённые удобрения', fertilizerHint:'Название и количество', newSystemPrompt:'Название новой системы:', renameSystemPrompt:'Новое название системы:', keepOneSystem:'Нужна как минимум одна система.', deleteSystemConfirm:'Удалить систему вместе со всеми её записями?', invalidTemp:'Температура должна быть от 0 до 60 °C.', invalidVolume:'Объём не может быть отрицательным.' },
+    en: { add:'Add system', rename:'Rename', remove:'Delete', system:'System / reservoir', temp:'Temperature, °C', volume:'Reservoir volume, L', fertilizer:'Fertilizers added', fertilizerHint:'Name and amount', newSystemPrompt:'New system name:', renameSystemPrompt:'System name:', keepOneSystem:'At least one system is required.', deleteSystemConfirm:'Delete this system and all its entries?', invalidTemp:'Temperature must be between 0 and 60 °C.', invalidVolume:'Volume cannot be negative.' },
+    fr: { add:'Ajouter un système', rename:'Renommer', remove:'Supprimer', system:'Système / réservoir', temp:'Température, °C', volume:'Volume du réservoir, L', fertilizer:'Engrais ajoutés', fertilizerHint:'Nom et quantité', newSystemPrompt:'Nom du nouveau système :', renameSystemPrompt:'Nom du système :', keepOneSystem:'Au moins un système est requis.', deleteSystemConfirm:'Supprimer ce système et toutes ses mesures ?', invalidTemp:'La température doit être comprise entre 0 et 60 °C.', invalidVolume:'Le volume ne peut pas être négatif.' },
+    de: { add:'System hinzufügen', rename:'Umbenennen', remove:'Löschen', system:'System / Reservoir', temp:'Temperatur, °C', volume:'Tankvolumen, L', fertilizer:'Zugegebene Dünger', fertilizerHint:'Name und Menge', newSystemPrompt:'Name des neuen Systems:', renameSystemPrompt:'Systemname:', keepOneSystem:'Mindestens ein System ist erforderlich.', deleteSystemConfirm:'Dieses System mit allen Einträgen löschen?', invalidTemp:'Die Temperatur muss zwischen 0 und 60 °C liegen.', invalidVolume:'Das Volumen darf nicht negativ sein.' },
+    es: { add:'Añadir sistema', rename:'Renombrar', remove:'Eliminar', system:'Sistema / depósito', temp:'Temperatura, °C', volume:'Volumen del depósito, L', fertilizer:'Fertilizantes añadidos', fertilizerHint:'Nombre y cantidad', newSystemPrompt:'Nombre del nuevo sistema:', renameSystemPrompt:'Nombre del sistema:', keepOneSystem:'Se requiere al menos un sistema.', deleteSystemConfirm:'¿Eliminar este sistema y todas sus mediciones?', invalidTemp:'La temperatura debe estar entre 0 y 60 °C.', invalidVolume:'El volumen no puede ser negativo.' }
 };
 function logUiText(key) { return (LOG_UI_TEXT[currentLang] || LOG_UI_TEXT.en)[key]; }
 
@@ -2091,7 +2100,7 @@ function addLogEntry() {
     const msg = $('logMsg');
     const ec = $('logEc').value !== '' ? readEc('logEc') : 0;
     const ph = $('logPh').value !== '' ? parseVal($('logPh').value) : 0;
-    if (!(ec > 0) && !(ph > 0)) { msg.textContent = t('logNeed'); return; }
+    if (!(ec > 0) && !(ph > 0) && $('logTemp').value === '' && $('logVolume').value === '' && !$('logFertilizer').value.trim() && !$('logNote').value.trim()) { msg.textContent = t('logNeed'); return; }
     msg.textContent = '';
     const log = getLog();
     const temp = $('logTemp').value !== '' ? parseVal($('logTemp').value) : null;
