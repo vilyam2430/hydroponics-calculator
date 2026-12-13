@@ -134,7 +134,10 @@
         <button type="button" class="tab-btn t-ec" data-tabbtn="ec" onclick="switchTab('ec')"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M13 2 4 14h7l-1 8 9-12h-7z"/></svg> <span>EC</span></button>
         <button type="button" class="tab-btn t-ab" data-tabbtn="ab" onclick="switchTab('ab')"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 3h10M9 3v6l-4 9a2 2 0 0 0 2 3h10a2 2 0 0 0 2-3l-4-9V3"/><path d="M7.5 15h9"/></svg><span data-i18n="tabAB">A/B</span></button>
         <button type="button" class="tab-btn t-log" data-tabbtn="log" onclick="switchTab('log')"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 3v18h18"/><path d="m7 15 4-5 3 3 5-7"/></svg><span data-i18n="tabLog">Журнал</span></button>
+        <button type="button" class="tab-btn t-soil" data-tabbtn="soil" onclick="switchTab('soil')"><span>🌱</span> <span id="soilTabLabel">Земля</span></button>
     </nav>
+
+    <section class="tab-hidden" id="soilModule" data-tab="soil" aria-label="Soil growing module"></section>
 
     <section class="card" data-tab="recipe">
         <div class="panel-head">
