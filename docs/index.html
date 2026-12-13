@@ -738,20 +738,26 @@
 <h2 data-i18n="logTitle">Журнал замірів</h2>
 <p class="panel-desc" data-i18n="logDesc">Записуйте EC і pH після кожного заміру — побачите, як бак «їсть» добрива і коли час міняти розчин. Дані зберігаються лише у вашому браузері.</p>
 </div></div>
+<div class="log-system-toolbar">
+<div class="field log-system-select"><label for="logSystemSelect" id="logSystemLabel">Система / резервуар</label><select id="logSystemSelect" onchange="changeLogSystem(this.value)"></select></div>
+<button class="btn-action btn-secondary" id="logSystemAdd" onclick="addLogSystem()" type="button">＋ Добавить систему</button>
+<button class="btn-action btn-secondary" id="logSystemRename" onclick="renameLogSystem()" type="button">✎ Переименовать</button>
+<button class="btn-action btn-secondary" id="logSystemDelete" onclick="deleteLogSystem()" type="button">× Удалить</button></div>
 <div class="toolbar">
 <div class="field"><label data-i18n="logWhen" for="logWhen">Дата й час</label><input id="logWhen" type="datetime-local"/></div>
-<div class="field"><label data-tip="tipLogEc" for="logEc">EC</label>
-<div class="input-unit input-unit-ec"><input id="logEc" inputmode="decimal" min="0" step="0.01" type="number"/><span class="unit ec-unit-label">EC</span></div></div>
-<div class="field"><label data-tip="tipLogPh" for="logPh">pH</label>
-<div class="input-unit"><input id="logPh" inputmode="decimal" max="14" min="0" step="0.1" type="number"/><span class="unit">pH</span></div></div>
-<div class="field" style="flex:1 1 200px"><label data-i18n="logNoteLabel" for="logNote">Нотатка</label><input data-i18n-placeholder="logNotePh" id="logNote" maxlength="120" placeholder="Наприклад: долив 5 л" type="text"/></div>
-<div class="push"><button class="btn-action" data-i18n="logAdd" onclick="addLogEntry()" type="button">+ Додати запис</button></div>
-</div>
+<div class="field"><label data-tip="tipLogEc" for="logEc">EC</label><div class="input-unit input-unit-ec"><input id="logEc" inputmode="decimal" min="0" step="0.01" type="number"/><span class="unit ec-unit-label">EC</span></div></div>
+<div class="field"><label data-tip="tipLogPh" for="logPh">pH</label><div class="input-unit"><input id="logPh" inputmode="decimal" max="14" min="0" step="0.1" type="number"/><span class="unit">pH</span></div></div>
+<div class="field"><label for="logTemp" id="logTempLabel">Температура, °C</label><input id="logTemp" inputmode="decimal" max="60" min="0" step="0.1" type="number"/></div>
+<div class="field"><label for="logVolume" id="logVolumeLabel">Объём в баке, л</label><input id="logVolume" inputmode="decimal" min="0" step="0.1" type="number"/></div>
+<div class="field" style="flex:1 1 180px"><label for="logFertilizer" id="logFertilizerLabel">Внесённые удобрения</label><input id="logFertilizer" maxlength="120" placeholder="Название и количество" type="text"/></div>
+<div class="field" style="flex:1 1 200px"><label data-i18n="logNoteLabel" for="logNote">Заметка</label><input data-i18n-placeholder="logNotePh" id="logNote" maxlength="120" placeholder="Например: долив 5 л" type="text"/></div>
+<div class="push"><button class="btn-action" data-i18n="logAdd" onclick="addLogEntry()" type="button">+ Добавить запись</button></div></div>
+
 <p class="hint" id="logMsg" style="margin-top:8px"></p>
 <h3 class="log-chart-title" data-i18n="logChartTitle">Динаміка EC та pH</h3>
 <div class="log-charts"><div class="log-chart" id="logChartEc"></div><div class="log-chart" id="logChartPh"></div></div>
 <div class="table-wrap" style="margin-top:14px"><table id="logTable">
-<thead><tr><th data-i18n="logWhen">Дата й час</th><th class="ec-unit-head">EC</th><th>pH</th><th data-i18n="logNoteLabel">Нотатка</th><th></th></tr></thead>
+<thead><tr><th data-i18n="logWhen">Дата й час</th><th class="ec-unit-head">EC</th><th>pH</th><th>°C</th><th>Литры</th><th>Удобрения</th><th data-i18n="logNoteLabel">Заметка</th><th></th></tr></thead>
 <tbody id="logBody"></tbody></table></div>
 <div class="table-actions">
 <button class="btn-action btn-secondary" data-i18n="logExport" onclick="exportLogCsv()" type="button">Завантажити CSV</button>
