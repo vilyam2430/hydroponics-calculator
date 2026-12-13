@@ -39,7 +39,7 @@
         if (!(o.alkEq > 0)) return null;
         const co2 = o.alkEq / Math.pow(10, o.curPh - PKA1);
         const r = Math.pow(10, o.targetPh - PKA1);
-        return (o.alkEq - r * co2) / (1 + r) - phosLoadEq(o.pMmol || 0, o.targetPh);
+        const phosphateDelta = phosLoadEq(o.pMmol || 0, o.targetPh) - phosLoadEq(o.pMmol || 0, o.curPh);\n        return (o.alkEq - r * co2) / (1 + r) - phosphateDelta;
     }
 
     // Acid dose in ml for the whole tank (0 when no acid is needed), or null if it cannot be computed.
