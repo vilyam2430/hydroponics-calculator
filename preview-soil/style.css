@@ -3102,3 +3102,46 @@ tbody td { font-variant-numeric: tabular-nums; }
     .container nav.tabs { gap: 2px !important; }
     .container nav.tabs > .tab-btn { font-size: 7px !important; }
 }
+
+/* Definitive mobile navigation layout: six equal columns, never wrap. */
+@media (max-width: 760px) {
+  nav.tabs,
+  .container nav.tabs,
+  .container > nav.tabs {
+    display: grid !important;
+    grid-template-columns: repeat(6, minmax(0, 1fr)) !important;
+    flex-wrap: initial !important;
+    gap: 2px !important;
+    width: 100% !important;
+    min-width: 0 !important;
+    overflow: visible !important;
+  }
+  nav.tabs > .tab-btn,
+  .container nav.tabs > .tab-btn {
+    display: flex !important;
+    flex-direction: column !important;
+    align-items: center !important;
+    justify-content: center !important;
+    min-width: 0 !important;
+    max-width: 100% !important;
+    width: 100% !important;
+    flex: initial !important;
+    gap: 2px !important;
+    padding: 6px 0 !important;
+    font-size: clamp(8px, 2.4vw, 10px) !important;
+    line-height: 1.15 !important;
+    white-space: nowrap !important;
+  }
+  nav.tabs > .tab-btn svg {
+    width: 15px !important;
+    height: 15px !important;
+    flex: 0 0 15px !important;
+  }
+  nav.tabs > .tab-btn span {
+    min-width: 0 !important;
+    max-width: 100% !important;
+    white-space: nowrap !important;
+    overflow: hidden !important;
+    text-overflow: clip !important;
+  }
+}
