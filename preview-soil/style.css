@@ -3158,3 +3158,20 @@ tbody td { font-variant-numeric: tabular-nums; }
 .soil-rec-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
 .soil-rec-note { margin: 0; padding: 10px 12px; border-radius: var(--radius-sm); background: var(--warn-bg); color: var(--warn); font-size: 12px; line-height: 1.55; }
 @media (max-width: 560px) { .soil-rec-grid { grid-template-columns: 1fr; } }
+
+
+/* Automatic soil fertilizer planner */
+.soil-auto-card{border-color:#cbded0;background:linear-gradient(145deg,#fff 0%,#f4faf5 100%)}
+.soil-auto-head{display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap;margin:4px 0 10px;color:var(--ink-2);font-size:13px}
+.soil-auto-head strong{color:var(--ink);font-size:14px}
+.soil-auto-grid,.soil-auto-current>div{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.soil-auto-metric{display:flex;flex-direction:column;gap:5px;min-width:0;padding:11px;border:1px solid var(--line);border-radius:9px;background:#fff}
+.soil-auto-metric span{font-size:12px;color:var(--ink-2)}
+.soil-auto-metric strong{font-size:16px;color:var(--ink);font-variant-numeric:tabular-nums;overflow-wrap:anywhere}
+.soil-auto-metric small{font-size:11px;color:var(--ink-3)}
+.soil-auto-current{margin-top:14px}
+.soil-auto-current>strong{display:block;margin-bottom:8px;color:var(--ink)}
+.soil-auto-note{margin:10px 0 0;color:var(--ink-2);font-size:12px;line-height:1.55}
+.soil-auto-card #soilAutoApply{margin-top:12px;width:100%}
+.soil-auto-status{margin:8px 0 0;color:var(--accent);font-size:13px}
+@media(max-width:420px){.soil-auto-grid,.soil-auto-current>div{grid-template-columns:1fr}.soil-auto-metric{padding:9px}}
