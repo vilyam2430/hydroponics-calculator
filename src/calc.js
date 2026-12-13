@@ -39,7 +39,8 @@
         if (!(o.alkEq > 0)) return null;
         const co2 = o.alkEq / Math.pow(10, o.curPh - PKA1);
         const r = Math.pow(10, o.targetPh - PKA1);
-        const phosphateDelta = phosLoadEq(o.pMmol || 0, o.targetPh) - phosLoadEq(o.pMmol || 0, o.curPh);\n        return (o.alkEq - r * co2) / (1 + r) - phosphateDelta;
+        const phosphateDelta = phosLoadEq(o.pMmol || 0, o.targetPh) - phosLoadEq(o.pMmol || 0, o.curPh);
+        return (o.alkEq - r * co2) / (1 + r) - phosphateDelta;
     }
 
     // Acid dose in ml for the whole tank (0 when no acid is needed), or null if it cannot be computed.
@@ -66,8 +67,12 @@
         if (!(o.dose > 0 && o.eqMl > 0 && o.alkEq > 0 && o.volume > 0)) return null;
         const xa = o.dose * o.eqMl / o.volume;
         const co2 = o.alkEq / Math.pow(10, o.curPh - PKA1);
+        const initialPhosphateLoad = phosLoadEq(o.pMmol || 0, o.curPh);
         const G = ph => {
-            const x = xa + phosLoadEq(o.pMmol || 0, ph);
+            // Only the change in phosphate dissociation consumes/releases protons;
+            // the initial state is already part of the measured solution.
+            const phosphateDelta = phosLoadEq(o.pMmol || 0, ph) - initialPhosphateLoad;
+            const x = xa + phosphateDelta;
             return (o.alkEq - x) - Math.pow(10, ph - PKA1) * (co2 + x);
         };
         if (G(4.5) < 0) return { ph: 4.5, exhausted: true };
