@@ -119,6 +119,16 @@ with sync_playwright() as p:
 
     # Log + charts
     pg.evaluate("switchTab('log')")
+    pg.fill('#logEc', '1.2'); pg.fill('#logPh', '14.1')
+    pg.click('button[onclick="addLogEntry()"]')
+    check('diary rejects pH above 14', pg.evaluate('getLog().length') == 0 and 'pH' in pg.inner_text('#logMsg'))
+    pg.fill('#logEc', ''); pg.fill('#logPh', ''); pg.fill('#logTemp', '-1')
+    pg.click('button[onclick="addLogEntry()"]')
+    check('diary rejects negative temperature', pg.evaluate('getLog().length') == 0 and '60' in pg.inner_text('#logMsg'))
+    pg.fill('#logTemp', ''); pg.fill('#logVolume', '-1')
+    pg.click('button[onclick="addLogEntry()"]')
+    check('diary rejects negative reservoir volume', pg.evaluate('getLog().length') == 0 and 'negative' in pg.inner_text('#logMsg').lower() or 'від’ємним' in pg.inner_text('#logMsg'))
+    pg.fill('#logVolume', '')
     for i, (ec, ph) in enumerate([('1.8', '5.9'), ('1.6', '6.2'), ('1.9', '5.8')]):
         pg.fill('#logWhen', f'2026-11-2{i+1}T10:00'); pg.fill('#logEc', ec); pg.fill('#logPh', ph); pg.fill('#logNote', f'n{i}')
         pg.click('button[onclick="addLogEntry()"]')
