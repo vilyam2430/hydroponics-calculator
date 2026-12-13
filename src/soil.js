@@ -13,7 +13,7 @@ es:{tab:'Suelo',title:'Cultivo en suelo',intro:'Módulo independiente para culti
 const countries=[['UA','Україна'],['PL','Polska'],['DE','Deutschland'],['FR','France'],['ES','España'],['GB','United Kingdom'],['US','United States'],['CA','Canada'],['AU','Australia'],['IT','Italia'],['NL','Nederland'],['BE','Belgique'],['CH','Schweiz'],['AT','Österreich'],['CZ','Česko'],['RO','România'],['BG','България'],['MD','Moldova'],['TR','Türkiye'],['KZ','Қазақстан'],['OTHER','Other']];
 const ferts=[['urea','Urea / carbamide',46,0,0],['dap','DAP 18-46-0',18,46,0],['map','MAP 11-52-0',11,52,0],['tsp','Triple superphosphate 0-46-0',0,46,0],['mop','Potassium chloride 0-0-60',0,0,60],['sop','Potassium sulfate 0-0-50',0,0,50],['npk','NPK 15-15-15',15,15,15],['custom','Custom',0,0,0]];
 let rows=[{id:1,f:'urea',n:46,p:0,k:0,rate:0},{id:2,f:'dap',n:18,p:46,k:0,rate:0},{id:3,f:'sop',n:0,p:0,k:50,rate:0}],next=4;
-const lang=()=>window.currentLang||window.__LANG__||document.documentElement.lang||'uk';
+const lang=()=>document.documentElement.lang||window.currentLang||window.__LANG__||'uk';
 const tr=()=>L[lang()]||L.uk;
 const saved=()=>{try{return JSON.parse(localStorage.getItem(KEY)||'{}')}catch(e){return {}}};
 const num=id=>{const e=document.getElementById(id);return e&&e.value!==''?Number(e.value):NaN};
