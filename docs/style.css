@@ -3006,3 +3006,5 @@ tbody td { font-variant-numeric: tabular-nums; }
     text-align: left !important;
     font-variant-numeric: tabular-nums;
 }
+
+.log-system-toolbar{display:flex;align-items:end;gap:10px;flex-wrap:wrap;margin:0 0 16px;padding:12px;background:var(--panel-2);border:1px solid var(--line);border-radius:var(--radius-sm)}.log-system-select{flex:1 1 220px;max-width:420px}.log-system-toolbar .btn-action{min-height:38px}#logTable{min-width:760px}@media(max-width:600px){.log-system-toolbar{align-items:stretch}.log-system-select{max-width:none;flex-basis:100%}.log-system-toolbar .btn-action{flex:1 1 auto}}
