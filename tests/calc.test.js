@@ -27,7 +27,7 @@ test('phosphate balance requires no correction when current and target pH are eq
     near(C.phAfterDose({ dose: ml, curPh: 7.8, volume: 10, eqMl: PHOS, alkEq: 0.003, pMmol: 0.5 }).ph, 5.8, 0.01);
 });
 
-test('phosphate correction is based on the change from the measured state', () => {\n    const o = { curPh: 7.8, targetPh: 5.8, volume: 10, eqMl: PHOS, alkEq: 0.003, pMmol: 0.5 };\n    const dose = C.acidNeededMl(o);\n    const result = C.phAfterDose({ dose, curPh: o.curPh, volume: o.volume, eqMl: o.eqMl, alkEq: o.alkEq, pMmol: o.pMmol });\n    near(result.ph, o.targetPh, 0.01);\n    const noPhosphate = C.acidNeededMl({ ...o, pMmol: 0 });\n    assert.ok(dose > noPhosphate, 'phosphate protonation must reduce the net acid demand');\n});\n\ntest('phAfterDose reports an exhausted buffer for a huge dose', () => {
+test('phosphate correction is based on the change from the measured state', () => {\n    const o = { curPh: 7.8, targetPh: 5.8, volume: 10, eqMl: PHOS, alkEq: 0.003, pMmol: 0.5 };\n    const dose = C.acidNeededMl(o);\n    const result = C.phAfterDose({ dose, curPh: o.curPh, volume: o.volume, eqMl: o.eqMl, alkEq: o.alkEq, pMmol: o.pMmol });\n    near(result.ph, o.targetPh, 0.01);\n    const noPhosphate = C.acidNeededMl({ ...o, pMmol: 0 });\n    assert.ok(dose > noPhosphate, 'protonating phosphate as pH falls must add to the acid demand');\n});\n\ntest('phAfterDose reports an exhausted buffer for a huge dose', () => {
     const r = C.phAfterDose({ dose: 50, curPh: 7.8, volume: 10, eqMl: PHOS, alkEq: 0.003, pMmol: 0 });
     assert.equal(r.exhausted, true);
 });
