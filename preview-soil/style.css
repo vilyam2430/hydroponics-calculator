@@ -3175,3 +3175,18 @@ tbody td { font-variant-numeric: tabular-nums; }
 .soil-auto-card #soilAutoApply{margin-top:12px;width:100%}
 .soil-auto-status{margin:8px 0 0;color:var(--accent);font-size:13px}
 @media(max-width:420px){.soil-auto-grid,.soil-auto-current>div{grid-template-columns:1fr}.soil-auto-metric{padding:9px}}
+
+/* Liquid feeding recipe calculator */
+.soil-recipe-desc{margin:0 0 12px;color:var(--ink-2);font-size:13px;line-height:1.55}
+.soil-recipe-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.soil-recipe-grid label,#soilRecipeCustom label{display:grid;gap:6px;min-width:0;color:var(--ink-2);font-size:12px;font-weight:600}
+.soil-recipe-grid input,.soil-recipe-grid select,#soilRecipeCustom input{box-sizing:border-box;width:100%;min-width:0;min-height:42px;padding:9px 10px;border:1px solid var(--line);border-radius:9px;background:#fff;color:var(--ink);font:inherit;font-size:14px}
+#soilRecipeCustom{display:grid;grid-template-columns:1fr;gap:10px;margin-top:12px;padding:12px;border:1px dashed var(--line);border-radius:10px;background:#fbfdfb}
+#soilRecipeCustom[hidden]{display:none}
+#soilRecipeCustom .soil-grade{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}
+.soil-recipe-result{margin-top:14px;padding:14px;border:1px solid #c9dfd0;border-radius:12px;background:#f3faf5;color:var(--ink);font-size:13px;line-height:1.55;overflow-wrap:anywhere}
+.soil-recipe-result>strong{display:block;color:var(--accent);font-size:14px}
+.soil-recipe-result p{margin:7px 0 0}
+.soil-recipe-big{margin:5px 0;color:var(--accent);font-size:30px;font-weight:800;font-variant-numeric:tabular-nums}
+.soil-recipe-warning{margin:10px 0 0;padding:10px 12px;border-radius:9px;background:var(--warn-bg);color:var(--warn);font-size:12px;line-height:1.5}
+@media(max-width:520px){.soil-recipe-grid{grid-template-columns:1fr}}
