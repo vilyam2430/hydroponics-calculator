@@ -28,6 +28,7 @@ with sync_playwright() as p:
     # ---- every language page loads, is translated statically, and has no raw i18n keys
     for lang in ['uk', 'ru', 'en', 'fr', 'de', 'es']:
         pg.goto(BASE + ('' if lang == 'uk' else lang + '/'))
+        pg.evaluate('localStorage.clear()'); pg.reload()
         pg.wait_for_function('document.readyState==="complete"')
         check(f'[{lang}] html lang', pg.evaluate('document.documentElement.lang') == lang)
         raw = pg.evaluate("[...document.querySelectorAll('[data-i18n]')].filter(e=>e.textContent.trim()===e.dataset.i18n).map(e=>e.dataset.i18n)")
