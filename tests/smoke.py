@@ -37,6 +37,11 @@ with sync_playwright() as p:
             n = pg.evaluate("[...document.querySelectorAll('.how-card')].filter(e=>e.offsetParent).length")
             if tab in ('recipe', 'ph', 'ec', 'ab', 'log'):
                 check(f'[{lang}] how-card on {tab}', n == 1, n)
+        pg.evaluate("switchTab('soil')")
+        check(f'[{lang}] soil tab opens', pg.is_visible('#soilModule') and pg.is_visible('#soilCountry'))
+        check(f'[{lang}] soil tab label translated', pg.inner_text('#soilTabLabel').strip() in ['Земля', 'Soil', 'Sol', 'Boden', 'Suelo'])
+        check(f'[{lang}] soil module has no console errors', len(errs) == 0, errs[-3:])
+
     static = ctx.new_page(); static.route('**/*.js', lambda r: r.abort())
     static.goto(BASE + 'en/')
     check('static HTML (no JS) already English', 'Hydroponics Calculator' in static.title() and 'Fertilizer weights' in static.inner_text('body'))
@@ -47,6 +52,25 @@ with sync_playwright() as p:
     # ---- main scenarios on the Ukrainian page, clean storage
     pg.goto(BASE); pg.evaluate('localStorage.clear()'); pg.reload()
     pg.evaluate("document.querySelectorAll('details').forEach(d=>d.open=true)")
+
+    # ---- isolated soil module: regional default, nutrient accounting and persistence
+    pg.evaluate("switchTab('soil')")
+    check('soil defaults to Ukraine for Ukrainian interface', pg.input_value('#soilCountry') == 'UA')
+    pg.fill('#soilArea', '0.5')
+    pg.fill('[data-id="1"] [data-rate]', '100')
+    pg.fill('[data-id="2"] [data-rate]', '50')
+    pg.fill('[data-id="3"] [data-rate]', '30')
+    vals = pg.locator('#soilResults .soil-result strong').all_inner_texts()
+    check('soil nutrient mass balance N-P2O5-K2O', len(vals) == 4 and abs(float(vals[1].split()[0].replace(',', '.')) - 55) < 0.01 and abs(float(vals[2].split()[0].replace(',', '.')) - 23) < 0.01 and abs(float(vals[3].split()[0].replace(',', '.')) - 15) < 0.01, vals)
+    check('soil plot product total scales by area', '90' in pg.inner_text('#soilResults'), pg.inner_text('#soilResults'))
+    check('soil state uses isolated storage key', pg.evaluate("localStorage.getItem('soil_module_v1') !== null && localStorage.getItem('hydro_log_systems_v1') === null"))
+    pg.evaluate("changeLanguage('en')")
+    check('soil label updates on language change', pg.inner_text('#soilTabLabel').strip() == 'Soil')
+    check('selected soil country survives language change', pg.input_value('#soilCountry') == 'UA')
+    pg.reload()
+    pg.evaluate("switchTab('soil')")
+    check('soil inputs persist after reload', pg.input_value('#soilArea') == '0.5' and pg.input_value('#soilCountry') == 'UA')
+    pg.evaluate("changeLanguage('uk'); switchTab('recipe')")
     pg.select_option('#presetProfile', 'lemon_sub')
     pg.evaluate('autoFitNorms()')
     ec_ms = float(pg.inner_text('#resTotalEc'))
