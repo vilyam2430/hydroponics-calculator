@@ -150,6 +150,7 @@ function changeLanguage(lang) {
     // Rebuild the diary table and charts so their empty-state text and dates follow the new locale.
     if (typeof renderLog === 'function') renderLog();
     else if (typeof renderLogSystems === 'function') renderLogSystems();
+    if (typeof renderSoilModule === 'function') renderSoilModule();
     if (typeof refreshUpdateTexts === 'function') refreshUpdateTexts();
 }
 
@@ -1870,11 +1871,12 @@ function calculateAll() {
 }
 
 function switchTab(name) {
-    if (!['recipe', 'ph', 'ec', 'ab', 'log'].includes(name)) name = 'recipe';
+    if (!['recipe', 'ph', 'ec', 'ab', 'log', 'soil'].includes(name)) name = 'recipe';
     document.querySelectorAll('[data-tab]').forEach(el => el.classList.toggle('tab-hidden', el.dataset.tab !== name));
     document.querySelectorAll('[data-tabbtn]').forEach(b => b.classList.toggle('active', b.dataset.tabbtn === name));
     try { localStorage.setItem('hydro_tab', name); } catch (e) {}
     if (name === 'log') renderLog();
+    if (name === 'soil' && typeof renderSoilModule === 'function') renderSoilModule();
 }
 
 document.addEventListener('keydown', e => {
