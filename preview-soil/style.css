@@ -3145,3 +3145,16 @@ tbody td { font-variant-numeric: tabular-nums; }
     text-overflow: clip !important;
   }
 }
+
+
+/* Crop-specific guidance card */
+.soil-recommendations { border-color: #cfe2d5; background: linear-gradient(145deg, #ffffff 0%, #f5faf6 100%); }
+.soil-recommendations h3 { color: var(--accent); }
+#soilRecommendations { display: grid; gap: 12px; }
+.soil-rec-focus, .soil-rec-grid > div { min-width: 0; padding: 13px 15px; border: 1px solid var(--line); border-radius: var(--radius-sm); background: #fff; }
+.soil-rec-focus { border-left: 4px solid var(--accent); }
+.soil-rec-focus strong, .soil-rec-grid strong { display: block; margin-bottom: 5px; color: var(--ink); font-size: 13px; }
+.soil-rec-focus p, .soil-rec-grid p { margin: 0; color: var(--ink-2); line-height: 1.6; }
+.soil-rec-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+.soil-rec-note { margin: 0; padding: 10px 12px; border-radius: var(--radius-sm); background: var(--warn-bg); color: var(--warn); font-size: 12px; line-height: 1.55; }
+@media (max-width: 560px) { .soil-rec-grid { grid-template-columns: 1fr; } }
