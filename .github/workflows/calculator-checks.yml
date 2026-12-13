@@ -8,7 +8,7 @@ on:
   workflow_dispatch:
 
 permissions:
-  contents: read
+  contents: write
 
 concurrency:
   group: calculator-checks-${{ github.ref }}
@@ -43,3 +43,16 @@ jobs:
         run: python tests/smoke.py
       - name: Run deep calculation and behaviour audit
         run: python tests/audit.py
+      - name: Build production site files
+        if: github.event_name == 'push' && github.ref == 'refs/heads/main'
+        run: python tools/build.py --out docs --site https://vilyam2430.github.io/hydroponics-calculator/
+      - name: Publish generated Pages files
+        if: github.event_name == 'push' && github.ref == 'refs/heads/main'
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add docs
+          if ! git diff --cached --quiet; then
+            git commit -m "Build production site for $(cat src/VERSION | cut -d' ' -f1)"
+            git push
+          fi
