@@ -144,7 +144,7 @@ function renderAutoPlan(){
  const host=document.getElementById('soilAutoPlan');if(!host)return;
  const d=RECIPE[lang()]||RECIPE.uk,crop=Math.max(0,Math.min(7,Number(num('soilCrop')||0))),stage=Math.max(0,Math.min(4,Number(num('soilStage')||0))),texture=Math.max(0,Math.min(5,Number(num('soilTexture')||5)));
  const savedRecipe=saved().recipe||{},prod=savedRecipe.product||'npk';
- const opts=LIQUID_PRODUCTS.map(p=>'<option value="'+p[0]+'" '+(p[0]===prod?'selected':'')+'>'+p[1]+'</option>').join('');
+ const opts=LIQUID_PRODUCTS.map(p=>'<option value="'+p[0]+'" '+(p[0]===prod?'selected':'')+'>'+(p[0]==='custom'?d.custom:fertName(p[0])+(p[0]==='npk'?' 15-15-15':p[0]==='urea'?' 46-0-0':p[0]==='sop'?' 0-0-50':p[0]==='dap'?' 18-46-0':''))+'</option>').join('');
  const custom=prod==='custom',label=custom?(savedRecipe.name||''):'';
  const vals=LIQUID_PRODUCTS.find(p=>p[0]===prod)||LIQUID_PRODUCTS[0];
  const n=custom?(savedRecipe.n??0):vals[2],p=custom?(savedRecipe.p??0):vals[3],k=custom?(savedRecipe.k??0):vals[4];
