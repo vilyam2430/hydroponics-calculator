@@ -2470,3 +2470,6 @@ tbody td { font-variant-numeric: tabular-nums; }
         background-repeat: no-repeat !important;
     }
 }
+
+
+.soil-panel .soil-grid{grid-template-columns:1fr}.soil-panel .soil-fields{grid-template-columns:repeat(2,minmax(0,1fr))}}
