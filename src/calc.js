@@ -90,7 +90,7 @@
         const els = elements.filter(e => eff[e.key] > 0);
         const m = ferts.length;
         const x = ferts.map(f => f.norm || 0);
-        if (!m || !els.length) return { rates: x, covered: [], elements: els, eff };
+        if (!m || !els.length) return { rates: x, covered: [], elements: els, eff, overTarget };
         const A = els.map(e => ferts.map(f => e.w * (f[e.key] || 0) / eff[e.key]));
         const b = els.map(e => e.w);
         const G = Array.from({ length: m }, (_, j) => Array.from({ length: m }, (_, k) => A.reduce((acc, r) => acc + r[j] * r[k], 0)));
@@ -109,7 +109,7 @@
             }
             if (maxd < 1e-10) break;
         }
-        return { rates: x, covered, elements: els, eff };
+        return { rates: x, covered, elements: els, eff, overTarget };
     }
 
     // Splits a recipe into stock tanks A and B.
