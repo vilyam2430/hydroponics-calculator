@@ -16,7 +16,7 @@ SRC = os.path.join(ROOT, 'src')
 LANGS = ['uk', 'ru', 'en', 'fr', 'de', 'es']
 NAMES = {'uk': 'Українська', 'ru': 'Русский', 'en': 'English', 'fr': 'Français', 'de': 'Deutsch', 'es': 'Español'}
 OG = {'uk': 'uk_UA', 'ru': 'ru_RU', 'en': 'en_US', 'fr': 'fr_FR', 'de': 'de_DE', 'es': 'es_ES'}
-ASSETS = ['style.css', 'i18n.js', 'i18n.extra.js', 'calc.js', 'app.js']
+ASSETS = ['style.css', 'i18n.js', 'i18n.extra.js', 'calc.js', 'app.js', 'soil.js']
 
 
 def read(name):
