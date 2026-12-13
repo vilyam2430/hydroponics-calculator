@@ -59,7 +59,7 @@ with sync_playwright() as p:
     pg.evaluate("document.querySelectorAll('details').forEach(d=>d.open=true)")
 
     # ---- isolated soil module: regional default, nutrient accounting and persistence
-    pg.evaluate("switchTab('soil')")
+    pg.evaluate("localStorage.setItem('hydro_log_systems_v1', 'soil-isolation-sentinel'); switchTab('soil')")
     check('soil defaults to Ukraine for Ukrainian interface', pg.input_value('#soilCountry') == 'UA')
     pg.fill('#soilArea', '0.5')
     pg.fill('[data-id="1"] [data-rate]', '100')
@@ -68,12 +68,12 @@ with sync_playwright() as p:
     vals = pg.locator('#soilResults .soil-result strong').all_inner_texts()
     check('soil nutrient mass balance N-P2O5-K2O', len(vals) == 5 and abs(float(vals[2].split()[0].replace(',', '.')) - 55) < 0.01 and abs(float(vals[3].split()[0].replace(',', '.')) - 23) < 0.01 and abs(float(vals[4].split()[0].replace(',', '.')) - 15) < 0.01, vals)
     check('soil plot product total scales by area', '90' in pg.inner_text('#soilResults'), pg.inner_text('#soilResults'))
-    check('soil state uses isolated storage key', pg.evaluate("localStorage.getItem('soil_module_v1') !== null && localStorage.getItem('hydro_log_systems_v1') === null"))
+    check('soil state uses isolated storage key', pg.evaluate("localStorage.getItem('soil_module_v1') !== null && localStorage.getItem('hydro_log_systems_v1') === 'soil-isolation-sentinel'"))
     pg.evaluate("changeLanguage('en')")
     check('soil label updates on language change', pg.inner_text('#soilTabLabel').strip() == 'Soil')
     check('selected soil country survives language change', pg.input_value('#soilCountry') == 'UA')
     pg.reload()
-    pg.evaluate("switchTab('soil')")
+    pg.evaluate("document.querySelectorAll('details').forEach(d=>d.open=true); switchTab('soil')")
     check('soil inputs persist after reload', pg.input_value('#soilArea') == '0.5' and pg.input_value('#soilCountry') == 'UA')
     pg.evaluate("changeLanguage('uk'); switchTab('recipe')")
     pg.select_option('#presetProfile', 'lemon_sub')
