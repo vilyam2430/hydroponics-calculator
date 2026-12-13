@@ -40,6 +40,10 @@ with sync_playwright() as p:
         pg.evaluate("switchTab('soil')")
         check(f'[{lang}] soil tab opens', pg.is_visible('#soilModule') and pg.is_visible('#soilCountry'))
         check(f'[{lang}] soil tab label translated', pg.inner_text('#soilTabLabel').strip() in ['Земля', 'Soil', 'Sol', 'Boden', 'Suelo'])
+        if lang in ('en', 'ru'):
+            check(f'[{lang}] ambiguous language asks for country', pg.input_value('#soilCountry') == '')
+        elif lang in ('uk', 'fr', 'de', 'es'):
+            check(f'[{lang}] language selects matching country default', pg.input_value('#soilCountry') == {'uk':'UA','fr':'FR','de':'DE','es':'ES'}[lang])
         check(f'[{lang}] soil module has no console errors', len(errs) == 0, errs[-3:])
 
     static = ctx.new_page(); static.route('**/*.js', lambda r: r.abort())
