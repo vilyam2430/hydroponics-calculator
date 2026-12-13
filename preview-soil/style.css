@@ -3029,3 +3029,11 @@ tbody td { font-variant-numeric: tabular-nums; }
 .soil-warning{background:#fff9ed;border-color:#f0dfba}.soil-warning p{margin:0;color:#604c2a}
 @media(max-width:760px){.soil-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.soil-result-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.soil-fert-row{grid-template-columns:1fr 1fr}.soil-fert-row label:first-child{grid-column:1/-1}}
 @media(max-width:420px){.soil-grid{grid-template-columns:1fr}.soil-hero{padding:18px}.soil-fert-row{grid-template-columns:1fr}.soil-fert-row label:first-child{grid-column:auto}.soil-result strong{font-size:1rem}}
+
+/* Beginner-friendly soil module guidance */
+.soil-guide{margin:0 0 18px;padding:18px 22px;border:1px solid #d9e7d8;border-left:4px solid #39845b;border-radius:12px;background:#f5faf4;color:var(--ink)}
+.soil-guide h3{margin:0 0 7px;font-size:1rem}
+.soil-guide p{margin:0 0 8px;color:var(--ink-2);line-height:1.55}
+.soil-guide ol{margin:0;padding-left:22px;display:grid;gap:5px;color:var(--ink-2)}
+.soil-card .soil-hint{line-height:1.55;max-width:78ch}
+@media(max-width:600px){.soil-guide{padding:15px}}
