@@ -147,7 +147,9 @@ function changeLanguage(lang) {
     } catch(e) {}
 
     calculateAll();
-    if (typeof renderLogSystems === 'function') renderLogSystems();
+    // Rebuild the diary table and charts so their empty-state text and dates follow the new locale.
+    if (typeof renderLog === 'function') renderLog();
+    else if (typeof renderLogSystems === 'function') renderLogSystems();
     if (typeof refreshUpdateTexts === 'function') refreshUpdateTexts();
 }
 
