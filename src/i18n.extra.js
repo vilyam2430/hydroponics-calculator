@@ -800,3 +800,15 @@ const i18nExtra2 = {
  }
 };
 Object.keys(i18nExtra2).forEach(lang => Object.assign(i18n[lang], i18nExtra2[lang]));
+
+
+// Auto-fit excess warnings: keep all six UI languages in sync.
+const i18nAutoFitExcess = {
+  uk: { autoFitExcess: "⚠ Перевищення цілей: {list}. Враховано воду й усі добрива; перевірте склад та дозування." },
+  ru: { autoFitExcess: "⚠ Превышение целей: {list}. Учтены вода и все удобрения; проверьте состав и дозировки." },
+  en: { autoFitExcess: "⚠ Above target: {list}. Water and all fertilizers are included; review the composition and rates." },
+  fr: { autoFitExcess: "⚠ Objectifs dépassés : {list}. L’eau et tous les engrais sont inclus ; vérifiez la composition et les doses." },
+  de: { autoFitExcess: "⚠ Ziel überschritten: {list}. Wasser und alle Dünger sind berücksichtigt; Zusammensetzung und Mengen prüfen." },
+  es: { autoFitExcess: "⚠ Objetivos superados: {list}. Se incluyen el agua y todos los fertilizantes; revise la composición y las dosis." }
+};
+Object.keys(i18nAutoFitExcess).forEach(lang => Object.assign(i18n[lang], i18nAutoFitExcess[lang]));
