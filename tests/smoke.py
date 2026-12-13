@@ -23,7 +23,7 @@ with sync_playwright() as p:
     pg.on('pageerror', lambda e: errs.append(str(e)))
     pg.on('console', lambda m: errs.append(m.text) if m.type == 'error' and 'Failed to load resource' not in m.text else None)
     dialogs = []
-    pg.on('dialog', lambda d: (dialogs.append(d.message), d.accept()))
+    pg.on('dialog', lambda d: (dialogs.append(d.message), d.accept('Test NFT') if d.type == 'prompt' else d.accept()))
 
     # ---- every language page loads, is translated statically, and has no raw i18n keys
     for lang in ['uk', 'ru', 'en', 'fr', 'de', 'es']:
