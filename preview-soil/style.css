@@ -3037,3 +3037,33 @@ tbody td { font-variant-numeric: tabular-nums; }
 .soil-guide ol{margin:0;padding-left:22px;display:grid;gap:5px;color:var(--ink-2)}
 .soil-card .soil-hint{line-height:1.55;max-width:78ch}
 @media(max-width:600px){.soil-guide{padding:15px}}
+
+
+/* Soil module: keep all six navigation sections on one row on mobile. */
+.container > nav.tabs > .tab-btn.t-soil { --tab-accent: #78c99a; }
+.container > nav.tabs > .tab-btn.t-soil.active {
+    color: #f2fff7 !important;
+    box-shadow:
+        inset 0 -3px 0 var(--tab-accent),
+        0 0 9px color-mix(in srgb, var(--tab-accent) 28%, transparent) !important;
+}
+@media (max-width: 760px) {
+    .container > nav.tabs {
+        grid-template-columns: repeat(6, minmax(0, 1fr)) !important;
+    }
+    .container > nav.tabs > .tab-btn {
+        padding-left: 0 !important;
+        padding-right: 0 !important;
+        font-size: clamp(7px, 2.15vw, 10px) !important;
+    }
+    .container > nav.tabs > .tab-btn span {
+        white-space: nowrap !important;
+        overflow-wrap: normal !important;
+    }
+}
+@media (max-width: 360px) {
+    .container > nav.tabs > .tab-btn {
+        font-size: 7px !important;
+        gap: 2px !important;
+    }
+}
