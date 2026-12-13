@@ -428,8 +428,8 @@ def main():
     page, n_css = re.subn(r'<link\b(?=[^>]*\brel="stylesheet")(?=[^>]*\bhref="style\.css")[^>]*>', lambda m: '<style>\n' + read('style.css') + '</style>', page)
     assert n_css == 1, 'style.css link not found for inlining'
     page = re.sub(r'<link\b(?=[^>]*\brel="(?:manifest|apple-touch-icon)")[^>]*>|<link\b(?=[^>]*\brel="icon")(?=[^>]*type="image/png")[^>]*>', '', page)
-    scripts = ''.join(read_js(a) + '\n' for a in ['i18n.js', 'i18n.extra.js', 'calc.js', 'app.js'])
-    page, n_js = re.subn(r'<script src="i18n.js"></script>\s*<script src="i18n.extra.js"></script>\s*<script src="calc.js"></script>\s*<script src="app.js"></script>',
+    scripts = ''.join(read_js(a) + '\n' for a in ['i18n.js', 'i18n.extra.js', 'calc.js', 'app.js', 'soil.js'])
+    page, n_js = re.subn(r'<script src="i18n.js"></script>\s*<script src="i18n.extra.js"></script>\s*<script src="calc.js"></script>\s*<script src="app.js"></script>\\s*<script src="soil.js"></script>',
                          lambda m: '<script>\n' + scripts.replace('</script>', '<\\/script>') + '</script>', page)
     assert n_js == 1, 'script tags not found for inlining'
     # one file has no sub-pages, so the footer links switch the language in place
