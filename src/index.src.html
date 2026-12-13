@@ -801,10 +801,10 @@
             <div class="push"><button type="button" class="btn-action" onclick="addLogEntry()" data-i18n="logAdd">+ Додати запис</button></div>
         </div>
         <p class="hint" id="logMsg" style="margin-top:8px"></p>
-        <h3 class="log-chart-title" data-i18n="logChartTitle">Динаміка EC та pH</h3>
+        <h3 class="log-chart-title" id="logChartTitle">Динаміка EC та pH</h3>
         <div class="log-charts"><div class="log-chart" id="logChartEc"></div><div class="log-chart" id="logChartPh"></div></div>
         <div class="table-wrap" style="margin-top:14px"><table id="logTable">
-            <thead><tr><th data-i18n="logWhen">Дата й час</th><th class="ec-unit-head">EC</th><th>pH</th><th>°C</th><th>Літри</th><th>Добрива</th><th data-i18n="logNoteLabel">Нотатка</th><th></th></tr></thead>
+            <thead><tr><th data-i18n="logWhen">Дата й час</th><th class="ec-unit-head">EC</th><th>pH</th><th>°C</th><th id="logLitersHead">Літри</th><th id="logFertilizerHead">Добрива</th><th data-i18n="logNoteLabel">Нотатка</th><th></th></tr></thead>
             <tbody id="logBody"></tbody></table></div>
         <div class="table-actions">
             <button type="button" class="btn-action btn-secondary" onclick="exportLogCsv()" data-i18n="logExport">Завантажити CSV</button>
