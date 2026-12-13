@@ -40,6 +40,43 @@
 <link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
 <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&amp;display=swap" rel="stylesheet"/>
 <link href="./style.css?v=soil-tabs-grid-20261213" rel="stylesheet"/>
+<style id="soil-mobile-tabs-final">
+@media screen and (max-width: 760px) {
+  html body .container nav.tabs {
+    display: grid !important;
+    grid-template-columns: repeat(6, minmax(0, 1fr)) !important;
+    grid-auto-flow: column !important;
+    flex-wrap: nowrap !important;
+    gap: 2px !important;
+    width: 100% !important;
+    overflow: hidden !important;
+  }
+  html body .container nav.tabs > button.tab-btn {
+    display: flex !important;
+    flex: none !important;
+    width: auto !important;
+    min-width: 0 !important;
+    max-width: none !important;
+    padding: 6px 0 !important;
+    margin: 0 !important;
+    flex-direction: column !important;
+    align-items: center !important;
+    justify-content: center !important;
+    white-space: nowrap !important;
+    font-size: 9px !important;
+    line-height: 1.1 !important;
+  }
+  html body .container nav.tabs > button.tab-btn span {
+    max-width: 100% !important;
+    overflow: hidden !important;
+    white-space: nowrap !important;
+  }
+  html body .container nav.tabs > button.tab-btn svg {
+    width: 14px !important;
+    height: 14px !important;
+  }
+}
+</style>
 <link href="./manifest.webmanifest" rel="manifest"/>
 <link href="./icons/icon-192.png" rel="icon" sizes="192x192" type="image/png"/>
 <link href="./icons/icon-192.png" rel="apple-touch-icon"/>
