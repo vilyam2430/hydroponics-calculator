@@ -3067,3 +3067,38 @@ tbody td { font-variant-numeric: tabular-nums; }
         gap: 2px !important;
     }
 }
+
+
+/* Mobile tab bar: override the base flex sizing so the Soil tab stays in the same row. */
+@media (max-width: 760px) {
+    .container nav.tabs {
+        display: flex !important;
+        flex-wrap: nowrap !important;
+        overflow-x: hidden !important;
+        gap: 3px !important;
+        width: 100% !important;
+        min-width: 0 !important;
+    }
+    .container nav.tabs > .tab-btn {
+        flex: 1 1 0 !important;
+        min-width: 0 !important;
+        width: 0 !important;
+        padding: 8px 1px !important;
+        font-size: clamp(8px, 2.5vw, 11px) !important;
+        white-space: nowrap !important;
+    }
+    .container nav.tabs > .tab-btn svg {
+        width: 14px !important;
+        height: 14px !important;
+        flex: 0 0 14px !important;
+    }
+    .container nav.tabs > .tab-btn span {
+        white-space: nowrap !important;
+        overflow: hidden !important;
+        text-overflow: clip !important;
+    }
+}
+@media (max-width: 360px) {
+    .container nav.tabs { gap: 2px !important; }
+    .container nav.tabs > .tab-btn { font-size: 7px !important; }
+}
