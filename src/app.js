@@ -113,6 +113,7 @@ document.addEventListener('click', () => {
 function changeLanguage(lang) {
     if (!i18n[lang]) lang = 'uk';
     currentLang = lang;
+    if (typeof window.setSoilLanguage === 'function') window.setSoilLanguage(lang);
     const dict = i18n[lang];
 
     document.documentElement.lang = lang;
@@ -1845,7 +1846,7 @@ function calculateAll() {
 }
 
 function switchTab(name) {
-    if (!['recipe', 'ph', 'ec', 'ab', 'log'].includes(name)) name = 'recipe';
+    if (!['recipe', 'ph', 'ec', 'ab', 'log', 'soil'].includes(name)) name = 'recipe';
     document.querySelectorAll('[data-tab]').forEach(el => el.classList.toggle('tab-hidden', el.dataset.tab !== name));
     document.querySelectorAll('[data-tabbtn]').forEach(b => b.classList.toggle('active', b.dataset.tabbtn === name));
     try { localStorage.setItem('hydro_tab', name); } catch (e) {}
