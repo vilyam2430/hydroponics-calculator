@@ -126,8 +126,10 @@
 <button class="tab-btn t-ph" data-tabbtn="ph" onclick="switchTab('ph')" type="button"><svg aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" viewbox="0 0 24 24"><path d="M12 3c3.5 4 5.5 6.8 5.5 10a5.5 5.5 0 0 1-11 0C6.5 9.8 8.5 7 12 3z"></path></svg> <span>pH</span></button>
 <button class="tab-btn t-ec" data-tabbtn="ec" onclick="switchTab('ec')" type="button"><svg aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" viewbox="0 0 24 24"><path d="M13 2 4 14h7l-1 8 9-12h-7z"></path></svg> <span>EC</span></button>
 <button class="tab-btn t-ab" data-tabbtn="ab" onclick="switchTab('ab')" type="button"><svg aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" viewbox="0 0 24 24"><path d="M7 3h10M9 3v6l-4 9a2 2 0 0 0 2 3h10a2 2 0 0 0 2-3l-4-9V3"></path><path d="M7.5 15h9"></path></svg><span data-i18n="tabAB">A/B</span></button>
+<button type="button" class="tab-btn t-soil" data-tabbtn="soil" onclick="switchTab(&quot;soil&quot;)">🌱 <span data-soil-i18n="tab">Земля</span></button>
 <button class="tab-btn t-log" data-tabbtn="log" onclick="switchTab('log')" type="button"><svg aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" viewbox="0 0 24 24"><path d="M3 3v18h18"></path><path d="m7 15 4-5 3 3 5-7"></path></svg><span data-i18n="tabLog">Журнал</span></button>
 </nav>
+<section class="card soil-panel" data-tab="soil" id="soilPanel"><h2 data-soil-i18n="heading">Живлення рослин у ґрунті</h2><p data-soil-i18n="intro">Окремий розрахунок для ґрунту. Гідропонні рецепти не змінюються.</p><div id="soilApp"></div></section>
 <section class="card" data-tab="recipe">
 <div class="panel-head">
 <div class="panel-head-left">
@@ -810,5 +812,6 @@
 <script src="./i18n.extra.js"></script>
 <script src="./calc.js"></script>
 <script src="./app.js"></script>
+<script src="./soil.js"></script>
 </body>
 </html>
