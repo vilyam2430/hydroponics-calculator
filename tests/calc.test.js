@@ -21,13 +21,27 @@ test('acid dose is 0 when pH is already below target, null without alkalinity', 
     assert.equal(C.acidNeededMl({ curPh: 7, targetPh: 6, volume: 10, eqMl: PHOS, alkEq: 0, pMmol: 0 }), null);
 });
 
-test('phosphate balance requires no correction when current and target pH are equal', () => {\n    near(C.signedEq({ curPh: 7.8, targetPh: 7.8, alkEq: 0.003, pMmol: 0.5 }), 0, 1e-12);\n    assert.equal(C.acidNeededMl({ curPh: 7.8, targetPh: 7.8, volume: 10, eqMl: PHOS, alkEq: 0.003, pMmol: 0.5 }), 0);\n});\n\ntest('phAfterDose returns the target pH when given the recommended dose', () => {
+test('phosphate balance requires no correction when current and target pH are equal', () => {
+    near(C.signedEq({ curPh: 7.8, targetPh: 7.8, alkEq: 0.003, pMmol: 0.5 }), 0, 1e-12);
+    assert.equal(C.acidNeededMl({ curPh: 7.8, targetPh: 7.8, volume: 10, eqMl: PHOS, alkEq: 0.003, pMmol: 0.5 }), 0);
+});
+
+test('phAfterDose returns the target pH when given the recommended dose', () => {
     const o = { curPh: 7.8, targetPh: 5.8, volume: 10, eqMl: PHOS, alkEq: 0.003, pMmol: 0.5 };
     const ml = C.acidNeededMl(o);
     near(C.phAfterDose({ dose: ml, curPh: 7.8, volume: 10, eqMl: PHOS, alkEq: 0.003, pMmol: 0.5 }).ph, 5.8, 0.01);
 });
 
-test('phosphate correction is based on the change from the measured state', () => {\n    const o = { curPh: 7.8, targetPh: 5.8, volume: 10, eqMl: PHOS, alkEq: 0.003, pMmol: 0.5 };\n    const dose = C.acidNeededMl(o);\n    const result = C.phAfterDose({ dose, curPh: o.curPh, volume: o.volume, eqMl: o.eqMl, alkEq: o.alkEq, pMmol: o.pMmol });\n    near(result.ph, o.targetPh, 0.01);\n    const noPhosphate = C.acidNeededMl({ ...o, pMmol: 0 });\n    assert.ok(dose > noPhosphate, 'protonating phosphate as pH falls must add to the acid demand');\n});\n\ntest('phAfterDose reports an exhausted buffer for a huge dose', () => {
+test('phosphate correction is based on the change from the measured state', () => {
+    const o = { curPh: 7.8, targetPh: 5.8, volume: 10, eqMl: PHOS, alkEq: 0.003, pMmol: 0.5 };
+    const dose = C.acidNeededMl(o);
+    const result = C.phAfterDose({ dose, curPh: o.curPh, volume: o.volume, eqMl: o.eqMl, alkEq: o.alkEq, pMmol: o.pMmol });
+    near(result.ph, o.targetPh, 0.01);
+    const noPhosphate = C.acidNeededMl({ ...o, pMmol: 0 });
+    assert.ok(dose > noPhosphate, 'protonating phosphate as pH falls must add to the acid demand');
+});
+
+test('phAfterDose reports an exhausted buffer for a huge dose', () => {
     const r = C.phAfterDose({ dose: 50, curPh: 7.8, volume: 10, eqMl: PHOS, alkEq: 0.003, pMmol: 0 });
     assert.equal(r.exhausted, true);
 });
@@ -67,7 +81,14 @@ test('fitRates subtracts nutrients already in the water', () => {
     assert.ok(withWater.rates[0] < without.rates[0] * 0.75, 'calcium nitrate should drop when water already has Ca');
 });
 
-test('fitRates reports source-water nutrients already above target', () => {\n    const r = C.fitRates({ n: 10, ca: 5, k: 0 }, [{ ...CAN, norm: 0 }], EL, { ca: 8 });\n    assert.deepEqual(r.overTarget, [{ key: 'ca', target: 5, water: 8, excess: 3 }]);\n    assert.equal(r.eff.ca, -3);\n    assert.ok(r.rates[0] > 0, 'the fertilizer can still be needed for nitrogen, despite excess calcium');\n});\n\ntest('fitRates never returns negative rates and ignores fertilizers that cover nothing', () => {
+test('fitRates reports source-water nutrients already above target', () => {
+    const r = C.fitRates({ n: 10, ca: 5, k: 0 }, [{ ...CAN, norm: 0 }], EL, { ca: 8 });
+    assert.deepEqual(r.overTarget, [{ key: 'ca', target: 5, water: 8, excess: 3 }]);
+    assert.equal(r.eff.ca, -3);
+    assert.ok(r.rates[0] > 0, 'the fertilizer can still be needed for nitrogen, despite excess calcium');
+});
+
+test('fitRates never returns negative rates and ignores fertilizers that cover nothing', () => {
     const r = C.fitRates({ n: 9, ca: 0, k: 0 }, [{ n: 0, ca: 0, k: 0, norm: 0.123 }, { ...KN, norm: 0 }], EL, {});
     assert.ok(r.rates.every(v => v >= 0));
     assert.equal(r.rates[0], 0.123); // untouched: contributes none of the targeted elements
