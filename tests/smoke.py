@@ -247,6 +247,17 @@ with sync_playwright() as p:
     tmp.tap('h1')
     check('touch: tapping elsewhere closes it', not tmp.is_visible('#tipBox'))
     tm.close()
+    # Legacy journal migration: preserve old entries and keep the legacy key intact.
+    mig = b.new_context()
+    mig.add_init_script("localStorage.setItem('hydro_log_v1', JSON.stringify([{t:'2026-11-01T10:00',ec:1.7,ph:5.9,note:'legacy entry'}]));")
+    mp = mig.new_page(); mp.route('**/fonts.g*/**', lambda r: r.abort()); mp.goto(BASE)
+    mp.evaluate("switchTab('log')")
+    migrated = mp.evaluate("JSON.parse(localStorage.getItem('hydro_log_systems_v1') || '[]')")
+    legacy = mp.evaluate("JSON.parse(localStorage.getItem('hydro_log_v1') || '[]')")
+    check('legacy journal migrates into default system', len(migrated) == 1 and migrated[0]['id'] == 'system-default' and len(migrated[0]['entries']) == 1 and mp.locator('#logBody tr').count() == 1)
+    check('legacy key remains intact after migration', len(legacy) == 1 and legacy[0]['note'] == 'legacy entry')
+    mig.close()
+
     # blocked localStorage (iOS Quick Look / strict privacy): the app must still start
     bl = b.new_context(); bl.add_init_script("Object.defineProperty(window, 'localStorage', { configurable: true, get() { throw new DOMException('denied', 'SecurityError'); } });")
     blp = bl.new_page(); bl_errs = []; blp.on('pageerror', lambda e: bl_errs.append(str(e))); blp.route('**/fonts.g*/**', lambda r: r.abort())
