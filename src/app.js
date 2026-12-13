@@ -147,6 +147,7 @@ function changeLanguage(lang) {
     } catch(e) {}
 
     calculateAll();
+    if (typeof renderLogSystems === 'function') renderLogSystems();
     if (typeof refreshUpdateTexts === 'function') refreshUpdateTexts();
 }
 
@@ -2018,7 +2019,7 @@ const LOG_DEFAULT_NAME = { uk: 'Моя система', ru: 'Моя систем
 function readLogSystems() {
     try {
         const value = JSON.parse(localStorage.getItem(LOG_SYSTEMS_KEY) || 'null');
-        if (Array.isArray(value) && value.length) return value.filter(s => s && typeof s.id === 'string' && Array.isArray(s.entries));
+        if (Array.isArray(value) && value.length) { const valid = value.filter(s => s && typeof s.id === 'string' && Array.isArray(s.entries)); if (valid.length) return valid; }
     } catch (e) {}
     // One-time migration: preserve the existing journal in the first system.
     let legacy = [];
@@ -2028,7 +2029,7 @@ function readLogSystems() {
     return initial;
 }
 let logSystems = readLogSystems();
-let activeLogSystemId = localStorage.getItem(LOG_ACTIVE_KEY) || logSystems[0].id;
+let activeLogSystemId = ''; try { activeLogSystemId = localStorage.getItem(LOG_ACTIVE_KEY) || ''; } catch (e) {} activeLogSystemId = activeLogSystemId || logSystems[0].id;
 if (!logSystems.some(s => s.id === activeLogSystemId)) activeLogSystemId = logSystems[0].id;
 
 function saveLogSystems() {
