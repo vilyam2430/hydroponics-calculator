@@ -92,6 +92,9 @@
         water = water || {};
         const eff = {};
         elements.forEach(e => { eff[e.key] = (targets[e.key] || 0) - (water[e.key] || 0); });
+        const overTarget = elements
+            .filter(e => (targets[e.key] || 0) > 0 && (water[e.key] || 0) > (targets[e.key] || 0))
+            .map(e => ({ key: e.key, target: targets[e.key], water: water[e.key], excess: water[e.key] - targets[e.key] }));
         const els = elements.filter(e => eff[e.key] > 0);
         const m = ferts.length;
         const x = ferts.map(f => f.norm || 0);
