@@ -104,6 +104,7 @@ function changeLanguage(lang) {
     if (!i18n[lang])
         lang = 'uk';
     currentLang = lang;
+    if (typeof window.setSoilLanguage === 'function') window.setSoilLanguage(lang);
     const dict = i18n[lang];
     document.documentElement.lang = lang;
     document.title = dict.pageTitle;
@@ -1792,7 +1793,7 @@ function calculateAll() {
     runSection('ab', () => renderAb(ctx));
 }
 function switchTab(name) {
-    if (!['recipe', 'ph', 'ec', 'ab', 'log'].includes(name))
+    if (!['recipe', 'ph', 'ec', 'ab', 'log', 'soil'].includes(name))
         name = 'recipe';
     document.querySelectorAll('[data-tab]').forEach(el => el.classList.toggle('tab-hidden', el.dataset.tab !== name));
     document.querySelectorAll('[data-tabbtn]').forEach(b => b.classList.toggle('active', b.dataset.tabbtn === name));
