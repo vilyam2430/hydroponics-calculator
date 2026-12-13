@@ -200,5 +200,4 @@ function render(){
  const tab=document.getElementById('soilTabLabel');if(tab)tab.textContent=d.tab;
 }
 window.renderSoilModule=render;
-document.addEventListener('DOMContentLoaded',render);
 })();
