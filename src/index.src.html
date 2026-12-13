@@ -783,7 +783,7 @@
             <p class="panel-desc" data-i18n="logDesc">Записуйте EC і pH.</p>
         </div></div>
         <div class="log-system-toolbar">
-            <div class="field log-system-select"><label for="logSystemSelect">Система / резервуар</label><select id="logSystemSelect" onchange="changeLogSystem(this.value)"></select></div>
+            <div class="field log-system-select"><label for="logSystemSelect" id="logSystemLabel">Система / резервуар</label><select id="logSystemSelect" onchange="changeLogSystem(this.value)"></select></div>
             <button type="button" class="btn-action btn-secondary" onclick="addLogSystem()" id="logSystemAdd">＋ Система</button>
             <button type="button" class="btn-action btn-secondary" onclick="renameLogSystem()" id="logSystemRename">✎ Назва</button>
             <button type="button" class="btn-action btn-secondary" onclick="deleteLogSystem()" id="logSystemDelete">× Видалити</button>
@@ -794,9 +794,9 @@
                 <div class="input-unit input-unit-ec"><input type="number" id="logEc" min="0" step="0.01" inputmode="decimal"><span class="unit ec-unit-label">EC</span></div></div>
             <div class="field"><label for="logPh" data-tip="tipLogPh">pH</label>
                 <div class="input-unit"><input type="number" id="logPh" min="0" max="14" step="0.1" inputmode="decimal"><span class="unit">pH</span></div></div>
-            <div class="field"><label for="logTemp">Температура, °C</label><input type="number" id="logTemp" min="0" max="60" step="0.1" inputmode="decimal"></div>
-            <div class="field"><label for="logVolume">Об'єм у баку, л</label><input type="number" id="logVolume" min="0" step="0.1" inputmode="decimal"></div>
-            <div class="field" style="flex:1 1 180px"><label for="logFertilizer">Внесені добрива</label><input type="text" id="logFertilizer" maxlength="120" placeholder="Назва та кількість"></div>
+            <div class="field"><label for="logTemp" id="logTempLabel">Температура, °C</label><input type="number" id="logTemp" min="0" max="60" step="0.1" inputmode="decimal"></div>
+            <div class="field"><label for="logVolume" id="logVolumeLabel">Об'єм у баку, л</label><input type="number" id="logVolume" min="0" step="0.1" inputmode="decimal"></div>
+            <div class="field" style="flex:1 1 180px"><label for="logFertilizer" id="logFertilizerLabel">Внесені добрива</label><input type="text" id="logFertilizer" maxlength="120" placeholder="Назва та кількість"></div>
             <div class="field" style="flex:1 1 200px"><label for="logNote" data-i18n="logNoteLabel">Нотатка</label><input type="text" id="logNote" maxlength="120" data-i18n-placeholder="logNotePh" placeholder="Наприклад: долив 5 л"></div>
             <div class="push"><button type="button" class="btn-action" onclick="addLogEntry()" data-i18n="logAdd">+ Додати запис</button></div>
         </div>
