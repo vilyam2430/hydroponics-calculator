@@ -148,7 +148,7 @@ de:{addFert:'＋ Dünger hinzufügen',fertName:'Düngername',pack:'Zusammensetzu
 es:{addFert:'＋ Añadir fertilizante',fertName:'Nombre del fertilizante',pack:'Composición del envase (%)',place:'¿Dónde cultiva?',ground:'Suelo / bancal',pot:'Maceta / contenedor',water:'Volumen de agua',grams:'Cantidad de fertilizante disponible',dose:'Cantidad necesaria',volume:'Diluir en agua',labelRate:'Dosis del envase (opcional)',labelGrams:'g de fertilizante',labelWater:'por litros de agua',save:'Guardar fertilizante',target:'Objetivo de nitrógeno',ppm:'Concentración de la solución',notN:'El cálculo por nitrógeno requiere N superior al 0 %. Para productos sin N, introduzca la dilución del envase.',basis:'La dosis del fabricante tiene prioridad. Si no se indica, se usa una orientación provisional: 30 ppm N en maceta y 40 ppm en suelo, ajustada por etapa. No es una dosis universal.',packageHint:'Las indicaciones del fabricante tienen prioridad.',noDose:'Introduzca una masa de fertilizante o volumen de agua.',warnP:'Mucho fósforo en relación con el nitrógeno: compruebe la dosis completa del fabricante.',warnMicros:'Los micronutrientes se muestran según la composición introducida. Sin dosis del fabricante no se puede confirmar una cantidad segura.',stage:['El abonado líquido no sustituye al abonado de fondo.','Espere al arraigo después de plantar.','Evite el exceso de nitrógeno.','No aumente automáticamente la dosis durante la floración.','Considere la estación después de la cosecha.'],mix:'Disuelva por completo. Riegue el suelo sin verter concentrado sobre las raíces.',warning:'No supere las indicaciones del envase.'}
 };
 const ELEMENTS=[
- ['n','N',1],['p2o5','P₂O₅',0.4364],['k2o','K₂O',0.8301],['cao','CaO',0.7147],['mgo','MgO',0.603],['so3','SO₃',0.4],
+ ['n','N',1],['p2o5','P₂O₅',0.4364,'P'],['k2o','K₂O',0.8301,'K'],['cao','CaO',0.7147,'Ca'],['mgo','MgO',0.603,'Mg'],['so3','SO₃',0.4,'S'],
  ['fe','Fe',1],['b','B',1],['mn','Mn',1],['zn','Zn',1],['cu','Cu',1],['mo','Mo',1]
 ];
 const ELEMENT_LABELS={n:'N',p:'P₂O₅',k:'K₂O',p2o5:'P₂O₅',k2o:'K₂O',cao:'CaO',mgo:'MgO',so3:'SO₃',fe:'Fe',b:'B',mn:'Mn',zn:'Zn',cu:'Cu',mo:'Mo'};
@@ -197,7 +197,7 @@ function renderAutoPlan(){
    out.innerHTML='<strong>'+t.notN+'</strong>';return;
   }
   const actualGrams=gramsForWater, rows=[];
-  ELEMENTS.forEach(([key,label,factor])=>{const pct=Number(c[key]||0);if(pct>0){const ppm=actualGrams*10*pct*factor/w;rows.push('<div class="soil-auto-metric"><span>'+label+'</span><strong>'+fmt(ppm)+' mg/L</strong></div>')}});
+  ELEMENTS.forEach(([key,label,factor,outLabel])=>{const pct=Number(c[key]||0);if(pct>0){const ppm=actualGrams*10*pct*factor/w;rows.push('<div class="soil-auto-metric"><span>'+(outLabel||label)+'</span><strong>'+fmt(ppm)+' mg/L</strong></div>')}});
   const pRatio=(c.p2o5||0)/(c.n||0),warnings=[];
   if(!hasLabel&&c.n>0&&pRatio>0.5)warnings.push(t.warnP);
   if(!hasLabel&&rows.some(x=>/Fe|B|Mn|Zn|Cu|Mo/.test(x)))warnings.push(t.warnMicros);
