@@ -3408,3 +3408,18 @@ tbody td { font-variant-numeric: tabular-nums; }
 }
 .soil-texture-trigger .soil-texture-chevron { color:#fff !important; }
 @media(prefers-reduced-motion:reduce){.soil-texture-trigger{animation:none !important}}
+
+
+/* Final override: neutralize the legacy green fill on the soil-type control. */
+#soilModule #soilTextureTrigger,
+#soilModule #soilTextureTrigger:hover,
+#soilModule #soilTextureTrigger[aria-expanded="true"],
+#soilModule #soilTextureTrigger:focus-visible {
+  background:#ffffff !important;
+  background-image:none !important;
+  color:#26352d !important;
+  border:2px solid transparent !important;
+  border-image:conic-gradient(from var(--profile-neon-angle,0deg),#00e5ff,#477bff,#bd4dff,#ff4da6,#ffb347,#00e5ff) 1 !important;
+  box-shadow:0 0 7px rgba(0,220,190,.22),0 0 15px rgba(129,75,255,.16) !important;
+}
+#soilModule #soilTextureTrigger .soil-texture-chevron { color:#26352d !important; }
