@@ -122,6 +122,9 @@ with sync_playwright() as p:
           any("K" in x and "83" in x for x in k_metrics), k_metrics)
 
     # Add a custom fertilizer with secondary and micronutrient composition.
+    page.fill("#soilPackageGrams", "")
+    page.fill("#soilPackageLitres", "")
+    page.select_option("#soilRecipePlace", "pot")
     page.click("#soilAddFertilizer")
     check("Custom fertilizer form opens", page.is_visible("#soilNewFertilizer"))
     page.fill("#soilNewFertName", "Test compound")
@@ -137,7 +140,7 @@ with sync_playwright() as p:
           page.locator(".soil-recipe-big").nth(0).inner_text())
     custom_metrics = page.locator(".soil-auto-metric").all_inner_texts()
     check("Custom micronutrient concentration is displayed",
-          any("B" in x and "0.25" in x for x in custom_metrics), custom_metrics)
+          any("B" in x and "0.13" in x for x in custom_metrics), custom_metrics)
     check("Custom micronutrient safety warning is shown",
           "Мікроелементи" in page.inner_text("#soilRecipeResult") or "Micronutrients" in page.inner_text("#soilRecipeResult"))
 
