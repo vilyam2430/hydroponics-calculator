@@ -102,7 +102,7 @@ with sync_playwright() as p:
           page.locator(".soil-recipe-big").nth(1).inner_text())
     page.fill("#soilPackageLitres", "")
     check("Partial package rate asks for both values",
-          "Укажите оба значения" in page.inner_text("#soilRecipeResult") or "Enter both" in page.inner_text("#soilRecipeResult"),
+          "Вкажіть обидва значення" in page.inner_text("#soilRecipeResult") or "Enter both" in page.inner_text("#soilRecipeResult"),
           page.inner_text("#soilRecipeResult")[:180])
 
     # Nitrogen-free fertilizer requires package instructions.
@@ -110,7 +110,7 @@ with sync_playwright() as p:
     page.fill("#soilPackageGrams", "")
     page.fill("#soilPackageLitres", "")
     check("N-free fertilizer does not invent an N-based dose",
-          "без азота" in page.inner_text("#soilRecipeResult") or "requires N" in page.inner_text("#soilRecipeResult"),
+          "без азоту" in page.inner_text("#soilRecipeResult") or "requires N" in page.inner_text("#soilRecipeResult"),
           page.inner_text("#soilRecipeResult")[:180])
     page.fill("#soilPackageGrams", "2")
     page.fill("#soilPackageLitres", "10")
@@ -140,7 +140,7 @@ with sync_playwright() as p:
           page.locator(".soil-recipe-big").nth(0).inner_text())
     custom_metrics = page.locator(".soil-auto-metric").all_inner_texts()
     check("Custom micronutrient concentration is displayed",
-          any("B" in x and "0.13" in x for x in custom_metrics), custom_metrics)
+          any("B" in x and ("0.13" in x or "0,13" in x) for x in custom_metrics), custom_metrics)
     check("Custom micronutrient safety warning is shown",
           "Мікроелементи" in page.inner_text("#soilRecipeResult") or "Micronutrients" in page.inner_text("#soilRecipeResult"))
 
