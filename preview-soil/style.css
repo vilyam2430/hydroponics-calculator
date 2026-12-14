@@ -3354,20 +3354,24 @@ tbody td { font-variant-numeric: tabular-nums; }
 .soil-texture-menu[hidden] { display:none !important; }
 .soil-texture-option { min-height:44px; }
 
-/* Soil texture dropdown: use the same animated neon perimeter as Add fertilizer. */
+
+/* Soil texture dropdown — clearly visible animated neon frame, matching Add fertilizer. */
 .soil-texture-menu,
-.soil-texture-menu.is-portal{
-  box-sizing:border-box;
-  border:2px solid transparent !important;
-  border-radius:12px;
+.soil-texture-menu.is-portal {
+  box-sizing:border-box !important;
+  border:3px solid transparent !important;
+  border-radius:12px !important;
   background:
-    linear-gradient(#fff,#fff) padding-box,
+    linear-gradient(#ffffff,#ffffff) padding-box,
     conic-gradient(from var(--profile-neon-angle,0deg),
       #00e5ff 0deg,#477bff 72deg,#bd4dff 144deg,
       #ff4da6 216deg,#ffb347 288deg,#00e5ff 360deg) border-box !important;
-  box-shadow:0 0 7px rgba(0,220,190,.22),0 0 15px rgba(129,75,255,.16) !important;
-  animation:profileNeonOrbit 3.2s linear infinite;
+  box-shadow:
+    0 0 8px rgba(0,220,190,.42),
+    0 0 18px rgba(129,75,255,.34),
+    0 0 28px rgba(0,220,190,.18) !important;
+  animation:profileNeonOrbit 3.2s linear infinite !important;
 }
 @media(prefers-reduced-motion:reduce){
-  .soil-texture-menu,.soil-texture-menu.is-portal{animation:none}
+  .soil-texture-menu,.soil-texture-menu.is-portal{animation:none !important}
 }
