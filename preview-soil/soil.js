@@ -247,6 +247,7 @@ const saved=()=>{try{return JSON.parse(localStorage.getItem(KEY)||'{}')}catch(e)
 const num=id=>{const e=document.getElementById(id);return e&&e.value!==''?Number(e.value):NaN};
 function save(){const o=saved();['soilCountry','soilArea','soilTexture','soilCrop','soilStage'].forEach(id=>{const e=document.getElementById(id);if(e)o[id]=e.value});o.rows=rows;try{localStorage.setItem(KEY,JSON.stringify(o))}catch(e){}}
 function select(id,items,value){return '<select id="'+id+'">'+items.map((v,i)=>'<option value="'+i+'" '+(String(value)===String(i)?'selected':'')+'>'+v+'</option>').join('')+'</select>'}
+ function choicePicker(id,items,value){const n=Math.max(0,Math.min(items.length-1,Number(value??0))),key=id.replace('soil','').toLowerCase();return '<div class="soil-choice-picker soil-texture-picker" data-choice="'+id+'"><input id="'+id+'" type="hidden" value="'+n+'"><button class="soil-choice-trigger soil-texture-trigger" id="'+id+'Trigger" type="button" aria-haspopup="listbox" aria-expanded="false"><span>'+items[n]+'</span><span class="soil-texture-chevron">⌄</span></button><div class="soil-choice-menu soil-texture-menu" id="'+id+'Menu" role="listbox" hidden>'+items.map((v,i)=>'<button type="button" class="soil-choice-option soil-texture-option '+(i===n?'is-selected':'')+'" data-choice-value="'+i+'" role="option" aria-selected="'+(i===n?'true':'false')+'"><span>'+v+'</span><span>'+(i===n?'✓':'')+'</span></button>').join('')+'</div></div>'}
 function texturePicker(items,value){const n=Math.max(0,Math.min(items.length-1,Number(value??2)));return '<div class="soil-texture-picker"><input id="soilTexture" type="hidden" value="'+n+'"><button class="soil-texture-trigger" id="soilTextureTrigger" type="button" aria-haspopup="listbox" aria-expanded="false"><span>'+items[n]+'</span><span class="soil-texture-chevron">⌄</span></button><div class="soil-texture-menu" id="soilTextureMenu" role="listbox" hidden>'+items.map((v,i)=>'<button type="button" class="soil-texture-option '+(i===n?'is-selected':'')+'" data-soil-texture="'+i+'" role="option" aria-selected="'+(i===n?'true':'false')+'"><span>'+v+'</span><span>'+(i===n?'✓':'')+'</span></button>').join('')+'</div></div>'}
 function renderTextureInfo(){const n=Math.max(0,Math.min(5,Number(num('soilTexture')||0))),d=SOIL_INFO[lang()]||SOIL_INFO.uk,h=document.getElementById('soilTextureInfo');if(h)h.innerHTML='<strong>'+tr().textures[n]+'</strong><p>'+d[n]+'</p>'}
 function input(id,label,value,unit,step){return '<label class="soil-field"><span>'+label+'</span><span class="soil-input-unit"><input id="'+id+'" type="number" min="0" step="'+step+'" value="'+(value??'')+'"><small>'+unit+'</small></span></label>'}
@@ -260,8 +261,8 @@ function render(){
  '<section class="soil-guide"><h3>'+help.steps+'</h3><p>'+help.start+'</p><ol><li>'+help.one+'</li><li>'+help.two+'</li><li>'+help.three+'</li></ol></section>'+
 
  '<section class="card soil-card"><h3>'+d.crop+' / '+d.stage+' / '+d.texture+'</h3><div class="soil-grid">'+
- '<label class="soil-field"><span>'+d.crop+'</span>'+select('soilCrop',d.crops,s.soilCrop??0)+'</label>'+
- '<label class="soil-field"><span>'+d.stage+'</span>'+select('soilStage',d.stages,s.soilStage??0)+'</label>'+
+ '<label class="soil-field"><span>'+d.crop+'</span>'+choicePicker('soilCrop',d.crops,s.soilCrop??0)+'</label>'+
+ '<label class="soil-field"><span>'+d.stage+'</span>'+choicePicker('soilStage',d.stages,s.soilStage??0)+'</label>'+
  '<label class="soil-field"><span>'+d.texture+'</span>'+texturePicker(d.textures,s.soilTexture??2)+'</label>'+
  '</div><div class="soil-texture-info" id="soilTextureInfo" aria-live="polite"></div></section>'+
  '<section class="card soil-card soil-auto-card"><h3>🌿 '+recipe.title+'</h3><div id="soilAutoPlan"></div></section>'+
@@ -276,7 +277,8 @@ function render(){
  tt.onclick=()=>{if(!tm.hidden){closeTextureMenu();return}
   tm.hidden=false;tm.style.cssText='';tt.setAttribute('aria-expanded','true');
   document.addEventListener('pointerdown',outsideTextureMenu,true);document.addEventListener('keydown',escapeTextureMenu,true)};
- tm.querySelectorAll('[data-soil-texture]').forEach(o=>{o.onclick=()=>{const value=o.dataset.soilTexture;closeTextureMenu();document.getElementById('soilTexture').value=value;save();render()}});renderTextureInfo();
+ tm.querySelectorAll('[data-soil-texture]').forEach(o=>{o.onclick=()=>{const value=o.dataset.soilTexture;closeTextureMenu();document.getElementById('soilTexture').value=value;save();render()}});
+  host.querySelectorAll('.soil-choice-picker').forEach(box=>{const id=box.dataset.choice,button=box.querySelector('.soil-choice-trigger'),menu=box.querySelector('.soil-choice-menu'),field=box.querySelector('input[type=hidden]');const close=()=>{menu.hidden=true;button.setAttribute('aria-expanded','false')};button.onclick=()=>{const opening=menu.hidden;host.querySelectorAll('.soil-choice-menu').forEach(m=>m.hidden=true);host.querySelectorAll('.soil-choice-trigger').forEach(b=>b.setAttribute('aria-expanded','false'));menu.hidden=!opening;button.setAttribute('aria-expanded',String(opening))};menu.querySelectorAll('[data-choice-value]').forEach(option=>option.onclick=()=>{field.value=option.dataset.choiceValue;close();save();render()});});renderTextureInfo();
  renderAutoPlan();renderRecommendations();
  const tab=document.getElementById('soilTabLabel');if(tab)tab.textContent=d.tab;
 }
