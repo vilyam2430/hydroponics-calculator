@@ -3656,3 +3656,16 @@ tbody td { font-variant-numeric: tabular-nums; }
 @media(prefers-reduced-motion:reduce) {
   #soilModule #soilCrop,#soilModule #soilStage { animation:none !important; }
 }
+
+
+/* Custom accessible dropdowns for Culture and Growth stage: no native OS popup. */
+#soilModule .soil-choice-picker { display:block !important; position:static !important; min-width:0; }
+#soilModule .soil-choice-trigger { width:100% !important; min-height:44px !important; }
+#soilModule .soil-choice-menu { position:static !important; inset:auto !important; z-index:auto !important; width:100% !important; max-height:none !important; overflow:visible !important; margin:0 !important; padding:5px !important; border:2px solid transparent !important; border-top:0 !important; border-radius:0 0 12px 12px !important; background:linear-gradient(#fff,#fff) padding-box,conic-gradient(from var(--profile-neon-angle,0deg),#00e5ff 0deg,#477bff 72deg,#bd4dff 144deg,#ff4da6 216deg,#ffb347 288deg,#00e5ff 360deg) border-box !important; box-shadow:0 0 7px rgba(0,220,190,.22),0 0 15px rgba(129,75,255,.16) !important; animation:profileNeonOrbit 3.2s linear infinite !important; }
+#soilModule .soil-choice-menu[hidden] { display:none !important; }
+#soilModule .soil-choice-option,#soilModule .soil-choice-option.is-selected { width:100%; background:#fff !important; color:#26352d !important; box-shadow:none !important; font-weight:600 !important; }
+#soilModule .soil-choice-option:hover,#soilModule .soil-choice-option:focus-visible { background:#f1f4f2 !important; }
+#soilModule .soil-choice-picker:has(.soil-choice-trigger[aria-expanded="true"]) { border:2px solid transparent !important; border-radius:12px !important; background:linear-gradient(#fff,#fff) padding-box,conic-gradient(from var(--profile-neon-angle,0deg),#00e5ff 0deg,#477bff 72deg,#bd4dff 144deg,#ff4da6 216deg,#ffb347 288deg,#00e5ff 360deg) border-box !important; box-shadow:0 0 7px rgba(0,220,190,.22),0 0 15px rgba(129,75,255,.16) !important; animation:profileNeonOrbit 3.2s linear infinite !important; overflow:hidden !important; }
+#soilModule .soil-choice-picker:has(.soil-choice-trigger[aria-expanded="true"]) .soil-choice-trigger { border:0 !important; border-radius:0 !important; background:#fff !important; box-shadow:none !important; animation:none !important; }
+#soilModule .soil-choice-picker:has(.soil-choice-trigger[aria-expanded="true"]) .soil-choice-menu { border:0 !important; border-top:1px solid #e6ece8 !important; border-radius:0 !important; background:#fff !important; box-shadow:none !important; animation:none !important; }
+@media(prefers-reduced-motion:reduce){#soilModule .soil-choice-menu{animation:none!important}#soilModule .soil-choice-picker:has(.soil-choice-trigger[aria-expanded="true"]){animation:none!important}}
