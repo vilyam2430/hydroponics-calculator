@@ -3241,3 +3241,20 @@ tbody td { font-variant-numeric: tabular-nums; }
 @media(prefers-reduced-motion:reduce){
   #soilAddFertilizer,#soilSaveFertilizer{animation:none}
 }
+
+/* Full fertilizer composition and dilution planner */
+.soil-composition-details{margin-top:12px;padding:12px;border:1px solid var(--line);border-radius:11px;background:rgba(245,250,247,.72)}
+.soil-composition-details summary{cursor:pointer;color:var(--ink);font-weight:700;font-size:13px}
+.soil-composition-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin:12px 0}
+.soil-composition-grid label{display:grid;gap:5px;min-width:0;color:var(--ink-2);font-size:11px;font-weight:600}
+.soil-composition-grid input{box-sizing:border-box;width:100%;min-width:0;min-height:38px;padding:7px;border:1px solid var(--line);border-radius:8px;background:#fff;color:var(--ink);font:inherit;font-size:13px}
+.soil-package-rate{margin-top:12px;color:var(--ink-2);font-size:12px}
+.soil-package-rate .soil-grade{grid-template-columns:1fr auto 1fr;align-items:center;margin-top:7px}
+.soil-package-rate input{box-sizing:border-box;width:100%;min-width:0;min-height:38px;padding:7px;border:1px solid var(--line);border-radius:8px;background:#fff;color:var(--ink);font:inherit}
+#soilAddFertilizer{margin-top:12px;width:100%}
+#soilNewFertilizer{margin-top:10px;padding:12px;border:1px solid var(--line);border-radius:10px;background:var(--surface-2,#f7faf8)}
+#soilNewFertilizer>label{display:grid;gap:6px;color:var(--ink-2);font-size:12px;font-weight:600}
+#soilNewFertName{box-sizing:border-box;width:100%;min-height:40px;padding:8px;border:1px solid var(--line);border-radius:8px;background:#fff;color:var(--ink);font:inherit}
+.soil-recipe-output{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-bottom:12px}
+.soil-recipe-output>div{min-width:0;padding:10px;border:1px solid var(--line);border-radius:10px;background:#fff}
+@media(max-width:520px){.soil-composition-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.soil-recipe-output{grid-template-columns:1fr}}
