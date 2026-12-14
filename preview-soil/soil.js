@@ -178,12 +178,24 @@ function renderAutoPlan(){
    const q={product:document.getElementById('soilRecipeProduct').value,place:document.getElementById('soilRecipePlace').value,water:Number(document.getElementById('soilRecipeWater').value),name:document.getElementById('soilRecipeName')?.value||'',n:Number(document.getElementById('soilRecipeN')?.value??n),p:Number(document.getElementById('soilRecipeP')?.value??p),k:Number(document.getElementById('soilRecipeK')?.value??k)};
    saveRecipe(q);showRecipe(q);
   }
-  document.getElementById('soilRecipeProduct').onchange=()=>{readAndSave();renderAutoPlan()};
+  const productSelect=document.getElementById('soilRecipeProduct');
+  if(productSelect)productSelect.onchange=()=>{readAndSave();renderAutoPlan()};
+  const placeSelect=document.getElementById('soilRecipePlace');
+  if(placeSelect)placeSelect.onchange=()=>{readAndSave();renderAutoPlan()};
   const addFertilizerBtn=document.getElementById('soilAddFertilizer');
   const newFertilizerPanel=document.getElementById('soilNewFertilizer');
-  if(addFertilizerBtn&&newFertilizerPanel){addFertilizerBtn.onclick=()=>{newFertilizerPanel.hidden=!newFertilizerPanel.hidden};}
-  document.getElementById('soilSaveFertilizer').onclick=()=>{const name=document.getElementById('soilNewFertName').value.trim(),nn=Number(document.getElementById('soilNewFertN').value),pp=Number(document.getElementById('soilNewFertP').value),kk=Number(document.getElementById('soilNewFertK').value);if(!name||![nn,pp,kk].every(Number.isFinite)||[nn,pp,kk].some(v=>v<0||v>100)){document.getElementById('soilNewFertName').focus();return;}const root=saved();root.userFertilizers=Array.isArray(root.userFertilizers)?root.userFertilizers:[];root.userFertilizers.push({name,n:nn,p:pp,k:kk});root.recipe={...(root.recipe||{}),product:'user:'+(root.userFertilizers.length-1)};try{localStorage.setItem(KEY,JSON.stringify(root))}catch(e){}renderAutoPlan()};
-  document.getElementById('soilRecipePlace').onchange=()=>{readAndSave();renderAutoPlan()};
+  if(addFertilizerBtn&&newFertilizerPanel)addFertilizerBtn.addEventListener('click',()=>{newFertilizerPanel.hidden=!newFertilizerPanel.hidden;});
+  const saveFertilizerBtn=document.getElementById('soilSaveFertilizer');
+  if(saveFertilizerBtn)saveFertilizerBtn.addEventListener('click',()=>{
+    const name=(document.getElementById('soilNewFertName')?.value||'').trim();
+    const nn=Number(document.getElementById('soilNewFertN')?.value),pp=Number(document.getElementById('soilNewFertP')?.value),kk=Number(document.getElementById('soilNewFertK')?.value);
+    if(!name||![nn,pp,kk].every(Number.isFinite)||[nn,pp,kk].some(v=>v<0||v>100)){document.getElementById('soilNewFertName')?.focus();return;}
+    const root=saved();root.userFertilizers=Array.isArray(root.userFertilizers)?root.userFertilizers:[];
+    root.userFertilizers.push({name,n:nn,p:pp,k:kk});
+    root.recipe={...(root.recipe||{}),product:'user:'+(root.userFertilizers.length-1)};
+    try{localStorage.setItem(KEY,JSON.stringify(root));}catch(e){}
+    renderAutoPlan();
+  });
   ['soilRecipeWater','soilRecipeName','soilRecipeN','soilRecipeP','soilRecipeK'].forEach(id=>{const e=document.getElementById(id);if(e)e.oninput=readAndSave});
   showRecipe({water:Number(water),n:Number(n),p:Number(p),k:Number(k)});
 }
