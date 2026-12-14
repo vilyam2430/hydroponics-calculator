@@ -147,13 +147,13 @@ fr:{place:'Où cultivez-vous ?',ground:'Pleine terre / planche',pot:'Pot / conte
 de:{place:'Wo wachsen die Pflanzen?',ground:'Freiland / Beet',pot:'Topf / Behälter',estimate:'Geschätzte Startkonzentration für Stickstoff',ppm:'N in der Lösung',dose:'Berechnete Menge',notN:'Für die automatische Berechnung muss der Stickstoffgehalt N über 0 % liegen.',ratio:'Achtung: Dieser Dünger enthält relativ viel Phosphor. Die N-basierte Berechnung kann zu viel P₂O₅ liefern — beachten Sie die Herstellerangaben.',basis:'Mäßige Startkonzentration: 30 ppm für Behälter und 40 ppm im Freiland. Dies ist ein Testwert, keine allgemeingültige Dosierung. Eine niedrigere Packungsangabe hat Vorrang.',water:'Wassermenge',empty:'Geben Sie Düngeranalyse und Wassermenge ein.'},
 es:{place:'¿Dónde cultiva?',ground:'Suelo / bancal',pot:'Maceta / contenedor',estimate:'Concentración inicial estimada de nitrógeno',ppm:'N en la solución',dose:'Cantidad calculada',notN:'El cálculo automático requiere un contenido de nitrógeno N superior al 0 %.',ratio:'Atención: este fertilizante contiene relativamente mucho fósforo. El cálculo por N puede aportar demasiado P₂O₅; siga la dosis del envase.',basis:'Concentración inicial moderada: 30 ppm para contenedores y 40 ppm en suelo. Es una estimación de prueba, no una dosis universal. Respete cualquier dosis menor indicada en el envase.',water:'Volumen de agua',empty:'Introduzca la composición y el volumen de agua para ver el cálculo.'}
 };
-const LIQUID_PRODUCTS=[['npk','NPK 15-15-15',15,15,15],['urea','Urea / carbamide',46,0,0],['sop','Potassium sulfate',0,0,50],['dap','DAP',18,46,0],['custom','Custom',0,0,0]];
+const LIQUID_PRODUCTS=[['npk','NPK 15-5-15',15,5,15],['urea','Urea / carbamide',46,0,0],['sop','Potassium sulfate',0,0,50],['dap','DAP',18,46,0],['custom','Custom',0,0,0]];
 function renderAutoPlan(){
   const host=document.getElementById('soilAutoPlan');if(!host)return;
   const d=RECIPE[lang()]||RECIPE.uk,t=PLACE_TEXT[lang()]||PLACE_TEXT.uk;
   const stage=Math.max(0,Math.min(4,Number(num('soilStage')||0))),texture=Math.max(0,Math.min(5,Number(num('soilTexture')||5)));
   const savedRecipe=saved().recipe||{},prod=savedRecipe.product||'npk';
-  const opts=LIQUID_PRODUCTS.map(p=>'<option value="'+p[0]+'" '+(p[0]===prod?'selected':'')+'>'+(p[0]==='custom'?d.custom:fertName(p[0])+(p[0]==='npk'?' 15-15-15':p[0]==='urea'?' 46-0-0':p[0]==='sop'?' 0-0-50':p[0]==='dap'?' 18-46-0':''))+'</option>').join('');
+  const opts=LIQUID_PRODUCTS.map(p=>'<option value="'+p[0]+'" '+(p[0]===prod?'selected':'')+'>'+(p[0]==='custom'?d.custom:fertName(p[0])+(p[0]==='npk'?' 15-5-15':p[0]==='urea'?' 46-0-0':p[0]==='sop'?' 0-0-50':p[0]==='dap'?' 18-46-0':''))+'</option>').join('');
   const custom=prod==='custom',label=custom?(savedRecipe.name||''):'';
   const vals=LIQUID_PRODUCTS.find(p=>p[0]===prod)||LIQUID_PRODUCTS[0];
   const n=custom?(savedRecipe.n??0):vals[2],p=custom?(savedRecipe.p??0):vals[3],k=custom?(savedRecipe.k??0):vals[4];
@@ -169,8 +169,9 @@ function renderAutoPlan(){
    if(q.n<=0){out.textContent=t.notN;return}
    const ppm=targetN(),grams=ppm*q.water/(10*q.n),pppm=grams*10*q.p/q.water,kppm=grams*10*q.k/q.water;
    const ratioWarning=q.p/q.n>0.5;
-   out.innerHTML='<strong>'+t.dose+'</strong><div class="soil-recipe-big">'+fmt(grams)+' '+d.per10+'</div><p>'+d.prepare.replace('{g}',fmt(grams)).replace('{w}',fmt(q.water))+'</p><div class="soil-auto-grid"><div class="soil-auto-metric"><span>'+t.ppm+'</span><strong>'+fmt(ppm)+' ppm</strong></div><div class="soil-auto-metric"><span>P₂O₅</span><strong>'+fmt(pppm)+' ppm</strong></div><div class="soil-auto-metric"><span>K₂O</span><strong>'+fmt(kppm)+' ppm</strong></div></div><p>'+d.mix+'</p>'+(ratioWarning?'<p class="soil-recipe-warning">'+t.ratio+'</p>':'');
-   if(ratioWarning)out.dataset.blocked='true';else delete out.dataset.blocked;
+   if(ratioWarning){out.innerHTML='<strong>'+t.dose+'</strong><p class="soil-recipe-warning">'+t.ratio+'</p>';out.dataset.blocked='true';return;}
+   out.innerHTML='<strong>'+t.dose+'</strong><div class="soil-recipe-big">'+fmt(grams)+' '+d.per10+'</div><p>'+d.prepare.replace('{g}',fmt(grams)).replace('{w}',fmt(q.water))+'</p><div class="soil-auto-grid"><div class="soil-auto-metric"><span>'+t.ppm+'</span><strong>'+fmt(ppm)+' ppm</strong></div><div class="soil-auto-metric"><span>P₂O₅</span><strong>'+fmt(pppm)+' ppm</strong></div><div class="soil-auto-metric"><span>K₂O</span><strong>'+fmt(kppm)+' ppm</strong></div></div><p>'+d.mix+'</p>';
+   delete out.dataset.blocked;
   }
   function readAndSave(){
    const q={product:document.getElementById('soilRecipeProduct').value,place:document.getElementById('soilRecipePlace').value,water:Number(document.getElementById('soilRecipeWater').value),name:document.getElementById('soilRecipeName')?.value||'',n:Number(document.getElementById('soilRecipeN')?.value??n),p:Number(document.getElementById('soilRecipeP')?.value??p),k:Number(document.getElementById('soilRecipeK')?.value??k)};
