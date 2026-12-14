@@ -276,7 +276,7 @@ function render(){
  tt.onclick=()=>{if(!tm.hidden){closeTextureMenu();return}
   tm.hidden=false;tm.style.cssText='';tt.setAttribute('aria-expanded','true');
   document.addEventListener('pointerdown',outsideTextureMenu,true);document.addEventListener('keydown',escapeTextureMenu,true)};
- tm.querySelectorAll('[data-soil-texture]').forEach(o=>{if(o.classList.contains('is-selected')){o.style.setProperty('background','linear-gradient(90deg,#bdeacb,#e4f7e9)','important');o.style.setProperty('color','#075f2e','important');o.style.setProperty('box-shadow','inset 5px 0 0 #11823d','important');o.style.setProperty('font-weight','800','important')}o.onclick=()=>{const value=o.dataset.soilTexture;closeTextureMenu();document.getElementById('soilTexture').value=value;save();render()}});renderTextureInfo();
+ tm.querySelectorAll('[data-soil-texture]').forEach(o=>{o.onclick=()=>{const value=o.dataset.soilTexture;closeTextureMenu();document.getElementById('soilTexture').value=value;save();render()}});renderTextureInfo();
  renderAutoPlan();renderRecommendations();
  const tab=document.getElementById('soilTabLabel');if(tab)tab.textContent=d.tab;
 }
