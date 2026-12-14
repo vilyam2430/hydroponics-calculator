@@ -161,7 +161,6 @@ const LIQUID_PRODUCTS=[
 function renderAutoPlan(){
  const host=document.getElementById('soilAutoPlan');if(!host)return;
  const t=PLACE_TEXT[lang()]||PLACE_TEXT.uk,stage=Math.max(0,Math.min(4,Number(num('soilStage')||0)));
- const esc=x=>String(x).replace(/[&<>\"']/g,ch=>({'&':'&amp;','<':'&lt;','>':'&gt;','\"':'&quot;',\"'\":'&#39;'}[ch]));
  const root=saved(),sr=root.recipe||{},users=Array.isArray(root.userFertilizers)?root.userFertilizers:[];
  const prod=sr.product||'npk',userIndex=prod.indexOf('user:')===0?Number(prod.slice(5)):-1,user=userIndex>=0?users[userIndex]:null;
  const builtin=LIQUID_PRODUCTS.find(x=>x.id===prod)||LIQUID_PRODUCTS[0];
@@ -181,7 +180,6 @@ function renderAutoPlan(){
  '<div class="soil-recipe-result" id="soilRecipeResult" aria-live="polite"></div>'+
  '<p class="soil-auto-note">'+(t.stage[stage]||'')+'</p><p class="soil-recipe-warning">'+t.warning+'</p>';
  const fmt=x=>Number(x).toLocaleString(lang(),{maximumFractionDigits:2});
- const esc=x=>String(x).replace(/[&<>\"']/g,ch=>({'&':'&amp;','<':'&lt;','>':'&gt;','\"':'&quot;',"'":'&#39;'}[ch]));
  function save(q){const o=saved();o.recipe=q;try{localStorage.setItem(KEY,JSON.stringify(o))}catch(e){}}
  function readComp(){const c={};host.querySelectorAll('[data-comp]').forEach(el=>c[el.dataset.comp]=Number(el.value)||0);return c;}
  function show(){
