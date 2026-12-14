@@ -3422,3 +3422,30 @@ tbody td { font-variant-numeric: tabular-nums; }
   box-shadow:0 0 7px rgba(0,220,190,.22),0 0 15px rgba(129,75,255,.16) !important;
 }
 #soilModule #soilTextureTrigger .soil-texture-chevron { color:#26352d !important; }
+
+/* Unified soil-type control: clean white face and one continuous dropdown frame. */
+#soilModule #soilTextureTrigger,
+#soilModule #soilTextureTrigger:hover,
+#soilModule #soilTextureTrigger[aria-expanded="true"],
+#soilModule #soilTextureTrigger:focus-visible {
+  background:linear-gradient(#fff,#fff) padding-box,
+    conic-gradient(from var(--profile-neon-angle,0deg),#00e5ff 0deg,#477bff 72deg,#bd4dff 144deg,#ff4da6 216deg,#ffb347 288deg,#00e5ff 360deg) border-box !important;
+  color:#26352d !important;
+  border:2px solid transparent !important;
+  box-shadow:0 0 7px rgba(0,220,190,.22),0 0 15px rgba(129,75,255,.16) !important;
+}
+#soilModule #soilTextureTrigger .soil-texture-chevron { color:#26352d !important; }
+#soilModule #soilTextureTrigger[aria-expanded="true"] {
+  border-bottom-left-radius:0 !important;
+  border-bottom-right-radius:0 !important;
+  border-bottom:0 !important;
+  transform:none !important;
+}
+#soilModule #soilTextureTrigger[aria-expanded="true"] + .soil-texture-menu {
+  margin-top:0 !important;
+  border-top:0 !important;
+  border-top-left-radius:0 !important;
+  border-top-right-radius:0 !important;
+  border-bottom-left-radius:12px !important;
+  border-bottom-right-radius:12px !important;
+}
