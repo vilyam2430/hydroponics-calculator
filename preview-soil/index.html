@@ -39,12 +39,12 @@
 <link href="https://fonts.googleapis.com" rel="preconnect"/>
 <link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
 <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&amp;display=swap" rel="stylesheet"/>
-<link href="./style-soil-v41.css" rel="stylesheet"/>
+<link href="./style.css" rel="stylesheet"/>
 <style id="soil-mobile-tabs-final">
 @media screen and (max-width: 760px) {
   html body .container nav.tabs {
     display: grid !important;
-    grid-template-columns: repeat(6, minmax(0, 1fr)) !important;
+    grid-template-columns: repeat(5, minmax(0, 1fr)) !important;
     grid-auto-flow: column !important;
     flex-wrap: nowrap !important;
     gap: 2px !important;
@@ -164,9 +164,7 @@
 <button class="tab-btn t-ec" data-tabbtn="ec" onclick="switchTab('ec')" type="button"><svg aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" viewbox="0 0 24 24"><path d="M13 2 4 14h7l-1 8 9-12h-7z"></path></svg> <span>EC</span></button>
 <button class="tab-btn t-ab" data-tabbtn="ab" onclick="switchTab('ab')" type="button"><svg aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" viewbox="0 0 24 24"><path d="M7 3h10M9 3v6l-4 9a2 2 0 0 0 2 3h10a2 2 0 0 0 2-3l-4-9V3"></path><path d="M7.5 15h9"></path></svg><span data-i18n="tabAB">A/B</span></button>
 <button class="tab-btn t-log" data-tabbtn="log" onclick="switchTab('log')" type="button"><svg aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" viewbox="0 0 24 24"><path d="M3 3v18h18"></path><path d="m7 15 4-5 3 3 5-7"></path></svg><span data-i18n="tabLog">Журнал</span></button>
-<button class="tab-btn t-soil" data-tabbtn="soil" onclick="switchTab('soil')" type="button"><span>🌱</span> <span id="soilTabLabel">Земля</span></button>
 </nav>
-<section aria-label="Soil growing module" class="tab-hidden" data-tab="soil" id="soilModule"></section>
 <section class="card" data-tab="recipe">
 <div class="panel-head">
 <div class="panel-head-left">
@@ -854,7 +852,6 @@
 </div>
 </div>
 </div>
-<script>if(new URLSearchParams(location.search).has("recipe")){try{localStorage.setItem("hydro_tab","soil")}catch(e){}}</script>
 <script>
 (function(){
   var key='soil-preview-sw-reset-v1';
@@ -871,7 +868,7 @@
       return;
     }
   } catch(e) {}
-  var files=['./i18n.js','./i18n.extra.js','./calc.js','./app.js','./soil.js?v=soil-planner-runtime-fix-v31-20261214'];
+  var files=['./i18n.js','./i18n.extra.js','./calc.js','./app.js'];
   function load(i){
     if(i>=files.length)return;
     var s=document.createElement('script');
