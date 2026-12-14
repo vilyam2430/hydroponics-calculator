@@ -3339,3 +3339,17 @@ tbody td { font-variant-numeric: tabular-nums; }
   box-shadow:0 4px 14px rgba(30,115,62,.1) !important;
 }
 .soil-texture-info strong { color:#087638 !important; }
+
+
+/* Soil texture menu: expand in normal document flow, never overlay adjacent cards. */
+.soil-texture-picker { display:block !important; position:static !important; min-width:0; }
+.soil-texture-menu,
+.soil-texture-menu.is-portal {
+  position:static !important; inset:auto !important; z-index:auto !important;
+  display:block; width:100% !important; max-height:none !important;
+  overflow:visible !important; margin-top:8px; padding:6px;
+  background:#fff !important; border:1.5px solid #55a875 !important;
+  border-radius:12px; box-shadow:0 5px 16px rgba(12,45,25,.12) !important;
+}
+.soil-texture-menu[hidden] { display:none !important; }
+.soil-texture-option { min-height:44px; }
