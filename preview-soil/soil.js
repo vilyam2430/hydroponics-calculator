@@ -269,10 +269,7 @@ function render(){
  '<section class="card soil-warning"><h3>ⓘ '+d.notice+'</h3><p>'+recipe.warning+'</p></section>';
  host.querySelectorAll('select').forEach(e=>e.addEventListener('change',()=>{save();renderRecommendations();renderAutoPlan()}));
  const tt=document.getElementById('soilTextureTrigger'),tm=document.getElementById('soilTextureMenu'),picker=tt.parentElement;
- /* Force the control's visual state inline so legacy theme rules cannot wash it out. */
- tt.style.setProperty('border','2px solid #168447','important');
- tt.style.setProperty('background','linear-gradient(110deg,#c9f0d4 0%,#f2fff5 100%)','important');
- tt.style.setProperty('box-shadow','0 0 0 3px rgba(36,155,83,.2),0 4px 14px rgba(25,115,59,.18)','important');
+ /* Visual styling is controlled by the stylesheet so the neon selector theme can apply. */
  const closeTextureMenu=()=>{tm.hidden=true;tm.style.cssText='';tm.classList.remove('is-portal');tt.setAttribute('aria-expanded','false');document.removeEventListener('pointerdown',outsideTextureMenu,true);document.removeEventListener('keydown',escapeTextureMenu,true)};
  const outsideTextureMenu=e=>{if(!tm.contains(e.target)&&!tt.contains(e.target))closeTextureMenu()};
  const escapeTextureMenu=e=>{if(e.key==='Escape'){closeTextureMenu();tt.focus()}};
