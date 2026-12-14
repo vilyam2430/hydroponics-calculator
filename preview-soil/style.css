@@ -3493,3 +3493,38 @@ tbody td { font-variant-numeric: tabular-nums; }
 #soilModule .soil-texture-option.is-selected span:last-child {
   color:#53665b !important;
 }
+
+/* One shared neon frame around the open soil selector + its option list. */
+#soilModule .soil-texture-picker:has(> #soilTextureTrigger[aria-expanded="true"]) {
+  box-sizing:border-box !important;
+  border:2px solid transparent !important;
+  border-radius:12px !important;
+  background:
+    linear-gradient(#fff,#fff) padding-box,
+    conic-gradient(from var(--profile-neon-angle,0deg),#00e5ff 0deg,#477bff 72deg,#bd4dff 144deg,#ff4da6 216deg,#ffb347 288deg,#00e5ff 360deg) border-box !important;
+  box-shadow:0 0 7px rgba(0,220,190,.22),0 0 15px rgba(129,75,255,.16) !important;
+  animation:profileNeonOrbit 3.2s linear infinite !important;
+  overflow:hidden !important;
+}
+#soilModule .soil-texture-picker:has(> #soilTextureTrigger[aria-expanded="true"]) > #soilTextureTrigger {
+  width:100% !important;
+  border:0 !important;
+  border-radius:0 !important;
+  background:#fff !important;
+  box-shadow:none !important;
+  animation:none !important;
+  transform:none !important;
+}
+#soilModule .soil-texture-picker:has(> #soilTextureTrigger[aria-expanded="true"]) > #soilTextureMenu {
+  margin:0 !important;
+  width:100% !important;
+  border:0 !important;
+  border-top:1px solid #e6ece8 !important;
+  border-radius:0 !important;
+  background:#fff !important;
+  box-shadow:none !important;
+  animation:none !important;
+}
+@media(prefers-reduced-motion:reduce) {
+  #soilModule .soil-texture-picker:has(> #soilTextureTrigger[aria-expanded="true"]) { animation:none !important; }
+}
