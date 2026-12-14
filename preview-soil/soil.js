@@ -161,6 +161,7 @@ const LIQUID_PRODUCTS=[
 function renderAutoPlan(){
  const host=document.getElementById('soilAutoPlan');if(!host)return;
  const t=PLACE_TEXT[lang()]||PLACE_TEXT.uk,stage=Math.max(0,Math.min(4,Number(num('soilStage')||0)));
+ const esc=x=>String(x).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/\"/g,'&quot;');
  const root=saved(),sr=root.recipe||{},users=Array.isArray(root.userFertilizers)?root.userFertilizers:[];
  const prod=sr.product||'npk',userIndex=prod.indexOf('user:')===0?Number(prod.slice(5)):-1,user=userIndex>=0?users[userIndex]:null;
  const builtin=LIQUID_PRODUCTS.find(x=>x.id===prod)||LIQUID_PRODUCTS[0];
