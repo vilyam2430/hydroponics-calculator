@@ -3384,11 +3384,11 @@ tbody td { font-variant-numeric: tabular-nums; }
   border:2px solid transparent !important;
   border-radius:10px !important;
   background:
-    linear-gradient(var(--accent),var(--accent)) padding-box,
+    linear-gradient(#ffffff,#ffffff) padding-box,
     conic-gradient(from var(--profile-neon-angle,0deg),
       #00e5ff 0deg,#477bff 72deg,#bd4dff 144deg,
       #ff4da6 216deg,#ffb347 288deg,#00e5ff 360deg) border-box !important;
-  color:#fff !important;
+  color:var(--ink) !important;
   box-shadow:0 0 7px rgba(0,220,190,.22),0 0 15px rgba(129,75,255,.16) !important;
   animation:profileNeonOrbit 3.2s linear infinite !important;
 }
@@ -3397,11 +3397,11 @@ tbody td { font-variant-numeric: tabular-nums; }
 .soil-texture-trigger:focus-visible {
   border-color:transparent !important;
   background:
-    linear-gradient(var(--accent-hover),var(--accent-hover)) padding-box,
+    linear-gradient(#f8fbff,#f8fbff) padding-box,
     conic-gradient(from var(--profile-neon-angle,0deg),
       #00e5ff 0deg,#477bff 72deg,#bd4dff 144deg,
       #ff4da6 216deg,#ffb347 288deg,#00e5ff 360deg) border-box !important;
-  color:#fff !important;
+  color:var(--ink) !important;
   outline:none !important;
   box-shadow:0 0 8px rgba(0,220,190,.30),0 0 18px rgba(129,75,255,.22) !important;
   transform:translateY(-1px);
