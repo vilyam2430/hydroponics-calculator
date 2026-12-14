@@ -3296,3 +3296,46 @@ tbody td { font-variant-numeric: tabular-nums; }
   box-shadow: 0 3px 12px rgba(25,105,68,.07);
 }
 .soil-texture-info strong { color: var(--accent-hover); }
+
+
+/* Soil texture picker: portal menu escapes clipped cards and gets a clear active state. */
+.soil-texture-trigger {
+  border: 1.5px solid #55a875 !important;
+  background: linear-gradient(110deg, #e6f7eb 0%, #f8fff9 100%) !important;
+  box-shadow: 0 0 0 2px rgba(62,160,99,.13), 0 4px 12px rgba(35,120,68,.12) !important;
+}
+.soil-texture-trigger:hover,
+.soil-texture-trigger[aria-expanded="true"] {
+  border-color: #168447 !important;
+  background: linear-gradient(110deg, #d5f2df 0%, #f2fff5 100%) !important;
+  box-shadow: 0 0 0 4px rgba(36,155,83,.22), 0 5px 17px rgba(25,115,59,.2) !important;
+}
+.soil-texture-trigger[aria-expanded="true"] .soil-texture-chevron { color:#087638 !important; }
+.soil-texture-menu,
+.soil-texture-menu.is-portal {
+  box-sizing:border-box;
+  background:#fff !important;
+  border:1.5px solid #55a875 !important;
+  border-radius:12px;
+  box-shadow:0 14px 36px rgba(12,45,25,.28), 0 0 0 3px rgba(48,155,87,.12) !important;
+  overscroll-behavior:contain;
+}
+.soil-texture-option { min-height:44px; }
+.soil-texture-option:hover,
+.soil-texture-option:focus-visible {
+  background:#eaf8ee !important;
+}
+.soil-texture-option.is-selected {
+  color:#075f2e !important;
+  background:linear-gradient(90deg,#c9f0d4,#eaf9ee) !important;
+  box-shadow:inset 4px 0 0 #159447, inset 0 0 0 1px rgba(21,148,71,.12) !important;
+  font-weight:800 !important;
+}
+.soil-texture-option.is-selected span:last-child { color:#087638 !important; }
+.soil-texture-info {
+  background:linear-gradient(115deg,#eaf8ee,#f8fcf9) !important;
+  border:1px solid #b9dfc5 !important;
+  border-left:4px solid #249653 !important;
+  box-shadow:0 4px 14px rgba(30,115,62,.1) !important;
+}
+.soil-texture-info strong { color:#087638 !important; }
