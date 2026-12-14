@@ -3449,3 +3449,47 @@ tbody td { font-variant-numeric: tabular-nums; }
   border-bottom-left-radius:12px !important;
   border-bottom-right-radius:12px !important;
 }
+
+/* Soil-type dropdown: neutral surface, no green fill, joined to its trigger. */
+#soilModule #soilTextureTrigger,
+#soilModule #soilTextureTrigger:hover,
+#soilModule #soilTextureTrigger[aria-expanded="true"],
+#soilModule #soilTextureTrigger:focus-visible {
+  background:linear-gradient(#fff,#fff) padding-box,
+    conic-gradient(from var(--profile-neon-angle,0deg),#00e5ff 0deg,#477bff 72deg,#bd4dff 144deg,#ff4da6 216deg,#ffb347 288deg,#00e5ff 360deg) border-box !important;
+  color:#26352d !important;
+  border:2px solid transparent !important;
+  box-shadow:0 0 7px rgba(0,220,190,.22),0 0 15px rgba(129,75,255,.16) !important;
+}
+#soilModule #soilTextureTrigger .soil-texture-chevron { color:#26352d !important; }
+#soilModule #soilTextureTrigger[aria-expanded="true"] {
+  border-bottom-left-radius:0 !important;
+  border-bottom-right-radius:0 !important;
+  border-bottom:0 !important;
+  transform:none !important;
+}
+#soilModule #soilTextureMenu {
+  margin-top:0 !important;
+  padding:5px !important;
+  border:2px solid transparent !important;
+  border-top:0 !important;
+  border-radius:0 0 12px 12px !important;
+  background:linear-gradient(#fff,#fff) padding-box,
+    conic-gradient(from var(--profile-neon-angle,0deg),#00e5ff 0deg,#477bff 72deg,#bd4dff 144deg,#ff4da6 216deg,#ffb347 288deg,#00e5ff 360deg) border-box !important;
+  box-shadow:0 0 7px rgba(0,220,190,.22),0 0 15px rgba(129,75,255,.16) !important;
+}
+#soilModule #soilTextureMenu[hidden] { display:none !important; }
+#soilModule .soil-texture-option,
+#soilModule .soil-texture-option.is-selected {
+  background:#fff !important;
+  color:#26352d !important;
+  box-shadow:none !important;
+  font-weight:600 !important;
+}
+#soilModule .soil-texture-option:hover,
+#soilModule .soil-texture-option:focus-visible {
+  background:#f1f4f2 !important;
+}
+#soilModule .soil-texture-option.is-selected span:last-child {
+  color:#53665b !important;
+}
