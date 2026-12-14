@@ -3204,8 +3204,8 @@ tbody td { font-variant-numeric: tabular-nums; }
   animation:profileNeonOrbit 3.2s linear infinite;
 }
 #soilAddFertilizer{
-  margin-top:12px;color:var(--accent)!important;
-  background:linear-gradient(#f0faf4,#f0faf4) padding-box,
+  margin-top:12px;color:#fff!important;
+  background:linear-gradient(var(--accent),var(--accent)) padding-box,
     conic-gradient(from var(--profile-neon-angle,0deg),#00e5ff 0deg,#477bff 72deg,#bd4dff 144deg,#ff4da6 216deg,#ffb347 288deg,#00e5ff 360deg) border-box!important;
   box-shadow:0 0 7px rgba(0,220,190,.22),0 0 15px rgba(129,75,255,.16)!important;
 }
