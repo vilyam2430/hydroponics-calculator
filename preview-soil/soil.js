@@ -174,9 +174,7 @@ function renderAutoPlan(){
  '<label>'+t.fertName+'<select id="soilRecipeProduct">'+options+'</select></label>'+
  '<label>'+t.water+' (л)<input id="soilRecipeWater" type="number" min="0.1" step="0.5" value="'+water+'"></label>'+
  '<label>'+t.grams+' (г)<input id="soilRecipeGrams" type="number" min="0.01" step="0.1" value="'+grams+'"></label></div>'+
- '<details class="soil-composition-details" open><summary>'+t.pack+' — '+esc(name)+'</summary><div class="soil-composition-grid">'+compFields+'</div>'+
  '<div class="soil-package-rate"><strong>'+t.labelRate+'</strong><div class="soil-grade"><input id="soilPackageGrams" type="number" min="0" step="0.1" placeholder="г" value="'+(sr.packageGrams||'')+'"><span>'+t.labelWater+'</span><input id="soilPackageLitres" type="number" min="0.1" step="0.1" placeholder="л" value="'+(sr.packageLitres||'')+'"></div></div>'+
- '<button type="button" class="btn-action" id="soilSaveComposition">'+t.save+'</button></details>'+
  '<button type="button" class="btn-secondary soil-fertilizer-add" id="soilAddFertilizer">'+t.addFert+'</button><div id="soilNewFertilizer" class="soil-custom-fertilizer" hidden><label>'+t.fertName+'<input id="soilNewFertName" type="text" maxlength="60"></label><div class="soil-composition-grid">'+ELEMENTS.map(([key,label])=>'<label>'+label+' (%)<input data-new-comp="'+key+'" type="number" min="0" max="100" step="0.01" value="0"></label>').join('')+'</div><button type="button" class="btn-action" id="soilSaveFertilizer">'+t.save+'</button></div>'+
  '<div class="soil-recipe-result" id="soilRecipeResult" aria-live="polite"></div>'+
  '<p class="soil-auto-note">'+(t.stage[stage]||'')+'</p><p class="soil-recipe-warning">'+t.warning+'</p>';
@@ -217,13 +215,7 @@ function renderAutoPlan(){
  host.querySelectorAll('[data-comp]').forEach(el=>el.addEventListener('input',show));
  document.getElementById('soilRecipePlace').onchange=()=>{show();};
  document.getElementById('soilRecipeProduct').onchange=()=>{const o=saved();o.recipe={...(o.recipe||{}),product:document.getElementById('soilRecipeProduct').value,comp:null,packageGrams:0,packageLitres:0};try{localStorage.setItem(KEY,JSON.stringify(o))}catch(e){}renderAutoPlan();};
- document.getElementById('soilSaveComposition').onclick=()=>{
-  const c=readComp(),n=document.getElementById('soilRecipeProduct').value;
-  if(n.indexOf('user:')===0){const i=Number(n.slice(5));if(users[i]){users[i].comp=c;users[i].n=c.n;users[i].p=c.p2o5||0;users[i].k=c.k2o||0;}}
-  else if(n==='npk'||n==='urea'||n==='sop'||n==='dap'){const o=saved();o.userFertilizers=users;o.recipe={...(o.recipe||{}),comp:c};}
-  const o=saved();o.userFertilizers=users;o.recipe={...(o.recipe||{}),comp:c};try{localStorage.setItem(KEY,JSON.stringify(o))}catch(e){}
-  show();
- };
+
  show();
 }
 function renderRecommendations(){
