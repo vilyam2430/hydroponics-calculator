@@ -3192,9 +3192,9 @@ tbody td { font-variant-numeric: tabular-nums; }
 @media(max-width:520px){.soil-recipe-grid{grid-template-columns:1fr}}
 
 
-/* Soil fertilizer actions — match the animated neon profile selector (#presetProfile) */
-.soil-auto-card .soil-fertilizer-add,
-.soil-auto-card .soil-fertilizer-save{
+/* Soil fertilizer actions — direct IDs match the dynamically rendered controls */
+#soilAddFertilizer,
+#soilSaveFertilizer{
   position:relative;isolation:isolate;box-sizing:border-box;
   display:inline-flex;align-items:center;justify-content:center;
   min-height:42px;padding:9px 18px;
@@ -3203,49 +3203,41 @@ tbody td { font-variant-numeric: tabular-nums; }
   transition:transform .18s ease,box-shadow .18s ease,filter .18s ease;
   animation:profileNeonOrbit 3.2s linear infinite;
 }
-.soil-auto-card .soil-fertilizer-add{
-  margin-top:12px;
-  color:var(--accent)!important;
+#soilAddFertilizer{
+  margin-top:12px;color:var(--accent)!important;
   background:linear-gradient(#f0faf4,#f0faf4) padding-box,
     conic-gradient(from var(--profile-neon-angle,0deg),#00e5ff 0deg,#477bff 72deg,#bd4dff 144deg,#ff4da6 216deg,#ffb347 288deg,#00e5ff 360deg) border-box!important;
   box-shadow:0 0 7px rgba(0,220,190,.22),0 0 15px rgba(129,75,255,.16)!important;
 }
-.soil-auto-card .soil-fertilizer-save{
-  justify-self:start;margin-top:2px;
-  color:#fff!important;
+#soilSaveFertilizer{
+  justify-self:start;margin-top:2px;color:#fff!important;
   background:linear-gradient(var(--accent),var(--accent)) padding-box,
     conic-gradient(from var(--profile-neon-angle,0deg),#00e5ff 0deg,#477bff 72deg,#bd4dff 144deg,#ff4da6 216deg,#ffb347 288deg,#00e5ff 360deg) border-box!important;
   box-shadow:0 0 7px rgba(0,220,190,.22),0 0 15px rgba(129,75,255,.16)!important;
 }
-.soil-auto-card .soil-fertilizer-add:hover,
-.soil-auto-card .soil-fertilizer-save:hover,
-.soil-auto-card .soil-fertilizer-add:focus-visible,
-.soil-auto-card .soil-fertilizer-save:focus-visible{
+#soilAddFertilizer:hover,#soilSaveFertilizer:hover,
+#soilAddFertilizer:focus-visible,#soilSaveFertilizer:focus-visible{
   transform:translateY(-1px);outline:none!important;
   box-shadow:0 0 8px rgba(0,220,190,.30),0 0 18px rgba(129,75,255,.22)!important;
   filter:brightness(1.03);
 }
-.soil-auto-card .soil-custom-fertilizer{
+#soilNewFertilizer{
   display:grid;gap:10px;margin-top:10px;padding:14px;
   border:1px solid var(--line);border-radius:12px;
   background:rgba(255,255,255,.78);
 }
-.soil-auto-card .soil-custom-fertilizer[hidden]{display:none}
-.soil-auto-card .soil-custom-fertilizer label{
-  display:grid;gap:6px;color:var(--ink-2);font-size:12px;font-weight:600;
-}
-.soil-auto-card .soil-custom-fertilizer input{
+#soilNewFertilizer[hidden]{display:none}
+#soilNewFertilizer label{display:grid;gap:6px;color:var(--ink-2);font-size:12px;font-weight:600}
+#soilNewFertilizer input{
   box-sizing:border-box;width:100%;min-width:0;min-height:42px;
   padding:9px 10px;border:1px solid var(--line);border-radius:9px;
   background:#fff;color:var(--ink);font:inherit;font-size:14px;
 }
-.soil-auto-card .soil-custom-fertilizer .soil-grade{
-  display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;
-}
+#soilNewFertilizer .soil-grade{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
 @media(max-width:420px){
-  .soil-auto-card .soil-fertilizer-add,.soil-auto-card .soil-fertilizer-save{width:100%}
-  .soil-auto-card .soil-custom-fertilizer{padding:11px}
+  #soilAddFertilizer,#soilSaveFertilizer{width:100%}
+  #soilNewFertilizer{padding:11px}
 }
 @media(prefers-reduced-motion:reduce){
-  .soil-auto-card .soil-fertilizer-add,.soil-auto-card .soil-fertilizer-save{animation:none}
+  #soilAddFertilizer,#soilSaveFertilizer{animation:none}
 }
