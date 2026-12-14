@@ -3608,3 +3608,51 @@ tbody td { font-variant-numeric: tabular-nums; }
   background-color:#fff !important;
   color:#26352d !important;
 }
+
+
+/* v36: make crop and stage controls visually match the soil-type trigger. */
+#soilModule #soilCrop,
+#soilModule #soilStage,
+#soilModule #soilCrop:hover,
+#soilModule #soilStage:hover,
+#soilModule #soilCrop:focus,
+#soilModule #soilStage:focus,
+#soilModule #soilCrop:focus-visible,
+#soilModule #soilStage:focus-visible {
+  display:block !important;
+  width:100% !important;
+  min-width:0 !important;
+  min-height:44px !important;
+  box-sizing:border-box !important;
+  padding:9px 38px 9px 12px !important;
+  border:2px solid transparent !important;
+  border-radius:10px !important;
+  -webkit-appearance:none !important;
+  appearance:none !important;
+  background-color:#fff !important;
+  background-image:
+    linear-gradient(#fff,#fff),
+    conic-gradient(from var(--profile-neon-angle,0deg),#00e5ff 0deg,#477bff 72deg,#bd4dff 144deg,#ff4da6 216deg,#ffb347 288deg,#00e5ff 360deg),
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 16 16'%3E%3Cpath d='m4 6 4 4 4-4' fill='none' stroke='%2326352d' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") !important;
+  background-origin:padding-box,border-box,padding-box !important;
+  background-clip:padding-box,border-box,padding-box !important;
+  background-position:center,center,right 12px center !important;
+  background-size:auto,auto,16px 16px !important;
+  background-repeat:no-repeat !important;
+  color:#26352d !important;
+  font:inherit !important;
+  font-weight:600 !important;
+  line-height:1.35 !important;
+  box-shadow:0 0 7px rgba(0,220,190,.22),0 0 15px rgba(129,75,255,.16) !important;
+  animation:profileNeonOrbit 3.2s linear infinite !important;
+  cursor:pointer !important;
+  outline:none !important;
+}
+#soilModule #soilCrop option,
+#soilModule #soilStage option {
+  background:#fff !important;
+  color:#26352d !important;
+}
+@media(prefers-reduced-motion:reduce) {
+  #soilModule #soilCrop,#soilModule #soilStage { animation:none !important; }
+}
