@@ -3,7 +3,7 @@ const VERSION = '1.8.0';
 const BUILD = '75a5894297';
 const CACHE = 'hydro-v1.8.0-75a5894297';
 const META = 'hydro-meta';
-const ASSETS = ["./", "ru/", "en/", "fr/", "de/", "es/", "style.css", "i18n.js", "i18n.extra.js", "calc.js", "app.js", "soil.js", "manifest.webmanifest", "icons/icon-192.png", "icons/icon-512.png", "icons/icon-maskable-512.png"].map(p => new URL(p, self.location).href);
+const ASSETS = ["./", "ru/", "en/", "fr/", "de/", "es/", "style.css", "i18n.js", "i18n.extra.js", "calc.js", "app.js", "manifest.webmanifest", "icons/icon-192.png", "icons/icon-512.png", "icons/icon-maskable-512.png"].map(p => new URL(p, self.location).href);
 
 async function getApproved() {
   try {
