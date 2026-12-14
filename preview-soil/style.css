@@ -3563,3 +3563,48 @@ tbody td { font-variant-numeric: tabular-nums; }
 @media(prefers-reduced-motion:reduce) {
   #soilModule #soilCrop,#soilModule #soilStage { animation:none !important; }
 }
+
+
+/* v35: force consistent white selector faces in the soil module. */
+#soilModule #soilCrop,
+#soilModule #soilStage {
+  -webkit-appearance:none !important;
+  appearance:none !important;
+  background-color:#fff !important;
+  background-image:
+    linear-gradient(#fff,#fff),
+    conic-gradient(from var(--profile-neon-angle,0deg),#00e5ff 0deg,#477bff 72deg,#bd4dff 144deg,#ff4da6 216deg,#ffb347 288deg,#00e5ff 360deg) !important;
+  background-origin:padding-box,border-box !important;
+  background-clip:padding-box,border-box !important;
+  color:#26352d !important;
+  border:2px solid transparent !important;
+  border-radius:10px !important;
+  box-shadow:0 0 7px rgba(0,220,190,.22),0 0 15px rgba(129,75,255,.16) !important;
+  animation:profileNeonOrbit 3.2s linear infinite !important;
+}
+#soilModule #soilCrop:hover,
+#soilModule #soilStage:hover,
+#soilModule #soilCrop:focus,
+#soilModule #soilStage:focus {
+  background-color:#fff !important;
+  color:#26352d !important;
+  outline:none !important;
+}
+#soilModule #soilTextureTrigger,
+#soilModule #soilTextureTrigger:hover,
+#soilModule #soilTextureTrigger[aria-expanded="true"],
+#soilModule #soilTextureTrigger:focus-visible {
+  background-color:#fff !important;
+  background-image:
+    linear-gradient(#fff,#fff),
+    conic-gradient(from var(--profile-neon-angle,0deg),#00e5ff 0deg,#477bff 72deg,#bd4dff 144deg,#ff4da6 216deg,#ffb347 288deg,#00e5ff 360deg) !important;
+  background-origin:padding-box,border-box !important;
+  background-clip:padding-box,border-box !important;
+  color:#26352d !important;
+}
+#soilModule #soilTextureMenu,
+#soilModule #soilTextureMenu .soil-texture-option,
+#soilModule #soilTextureMenu .soil-texture-option.is-selected {
+  background-color:#fff !important;
+  color:#26352d !important;
+}
