@@ -165,7 +165,8 @@ with sync_playwright() as p:
           page.locator(".soil-recipe-big").nth(0).inner_text())
 
     # Mobile viewport: no horizontal overflow and key actions remain usable.
-    mobile = context.new_page(viewport={"width": 390, "height": 844})
+    mobile = context.new_page()
+    mobile.set_viewport_size({"width": 390, "height": 844})
     mobile.goto(BASE)
     mobile.wait_for_function("typeof switchTab === 'function' && typeof renderSoilModule === 'function'")
     open_soil(mobile)
@@ -176,7 +177,8 @@ with sync_playwright() as p:
 
     # Alternate preview entrypoints must load without JS errors.
     for filename in ["mobile-tabs.html", "soil-dose-preview.html"]:
-        alt = context.new_page(viewport={"width": 390, "height": 844})
+        alt = context.new_page()
+        alt.set_viewport_size({"width": 390, "height": 844})
         alt_errors = []
         alt.on("pageerror", lambda e, bucket=alt_errors: bucket.append(str(e)))
         alt.goto(BASE + filename)
