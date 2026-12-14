@@ -3756,3 +3756,51 @@ tbody td { font-variant-numeric: tabular-nums; }
  color:var(--accent) !important;
  font-weight:800 !important;
 }
+
+
+/* v40: restore the accepted white/neon appearance for all three soil selectors.
+   Keep the Culture/Stage popup as an overlay matching the Soil Type popup. */
+#soilModule #soilTextureTrigger,
+#soilModule #soilCropTrigger,
+#soilModule #soilStageTrigger,
+#soilModule #soilTextureTrigger:hover,
+#soilModule #soilCropTrigger:hover,
+#soilModule #soilStageTrigger:hover,
+#soilModule #soilTextureTrigger:focus-visible,
+#soilModule #soilCropTrigger:focus-visible,
+#soilModule #soilStageTrigger:focus-visible,
+#soilModule #soilTextureTrigger[aria-expanded="true"],
+#soilModule #soilCropTrigger[aria-expanded="true"],
+#soilModule #soilStageTrigger[aria-expanded="true"] {
+  box-sizing:border-box !important;
+  min-height:44px !important;
+  border:2px solid transparent !important;
+  border-radius:10px !important;
+  background:linear-gradient(#fff,#fff) padding-box,
+    conic-gradient(from var(--profile-neon-angle,0deg),#00e5ff 0deg,#477bff 72deg,#bd4dff 144deg,#ff4da6 216deg,#ffb347 288deg,#00e5ff 360deg) border-box !important;
+  color:#26352d !important;
+  box-shadow:0 0 7px rgba(0,220,190,.22),0 0 15px rgba(129,75,255,.16) !important;
+  font:inherit !important;
+  font-weight:600 !important;
+  outline:none !important;
+  cursor:pointer !important;
+}
+#soilModule #soilTextureTrigger,
+#soilModule #soilCropTrigger,
+#soilModule #soilStageTrigger {
+  width:100% !important;
+}
+#soilModule #soilTextureTrigger .soil-texture-chevron,
+#soilModule #soilCropTrigger .soil-texture-chevron,
+#soilModule #soilStageTrigger .soil-texture-chevron { color:#26352d !important; }
+#soilModule .soil-choice-picker { position:relative !important; overflow:visible !important; }
+#soilModule .soil-choice-picker .soil-choice-menu {
+  position:absolute !important; top:calc(100% + 6px) !important;
+  right:0 !important; bottom:auto !important; left:0 !important;
+  z-index:30 !important; width:auto !important; max-height:260px !important;
+  overflow:auto !important; margin:0 !important; padding:5px !important;
+  border:1px solid var(--line-strong) !important; border-radius:12px !important;
+  background:var(--panel) !important; box-shadow:0 12px 30px rgba(20,35,25,.16) !important;
+  animation:none !important;
+}
+#soilModule .soil-choice-picker .soil-choice-menu[hidden] { display:none !important; }
