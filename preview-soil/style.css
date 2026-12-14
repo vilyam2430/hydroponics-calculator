@@ -3261,3 +3261,38 @@ tbody td { font-variant-numeric: tabular-nums; }
 
 /* Native calculator-styled soil texture picker */
 .soil-texture-picker{position:relative;width:100%}.soil-texture-trigger{display:flex;align-items:center;justify-content:space-between;gap:12px;width:100%;min-height:44px;padding:9px 12px;border:1px solid var(--line-strong);border-radius:10px;background:var(--panel-2);color:var(--ink);font:inherit;font-weight:600;text-align:left;cursor:pointer;transition:border-color .18s,box-shadow .18s}.soil-texture-trigger:hover,.soil-texture-trigger[aria-expanded=true]{border-color:var(--accent);box-shadow:0 0 0 3px rgba(64,142,91,.12)}.soil-texture-chevron{color:var(--ink-2);font-size:18px;transition:transform .18s}.soil-texture-trigger[aria-expanded=true] .soil-texture-chevron{transform:rotate(180deg)}.soil-texture-menu{position:absolute;z-index:30;top:calc(100% + 6px);left:0;right:0;padding:5px;border:1px solid var(--line-strong);border-radius:12px;background:var(--panel);box-shadow:0 12px 30px rgba(20,35,25,.16);max-height:260px;overflow:auto}.soil-texture-menu[hidden]{display:none}.soil-texture-option{display:flex;align-items:center;justify-content:space-between;gap:10px;width:100%;min-height:40px;padding:8px 10px;border:0;border-radius:8px;background:transparent;color:var(--ink);font:inherit;text-align:left;cursor:pointer}.soil-texture-option:hover{background:var(--panel-2)}.soil-texture-option.is-selected{background:rgba(68,145,91,.13);font-weight:700}.soil-texture-info{margin-top:12px;padding:12px 14px;border:1px solid var(--line);border-left:3px solid var(--accent);border-radius:10px;background:var(--panel-2);color:var(--ink)}.soil-texture-info strong{display:block;margin-bottom:4px;font-size:.94rem}.soil-texture-info p{margin:0;color:var(--ink-2);font-size:.9rem;line-height:1.5}
+
+
+/* Soil texture selection: clear active-state highlight */
+.soil-texture-trigger {
+  border-color: var(--accent-line);
+  background: linear-gradient(135deg, var(--accent-soft), var(--panel));
+  box-shadow: inset 0 1px 0 rgba(255,255,255,.75), 0 2px 8px rgba(25,105,68,.08);
+}
+.soil-texture-trigger:hover,
+.soil-texture-trigger[aria-expanded="true"] {
+  border-color: var(--accent);
+  background: var(--accent-soft);
+  box-shadow: 0 0 0 3px rgba(25,105,68,.16), 0 4px 14px rgba(25,105,68,.12);
+}
+.soil-texture-option.is-selected {
+  background: linear-gradient(90deg, var(--accent-soft), rgba(231,243,236,.55));
+  color: var(--accent-hover);
+  box-shadow: inset 3px 0 0 var(--accent);
+  font-weight: 750;
+}
+.soil-texture-option.is-selected span:last-child {
+  color: var(--accent);
+  font-weight: 800;
+}
+.soil-texture-option:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: -2px;
+}
+.soil-texture-info {
+  background: linear-gradient(120deg, var(--accent-soft), var(--panel-2) 72%);
+  border-color: var(--accent-line);
+  border-left-width: 4px;
+  box-shadow: 0 3px 12px rgba(25,105,68,.07);
+}
+.soil-texture-info strong { color: var(--accent-hover); }
