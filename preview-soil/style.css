@@ -3528,3 +3528,38 @@ tbody td { font-variant-numeric: tabular-nums; }
 @media(prefers-reduced-motion:reduce) {
   #soilModule .soil-texture-picker:has(> #soilTextureTrigger[aria-expanded="true"]) { animation:none !important; }
 }
+
+
+/* Match crop and growth-stage selectors to the animated neon soil-type control. */
+#soilModule #soilCrop,
+#soilModule #soilStage {
+  box-sizing:border-box !important;
+  min-height:44px !important;
+  padding:9px 36px 9px 12px !important;
+  border:2px solid transparent !important;
+  border-radius:10px !important;
+  background:
+    linear-gradient(#fff,#fff) padding-box,
+    conic-gradient(from var(--profile-neon-angle,0deg),#00e5ff 0deg,#477bff 72deg,#bd4dff 144deg,#ff4da6 216deg,#ffb347 288deg,#00e5ff 360deg) border-box !important;
+  color:#26352d !important;
+  box-shadow:0 0 7px rgba(0,220,190,.22),0 0 15px rgba(129,75,255,.16) !important;
+  animation:profileNeonOrbit 3.2s linear infinite !important;
+  cursor:pointer;
+}
+#soilModule #soilCrop:hover,
+#soilModule #soilStage:hover,
+#soilModule #soilCrop:focus,
+#soilModule #soilStage:focus,
+#soilModule #soilCrop:focus-visible,
+#soilModule #soilStage:focus-visible {
+  border-color:transparent !important;
+  background:
+    linear-gradient(#fff,#fff) padding-box,
+    conic-gradient(from var(--profile-neon-angle,0deg),#00e5ff 0deg,#477bff 72deg,#bd4dff 144deg,#ff4da6 216deg,#ffb347 288deg,#00e5ff 360deg) border-box !important;
+  color:#26352d !important;
+  outline:none !important;
+  box-shadow:0 0 8px rgba(0,220,190,.30),0 0 18px rgba(129,75,255,.22) !important;
+}
+@media(prefers-reduced-motion:reduce) {
+  #soilModule #soilCrop,#soilModule #soilStage { animation:none !important; }
+}
