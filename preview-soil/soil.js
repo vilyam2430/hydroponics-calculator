@@ -194,6 +194,8 @@ function renderAutoPlan(){
   const pg=Number(document.getElementById('soilPackageGrams').value),pl=Number(document.getElementById('soilPackageLitres').value);
   const placeNow=document.getElementById('soilRecipePlace').value;
   if(!Number.isFinite(w)||w<=0||!Number.isFinite(g)||g<=0||Object.values(c).some(v=>!Number.isFinite(v)||v<0||v>100)){out.textContent=t.noDose;return;}
+  const q={product:prod,place:placeNow,water:w,grams:g,comp:c,packageGrams:pg,packageLitres:pl};
+  save(q);
   const target=(placeNow==='pot'?30:40)*([0.65,0.65,1,1.15,0.65][stage]||1);
   const hasLabel=pg>0&&pl>0;
   if((pg>0)!==(pl>0)){out.textContent=t.enterBoth;return;}
@@ -213,12 +215,10 @@ function renderAutoPlan(){
   '<div><strong>'+t.grams+'</strong><div class="soil-recipe-big">'+(litresForGrams===null?'—':fmt(litresForGrams)+' л')+'</div><p>'+t.volume+'</p></div></div>'+
   '<p>'+basis+'</p><strong>'+t.ppm+'</strong><div class="soil-auto-grid">'+rows.join('')+'</div>'+
   (warnings.length?'<p class="soil-recipe-warning">'+warnings.join(' ')+'</p>':'')+'<p>'+t.mix+'</p>';
-  const q={product:prod,place:placeNow,water:w,grams:g,comp:c,packageGrams:pg,packageLitres:pl};
-  save(q);
  }
  ['soilRecipeWater','soilRecipeGrams','soilPackageGrams','soilPackageLitres'].forEach(id=>document.getElementById(id).addEventListener('input',show));
  document.getElementById('soilAddFertilizer').onclick=()=>{document.getElementById('soilNewFertilizer').hidden=!document.getElementById('soilNewFertilizer').hidden;};
- document.getElementById('soilSaveFertilizer').onclick=()=>{const nm=document.getElementById('soilNewFertName').value.trim(),nc={};host.querySelectorAll('[data-new-comp]').forEach(el=>nc[el.dataset.newComp]=Number(el.value)||0);if(!nm||Object.values(nc).some(v=>v<0||v>100)){document.getElementById('soilNewFertName').focus();return;}const o=saved();o.userFertilizers=Array.isArray(o.userFertilizers)?o.userFertilizers:[];o.userFertilizers.push({name:nm,comp:nc,n:nc.n||0,p:nc.p2o5||0,k:nc.k2o||0});o.recipe={...(o.recipe||{}),product:'user:'+(o.userFertilizers.length-1),comp:nc};try{localStorage.setItem(KEY,JSON.stringify(o))}catch(e){}renderAutoPlan();};
+ document.getElementById('soilSaveFertilizer').onclick=()=>{const nm=document.getElementById('soilNewFertName').value.trim(),nc={};host.querySelectorAll('[data-new-comp]').forEach(el=>nc[el.dataset.newComp]=Number(el.value)||0);if(!nm||Object.values(nc).some(v=>v<0||v>100)){document.getElementById('soilNewFertName').focus();return;}const o=saved();o.userFertilizers=Array.isArray(o.userFertilizers)?o.userFertilizers:[];o.userFertilizers.push({name:nm,comp:nc,n:nc.n||0,p:nc.p2o5||0,k:nc.k2o||0});o.recipe={...(o.recipe||{}),product:'user:'+(o.userFertilizers.length-1),comp:nc,packageGrams:0,packageLitres:0};try{localStorage.setItem(KEY,JSON.stringify(o))}catch(e){}renderAutoPlan();};
  document.getElementById('soilRecipePlace').onchange=()=>{show();};
  document.getElementById('soilRecipeProduct').onchange=()=>{const o=saved();o.recipe={...(o.recipe||{}),product:document.getElementById('soilRecipeProduct').value,comp:null,packageGrams:0,packageLitres:0};try{localStorage.setItem(KEY,JSON.stringify(o))}catch(e){}renderAutoPlan();};
 
