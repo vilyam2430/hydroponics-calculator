@@ -3190,3 +3190,36 @@ tbody td { font-variant-numeric: tabular-nums; }
 .soil-recipe-big{margin:5px 0;color:var(--accent);font-size:30px;font-weight:800;font-variant-numeric:tabular-nums}
 .soil-recipe-warning{margin:10px 0 0;padding:10px 12px;border-radius:9px;background:var(--warn-bg);color:var(--warn);font-size:12px;line-height:1.5}
 @media(max-width:520px){.soil-recipe-grid{grid-template-columns:1fr}}
+
+
+/* Soil module fertilizer editor buttons — match the calculator's green action system */
+.soil-auto-card .soil-fertilizer-add{
+  display:inline-flex;align-items:center;justify-content:center;
+  min-height:40px;margin-top:12px;padding:9px 16px;
+  border-radius:10px;font-size:13.5px;font-weight:700;
+}
+.soil-auto-card .soil-custom-fertilizer{
+  display:grid;gap:10px;margin-top:10px;padding:14px;
+  border:1px solid var(--line);border-radius:12px;
+  background:rgba(255,255,255,.78);
+}
+.soil-auto-card .soil-custom-fertilizer[hidden]{display:none}
+.soil-auto-card .soil-custom-fertilizer label{
+  display:grid;gap:6px;color:var(--ink-2);font-size:12px;font-weight:600;
+}
+.soil-auto-card .soil-custom-fertilizer input{
+  box-sizing:border-box;width:100%;min-width:0;min-height:42px;
+  padding:9px 10px;border:1px solid var(--line);border-radius:9px;
+  background:#fff;color:var(--ink);font:inherit;font-size:14px;
+}
+.soil-auto-card .soil-custom-fertilizer .soil-grade{
+  display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;
+}
+.soil-auto-card .soil-fertilizer-save{
+  justify-self:start;min-height:40px;margin-top:2px;padding:9px 18px;
+  border-radius:10px;font-size:13.5px;font-weight:700;
+}
+@media(max-width:420px){
+  .soil-auto-card .soil-fertilizer-add,.soil-auto-card .soil-fertilizer-save{width:100%}
+  .soil-auto-card .soil-custom-fertilizer{padding:11px}
+}
