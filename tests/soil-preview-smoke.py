@@ -51,10 +51,10 @@ with sync_playwright() as p:
         errors = []
         page.on("pageerror", lambda e, bucket=errors: bucket.append(str(e)))
         page.goto(BASE + path)
-        page.wait_for_function("typeof switchTab === 'function' && document.readyState === 'complete'")
+        page.wait_for_function("typeof switchTab === 'function' && typeof renderSoilModule === 'function' && document.readyState === 'complete'")
         page.evaluate("localStorage.clear()")
         page.reload()
-        page.wait_for_function("typeof switchTab === 'function'")
+        page.wait_for_function("typeof switchTab === 'function' && typeof renderSoilModule === 'function'")
         open_soil(page)
         check(f"[{lang}] document language", page.evaluate("document.documentElement.lang") == lang)
         check(f"[{lang}] soil module opens", page.is_visible("#soilModule") and page.is_visible("#soilAutoPlan"))
@@ -68,7 +68,7 @@ with sync_playwright() as p:
     errors = []
     page.on("pageerror", lambda e: errors.append(str(e)))
     page.goto(BASE)
-    page.wait_for_function("typeof switchTab === 'function'")
+    page.wait_for_function("typeof switchTab === 'function' && typeof renderSoilModule === 'function'")
     page.evaluate("localStorage.clear()")
     page.reload()
     open_soil(page)
@@ -167,7 +167,7 @@ with sync_playwright() as p:
     # Mobile viewport: no horizontal overflow and key actions remain usable.
     mobile = context.new_page(viewport={"width": 390, "height": 844})
     mobile.goto(BASE)
-    mobile.wait_for_function("typeof switchTab === 'function'")
+    mobile.wait_for_function("typeof switchTab === 'function' && typeof renderSoilModule === 'function'")
     open_soil(mobile)
     overflow = mobile.evaluate("document.documentElement.scrollWidth - document.documentElement.clientWidth")
     check("Mobile soil view has no horizontal scroll", overflow <= 1, overflow)
@@ -180,7 +180,7 @@ with sync_playwright() as p:
         alt_errors = []
         alt.on("pageerror", lambda e, bucket=alt_errors: bucket.append(str(e)))
         alt.goto(BASE + filename)
-        alt.wait_for_function("typeof switchTab === 'function'")
+        alt.wait_for_function("typeof switchTab === 'function' && typeof renderSoilModule === 'function'")
         open_soil(alt)
         check(f"{filename} loads soil module without JS errors", not alt_errors, alt_errors[:3])
         alt.close()
