@@ -161,16 +161,17 @@ const LIQUID_PRODUCTS=[
 function renderAutoPlan(){
  const host=document.getElementById('soilAutoPlan');if(!host)return;
  const t=PLACE_TEXT[lang()]||PLACE_TEXT.uk,stage=Math.max(0,Math.min(4,Number(num('soilStage')||0)));
+ const esc=x=>String(x).replace(/[&<>\"']/g,ch=>({'&':'&amp;','<':'&lt;','>':'&gt;','\"':'&quot;',\"'\":'&#39;'}[ch]));
  const root=saved(),sr=root.recipe||{},users=Array.isArray(root.userFertilizers)?root.userFertilizers:[];
  const prod=sr.product||'npk',userIndex=prod.indexOf('user:')===0?Number(prod.slice(5)):-1,user=userIndex>=0?users[userIndex]:null;
  const builtin=LIQUID_PRODUCTS.find(x=>x.id===prod)||LIQUID_PRODUCTS[0];
  const comp=user?(user.comp||{n:user.n||0,p2o5:user.p||0,k2o:user.k||0}):(sr.comp||builtin.comp);
  const name=user?user.name:fertName(builtin.id),place=sr.place||'ground',water=sr.water??10,grams=sr.grams??10;
- const options=LIQUID_PRODUCTS.map(x=>'<option value="'+x.id+'" '+(prod===x.id?'selected':'')+'>'+fertName(x.id)+' ('+Object.entries(x.comp).map(([k,v])=>v?((k==='p2o5'?'P₂O₅':k==='k2o'?'K₂O':k.toUpperCase())+' '+v):'').filter(Boolean).join(' · ')+')</option>').join('')+users.map((x,i)=>'<option value="user:'+i+'" '+(prod==='user:'+i?'selected':'')+''+esc(x.name)+'</option>').join('');
+ const options=LIQUID_PRODUCTS.map(x=>'<option value="'+x.id+'" '+(prod===x.id?'selected':'')+'>'+fertName(x.id)+' ('+Object.entries(x.comp).map(([k,v])=>v?((k==='p2o5'?'P₂O₅':k==='k2o'?'K₂O':k.toUpperCase())+' '+v):'').filter(Boolean).join(' · ')+')</option>').join('')+users.map((x,i)=>'<option value="user:'+i+'" '+(prod==='user:'+i?'selected':'')+'>'+esc(x.name)+'</option>').join('');
  const compFields=ELEMENTS.map(([key,label])=>'<label>'+label+' (%)<input data-comp="'+key+'" type="number" min="0" max="100" step="0.01" value="'+Number(comp[key]||0)+'"></label>').join('');
  host.innerHTML='<div class="soil-recipe-desc">'+t.basis+'</div>'+
  '<div class="soil-recipe-grid"><label>'+t.place+'<select id="soilRecipePlace"><option value="ground" '+(place==='ground'?'selected':'')+'>'+t.ground+'</option><option value="pot" '+(place==='pot'?'selected':'')+'>'+t.pot+'</option></select></label>'+
- '<label>Удобрение<select id="soilRecipeProduct">'+options+'</select></label>'+
+ '<label>'+t.fertName+'<select id="soilRecipeProduct">'+options+'</select></label>'+
  '<label>'+t.water+' (л)<input id="soilRecipeWater" type="number" min="0.1" step="0.5" value="'+water+'"></label>'+
  '<label>'+t.grams+' (г)<input id="soilRecipeGrams" type="number" min="0.01" step="0.1" value="'+grams+'"></label></div>'+
  '<details class="soil-composition-details" open><summary>'+t.pack+' — '+esc(name)+'</summary><div class="soil-composition-grid">'+compFields+'</div>'+
