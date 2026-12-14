@@ -165,10 +165,9 @@ function renderAutoPlan(){
  const root=saved(),sr=root.recipe||{},users=Array.isArray(root.userFertilizers)?root.userFertilizers:[];
  const prod=sr.product||'npk',userIndex=prod.indexOf('user:')===0?Number(prod.slice(5)):-1,user=userIndex>=0?users[userIndex]:null;
  const builtin=LIQUID_PRODUCTS.find(x=>x.id===prod)||LIQUID_PRODUCTS[0];
- const comp=user?(user.comp||{n:user.n||0,p2o5:user.p||0,k2o:user.k||0}):(sr.comp||builtin.comp);
+ const comp=user?(user.comp||{n:user.n||0,p2o5:user.p||0,k2o:user.k||0}):builtin.comp;
  const name=user?user.name:builtin.name,place=sr.place||'ground',water=sr.water??10,grams=sr.grams??10;
  const options=LIQUID_PRODUCTS.map(x=>'<option value="'+x.id+'" '+(prod===x.id?'selected':'')+'>'+x.name+' ('+Object.entries(x.comp).map(([k,v])=>v?((k==='p2o5'?'P₂O₅':k==='k2o'?'K₂O':k.toUpperCase())+' '+v):'').filter(Boolean).join(' · ')+')</option>').join('')+users.map((x,i)=>'<option value="user:'+i+'" '+(prod==='user:'+i?'selected':'')+'>'+esc(x.name)+'</option>').join('');
- const compFields=ELEMENTS.map(([key,label])=>'<label>'+label+' (%)<input data-comp="'+key+'" type="number" min="0" max="100" step="0.01" value="'+Number(comp[key]||0)+'"></label>').join('');
  host.innerHTML='<div class="soil-recipe-desc">'+t.basis+'</div>'+
  '<div class="soil-recipe-grid"><label>'+t.place+'<select id="soilRecipePlace"><option value="ground" '+(place==='ground'?'selected':'')+'>'+t.ground+'</option><option value="pot" '+(place==='pot'?'selected':'')+'>'+t.pot+'</option></select></label>'+
  '<label>'+t.fertName+'<select id="soilRecipeProduct">'+options+'</select></label>'+
@@ -180,13 +179,12 @@ function renderAutoPlan(){
  '<p class="soil-auto-note">'+(t.stage[stage]||'')+'</p><p class="soil-recipe-warning">'+t.warning+'</p>';
  const fmt=x=>Number(x).toLocaleString(lang(),{maximumFractionDigits:2});
  function save(q){const o=saved();o.recipe=q;try{localStorage.setItem(KEY,JSON.stringify(o))}catch(e){}}
- function readComp(){const c={};host.querySelectorAll('[data-comp]').forEach(el=>c[el.dataset.comp]=Number(el.value)||0);return c;}
  function show(){
   const out=document.getElementById('soilRecipeResult');if(!out)return;
-  const c=readComp(),w=Number(document.getElementById('soilRecipeWater').value),g=Number(document.getElementById('soilRecipeGrams').value);
+  const c={...(comp||{})},w=Number(document.getElementById('soilRecipeWater').value),g=Number(document.getElementById('soilRecipeGrams').value);
   const pg=Number(document.getElementById('soilPackageGrams').value),pl=Number(document.getElementById('soilPackageLitres').value);
   const placeNow=document.getElementById('soilRecipePlace').value;
-  if(!Number.isFinite(w)||w<=0||!Number.isFinite(g)||g<=0||Object.values(c).some(v=>v<0||v>100)){out.textContent=t.noDose;return;}
+  if(!Number.isFinite(w)||w<=0||!Number.isFinite(g)||g<=0||Object.values(c).some(v=>!Number.isFinite(v)||v<0||v>100)){out.textContent=t.noDose;return;}
   const target=(placeNow==='pot'?30:40)*([0.65,0.65,1,1.15,0.65][stage]||1);
   const hasLabel=pg>0&&pl>0;
   if((pg>0)!==(pl>0)){out.textContent=t.enterBoth;return;}
@@ -212,7 +210,6 @@ function renderAutoPlan(){
  ['soilRecipeWater','soilRecipeGrams','soilPackageGrams','soilPackageLitres'].forEach(id=>document.getElementById(id).addEventListener('input',show));
  document.getElementById('soilAddFertilizer').onclick=()=>{document.getElementById('soilNewFertilizer').hidden=!document.getElementById('soilNewFertilizer').hidden;};
  document.getElementById('soilSaveFertilizer').onclick=()=>{const nm=document.getElementById('soilNewFertName').value.trim(),nc={};host.querySelectorAll('[data-new-comp]').forEach(el=>nc[el.dataset.newComp]=Number(el.value)||0);if(!nm||Object.values(nc).some(v=>v<0||v>100)){document.getElementById('soilNewFertName').focus();return;}const o=saved();o.userFertilizers=Array.isArray(o.userFertilizers)?o.userFertilizers:[];o.userFertilizers.push({name:nm,comp:nc,n:nc.n||0,p:nc.p2o5||0,k:nc.k2o||0});o.recipe={...(o.recipe||{}),product:'user:'+(o.userFertilizers.length-1),comp:nc};try{localStorage.setItem(KEY,JSON.stringify(o))}catch(e){}renderAutoPlan();};
- host.querySelectorAll('[data-comp]').forEach(el=>el.addEventListener('input',show));
  document.getElementById('soilRecipePlace').onchange=()=>{show();};
  document.getElementById('soilRecipeProduct').onchange=()=>{const o=saved();o.recipe={...(o.recipe||{}),product:document.getElementById('soilRecipeProduct').value,comp:null,packageGrams:0,packageLitres:0};try{localStorage.setItem(KEY,JSON.stringify(o))}catch(e){}renderAutoPlan();};
 
