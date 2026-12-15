@@ -215,9 +215,18 @@ with sync_playwright() as p:
                         tableScroll:table.scrollWidth, contained:wr.right <= innerWidth + 1,
                         internallyScrollable:wrap.scrollWidth > wrap.clientWidth};
             }""", table_id)
-            check(f'mobile {tab} table stays inside scroll wrapper',
-                  table_state.get('found') and table_state.get('contained') and table_state.get('internallyScrollable'),
-                  table_state)
+            if tab == 'recipe':
+                # Fertilizer composition is intentionally rendered as fitting cards on mobile,
+                # so unlike the diary table it must NOT require horizontal scrolling.
+                check('mobile recipe fertilizer cards fit wrapper',
+                      table_state.get('found') and table_state.get('contained')
+                      and not table_state.get('internallyScrollable')
+                      and table_state.get('tableScroll', 9999) <= table_state.get('wrapperClient', 0) + 1,
+                      table_state)
+            else:
+                check(f'mobile {tab} table stays inside scroll wrapper',
+                      table_state.get('found') and table_state.get('contained') and table_state.get('internallyScrollable'),
+                      table_state)
     mp.evaluate("switchTab('log')"); mp.screenshot(path='/tmp/shot_mobile_log.png')
     m.close()
 
