@@ -55,6 +55,813 @@
     <link rel="apple-touch-icon" href="{{ROOT}}icons/icon-192.png">
 {{HREFLANG}}
 {{LANG_BOOT}}
+
+<style id="soil-mobile-tabs-final">
+@media screen and (max-width: 760px) {
+  html body .container nav.tabs {
+    display: grid !important;
+    grid-template-columns: repeat(5, minmax(0, 1fr)) !important;
+    grid-auto-flow: column !important;
+    flex-wrap: nowrap !important;
+    gap: 2px !important;
+    width: 100% !important;
+    overflow: hidden !important;
+  }
+  html body .container nav.tabs > button.tab-btn {
+    display: flex !important;
+    flex: none !important;
+    width: auto !important;
+    min-width: 0 !important;
+    max-width: none !important;
+    padding: 6px 0 !important;
+    margin: 0 !important;
+    flex-direction: column !important;
+    align-items: center !important;
+    justify-content: center !important;
+    white-space: nowrap !important;
+    font-size: 9px !important;
+    line-height: 1.1 !important;
+  }
+  html body .container nav.tabs > button.tab-btn span {
+    max-width: 100% !important;
+    overflow: hidden !important;
+    white-space: nowrap !important;
+  }
+  html body .container nav.tabs > button.tab-btn svg {
+    width: 14px !important;
+    height: 14px !important;
+  }
+}
+</style>
+<style id="visible-section-backgrounds-v56">
+html body { background:#e5ece7 !important; }
+html body .container { background:transparent !important; }
+html body .container section.card[data-tab="recipe"] { background:#d5ead9 !important; border:2px solid #78ad86 !important; }
+html body .container section.card[data-tab="ph"] { background:#d5e4f6 !important; border:2px solid #7da4d1 !important; }
+html body .container section.card[data-tab="ec"] { background:#f5e3c3 !important; border:2px solid #d4a65d !important; }
+html body .container section.card[data-tab="ab"] { background:#e5d9f2 !important; border:2px solid #a78bc9 !important; }
+html body .container section.card[data-tab="log"] { background:#d4e4e9 !important; border:2px solid #7fa5b3 !important; }
+html body .container section.card[data-tab] > .panel-head { background:rgba(255,255,255,.55) !important; border-radius:12px !important; padding:14px 16px !important; }
+html body .container section.card[data-tab] .result,
+html body .container section.card[data-tab] .ph-step,
+html body .container section.card[data-tab] .log-chart,
+html body .container section.card[data-tab] .log-charts,
+html body .container section.card[data-tab] .faq-card,
+html body .container section.card[data-tab] .how-card { background:rgba(255,255,255,.88) !important; }
+</style>
+<style id="typography-hierarchy-v57">
+/* Typography system: visual-only, no layout or calculation changes. */
+:root{
+ --type-ink:#172b21;--type-muted:#53695c;--type-soft:#718277;
+ --type-green:#145d39;--type-blue:#285b89;
+}
+html body{
+ font-family:Inter,"Segoe UI",Roboto,Arial,sans-serif!important;
+ color:var(--type-ink)!important;
+ font-size:15px!important;
+ line-height:1.58!important;
+ font-kerning:normal;
+ text-rendering:optimizeLegibility;
+ -webkit-font-smoothing:antialiased;
+}
+html body h1,html body h2,html body h3,html body h4,
+html body .panel-head h2,html body .result-head,
+html body .ph-step-title{
+ font-family:Inter,"Segoe UI",Roboto,Arial,sans-serif!important;
+ text-wrap:balance;
+}
+html body h1{
+ font-size:clamp(1.65rem,2.5vw,2.25rem)!important;
+ line-height:1.13!important;letter-spacing:-.045em!important;
+ font-weight:850!important;
+}
+html body .app-sub{
+ font-size:clamp(.88rem,1.15vw,1rem)!important;
+ line-height:1.55!important;font-weight:500!important;
+ letter-spacing:.005em!important;
+}
+html body h2{
+ font-size:clamp(1.25rem,1.8vw,1.62rem)!important;
+ line-height:1.25!important;letter-spacing:-.035em!important;
+ font-weight:820!important;color:#173d29!important;
+}
+html body h3{
+ font-size:clamp(1.04rem,1.35vw,1.2rem)!important;
+ line-height:1.35!important;letter-spacing:-.022em!important;
+ font-weight:780!important;color:#214a32!important;
+}
+html body h4{
+ font-size:1rem!important;line-height:1.4!important;font-weight:780!important;
+}
+html body .panel-desc{
+ max-width:78ch;font-size:.91rem!important;line-height:1.7!important;
+ font-weight:450!important;color:#53695c!important;
+}
+html body p,html body li,html body .note,html body .ph-hint,
+html body .ph-help-wide,html body .faq-item{
+ font-size:.92rem;line-height:1.68;
+}
+html body label,html body .field>label,html body .panel-tools label,
+html body .target-profile-item label,html body .unit-toggle-label{
+ font-size:.82rem!important;line-height:1.4!important;
+ font-weight:750!important;letter-spacing:.005em!important;color:#344f40!important;
+}
+html body input,html body select,html body textarea{
+ font-family:inherit!important;font-size:.93rem!important;font-weight:620!important;
+ letter-spacing:0!important;
+}
+html body button,html body .tab-btn{
+ font-family:inherit!important;font-weight:740!important;
+ letter-spacing:-.012em!important;
+}
+html body .tab-btn{font-size:.88rem!important}
+html body .sub-title{
+ font-size:.76rem!important;line-height:1.4!important;
+ font-weight:850!important;letter-spacing:.11em!important;text-transform:uppercase;
+}
+html body .table-caption{
+ font-size:.9rem!important;font-weight:820!important;letter-spacing:-.01em;
+}
+html body #fertilizersTable th{
+ font-size:.72rem!important;font-weight:820!important;
+ letter-spacing:.065em!important;line-height:1.4!important;
+}
+html body #fertilizersTable td{font-size:.86rem;line-height:1.45}
+html body .stat-label,.readout-label{
+ font-size:.72rem!important;font-weight:820!important;
+ letter-spacing:.075em!important;line-height:1.4!important;
+}
+html body .stat-value,.comp-val,#headerTotalEc,#headerTotalPh{
+ font-variant-numeric:tabular-nums lining-nums;
+ font-feature-settings:"tnum" 1,"lnum" 1;
+ letter-spacing:-.035em;
+}
+html body .stat-value{font-size:clamp(1.35rem,2vw,1.75rem)!important;font-weight:850!important}
+html body .comp-val{font-size:1.16rem!important;font-weight:820!important}
+html body .muted,html body small{color:#617568;line-height:1.55}
+html body .brand-chips span{font-size:.7rem!important;font-weight:800!important;letter-spacing:.075em}
+html body .readout{font-variant-numeric:tabular-nums}
+html body .result-head{font-size:1.02rem;font-weight:820;letter-spacing:-.02em}
+html body a{ text-underline-offset:3px }
+html body :focus-visible{outline-offset:3px}
+@media(max-width:760px){
+ html body{font-size:14px!important;line-height:1.62!important}
+ html body h1{font-size:1.55rem!important}
+ html body h2{font-size:1.22rem!important}
+ html body h3{font-size:1.04rem!important}
+ html body .panel-desc{font-size:.87rem!important}
+ html body .tab-btn{font-size:.75rem!important;font-weight:760!important}
+ html body label,html body .field>label,html body .panel-tools label{font-size:.79rem!important}
+ html body #fertilizersTable th{font-size:.66rem!important}
+}
+</style>
+<style id="fertilizer-table-clarity-v58">
+/* Fertilizer composition table: readability-only overrides. */
+html body #fertilizersTable{
+  width:100%!important;
+  min-width:1580px!important;
+  table-layout:fixed!important;
+}
+html body #fertilizersTable thead th{
+  box-sizing:border-box!important;
+  height:82px!important;
+  min-height:82px!important;
+  padding:12px 5px!important;
+  background:#124631!important;
+  color:#f5fff8!important;
+  border-bottom:1px solid rgba(255,255,255,.22)!important;
+  font-size:12px!important;
+  font-weight:800!important;
+  line-height:1.35!important;
+  letter-spacing:.015em!important;
+  text-align:center!important;
+  vertical-align:middle!important;
+  white-space:normal!important;
+  overflow:visible!important;
+  overflow-wrap:normal!important;
+}
+html body #fertilizersTable thead th:first-child{
+  width:24%!important;
+  min-width:300px!important;
+  text-align:left!important;
+  padding-left:18px!important;
+  background:#124631!important;
+  color:#f5fff8!important;
+  font-size:13px!important;
+}
+html body #fertilizersTable thead th:nth-child(2){width:6.2%!important;min-width:88px!important}
+html body #fertilizersTable thead th:nth-child(3){width:7%!important;min-width:100px!important}
+html body #fertilizersTable thead th[data-tip]::after{
+  display:flex!important;
+  margin:5px auto 0!important;
+  opacity:.78!important;
+}
+html body #fertilizersTable tbody td{
+  vertical-align:middle!important;
+}
+html body #fertilizersTable tbody td:first-child{
+  min-width:300px!important;
+}
+html body #fertilizersTable td .stepper{
+  position:relative!important;
+  min-width:0!important;
+}
+html body #fertilizersTable td .stepper input.val-n,
+html body #fertilizersTable td .stepper input.val-no3,
+html body #fertilizersTable td .stepper input.val-nh4,
+html body #fertilizersTable td .stepper input.val-p,
+html body #fertilizersTable td .stepper input.val-k,
+html body #fertilizersTable td .stepper input.val-ca,
+html body #fertilizersTable td .stepper input.val-mg,
+html body #fertilizersTable td .stepper input.val-s,
+html body #fertilizersTable td .stepper input.val-fe,
+html body #fertilizersTable td .stepper input.val-mn,
+html body #fertilizersTable td .stepper input.val-b,
+html body #fertilizersTable td .stepper input.val-zn,
+html body #fertilizersTable td .stepper input.val-cu,
+html body #fertilizersTable td .stepper input.val-mo{
+  padding-right:27px!important;
+}
+html body #fertilizersTable tbody td:nth-child(n+4) .stepper::after{
+  content:"%"!important;
+  position:absolute!important;
+  right:15px!important;
+  top:50%!important;
+  transform:translateY(-50%)!important;
+  z-index:2!important;
+  color:#526b5d!important;
+  font-size:10px!important;
+  line-height:1!important;
+  font-weight:750!important;
+  pointer-events:none!important;
+}
+@media(max-width:760px){
+  html body #fertilizersTable{min-width:1500px!important}
+  html body #fertilizersTable thead th{height:76px!important;min-height:76px!important;font-size:11px!important}
+}
+</style>
+<style id="balanced-typography-v59">
+/* Unified, restrained typography across the entire calculator. */
+html body,
+html body input,
+html body select,
+html body textarea,
+html body button {
+  font-family:"Plus Jakarta Sans","Segoe UI",system-ui,-apple-system,Roboto,Arial,sans-serif!important;
+  font-synthesis:none;
+}
+html body{
+  font-size:14px!important;
+  line-height:1.55!important;
+  font-weight:400!important;
+  letter-spacing:0!important;
+  -webkit-font-smoothing:antialiased;
+  text-rendering:optimizeLegibility;
+}
+html body h1,html body h2,html body h3,html body h4,
+html body .panel-head h2,html body .result-head,
+html body .ph-step-title{
+  font-family:inherit!important;
+  text-wrap:pretty;
+  letter-spacing:-.018em!important;
+}
+html body h1{
+  font-size:clamp(1.5rem,2.2vw,1.9rem)!important;
+  line-height:1.2!important;font-weight:700!important;
+}
+html body h2{
+  font-size:clamp(1.12rem,1.55vw,1.35rem)!important;
+  line-height:1.3!important;font-weight:650!important;color:#173d29!important;
+}
+html body h3{
+  font-size:1.02rem!important;line-height:1.38!important;
+  font-weight:650!important;color:#214a32!important;
+}
+html body h4{font-size:.96rem!important;line-height:1.4!important;font-weight:650!important}
+html body .app-sub,html body .panel-desc,
+html body p,html body li,html body .note,html body .ph-hint,
+html body .ph-help-wide,html body .faq-item{
+  font-size:.88rem!important;line-height:1.6!important;font-weight:400!important;
+}
+html body .panel-desc{color:#586b60!important}
+html body label,html body .field>label,html body .panel-tools label,
+html body .target-profile-item label,html body .unit-toggle-label{
+  font-size:.8rem!important;line-height:1.4!important;
+  font-weight:600!important;letter-spacing:0!important;color:#40584a!important;
+}
+html body input,html body select,html body textarea{
+  font-size:.9rem!important;font-weight:500!important;letter-spacing:0!important;
+}
+html body button,html body .tab-btn{
+  font-weight:600!important;letter-spacing:0!important;
+}
+html body .tab-btn{font-size:.86rem!important}
+html body .sub-title{
+  font-size:.74rem!important;line-height:1.4!important;
+  font-weight:650!important;letter-spacing:.055em!important;
+}
+html body .table-caption{font-size:.86rem!important;font-weight:650!important;letter-spacing:0!important}
+html body #fertilizersTable thead th{
+  font-size:.7rem!important;font-weight:650!important;letter-spacing:.015em!important;line-height:1.35!important;
+}
+html body #fertilizersTable thead th:first-child{font-size:.82rem!important;font-weight:650!important}
+html body #fertilizersTable td{font-size:.84rem!important;font-weight:400!important}
+html body .stat-label,html body .readout-label{
+  font-size:.7rem!important;font-weight:600!important;letter-spacing:.045em!important;
+}
+html body .stat-value,html body .comp-val{
+  font-weight:650!important;letter-spacing:-.02em!important;
+}
+html body .stat-value{font-size:clamp(1.25rem,1.8vw,1.55rem)!important}
+html body .comp-val{font-size:1.08rem!important}
+html body .result-head{font-size:.98rem!important;font-weight:650!important}
+html body .muted,html body small{font-weight:400!important;color:#64766b;line-height:1.5!important}
+html body .brand-chips span{font-size:.68rem!important;font-weight:650!important;letter-spacing:.035em!important}
+html body .dropdown-selected,html body .dropdown-item{font-weight:550!important}
+html body .ph-step-title{font-size:.96rem!important;font-weight:650!important}
+html body .ph-num{font-weight:600!important}
+html body .ph-big-num{font-weight:700!important}
+html body .ph-fert,html body .ph-advice,html body .ph-dose-result{font-weight:400!important}
+html body .ph-adv summary{font-weight:550!important}
+html body .btn-action,html body .btn-primary,html body .btn-secondary{font-weight:600!important}
+html body .tip-box{font-weight:400!important}
+html body #fertilizersTable td input,
+html body #fertilizersTable td .input-name{font-weight:500!important}
+html body .stat-value,html body .comp-val,
+html body input[type="number"],html body .readout{
+  font-variant-numeric:tabular-nums lining-nums;
+}
+@media(max-width:760px){
+ html body{font-size:13.5px!important;line-height:1.58!important}
+ html body h1{font-size:1.42rem!important}
+ html body h2{font-size:1.12rem!important}
+ html body h3{font-size:1rem!important}
+ html body .app-sub,html body .panel-desc{font-size:.84rem!important}
+ html body .tab-btn{font-size:.73rem!important;font-weight:600!important}
+ html body label,html body .field>label,html body .panel-tools label{font-size:.77rem!important}
+ html body #fertilizersTable thead th{font-size:.66rem!important}
+}
+</style>
+<style id="element-percent-units-v60">
+/* Put percent units directly on the element-value cells (N through Mo). */
+html body #fertilizersTable tbody#fertilizersBody td:nth-child(n+4){
+  position:relative!important;
+}
+html body #fertilizersTable tbody#fertilizersBody td:nth-child(n+4) input{
+  box-sizing:border-box!important;
+  padding-right:25px!important;
+}
+html body #fertilizersTable tbody#fertilizersBody td:nth-child(n+4)::after{
+  content:"%"!important;
+  position:absolute!important;
+  right:15px!important;
+  top:50%!important;
+  transform:translateY(-50%)!important;
+  z-index:10!important;
+  display:block!important;
+  color:#536b5d!important;
+  font-family:inherit!important;
+  font-size:10px!important;
+  font-weight:600!important;
+  line-height:1!important;
+  pointer-events:none!important;
+}
+@media(max-width:760px){
+ html body #fertilizersTable tbody#fertilizersBody td:nth-child(n+4) input{padding-right:23px!important}
+ html body #fertilizersTable tbody#fertilizersBody td:nth-child(n+4)::after{right:12px!important;font-size:9px!important}
+}
+</style>
+<style id="percent-units-and-soft-ab-v61">
+/* Percent suffix is a real child element inside each nutrient stepper. */
+html body #fertilizersTable .stepper{position:relative!important}
+html body #fertilizersTable .stepper .element-percent-unit{
+  position:absolute!important;
+  right:22px!important;
+  top:50%!important;
+  transform:translateY(-50%)!important;
+  z-index:5!important;
+  display:block!important;
+  color:#536b5d!important;
+  font-family:inherit!important;font-size:10px!important;font-weight:600!important;line-height:1!important;
+  pointer-events:none!important;
+}
+html body #fertilizersTable .stepper input[class^="val-"]{
+  padding-right:39px!important;
+}
+@media(max-width:760px){
+ html body #fertilizersTable .stepper .element-percent-unit{right:20px!important;font-size:9px!important}
+ html body #fertilizersTable .stepper input[class^="val-"]{padding-right:35px!important}
+}
+/* Softer lavender-neutral background for the A/B section, in line with the other tabs. */
+html body .container section.card[data-tab="ab"]{
+  background:#e9e8ed!important;
+  border-color:#c2c0cb!important;
+}
+</style>
+<style id="force-visible-element-percent-v63">
+/* Reserve a visible suffix zone between the value and stepper arrows. */
+#fertilizersTable td .stepper{
+  position:relative!important;
+  overflow:visible!important;
+}
+#fertilizersTable td .stepper input[class^="val-"]{
+  padding-right:42px!important;
+  text-align:left!important;
+  padding-left:9px!important;
+}
+#fertilizersTable td .stepper .element-percent-unit{
+  position:absolute!important;
+  display:block!important;
+  visibility:visible!important;
+  opacity:1!important;
+  right:18px!important;
+  top:50%!important;
+  transform:translateY(-50%)!important;
+  z-index:20!important;
+  color:#52695b!important;
+  background:#fff!important;
+  border-radius:3px!important;
+  padding:1px 2px!important;
+  font-family:inherit!important;
+  font-size:10px!important;
+  font-weight:600!important;
+  line-height:1!important;
+  pointer-events:none!important;
+}
+@media (pointer:coarse){
+ #fertilizersTable td .stepper input[class^="val-"]{padding-right:52px!important}
+ #fertilizersTable td .stepper .element-percent-unit{right:28px!important}
+}
+</style>
+<style id="element-header-percent-inline-v65">
+/* Keep the percent sign on the same line, immediately to the right of each element. */
+#fertilizersTable thead th .element-header-unit{
+  display:inline!important;
+  margin:0 0 0 3px!important;
+  width:auto!important;
+  color:#c5e8d3!important;
+  font-family:inherit!important;
+  font-size:.82em!important;
+  font-weight:600!important;
+  line-height:inherit!important;
+  letter-spacing:0!important;
+  opacity:.95!important;
+  vertical-align:baseline!important;
+  white-space:nowrap!important;
+}
+#fertilizersTable thead th:nth-child(n+4){
+  white-space:nowrap!important;
+  vertical-align:middle!important;
+}
+</style>
+<style id="hide-percent-inside-value-boxes-v66">
+/* Keep % in column headings only; hide any legacy suffix inside numeric inputs. */
+#fertilizersTable .stepper .element-percent-unit{display:none!important}
+#fertilizersTable td input[class^="val-"]{padding-right:26px!important}
+</style>
+<style id="remove-all-input-percent-pseudo-elements-v67">
+/* Remove every legacy % pseudo-element from the numeric value cells.
+   Percent signs remain only beside nutrient symbols in the table header. */
+html body #fertilizersTable tbody#fertilizersBody td:nth-child(n+4)::after,
+html body #fertilizersTable tbody td:nth-child(n+4)::after,
+html body #fertilizersTable tbody td:nth-child(n+4) .stepper::after,
+html body #fertilizersTable tbody#fertilizersBody td:nth-child(n+4) .stepper::after{
+  content:none!important;
+  display:none!important;
+  visibility:hidden!important;
+}
+#fertilizersTable tbody#fertilizersBody td:nth-child(n+4) .element-percent-unit{
+  display:none!important;
+}
+</style>
+<style id="decimal-input-readability-v68">
+/* Wider nutrient columns so decimal and hundredth digits remain visible. */
+html body #fertilizersTable{
+  min-width:1840px!important;
+  width:1840px!important;
+  table-layout:fixed!important;
+}
+html body #fertilizersTable thead th:first-child,
+html body #fertilizersTable tbody td:first-child{
+  width:300px!important;
+  min-width:300px!important;
+}
+html body #fertilizersTable thead th:nth-child(2),
+html body #fertilizersTable tbody td:nth-child(2){
+  width:100px!important;
+  min-width:100px!important;
+}
+html body #fertilizersTable thead th:nth-child(3),
+html body #fertilizersTable tbody td:nth-child(3){
+  width:124px!important;
+  min-width:124px!important;
+}
+html body #fertilizersTable thead th:nth-child(n+4),
+html body #fertilizersTable tbody td:nth-child(n+4){
+  width:94px!important;
+  min-width:94px!important;
+}
+html body #fertilizersTable tbody td .stepper{
+  width:100%!important;
+  min-width:0!important;
+}
+html body #fertilizersTable tbody td .stepper input[class^="val-"]{
+  box-sizing:border-box!important;
+  width:100%!important;
+  min-width:0!important;
+  height:38px!important;
+  padding:0 17px 0 5px!important;
+  text-align:center!important;
+  font-size:13px!important;
+  font-weight:500!important;
+  font-variant-numeric:tabular-nums lining-nums!important;
+  letter-spacing:0!important;
+}
+html body #fertilizersTable tbody td .stepper .stepper-btns{
+  width:13px!important;
+}
+html body #fertilizersTable tbody td .stepper .stepper-btn{
+  min-width:13px!important;
+}
+html body #fertilizersTable tbody td:nth-child(2) input,
+html body #fertilizersTable tbody td:nth-child(3) input{
+  box-sizing:border-box!important;
+  width:100%!important;
+  min-width:0!important;
+  font-size:13px!important;
+  font-variant-numeric:tabular-nums lining-nums!important;
+}
+@media(max-width:760px){
+ html body #fertilizersTable{min-width:1840px!important;width:1840px!important}
+ html body #fertilizersTable tbody td .stepper input[class^="val-"]{
+   height:40px!important;font-size:14px!important;padding-right:17px!important
+ }
+}
+</style>
+<style id="language-dropdown-fit-v69">
+/* Keep the selected language name fully visible in the header. */
+html body #langDropdown{
+  flex:0 0 auto!important;
+  width:max-content!important;
+  min-width:190px!important;
+  max-width:none!important;
+  z-index:120!important;
+}
+html body #langDropdown .dropdown-selected{
+  box-sizing:border-box!important;
+  width:100%!important;
+  min-width:190px!important;
+  min-height:40px!important;
+  height:auto!important;
+  padding:8px 13px!important;
+  gap:10px!important;
+  white-space:nowrap!important;
+  overflow:visible!important;
+}
+html body #langDropdown #currentFlag,
+html body #langDropdown #currentLangName,
+html body #langDropdown .arrow{
+  flex:0 0 auto!important;
+  white-space:nowrap!important;
+}
+html body #langDropdown #currentLangName{
+  display:inline-block!important;
+  min-width:max-content!important;
+  overflow:visible!important;
+  text-overflow:clip!important;
+}
+html body #langDropdown .dropdown-list{
+  min-width:100%!important;
+  width:max-content!important;
+  max-width:calc(100vw - 24px)!important;
+}
+html body #langDropdown .dropdown-item{
+  white-space:nowrap!important;
+  min-height:38px!important;
+}
+@media(max-width:760px){
+ html body #langDropdown{min-width:180px!important}
+ html body #langDropdown .dropdown-selected{min-width:180px!important}
+}
+</style>
+<style id="language-menu-unclipped-v70">
+/* v70: allow the complete six-language menu to extend beyond the header grid. */
+html body .app-header,
+html body .app-header-inner,
+html body .app-header-inner > div,
+html body .app-header #langDropdown {
+  overflow: visible !important;
+}
+html body .app-header #langDropdown {
+  position: relative !important;
+  z-index: 99999 !important;
+  width: 220px !important;
+  min-width: 220px !important;
+}
+html body .app-header #langDropdown .dropdown-list {
+  position: absolute !important;
+  display: none;
+  top: calc(100% + 6px) !important;
+  right: 0 !important;
+  left: auto !important;
+  width: 220px !important;
+  min-width: 220px !important;
+  height: auto !important;
+  min-height: 0 !important;
+  max-height: none !important;
+  overflow: visible !important;
+  padding: 5px !important;
+  box-sizing: border-box !important;
+  z-index: 100000 !important;
+}
+html body .app-header #langDropdown.open .dropdown-list {
+  display: block !important;
+}
+html body .app-header #langDropdown .dropdown-item {
+  display: flex !important;
+  width: 100% !important;
+  min-height: 42px !important;
+  height: auto !important;
+  box-sizing: border-box !important;
+  padding: 10px 13px !important;
+  white-space: nowrap !important;
+  overflow: visible !important;
+}
+@media (max-width: 760px) {
+  html body .app-header #langDropdown .dropdown-list {
+    right: 0 !important;
+    left: auto !important;
+    width: 210px !important;
+  }
+}
+</style>
+<style id="subtle-dark-accent-v71">
+/* Subtle dark accents — visual only; preserves all calculator logic and existing light section colors. */
+html body .app-header{
+  background:
+    radial-gradient(ellipse at 85% 10%,rgba(185,237,112,.17),transparent 26rem),
+    radial-gradient(520px 180px at 8% 0%,rgba(134,229,174,.20),transparent 70%),
+    radial-gradient(420px 160px at 95% 100%,rgba(66,133,244,.12),transparent 70%),
+    linear-gradient(115deg,#061b13 0%,#0b3323 48%,#124b32 100%)!important;
+  border-bottom:4px solid #8dbb66!important;
+  box-shadow:0 12px 30px rgba(5,25,17,.24)!important;
+}
+html body .app-header::before{
+  content:""!important;position:absolute!important;inset:0!important;pointer-events:none!important;
+  background:radial-gradient(460px 240px at 78% 45%,rgba(190,232,164,.12),transparent 72%)!important;
+}
+html body .app-header::after{
+  content:""!important;position:absolute!important;width:300px!important;height:300px!important;
+  right:24%!important;bottom:-255px!important;border-radius:50%!important;
+  background:rgba(119,210,151,.12)!important;filter:blur(3px)!important;pointer-events:none!important;
+}
+html body .app-header h1{color:#edf8f0!important}
+html body .app-header .app-sub{color:#b9d3c2!important}
+html body .app-header .brand-chips span{
+  background:rgba(3,18,12,.42)!important;
+  border:1px solid rgba(177,220,190,.25)!important;
+  color:#d7eddd!important;
+}
+html body nav.tabs{
+  background:linear-gradient(180deg,#173d2c,#0d281d)!important;
+  border:1px solid #254b37!important;
+  box-shadow:0 7px 18px rgba(8,32,21,.16)!important;
+}
+html body nav.tabs .tab-btn{color:#c6d9cc!important}
+html body nav.tabs .tab-btn:hover{background:rgba(207,239,216,.10)!important;color:#fff!important}
+html body nav.tabs .tab-btn.active,
+html body nav.tabs .tab-btn[aria-selected="true"]{
+  background:linear-gradient(145deg,#d5f0dc,#a9d9b8)!important;
+  color:#123a25!important;
+  box-shadow:inset 0 0 0 1px rgba(255,255,255,.55),0 3px 9px rgba(0,0,0,.16)!important;
+}
+html body .container section.card[data-tab]{
+  box-shadow:0 8px 22px rgba(19,43,30,.10),inset 0 1px rgba(255,255,255,.6)!important;
+}
+html body .container section.card[data-tab] > .panel-head{
+  background:rgba(20,48,34,.09)!important;
+  border:1px solid rgba(24,65,43,.12)!important;
+}
+html body .container section.card[data-tab] > .panel-head h2{color:#173b29!important}
+html body .app-footer,html body .app-author,html body .app-version{
+  color:#496355!important;
+}
+html body .app-footer{
+  background:#173729!important;color:#d5e6da!important;
+  border:1px solid #294d39!important;border-radius:12px!important;
+  padding:14px 18px!important;
+}
+html body .app-version .update-btn{
+  background:#173729!important;color:#e7f4eb!important;
+  border:1px solid #3c6950!important;
+}
+@media(max-width:760px){
+  html body nav.tabs{border-radius:12px!important}
+  html body .app-footer{padding:12px 14px!important}
+}
+</style>
+<style id="compact-header-v73">
+/* Compact header height; visual-only, keeps all header controls and background artwork. */
+html body .app-header-inner{
+  min-height:0!important;
+  padding:14px 24px 13px!important;
+  gap:12px 22px!important;
+}
+html body .app-header .brand-logo{
+  width:56px!important;height:56px!important;flex:0 0 56px!important;
+  border-radius:16px!important;
+}
+html body .app-header .brand-logo svg{width:38px!important;height:38px!important}
+html body .app-header .header-left{gap:14px!important}
+html body .app-header h1{font-size:clamp(1.35rem,2vw,1.7rem)!important;line-height:1.12!important}
+html body .app-header .app-sub{margin-top:3px!important;line-height:1.35!important}
+html body .app-header .brand-chips{margin-top:5px!important;gap:5px!important}
+html body .app-header .brand-chips span{padding:2px 8px!important}
+@media(max-width:760px){
+  html body .app-header-inner{min-height:0!important;padding:12px 14px 11px!important;gap:11px!important}
+  html body .app-header .brand-logo{width:46px!important;height:46px!important;flex-basis:46px!important}
+  html body .app-header .brand-logo svg{width:31px!important;height:31px!important}
+  html body .app-header .header-left{gap:11px!important}
+  html body .app-header h1{font-size:20px!important;line-height:1.15!important}
+  html body .app-header .app-sub{margin-top:4px!important;font-size:11px!important}
+  html body .app-header .brand-chips{margin-top:5px!important}
+}
+</style>
+<style id="header-controls-right-v81">
+/* Correctly place language selector and EC/pH indicators at the right edge. */
+html body .app-header .app-header-inner{
+  display:grid!important;
+  grid-template-columns:minmax(0,1fr) auto!important;
+  align-items:center!important;
+  justify-content:stretch!important;
+  column-gap:18px!important;
+}
+html body .app-header .app-header-inner > .header-left{
+  grid-column:1!important;
+  justify-self:start!important;
+  min-width:0!important;
+}
+html body .app-header .app-header-inner > div:nth-child(2){
+  grid-column:2!important;
+  justify-self:end!important;
+  margin:0!important;
+  display:flex!important;
+  flex-direction:column!important;
+  align-items:flex-end!important;
+  justify-content:center!important;
+  text-align:right!important;
+  flex-wrap:nowrap!important;
+  width:max-content!important;
+  max-width:100%!important;
+}
+html body .app-header .app-header-inner > div:nth-child(2) #langDropdown,
+html body .app-header .app-header-inner > div:nth-child(2) .readouts,
+html body .app-header .app-header-inner > div:nth-child(2) .hdr-tools{
+  margin-left:auto!important;
+  justify-content:flex-end!important;
+  align-self:flex-end!important;
+}
+@media(max-width:760px){
+  html body .app-header .app-header-inner{
+    grid-template-columns:minmax(0,1fr)!important;
+    row-gap:8px!important;
+  }
+  html body .app-header .app-header-inner > .header-left{
+    grid-column:1!important;
+  }
+  html body .app-header .app-header-inner > div:nth-child(2){
+    grid-column:1!important;
+    justify-self:end!important;
+    align-items:flex-end!important;
+    width:100%!important;
+  }
+}
+</style>
+<style id="mobile-profile-selector-fit-v82">
+/* Keep the profile selector fully inside the card on narrow screens. */
+@media (max-width:760px){
+  html body .container section.card[data-tab="recipe"] .panel-head,
+  html body .container section.card[data-tab="recipe"] .panel-tools{
+    box-sizing:border-box!important;
+    min-width:0!important;
+    max-width:100%!important;
+  }
+  html body .container section.card[data-tab="recipe"] .panel-tools{
+    width:100%!important;
+    margin-left:0!important;
+    flex:1 1 100%!important;
+    gap:8px!important;
+  }
+  html body .container section.card[data-tab="recipe"] .panel-tools select#presetProfile{
+    box-sizing:border-box!important;
+    display:block!important;
+    width:100%!important;
+    min-width:0!important;
+    max-width:100%!important;
+    flex:1 1 100%!important;
+  }
+}
+</style>
 </head>
 <body>
 
