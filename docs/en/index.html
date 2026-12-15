@@ -980,7 +980,53 @@ html body .app-header .app-header-inner > div:nth-child(2) .hdr-tools{
   }
 }
 </style>
-<script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebApplication", "name": "Hydroponics Calculator", "description": "Free online hydroponics calculator: fertilizer weights per tank, EC, pH, acid dose and water top-up. Profiles for tomato, cucumber, strawberry, lemon and more.", "applicationCategory": "UtilitiesApplication", "operatingSystem": "Any (web browser)", "browserRequirements": "Requires JavaScript", "inLanguage": "en", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "UAH"}, "softwareVersion": "1.8.7", "url": "https://vilyam2430.github.io/hydroponics-calculator/en/"}</script><script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "inLanguage": "en", "mainEntity": [{"@type": "Question", "name": "What EC do I need for hydroponics?", "acceptedAnswer": {"@type": "Answer", "text": "Seedlings need about 0.8–1.2 mS/cm, lettuce and herbs 1.2–1.8, and fruiting tomatoes, cucumbers and peppers 2.0–3.0. Start lower, raise it according to plant response, and always verify with a conductivity meter."}}, {"@type": "Question", "name": "What pH should the solution have?", "acceptedAnswer": {"@type": "Answer", "text": "For most crops 5.5–6.5. In this range plants take up nutrients best. pH drifts every day, so check it and adjust with small additions of acid or base."}}, {"@type": "Question", "name": "Why use A and B tanks?", "acceptedAnswer": {"@type": "Answer", "text": "In a concentrate, calcium forms an insoluble precipitate with sulfates and phosphates (gypsum, calcium phosphate). That is why calcium nitrate goes in tank A and sulfates and phosphates in tank B; they are only combined in the diluted working solution."}}, {"@type": "Question", "name": "How do I find my water alkalinity (KH)?", "acceptedAnswer": {"@type": "Answer", "text": "Use an aquarium KH test or ask your water utility for its water report. Tap water is typically 100–250 mg/L CaCO₃ (about 6–14 °dH). Alkalinity decides how much acid you need to reach the target pH."}}, {"@type": "Question", "name": "How often should I replace the nutrient solution?", "acceptedAnswer": {"@type": "Answer", "text": "Usually every 1–2 weeks. Between changes top up with water: if EC rises, plants are drinking more water than salts and you only need water; if EC falls, add nutrients. The “EC” tab gives the amounts."}}, {"@type": "Question", "name": "What is the difference between mS/cm, µS/cm and ppm?", "acceptedAnswer": {"@type": "Answer", "text": "1 mS/cm = 1000 µS/cm. TDS meters show ppm: 1 mS/cm ≈ 500 ppm (NaCl scale) or ≈ 700 ppm (KCl scale) — check your meter’s manual. You can pick your unit in the calculator header."}}]}</script></head>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebApplication", "name": "Hydroponics Calculator", "description": "Free online hydroponics calculator: fertilizer weights per tank, EC, pH, acid dose and water top-up. Profiles for tomato, cucumber, strawberry, lemon and more.", "applicationCategory": "UtilitiesApplication", "operatingSystem": "Any (web browser)", "browserRequirements": "Requires JavaScript", "inLanguage": "en", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "UAH"}, "softwareVersion": "1.8.7", "url": "https://vilyam2430.github.io/hydroponics-calculator/en/"}</script><script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "inLanguage": "en", "mainEntity": [{"@type": "Question", "name": "What EC do I need for hydroponics?", "acceptedAnswer": {"@type": "Answer", "text": "Seedlings need about 0.8–1.2 mS/cm, lettuce and herbs 1.2–1.8, and fruiting tomatoes, cucumbers and peppers 2.0–3.0. Start lower, raise it according to plant response, and always verify with a conductivity meter."}}, {"@type": "Question", "name": "What pH should the solution have?", "acceptedAnswer": {"@type": "Answer", "text": "For most crops 5.5–6.5. In this range plants take up nutrients best. pH drifts every day, so check it and adjust with small additions of acid or base."}}, {"@type": "Question", "name": "Why use A and B tanks?", "acceptedAnswer": {"@type": "Answer", "text": "In a concentrate, calcium forms an insoluble precipitate with sulfates and phosphates (gypsum, calcium phosphate). That is why calcium nitrate goes in tank A and sulfates and phosphates in tank B; they are only combined in the diluted working solution."}}, {"@type": "Question", "name": "How do I find my water alkalinity (KH)?", "acceptedAnswer": {"@type": "Answer", "text": "Use an aquarium KH test or ask your water utility for its water report. Tap water is typically 100–250 mg/L CaCO₃ (about 6–14 °dH). Alkalinity decides how much acid you need to reach the target pH."}}, {"@type": "Question", "name": "How often should I replace the nutrient solution?", "acceptedAnswer": {"@type": "Answer", "text": "Usually every 1–2 weeks. Between changes top up with water: if EC rises, plants are drinking more water than salts and you only need water; if EC falls, add nutrients. The “EC” tab gives the amounts."}}, {"@type": "Question", "name": "What is the difference between mS/cm, µS/cm and ppm?", "acceptedAnswer": {"@type": "Answer", "text": "1 mS/cm = 1000 µS/cm. TDS meters show ppm: 1 mS/cm ≈ 500 ppm (NaCl scale) or ≈ 700 ppm (KCl scale) — check your meter’s manual. You can pick your unit in the calculator header."}}]}</script>
+<style id="header-laptop-overflow-fix-v92">
+/* v92: override the legacy max-content header wrapper on laptop widths. */
+@media (min-width:1101px) and (max-width:1439px){
+  html body .app-header .app-header-inner{
+    display:flex!important;flex-direction:column!important;align-items:stretch!important;
+    justify-content:flex-start!important;width:100%!important;max-width:100%!important;
+    box-sizing:border-box!important;gap:14px!important;
+  }
+  html body .app-header .app-header-inner>.header-left{
+    width:100%!important;min-width:0!important;max-width:100%!important;
+    box-sizing:border-box!important;
+  }
+  html body .app-header .app-header-inner>div:nth-child(2){
+    display:grid!important;grid-template-columns:minmax(0,1fr) auto!important;
+    grid-template-rows:auto auto!important;align-items:center!important;
+    justify-items:stretch!important;align-content:center!important;
+    gap:10px 18px!important;width:100%!important;min-width:0!important;
+    max-width:100%!important;margin:0!important;box-sizing:border-box!important;
+  }
+  html body .app-header .header-social-and-lang{
+    grid-column:2!important;grid-row:1!important;justify-self:end!important;
+    min-width:0!important;max-width:100%!important;
+  }
+  html body .app-header .hdr-tools{
+    grid-column:2!important;grid-row:2!important;justify-self:end!important;
+    display:flex!important;flex-wrap:wrap!important;justify-content:flex-end!important;
+    min-width:0!important;max-width:100%!important;
+  }
+  html body .app-header .readouts{
+    grid-column:1!important;grid-row:1 / span 2!important;justify-self:stretch!important;
+    align-self:stretch!important;display:grid!important;
+    grid-template-columns:repeat(2,minmax(0,1fr))!important;
+    width:100%!important;min-width:0!important;max-width:100%!important;
+    box-sizing:border-box!important;gap:10px!important;
+  }
+  html body .app-header .readout{
+    width:100%!important;min-width:0!important;max-width:100%!important;
+    box-sizing:border-box!important;
+  }
+  html body .app-header .readout-label,
+  html body .app-header .readout-value{
+    min-width:0!important;max-width:100%!important;box-sizing:border-box!important;
+  }
+}
+</style>
+</head>
 <body>
 <header class="app-header">
 <div class="app-header-inner">
