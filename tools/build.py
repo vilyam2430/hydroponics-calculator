@@ -87,11 +87,22 @@ def build_page(src_html, lang, d, args, rel_root):
             el['content'] = value
     setc('#metaDesc', d['metaDesc'])
     setc('#ogDesc', d['metaDesc'])
+    setc('meta[property="og:site_name"]', 'Hydroponics Calculator')
     setc('#twDesc', d['metaShort'])
     setc('#ogTitle', d['mainTitle'] + ' (EC & pH)')
     setc('#twTitle', d['mainTitle'] + ' (EC & pH)')
     setc('meta[property="og:locale"]', OG[lang])
     setc('meta[name="content-language"]', lang)
+    # Open Graph locale alternatives must cover every other available language.
+    for tag in soup.select('meta[property="og:locale:alternate"]'):
+        tag.decompose()
+    og_locale = soup.select_one('meta[property="og:locale"]')
+    if og_locale is not None and args.site:
+        for code in LANGS:
+            if code != lang:
+                tag = soup.new_tag('meta', attrs={'property': 'og:locale:alternate', 'content': OG[code]})
+                og_locale.insert_after(tag)
+                og_locale = tag
     for c in soup.find_all(string=lambda s: isinstance(s, Comment) and 'YOUR-DOMAIN' in s):
         c.extract()
     # -- share card (needs an absolute URL, so only with --site)
@@ -110,8 +121,16 @@ def build_page(src_html, lang, d, args, rel_root):
                 tag = soup.new_tag('meta', attrs=attrs)
                 anchor.insert_after(tag)
                 anchor = tag
+    gsc_tag = soup.select_one('meta[name="google-site-verification"]')
     if args.gsc:
-        setc('meta[name="google-site-verification"]', args.gsc)
+        if gsc_tag is None:
+            gsc_tag = soup.new_tag('meta', attrs={'name': 'google-site-verification', 'content': args.gsc})
+            soup.head.append(gsc_tag)
+        else:
+            gsc_tag['content'] = args.gsc
+    elif gsc_tag is not None:
+        # Never publish a template token as if it were a real Search Console proof.
+        gsc_tag.decompose()
     vp = soup.select_one('meta[name="viewport"]')
     if vp is not None:
         vp.insert_after(soup.new_tag('meta', attrs={'name': 'app-version', 'content': APP['version']}))
@@ -123,7 +142,7 @@ def build_page(src_html, lang, d, args, rel_root):
     app = {
         '@context': 'https://schema.org', '@type': 'WebApplication', 'name': d['mainTitle'], 'description': d['metaDesc'],
         'applicationCategory': 'UtilitiesApplication', 'operatingSystem': 'Any (web browser)', 'browserRequirements': 'Requires JavaScript',
-        'inLanguage': lang, 'offers': {'@type': 'Offer', 'price': '0', 'priceCurrency': 'UAH'},
+        'inLanguage': lang, 'offers': {'@type': 'Offer', 'price': '0'},
         'softwareVersion': APP['version'],
     }
     if args.site:
@@ -151,7 +170,7 @@ def build_page(src_html, lang, d, args, rel_root):
         links = ['<link rel="canonical" href="%s">' % page_url(args.site, lang),
                  '<meta property="og:url" content="%s">' % page_url(args.site, lang)]
         links += ['<link rel="alternate" hreflang="%s" href="%s">' % (l, page_url(args.site, l)) for l in LANGS]
-        links.append('<link rel="alternate" hreflang="x-default" href="%s">' % page_url(args.site, 'uk'))
+        links.append('<link rel="alternate" hreflang="x-default" href="%s">' % page_url(args.site, 'en'))
         hreflang = '\n    '.join(links)
     boot = '<script>window.__LANG__=%s;window.__ROOT__=%s;</script>' % (json.dumps(lang), json.dumps(rel_root))
     nav = ' '.join('<a href="%s%s" hreflang="%s"%s>%s</a>' % (
@@ -416,7 +435,7 @@ def main():
         urls = []
         for l in LANGS:
             alts = ''.join('<xhtml:link rel="alternate" hreflang="%s" href="%s"/>' % (x, page_url(args.site, x)) for x in LANGS)
-            alts += '<xhtml:link rel="alternate" hreflang="x-default" href="%s"/>' % page_url(args.site, 'uk')
+            alts += '<xhtml:link rel="alternate" hreflang="x-default" href="%s"/>' % page_url(args.site, 'en')
             urls.append('  <url><loc>%s</loc>%s</url>' % (page_url(args.site, l), alts))
         write(os.path.join(args.out, 'sitemap.xml'),
               '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">\n' + '\n'.join(urls) + '\n</urlset>\n')
