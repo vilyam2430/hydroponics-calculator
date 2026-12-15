@@ -191,7 +191,8 @@ with sync_playwright() as p:
     for tab in ['recipe', 'ph', 'ec', 'ab', 'log']:
         mp.evaluate(f"switchTab('{tab}')")
         over = mp.evaluate('document.documentElement.scrollWidth - document.documentElement.clientWidth')
-        check(f'mobile no h-scroll on {tab}', over <= 1, over)
+        offenders = mp.evaluate("""() => [...document.querySelectorAll('body *')].map(e => ({tag:e.tagName, id:e.id, cls:typeof e.className==='string'?e.className:'', left:Math.round(e.getBoundingClientRect().left), right:Math.round(e.getBoundingClientRect().right), width:Math.round(e.getBoundingClientRect().width), scroll:e.scrollWidth})).filter(x=>x.right>innerWidth+1 || x.left < -1).sort((a,b)=>b.right-a.right).slice(0,12)""") if over > 1 else []
+        check(f'mobile no h-scroll on {tab}', over <= 1, {'overflow':over,'elements':offenders} if over > 1 else over)
     mp.evaluate("switchTab('log')"); mp.screenshot(path='/tmp/shot_mobile_log.png')
     m.close()
 
