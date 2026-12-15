@@ -1802,6 +1802,16 @@ html body .app-header .app-header-inner > div:nth-child(2) .hdr-tools{
 </body>
 </html>
 
+<style id="mobile-header-shadow-clip-v87">
+/* Keep the decorative ring shadows inside their own paint boxes on narrow screens. */
+@media (max-width:760px){
+  html body .app-header::before,
+  html body .app-header::after{
+    clip-path:inset(0)!important;
+  }
+}
+</style>
+
 <style id="mobile-root-paint-overflow-v86">
 /* Wide content is already contained by its own scroll wrappers; clip only the remaining 1–2px decorative paint overflow at the viewport edge. */
 @media (max-width:760px){
