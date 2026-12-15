@@ -401,7 +401,7 @@ def main():
                   {'src': 'icons/icon-maskable-512.png', 'sizes': '512x512', 'type': 'image/png', 'purpose': 'maskable'}],
     }
     write(os.path.join(args.out, 'manifest.webmanifest'), json.dumps(manifest, ensure_ascii=False, indent=2))
-    precache = ['./'] + ['%s/' % l for l in LANGS if l != 'uk'] + ASSETS + ['manifest.webmanifest', 'icons/icon-192.png', 'icons/icon-512.png', 'icons/icon-maskable-512.png']
+    precache = ['./', './index.html'] + ['%s/' % l for l in LANGS if l != 'uk'] + ASSETS + ['manifest.webmanifest', 'icons/icon-192.png', 'icons/icon-512.png', 'icons/icon-maskable-512.png']
     sw = SW_TEMPLATE.replace('__VERSION__', APP['version']).replace('__BUILD__', ver) \
                     .replace('__CACHE__', 'hydro-v%s-%s' % (APP['version'], ver)) \
                     .replace('__ASSETS__', json.dumps(precache))
