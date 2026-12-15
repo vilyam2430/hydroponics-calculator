@@ -862,6 +862,91 @@ html body .app-header .app-header-inner > div:nth-child(2) .hdr-tools{
   }
 }
 </style>
+
+<style id="mobile-header-overflow-v83">
+/* Keep the compact header controls within the viewport on narrow screens. */
+@media (max-width:760px){
+  html body .app-header,
+  html body .app-header-inner{
+    box-sizing:border-box!important;
+    width:100%!important;
+    max-width:100%!important;
+  }
+  html body .app-header .app-header-inner{
+    grid-template-columns:minmax(0,1fr)!important;
+  }
+  html body .app-header .header-left{
+    min-width:0!important;
+    max-width:100%!important;
+  }
+  html body .app-header .header-left > div{
+    min-width:0!important;
+    max-width:100%!important;
+  }
+  html body .app-header .header-left h1,
+  html body .app-header .header-left .app-sub{
+    max-width:100%!important;
+    overflow-wrap:anywhere!important;
+  }
+  html body .app-header .app-header-inner > div:nth-child(2){
+    width:100%!important;
+    min-width:0!important;
+    max-width:100%!important;
+    box-sizing:border-box!important;
+    align-items:flex-end!important;
+  }
+  html body .app-header .app-header-inner > div:nth-child(2) > *{
+    min-width:0!important;
+    max-width:100%!important;
+    box-sizing:border-box!important;
+  }
+  html body .app-header #langDropdown{
+    width:max-content!important;
+    min-width:0!important;
+    max-width:100%!important;
+  }
+  html body .app-header #langDropdown .dropdown-selected{
+    max-width:100%!important;
+    box-sizing:border-box!important;
+  }
+  html body .app-header .hdr-tools{
+    width:100%!important;
+    min-width:0!important;
+    max-width:100%!important;
+    flex-wrap:wrap!important;
+    justify-content:flex-end!important;
+    box-sizing:border-box!important;
+  }
+  html body .app-header .hdr-tools > *{
+    min-width:0!important;
+    max-width:100%!important;
+    box-sizing:border-box!important;
+  }
+  html body .app-header .hdr-ecunit{
+    min-width:0!important;
+    max-width:100%!important;
+    flex-wrap:wrap!important;
+  }
+  html body .app-header .hdr-ecunit select{
+    max-width:100%!important;
+  }
+  html body .app-header .readouts{
+    width:100%!important;
+    min-width:0!important;
+    max-width:100%!important;
+    grid-template-columns:repeat(2,minmax(0,1fr))!important;
+    box-sizing:border-box!important;
+  }
+  html body .app-header .readout{
+    min-width:0!important;
+    max-width:100%!important;
+    box-sizing:border-box!important;
+  }
+  html body .app-header .readout-label{
+    overflow-wrap:anywhere!important;
+  }
+}
+</style>
 </head>
 <body>
 
