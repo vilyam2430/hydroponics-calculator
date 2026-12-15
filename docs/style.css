@@ -3663,3 +3663,91 @@ body{
         grid-template-columns: repeat(2, minmax(0, 1fr));
     }
 }
+
+
+/* Responsive header containment — keep the header controls inside the viewport.
+   Overrides the legacy high-specificity inline layout rules above. */
+@media (max-width: 1100px) {
+  html body .app-header .app-header-inner {
+    display: grid !important;
+    grid-template-columns: minmax(0, 1fr) !important;
+    align-items: stretch !important;
+    width: 100% !important;
+    max-width: 100% !important;
+    box-sizing: border-box !important;
+  }
+  html body .app-header .app-header-inner > div:nth-child(2) {
+    grid-column: 1 !important;
+    justify-self: stretch !important;
+    align-items: stretch !important;
+    width: 100% !important;
+    min-width: 0 !important;
+    max-width: 100% !important;
+    box-sizing: border-box !important;
+  }
+  html body .app-header .header-social-and-lang {
+    display: flex !important;
+    flex-wrap: wrap !important;
+    justify-content: flex-end !important;
+    min-width: 0 !important;
+    max-width: 100% !important;
+    box-sizing: border-box !important;
+  }
+  html body .app-header .hdr-tools {
+    display: flex !important;
+    flex-wrap: wrap !important;
+    justify-content: flex-end !important;
+    width: 100% !important;
+    min-width: 0 !important;
+    max-width: 100% !important;
+    box-sizing: border-box !important;
+  }
+  html body .app-header .readouts {
+    display: grid !important;
+    grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+    gap: 8px !important;
+    width: 100% !important;
+    min-width: 0 !important;
+    max-width: 100% !important;
+    box-sizing: border-box !important;
+  }
+  html body .app-header .readout {
+    width: 100% !important;
+    min-width: 0 !important;
+    max-width: 100% !important;
+    box-sizing: border-box !important;
+  }
+  html body .app-header .readout-value {
+    display: flex !important;
+    align-items: baseline !important;
+    gap: 5px !important;
+    min-width: 0 !important;
+    white-space: nowrap !important;
+  }
+  html body .app-header #headerTotalEc,
+  html body .app-header #headerTotalPh {
+    font-size: clamp(1.4rem, 3.5vw, 2.1rem) !important;
+  }
+}
+@media (max-width: 760px) {
+  html body .app-header .app-header-inner {
+    padding-inline: 12px !important;
+    gap: 12px !important;
+  }
+  html body .app-header .app-header-inner > div:nth-child(2) {
+    gap: 8px !important;
+  }
+  html body .app-header .header-social-and-lang,
+  html body .app-header .hdr-tools,
+  html body .app-header .readouts,
+  html body .app-header .readout {
+    min-width: 0 !important;
+    max-width: 100% !important;
+  }
+  html body .app-header .readout {
+    padding: 9px 10px !important;
+  }
+  html body .app-header .readout-label {
+    overflow-wrap: anywhere !important;
+  }
+}
