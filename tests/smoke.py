@@ -192,7 +192,17 @@ with sync_playwright() as p:
         mp.evaluate(f"switchTab('{tab}')")
         over = mp.evaluate('document.documentElement.scrollWidth - document.documentElement.clientWidth')
         offenders = mp.evaluate("""() => [...document.querySelectorAll('body *')].map(e => ({tag:e.tagName, id:e.id, cls:typeof e.className==='string'?e.className:'', left:Math.round(e.getBoundingClientRect().left), right:Math.round(e.getBoundingClientRect().right), width:Math.round(e.getBoundingClientRect().width), scroll:e.scrollWidth})).filter(x=>x.right>innerWidth+1 || x.left < -1).sort((a,b)=>b.right-a.right).slice(0,12)""") if over > 1 else []
-        check(f'mobile no h-scroll on {tab}', over <= 1, {'overflow':over,'elements':offenders} if over > 1 else over)
+        overflow_diag = mp.evaluate("""() => {
+            const root = e => { const r=e.getBoundingClientRect(), s=getComputedStyle(e); return {tag:e.tagName,id:e.id,cls:typeof e.className==='string'?e.className:'',left:Math.round(r.left),right:Math.round(r.right),width:Math.round(r.width),scroll:e.scrollWidth,client:e.clientWidth,overflowX:s.overflowX,minWidth:s.minWidth,widthCss:s.width}; };
+            const pseudo=[];
+            for(const e of document.querySelectorAll('body *')) for(const p of ['::before','::after']) {
+                const s=getComputedStyle(e,p), c=s.content;
+                if(c && c!=='none' && c!=='normal' && (s.position==='absolute'||s.position==='fixed'))
+                    pseudo.push({parent:e.tagName+'#'+e.id+'.'+(typeof e.className==='string'?e.className:''),pseudo:p,position:s.position,left:s.left,right:s.right,width:s.width,height:s.height,transform:s.transform});
+            }
+            return {viewport:{innerWidth,clientWidth:document.documentElement.clientWidth,scrollWidth:document.documentElement.scrollWidth,body:root(document.body),html:root(document.documentElement)},pseudo:pseudo.slice(0,40)};
+        }""") if over > 1 else {}
+        check(f'mobile no h-scroll on {tab}', over <= 1, {'overflow':over,'elements':offenders,'diagnostic':overflow_diag} if over > 1 else over)
         if tab in ('recipe', 'log'):
             table_id = 'fertilizersTable' if tab == 'recipe' else 'logTable'
             table_state = mp.evaluate("""(id) => {
