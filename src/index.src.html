@@ -947,6 +947,35 @@ html body .app-header .app-header-inner > div:nth-child(2) .hdr-tools{
   }
 }
 </style>
+
+<style id="mobile-table-overflow-v84">
+/* Constrain table wrappers as flex/grid items; keep wide tables scrollable inside them. */
+@media (max-width: 760px) {
+  html body .container,
+  html body .container > .card,
+  html body .container section.card {
+    min-width: 0 !important;
+    max-width: 100% !important;
+  }
+  html body .container .table-wrap {
+    display: block !important;
+    box-sizing: border-box !important;
+    width: 100% !important;
+    min-width: 0 !important;
+    max-width: 100% !important;
+    overflow-x: auto !important;
+    overflow-y: hidden !important;
+    -webkit-overflow-scrolling: touch;
+    overscroll-behavior-x: contain;
+  }
+  html body .container .table-wrap > table {
+    width: max-content !important;
+    min-width: 100% !important;
+    max-width: none !important;
+  }
+}
+</style>
+
 </head>
 <body>
 
