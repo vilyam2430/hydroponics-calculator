@@ -3625,24 +3625,7 @@ body{
 }
 
 
-/* Keep social links naturally aligned with the language selector on mobile. */
-
-/* Header alignment fix — keep social links and language selector aligned on desktop and mobile. */
-html body .app-header .header-social-and-lang{
-  display:flex!important;
-  flex-direction:row!important;
-  align-items:center!important;
-  justify-content:flex-end!important;
-  flex-wrap:nowrap!important;
-  width:max-content!important;
-  max-width:100%!important;
-  min-width:0!important;
-  margin-left:auto!important;
-  align-self:flex-end!important;
-  transform:none!important;
-}
-html body .app-header .header-social-and-lang .header-social-links{
-  flex:0 0 auto!important;
-  margin:0!important;
-  transform:none!important;
+/* Slightly shift header social icons left on mobile only. */
+@media(max-width:760px){
+  .app-header .header-social-links{transform:translateX(-12px)!important;}
 }
