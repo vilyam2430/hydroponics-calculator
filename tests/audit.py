@@ -193,6 +193,23 @@ with sync_playwright() as p:
     if pg.evaluate("document.querySelectorAll('#fertilizersBody tr').length") != n1: bad('fertilizer rows not restored after reload')
     print('D. behaviour checks done')
 
+    # ------------------------------------------------------------------ E. responsive layout across phones, tablets, laptops and wide monitors
+    responsive_widths = [320, 360, 390, 430, 768, 1024, 1366, 1920]
+    for width in responsive_widths:
+        pg.set_viewport_size({'width': width, 'height': 900})
+        for tab in tabs:
+            pg.evaluate(f"switchTab('{tab}')")
+            overflow = pg.evaluate("document.documentElement.scrollWidth - document.documentElement.clientWidth")
+            if overflow > 1:
+                bad(f'responsive {width}px/{tab}: document horizontal overflow {overflow}px')
+            header_overflow = pg.evaluate("""() => [...document.querySelectorAll('.app-header *')].map(e => {
+                const r = e.getBoundingClientRect();
+                return {tag:e.tagName,id:e.id,cls:typeof e.className==='string'?e.className:'',left:Math.round(r.left),right:Math.round(r.right)};
+            }).filter(r => r.right > innerWidth + 1 || r.left < -1)""")
+            if header_overflow:
+                bad(f'responsive {width}px/{tab}: header elements outside viewport {header_overflow[:4]}')
+    print(f'E. responsive layout: {len(responsive_widths)} viewport widths x {len(tabs)} tabs')
+
     if errs: bad('JS errors: ' + '; '.join(errs[:5]))
     b.close()
 srv.shutdown()
