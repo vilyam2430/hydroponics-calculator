@@ -999,6 +999,15 @@ function addFertilizerRow(data = null) {
     `;
     applyAttrTranslations(tr);
     enhanceSteppers(tr);
+    // Add a real suffix element inside each nutrient stepper (CSS pseudo-elements
+    // on table cells were hidden beneath the input in some browser layouts).
+    tr.querySelectorAll('input[class^="val-"]').forEach(input => {
+        const suffix = document.createElement('span');
+        suffix.className = 'element-percent-unit';
+        suffix.textContent = '%';
+        suffix.setAttribute('aria-hidden', 'true');
+        input.parentElement.appendChild(suffix);
+    });
     tbody.appendChild(tr);
     useDecimalKeypads(tr);
     if (!isInitializing) {
