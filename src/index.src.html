@@ -984,6 +984,22 @@ html body .app-header .app-header-inner > div:nth-child(2) .hdr-tools{
     max-width:100%!important;
   }
 }
+/* Compact the PC layout when desktop mode is viewed in a tablet-sized viewport. */
+@media (min-width:761px) and (max-width:1100px){
+  html body .app-header .app-header-inner{
+    min-height:0!important;
+    padding:7px 18px!important;
+    row-gap:6px!important;
+  }
+  html body .app-header .brand-logo{
+    width:48px!important;height:48px!important;flex-basis:48px!important;
+  }
+  html body .app-header .brand-logo svg{width:33px!important;height:33px!important}
+  html body .app-header .header-left{gap:10px!important}
+  html body .app-header .brand-chips{margin-top:3px!important;gap:4px!important}
+  html body .app-header .app-header-inner > div:nth-child(2){gap:6px!important}
+  html body .app-header .readout{padding:5px 10px!important}
+}
 </style>
 
 <style id="header-social-final-v84">
