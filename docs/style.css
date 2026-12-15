@@ -3828,3 +3828,15 @@ body{
     gap: 6px !important;
   }
 }
+
+/* Mobile alignment correction: remove the old leftward offset so the icons sit beside the language selector. */
+@media (max-width: 760px) {
+  html body .app-header .header-social-links {
+    transform: translateX(0) !important;
+    margin-right: 0 !important;
+  }
+  html body .app-header .header-social-and-lang {
+    justify-content: flex-end !important;
+    column-gap: 4px !important;
+  }
+}
