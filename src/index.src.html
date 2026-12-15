@@ -975,6 +975,15 @@ html body .app-header .app-header-inner > div:nth-child(2) .hdr-tools{
   }
 }
 </style>
+<style id="mobile-header-glow-overflow-v85">
+/* The 460px decorative header glow was forced to full inset and widened the page by 70px. Keep the glow within the mobile header. */
+@media (max-width:760px){
+  html body .app-header::before{
+    width:100%!important;
+    max-width:100%!important;
+  }
+}
+</style>
 
 </head>
 <body>
