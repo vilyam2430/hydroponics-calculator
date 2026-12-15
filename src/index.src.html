@@ -1812,6 +1812,15 @@ html body .app-header .app-header-inner > div:nth-child(2) .hdr-tools{
 }
 </style>
 
+<style id="mobile-document-overflow-clip-v88">
+/* Clip residual 2px paint overflow at both document roots; table wrappers retain their own horizontal scrolling. */
+@media (max-width:760px){
+  html,body{
+    overflow-x:clip!important;
+  }
+}
+</style>
+
 <style id="mobile-root-paint-overflow-v86">
 /* Wide content is already contained by its own scroll wrappers; clip only the remaining 1–2px decorative paint overflow at the viewport edge. */
 @media (max-width:760px){
