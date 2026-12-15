@@ -3817,3 +3817,14 @@ body{
     letter-spacing: .035em !important;
   }
 }
+
+/* Keep social shortcuts close to the language selector on mobile. */
+@media (max-width: 760px) {
+  html body .app-header .header-social-and-lang {
+    justify-content: flex-end !important;
+    gap: 8px !important;
+  }
+  html body .app-header .header-social-links {
+    gap: 6px !important;
+  }
+}
