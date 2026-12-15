@@ -1032,13 +1032,18 @@ html body .app-header #langDropdown{
   margin:0!important;
 }
 @media(min-width:1101px){
+  html body .app-header .app-header-inner{
+    min-height:0!important;
+    padding-top:7px!important;
+    padding-bottom:7px!important;
+  }
   html body .app-header .app-header-inner > div:nth-child(2){
     display:grid!important;
     grid-template-columns:minmax(0,1fr) auto!important;
     grid-template-rows:auto auto!important;
     align-items:center!important;
     column-gap:14px!important;
-    row-gap:7px!important;
+    row-gap:4px!important;
   }
   html body .app-header .app-header-inner > div:nth-child(2) > .header-social-and-lang{
     grid-column:2!important;
@@ -1061,7 +1066,7 @@ html body .app-header #langDropdown{
   }
   html body .app-header .readout{
     min-width:140px!important;
-    padding:7px 12px!important;
+    padding:5px 10px!important;
   }
   html body .app-header #headerTotalEc,
   html body .app-header #headerTotalPh{font-size:1.75rem!important;}
