@@ -193,6 +193,21 @@ with sync_playwright() as p:
         over = mp.evaluate('document.documentElement.scrollWidth - document.documentElement.clientWidth')
         offenders = mp.evaluate("""() => [...document.querySelectorAll('body *')].map(e => ({tag:e.tagName, id:e.id, cls:typeof e.className==='string'?e.className:'', left:Math.round(e.getBoundingClientRect().left), right:Math.round(e.getBoundingClientRect().right), width:Math.round(e.getBoundingClientRect().width), scroll:e.scrollWidth})).filter(x=>x.right>innerWidth+1 || x.left < -1).sort((a,b)=>b.right-a.right).slice(0,12)""") if over > 1 else []
         check(f'mobile no h-scroll on {tab}', over <= 1, {'overflow':over,'elements':offenders} if over > 1 else over)
+        if tab in ('recipe', 'log'):
+            table_id = 'fertilizersTable' if tab == 'recipe' else 'logTable'
+            table_state = mp.evaluate("""(id) => {
+                const table = document.getElementById(id);
+                const wrap = table && table.closest('.table-wrap');
+                if (!table || !wrap) return {found:false};
+                const wr = wrap.getBoundingClientRect();
+                return {found:true, wrapperRight:Math.round(wr.right), wrapperWidth:Math.round(wr.width),
+                        wrapperClient:wrap.clientWidth, wrapperScroll:wrap.scrollWidth,
+                        tableScroll:table.scrollWidth, contained:wr.right <= innerWidth + 1,
+                        internallyScrollable:wrap.scrollWidth > wrap.clientWidth};
+            }""", table_id)
+            check(f'mobile {tab} table stays inside scroll wrapper',
+                  table_state.get('found') and table_state.get('contained') and table_state.get('internallyScrollable'),
+                  table_state)
     mp.evaluate("switchTab('log')"); mp.screenshot(path='/tmp/shot_mobile_log.png')
     m.close()
 
