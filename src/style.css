@@ -3751,3 +3751,69 @@ body{
     overflow-wrap: anywhere !important;
   }
 }
+
+
+/* Organize every header control into clear, responsive rows. */
+@media (max-width: 1100px) {
+  html body .app-header .app-header-inner > div:nth-child(2) {
+    display: flex !important;
+    flex-direction: column !important;
+    align-items: stretch !important;
+    justify-content: flex-start !important;
+    gap: 12px !important;
+  }
+  html body .app-header .header-social-and-lang {
+    align-self: flex-end !important;
+    flex: 0 1 auto !important;
+  }
+  html body .app-header .hdr-tools {
+    align-items: center !important;
+    justify-content: flex-end !important;
+    gap: 10px !important;
+  }
+  html body .app-header .readouts {
+    align-self: stretch !important;
+  }
+}
+@media (max-width: 760px) {
+  html body .app-header .app-header-inner {
+    padding: 16px 12px !important;
+  }
+  html body .app-header .header-left {
+    width: 100% !important;
+    min-width: 0 !important;
+    gap: 12px !important;
+  }
+  html body .app-header .header-left > div:last-child {
+    min-width: 0 !important;
+  }
+  html body .app-header .header-social-and-lang {
+    align-self: stretch !important;
+    justify-content: space-between !important;
+    width: 100% !important;
+  }
+  html body .app-header .hdr-tools {
+    justify-content: space-between !important;
+    width: 100% !important;
+  }
+  html body .app-header .hdr-ecunit {
+    flex: 1 1 auto !important;
+    min-width: 0 !important;
+    flex-wrap: wrap !important;
+  }
+  html body .app-header .hdr-ecunit select {
+    max-width: 100% !important;
+  }
+  html body .app-header .btn-share {
+    flex: 0 0 auto !important;
+    white-space: nowrap !important;
+  }
+  html body .app-header .readout {
+    align-items: flex-start !important;
+    padding: 9px 10px !important;
+  }
+  html body .app-header .readout-label {
+    font-size: 10px !important;
+    letter-spacing: .035em !important;
+  }
+}
