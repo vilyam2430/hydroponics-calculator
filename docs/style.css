@@ -4148,50 +4148,69 @@ html body .app-header .header-social-links {
 }
 
 
-/* responsive-layout-v90 — prevent the desktop header readouts from extending beyond laptop-width viewports. */
+/* responsive-layout-v91 — use a true two-column header layout on laptop widths.
+   The header's right-hand wrapper is an inline flex container, not a grid item;
+   constrain the outer flex layout first, then place readouts and controls explicitly. */
 @media (min-width: 1101px) and (max-width: 1439px) {
   html body .app-header .app-header-inner {
-    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr) !important;
-    width: 100% !important;
-    max-width: 100% !important;
-    box-sizing: border-box !important;
-    gap: 18px !important;
-  }
-  html body .app-header .app-header-inner > div:nth-child(2) {
     display: flex !important;
     flex-direction: column !important;
     align-items: stretch !important;
     justify-content: flex-start !important;
-    gap: 10px !important;
+    gap: 14px !important;
+    width: 100% !important;
+    max-width: 100% !important;
+    box-sizing: border-box !important;
+  }
+  html body .app-header .app-header-inner > .header-left {
+    width: 100% !important;
+    min-width: 0 !important;
+    max-width: 100% !important;
+    box-sizing: border-box !important;
+  }
+  html body .app-header .app-header-inner > div[style*="display: flex"] {
+    display: grid !important;
+    grid-template-columns: minmax(0, 1fr) auto !important;
+    grid-template-rows: auto auto !important;
+    align-items: center !important;
+    column-gap: 18px !important;
+    row-gap: 10px !important;
     width: 100% !important;
     min-width: 0 !important;
     max-width: 100% !important;
     box-sizing: border-box !important;
   }
   html body .app-header .header-social-and-lang {
-    align-self: flex-end !important;
-    max-width: 100% !important;
+    grid-column: 2 !important;
+    grid-row: 1 !important;
+    justify-self: end !important;
     min-width: 0 !important;
+    max-width: 100% !important;
   }
   html body .app-header .hdr-tools {
+    grid-column: 2 !important;
+    grid-row: 2 !important;
     display: flex !important;
     flex-wrap: wrap !important;
     justify-content: flex-end !important;
-    width: 100% !important;
     min-width: 0 !important;
     max-width: 100% !important;
-    box-sizing: border-box !important;
   }
   html body .app-header .readouts {
+    grid-column: 1 !important;
+    grid-row: 1 / span 2 !important;
     display: grid !important;
     grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+    align-self: stretch !important;
     width: 100% !important;
     min-width: 0 !important;
     max-width: 100% !important;
-    flex: 1 1 100% !important;
+    gap: 12px !important;
     box-sizing: border-box !important;
   }
-  html body .app-header .readout {
+  html body .app-header .readout,
+  html body .app-header .readout-label,
+  html body .app-header .readout-value {
     min-width: 0 !important;
     max-width: 100% !important;
     box-sizing: border-box !important;
