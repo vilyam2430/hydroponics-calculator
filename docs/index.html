@@ -2005,3 +2005,102 @@ html body .app-header #langDropdown{
   }
 }
 </style>
+
+
+<style id="header-polish-v85">
+/* Visual refinement only: consistent rhythm, quieter surfaces and aligned readouts. */
+html body .app-header .app-header-inner{
+  row-gap:10px!important;
+}
+html body .app-header .header-left{
+  align-items:center!important;
+}
+html body .app-header .header-left h1{
+  letter-spacing:-.025em!important;
+  text-wrap:balance!important;
+}
+html body .app-header .header-left .app-sub{
+  color:rgba(239,250,242,.82)!important;
+  letter-spacing:.005em!important;
+}
+html body .app-header .brand-chips span{
+  border:1px solid rgba(214,244,222,.22)!important;
+  background:rgba(226,249,232,.09)!important;
+  color:rgba(241,252,244,.88)!important;
+  border-radius:999px!important;
+}
+html body .app-header .header-social-and-lang,
+html body .app-header .hdr-tools{
+  align-items:center!important;
+}
+html body .app-header .hdr-tools{
+  gap:9px!important;
+}
+html body .app-header .hdr-ecunit{
+  border:1px solid rgba(210,239,218,.22)!important;
+  border-radius:12px!important;
+  background:rgba(2,23,14,.28)!important;
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.08)!important;
+}
+html body .app-header .hdr-ecunit select{
+  border-radius:8px!important;
+}
+html body .app-header .btn-share{
+  border-radius:11px!important;
+  transition:transform .18s ease,filter .18s ease,box-shadow .18s ease!important;
+}
+html body .app-header .btn-share:hover{
+  transform:translateY(-1px)!important;
+  filter:brightness(1.06)!important;
+}
+html body .app-header .readouts{
+  align-items:stretch!important;
+}
+html body .app-header .readout{
+  display:flex!important;
+  flex-direction:column!important;
+  justify-content:center!important;
+  gap:3px!important;
+  min-height:58px!important;
+  border:1px solid rgba(210,239,218,.25)!important;
+  border-radius:14px!important;
+  background:linear-gradient(145deg,rgba(239,255,243,.13),rgba(4,34,21,.36))!important;
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.10),0 5px 14px rgba(0,15,8,.13)!important;
+}
+html body .app-header .readout-label{
+  color:rgba(230,246,235,.76)!important;
+  font-weight:650!important;
+  letter-spacing:.055em!important;
+}
+html body .app-header .readout-value{
+  font-variant-numeric:tabular-nums!important;
+  font-weight:750!important;
+  letter-spacing:-.025em!important;
+}
+html body .app-header .header-social-link,
+html body .app-header #langDropdown{
+  flex-shrink:0!important;
+}
+html body .app-header :is(.header-social-link,.btn-share,#langDropdown):focus-visible{
+  outline:2px solid rgba(196,239,139,.95)!important;
+  outline-offset:3px!important;
+}
+@media (min-width:1101px){
+  html body .app-header .app-header-inner{column-gap:28px!important}
+  html body .app-header .readout{min-height:56px!important}
+}
+@media (min-width:761px) and (max-width:1100px){
+  html body .app-header .app-header-inner{column-gap:20px!important}
+  html body .app-header .readout{min-height:54px!important}
+  html body .app-header .readout-value{letter-spacing:-.02em!important}
+}
+@media (max-width:760px){
+  html body .app-header .app-header-inner{row-gap:11px!important}
+  html body .app-header .header-left h1{font-size:clamp(1.08rem,5vw,1.3rem)!important}
+  html body .app-header .readout{min-height:52px!important;border-radius:12px!important}
+  html body .app-header .hdr-tools{gap:8px!important}
+}
+@media (prefers-reduced-motion:reduce){
+  html body .app-header .btn-share{transition:none!important}
+}
+</style>
