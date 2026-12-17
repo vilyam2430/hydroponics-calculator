@@ -4216,3 +4216,28 @@ html body .app-header .header-social-links {
     box-sizing: border-box !important;
   }
 }
+
+
+/* Header controls: align the complete control group to the right on laptop/desktop widths. */
+@media (min-width: 1101px) {
+  html body .app-header .app-header-inner > div[style*="display: flex"] {
+    display: flex !important;
+    flex-direction: row !important;
+    flex-wrap: wrap !important;
+    align-items: center !important;
+    justify-content: flex-end !important;
+    align-self: flex-end !important;
+    width: max-content !important;
+    max-width: 100% !important;
+    margin-left: auto !important;
+    gap: 12px 14px !important;
+    box-sizing: border-box !important;
+  }
+  html body .app-header .header-social-and-lang,
+  html body .app-header .hdr-tools,
+  html body .app-header .readouts {
+    justify-content: flex-end !important;
+    margin-left: 0 !important;
+    min-width: 0 !important;
+  }
+}
