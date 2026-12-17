@@ -4246,3 +4246,27 @@ html body .app-header .header-social-links {
     justify-content: flex-end !important;
   }
 }
+
+
+/* Header group: stack controls and align each row to the right edge on desktop/tablet. */
+@media (min-width: 761px) {
+  html body header.app-header .app-header-inner > div:nth-child(2) {
+    display: flex !important;
+    flex-direction: column !important;
+    align-items: flex-end !important;
+    justify-content: flex-start !important;
+    width: 100% !important;
+    max-width: 100% !important;
+    min-width: 0 !important;
+    margin-left: auto !important;
+    gap: 10px !important;
+    box-sizing: border-box !important;
+  }
+  html body header.app-header .app-header-inner > div:nth-child(2) > .header-social-and-lang,
+  html body header.app-header .app-header-inner > div:nth-child(2) > .hdr-tools,
+  html body header.app-header .app-header-inner > div:nth-child(2) > .readouts {
+    align-self: flex-end !important;
+    margin-left: 0 !important;
+    justify-content: flex-end !important;
+  }
+}
