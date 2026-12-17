@@ -4216,3 +4216,33 @@ html body .app-header .header-social-links {
     box-sizing: border-box !important;
   }
 }
+
+
+/* Header alignment correction: place the social/language group at the far right. */
+@media (min-width: 1101px) {
+  html body header.app-header .app-header-inner > div[style*="display: flex"] {
+    display: flex !important;
+    flex-direction: row !important;
+    flex-wrap: wrap !important;
+    align-items: center !important;
+    justify-content: flex-end !important;
+    width: 100% !important;
+    max-width: 100% !important;
+    min-width: 0 !important;
+    box-sizing: border-box !important;
+    gap: 12px 14px !important;
+  }
+  html body header.app-header .app-header-inner > div[style*="display: flex"] > .readouts {
+    order: 1 !important;
+    margin-left: auto !important;
+  }
+  html body header.app-header .app-header-inner > div[style*="display: flex"] > .hdr-tools {
+    order: 2 !important;
+    margin-left: 0 !important;
+  }
+  html body header.app-header .app-header-inner > div[style*="display: flex"] > .header-social-and-lang {
+    order: 3 !important;
+    margin-left: 0 !important;
+    justify-content: flex-end !important;
+  }
+}
