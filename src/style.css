@@ -4024,3 +4024,27 @@ html body .app-header .header-social-links {
 @media (prefers-reduced-motion: reduce) {
   html body .container > nav.tabs { scroll-behavior: auto !important; }
 }
+
+
+/* Own-fertilizer editor: compact width on phones, independent of catalog list. */
+@media (max-width: 520px) {
+  #fertCatalogModalOverlay .modal-card {
+    width: min(100%, 380px) !important;
+    max-width: calc(100vw - 28px) !important;
+    padding: 16px !important;
+    box-sizing: border-box !important;
+  }
+  #fertCatalogModalOverlay .cf-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+    gap: 8px !important;
+  }
+  #fertCatalogModalOverlay .cf-grid > div {
+    min-width: 0 !important;
+    padding: 9px !important;
+  }
+  #fertCatalogModalOverlay .cf-grid input[type="text"] {
+    min-width: 0 !important;
+    width: 100% !important;
+    box-sizing: border-box !important;
+  }
+}
