@@ -4218,26 +4218,29 @@ html body .app-header .header-social-links {
 }
 
 
-/* Header controls: align the complete control group to the right on laptop/desktop widths. */
-@media (min-width: 1101px) {
-  html body .app-header .app-header-inner > div[style*="display: flex"] {
-    display: flex !important;
-    flex-direction: row !important;
-    flex-wrap: wrap !important;
-    align-items: center !important;
-    justify-content: flex-end !important;
-    align-self: flex-end !important;
-    width: max-content !important;
-    max-width: 100% !important;
-    margin-left: auto !important;
-    gap: 12px 14px !important;
+
+
+/* Desktop header: make the controls row span the available width and anchor its contents to the right. */
+@media (min-width: 761px) {
+  html body header.app-header .app-header-inner > div[style*="display: flex"] {
     box-sizing: border-box !important;
-  }
-  html body .app-header .header-social-and-lang,
-  html body .app-header .hdr-tools,
-  html body .app-header .readouts {
-    justify-content: flex-end !important;
-    margin-left: 0 !important;
+    display: flex !important;
+    width: 100% !important;
+    max-width: 100% !important;
     min-width: 0 !important;
+    margin-left: auto !important;
+    justify-content: flex-end !important;
+    align-items: center !important;
+    flex-wrap: wrap !important;
+    gap: 12px 14px !important;
+  }
+  html body header.app-header .app-header-inner > div[style*="display: flex"] > .header-social-and-lang,
+  html body header.app-header .app-header-inner > div[style*="display: flex"] > .hdr-tools,
+  html body header.app-header .app-header-inner > div[style*="display: flex"] > .readouts {
+    margin-left: 0 !important;
+    justify-self: auto !important;
+  }
+  html body header.app-header .app-header-inner > div[style*="display: flex"] > .readouts {
+    justify-content: flex-end !important;
   }
 }
