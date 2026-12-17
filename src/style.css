@@ -4270,3 +4270,18 @@ html body .app-header .header-social-links {
     justify-content: flex-end !important;
   }
 }
+
+
+/* Give the desktop header enough vertical room for the stacked control rows. */
+@media (min-width: 1051px) {
+  html body header.app-header .app-header-inner {
+    min-height: 270px !important;
+    padding-top: 30px !important;
+    padding-bottom: 30px !important;
+    align-items: center !important;
+  }
+  html body header.app-header .app-header-inner > div:nth-child(2) {
+    align-self: center !important;
+    row-gap: 14px !important;
+  }
+}
