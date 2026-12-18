@@ -4667,3 +4667,21 @@ html body header.app-header.app-header .app-header-inner > .header-controls > .h
     justify-content:flex-end!important;
   }
 }
+
+
+/* Slightly taller EC/pH header cards. */
+html body header.app-header.app-header .app-header-inner > .header-controls > .readouts > .readout {
+  min-height:88px!important;
+  padding:15px 16px!important;
+  box-sizing:border-box!important;
+  display:flex!important;
+  flex-direction:column!important;
+  justify-content:center!important;
+  gap:7px!important;
+}
+@media(max-width:760px){
+  html body header.app-header.app-header .app-header-inner > .header-controls > .readouts > .readout {
+    min-height:84px!important;
+    padding:13px 12px!important;
+  }
+}
