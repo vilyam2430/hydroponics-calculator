@@ -4161,9 +4161,9 @@ html body .app-header .header-social-links {
     row-gap: 0 !important;
     width: 100% !important;
     max-width: 1550px !important;
-    min-height: 0 !important;
+    min-height: 164px !important;
     height: auto !important;
-    padding: 18px clamp(24px, 2.4vw, 38px) !important;
+    padding: 30px clamp(24px, 2.4vw, 38px) !important;
     box-sizing: border-box !important;
   }
   html body header.app-header .app-header-inner > .header-left {
@@ -4181,7 +4181,7 @@ html body .app-header .header-social-links {
     align-items: center !important;
     justify-content: end !important;
     justify-items: end !important;
-    gap: 9px 10px !important;
+    gap: 14px 12px !important;
     width: max-content !important;
     max-width: 100% !important;
     min-width: 0 !important;
