@@ -4724,3 +4724,27 @@ html body header.app-header.app-header .app-header-inner > .header-controls > .h
     width:auto!important;
   }
 }
+
+
+/* Match the EC unit control and Share button heights in the header. */
+html body header.app-header.app-header .hdr-ecunit {
+  box-sizing: border-box !important;
+  min-height: 48px !important;
+  height: 48px !important;
+  display: inline-flex !important;
+  align-items: center !important;
+  padding: 7px 10px !important;
+}
+html body header.app-header.app-header .hdr-ecunit > select {
+  height: 32px !important;
+  min-height: 32px !important;
+  box-sizing: border-box !important;
+}
+html body header.app-header.app-header .btn-share {
+  box-sizing: border-box !important;
+  min-height: 48px !important;
+  height: 48px !important;
+  display: inline-flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+}
