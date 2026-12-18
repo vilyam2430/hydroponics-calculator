@@ -4607,3 +4607,61 @@ html body header.app-header .readout-unit{font-size:11px!important;line-height:1
     grid-template-columns:repeat(2,minmax(0,1fr))!important;
   }
 }
+
+
+/* v1.8.29 — slightly taller header and balanced, centered EC/pH readouts. */
+@media (min-width: 1251px) {
+  html body header.app-header .app-header-inner {
+    padding-block: 26px !important;
+    row-gap: 24px !important;
+  }
+  html body header.app-header .app-header-inner > .header-controls {
+    align-content: center !important;
+    row-gap: 12px !important;
+  }
+  html body header.app-header .app-header-inner > .header-controls > .readouts {
+    justify-self: center !important;
+    width: min(100%, 400px) !important;
+    grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+    gap: 12px !important;
+  }
+  html body header.app-header .app-header-inner > .header-controls > .readouts > .readout {
+    min-height: 66px !important;
+    height: 66px !important;
+    max-height: 66px !important;
+  }
+}
+@media (min-width: 761px) and (max-width: 1250px) {
+  html body header.app-header .app-header-inner {
+    padding-block: 20px !important;
+    row-gap: 16px !important;
+  }
+  html body header.app-header .app-header-inner > .header-controls > .readouts {
+    justify-self: center !important;
+    width: min(100%, 400px) !important;
+    grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+    gap: 12px !important;
+  }
+  html body header.app-header .app-header-inner > .header-controls > .readouts > .readout {
+    min-height: 66px !important;
+    height: 66px !important;
+    max-height: 66px !important;
+  }
+}
+@media (max-width: 760px) {
+  html body header.app-header .app-header-inner {
+    padding-top: 16px !important;
+    padding-bottom: 17px !important;
+    row-gap: 10px !important;
+  }
+  html body header.app-header .app-header-inner > .header-controls > .readouts {
+    justify-self: stretch !important;
+    grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+    gap: 9px !important;
+  }
+  html body header.app-header .app-header-inner > .header-controls > .readouts > .readout {
+    min-height: 62px !important;
+    height: auto !important;
+    max-height: none !important;
+  }
+}
