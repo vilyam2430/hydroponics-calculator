@@ -1362,63 +1362,64 @@ html body .app-header #langDropdown{
 }
 </style>
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebApplication", "name": "Hydroponik-Rechner", "description": "Kostenloser Hydroponik-Rechner: Düngermengen pro Tank, EC, pH, Säuredosis und Wassernachfüllung. Profile für Tomate, Gurke, Erdbeere, Zitrone.", "applicationCategory": "UtilitiesApplication", "operatingSystem": "Any (web browser)", "browserRequirements": "Requires JavaScript", "inLanguage": "de", "offers": {"@type": "Offer", "price": "0"}, "softwareVersion": "1.8.7", "url": "https://vilyam2430.github.io/hydroponics-calculator/de/"}</script><script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "inLanguage": "de", "mainEntity": [{"@type": "Question", "name": "Welchen EC brauche ich in der Hydroponik?", "acceptedAnswer": {"@type": "Answer", "text": "Sämlinge brauchen etwa 0,8–1,2 mS/cm, Salat und Kräuter 1,2–1,8, fruchtende Tomaten, Gurken und Paprika 2,0–3,0. Beginnen Sie niedrig, steigern Sie nach Pflanzenreaktion und prüfen Sie immer mit einem Leitwertmesser."}}, {"@type": "Question", "name": "Welchen pH sollte die Lösung haben?", "acceptedAnswer": {"@type": "Answer", "text": "Für die meisten Kulturen 5,5–6,5. In diesem Bereich nehmen Pflanzen Nährstoffe am besten auf. Der pH driftet täglich — messen Sie ihn und korrigieren Sie in kleinen Schritten mit Säure oder Base."}}, {"@type": "Question", "name": "Wozu Tank A und B?", "acceptedAnswer": {"@type": "Answer", "text": "Im Konzentrat bildet Calcium mit Sulfaten und Phosphaten einen unlöslichen Niederschlag (Gips, Calciumphosphat). Darum kommt Calciumnitrat in Tank A, Sulfate und Phosphate in Tank B; gemischt wird erst in der verdünnten Arbeitslösung."}}, {"@type": "Question", "name": "Wie finde ich die Alkalität (KH) meines Wassers heraus?", "acceptedAnswer": {"@type": "Answer", "text": "Nutzen Sie einen Aquarien-KH-Test oder fragen Sie Ihr Wasserwerk nach dem Analysebericht. Leitungswasser hat typischerweise 100–250 mg/L CaCO₃ (etwa 6–14 °dH). Die Alkalität bestimmt, wie viel Säure für den Ziel-pH nötig ist."}}, {"@type": "Question", "name": "Wie oft sollte ich die Nährlösung wechseln?", "acceptedAnswer": {"@type": "Answer", "text": "Meist alle 1–2 Wochen. Dazwischen Wasser nachfüllen: Steigt der EC, trinken die Pflanzen mehr Wasser als Salze — nur Wasser nötig; sinkt er, Dünger zugeben. Der Tab „EC“ nennt die Mengen."}}, {"@type": "Question", "name": "Was ist der Unterschied zwischen mS/cm, µS/cm und ppm?", "acceptedAnswer": {"@type": "Answer", "text": "1 mS/cm = 1000 µS/cm. TDS-Geräte zeigen ppm: 1 mS/cm ≈ 500 ppm (NaCl-Skala) oder ≈ 700 ppm (KCl-Skala) — siehe Anleitung. Im Kopf des Rechners können Sie Ihre Einheit wählen."}}]}</script>
-<style id="desktop-header-final-fix-v1814">
-/* Final desktop-only override: keep the header controls in a predictable vertical stack. */
+<style id="desktop-header-final-fix-v1815">
+/* Desktop: compact readout cards; prevent grid stretching and content collisions. */
 @media screen and (min-width:1101px) {
-  html body header.app-header .app-header-inner {
-    display:grid!important;
-    grid-template-columns:minmax(0,1fr)!important;
-    grid-template-rows:auto auto!important;
-    align-items:start!important;
-    justify-items:stretch!important;
-    gap:16px!important;
-    width:100%!important;
-    max-width:1550px!important;
-    min-width:0!important;
-    height:auto!important;
-    min-height:0!important;
-    padding:24px clamp(20px,3vw,42px)!important;
-    box-sizing:border-box!important;
-  }
-  html body header.app-header .app-header-inner > .header-left {
-    grid-column:1!important;grid-row:1!important;
-    width:100%!important;min-width:0!important;max-width:100%!important;
-  }
   html body header.app-header .app-header-inner > div:nth-child(2) {
-    grid-column:1!important;grid-row:2!important;
-    display:grid!important;
-    grid-template-columns:minmax(0,1fr)!important;
     grid-template-rows:auto auto auto!important;
-    grid-template-areas:"social" "tools" "readouts"!important;
-    align-items:center!important;justify-items:stretch!important;
-    align-content:start!important;justify-content:stretch!important;
-    gap:10px!important;
-    width:100%!important;min-width:0!important;max-width:100%!important;
-    margin:0!important;padding:0!important;
-    box-sizing:border-box!important;
-  }
-  html body header.app-header .header-social-and-lang {
-    grid-area:social!important;display:flex!important;
-    justify-self:end!important;align-self:center!important;
-    width:auto!important;max-width:100%!important;min-width:0!important;
-    flex-wrap:wrap!important;
-  }
-  html body header.app-header .hdr-tools {
-    grid-area:tools!important;display:flex!important;
-    justify-self:end!important;align-self:center!important;
-    width:100%!important;max-width:100%!important;min-width:0!important;
-    flex-wrap:wrap!important;justify-content:flex-end!important;
+    align-items:start!important;
+    align-content:start!important;
+    row-gap:10px!important;
   }
   html body header.app-header .readouts {
-    grid-area:readouts!important;display:grid!important;
-    grid-template-columns:repeat(2,minmax(0,240px))!important;
-    justify-content:end!important;justify-self:stretch!important;
-    width:100%!important;max-width:100%!important;min-width:0!important;
+    display:flex!important;
+    flex-direction:row!important;
+    flex-wrap:nowrap!important;
+    align-items:flex-start!important;
+    align-content:flex-start!important;
+    justify-content:flex-end!important;
+    justify-self:stretch!important;
     gap:10px!important;
+    width:100%!important;
+    height:auto!important;
+    min-height:0!important;
+    max-height:none!important;
   }
   html body header.app-header .readout {
-    width:100%!important;min-width:0!important;max-width:100%!important;
+    display:flex!important;
+    flex:0 1 240px!important;
+    flex-direction:column!important;
+    align-items:flex-start!important;
+    justify-content:center!important;
+    align-self:flex-start!important;
+    width:240px!important;
+    min-width:0!important;
+    max-width:240px!important;
+    height:auto!important;
+    min-height:58px!important;
+    max-height:none!important;
+    padding:9px 12px!important;
     box-sizing:border-box!important;
+    overflow:visible!important;
+    position:relative!important;
+    gap:4px!important;
+  }
+  html body header.app-header .readout-label,
+  html body header.app-header .readout-value {
+    display:block!important;
+    position:static!important;
+    width:auto!important;
+    height:auto!important;
+    min-height:0!important;
+    max-height:none!important;
+    line-height:1.25!important;
+    white-space:normal!important;
+    overflow:visible!important;
+  }
+  html body header.app-header .readout-value {
+    display:flex!important;
+    align-items:baseline!important;
+    gap:5px!important;
   }
 }
 </style>
