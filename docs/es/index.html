@@ -2357,3 +2357,42 @@ html body .app-header :is(.header-social-link,.btn-share,#langDropdown):focus-vi
   html body .app-header .btn-share{transition:none!important}
 }
 </style>
+
+<style id="desktop-header-final-override-v1818">
+/* Final desktop override: keep EC/pH cards at the right and center them vertically; reduce overall header height. */
+@media screen and (min-width:1101px){
+  html body header.app-header .app-header-inner{
+    padding-top:8px!important;
+    padding-bottom:8px!important;
+    row-gap:6px!important;
+    align-items:center!important;
+  }
+  html body header.app-header .brand-logo{
+    width:48px!important;
+    height:48px!important;
+    flex:0 0 48px!important;
+  }
+  html body header.app-header .brand-logo svg{
+    width:34px!important;
+    height:34px!important;
+  }
+  html body header.app-header .app-header-inner > div:nth-child(2){
+    align-items:center!important;
+    align-content:center!important;
+    justify-content:center!important;
+    row-gap:8px!important;
+  }
+  html body header.app-header .app-header-inner > div:nth-child(2) > .readouts{
+    align-self:center!important;
+    align-items:center!important;
+    justify-content:flex-end!important;
+    margin-left:auto!important;
+  }
+  html body header.app-header .app-header-inner > div:nth-child(2) > .readouts > .readout{
+    align-self:center!important;
+    min-height:50px!important;
+    padding-top:6px!important;
+    padding-bottom:6px!important;
+  }
+}
+</style>
