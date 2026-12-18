@@ -284,10 +284,11 @@ self.addEventListener('fetch', e => {
   if (r.method !== 'GET' || new URL(r.url).origin !== location.origin) return;
   const requestPath = new URL(r.url).pathname;
   if (requestPath.endsWith('/version.json')) return;
-  // Always load the application script from the current deployment.
-  // The approved offline cache may contain an older app.js and must not
-  // override a freshly deployed form or calculation fix.
-  if (requestPath.endsWith('/app.js')) {
+  // Always load navigations, stylesheets and the application script from
+  // the current deployment. The approved offline cache can intentionally
+  // retain an older release, but must never roll back a deployed page or CSS
+  // during an ordinary browser refresh.
+  if (r.mode === 'navigate' || requestPath.endsWith('/style.css') || requestPath.endsWith('/app.js')) {
     e.respondWith(fetch(new Request(r, { cache: 'no-store' })));
     return;
   }
