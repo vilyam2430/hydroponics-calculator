@@ -4707,3 +4707,40 @@ html body header.app-header .readout-unit{font-size:11px!important;line-height:1
     justify-self: end !important;
   }
 }
+
+
+/* Header metric overflow fix: keep EC/pH values and units inside their cards. */
+html body header.app-header .app-header-inner > .header-controls > .readouts,
+html body header.app-header .app-header-inner > .header-controls > .readouts > .readout {
+  min-width: 0 !important;
+  box-sizing: border-box !important;
+}
+html body header.app-header .app-header-inner > .header-controls > .readouts .readout-value {
+  min-width: 0 !important;
+  max-width: 100% !important;
+  gap: 3px !important;
+  overflow: hidden !important;
+}
+html body header.app-header #headerTotalEc,
+html body header.app-header #headerTotalPh {
+  display: inline-block !important;
+  flex: 0 1 auto !important;
+  min-width: 0 !important;
+  max-width: 100% !important;
+  font-size: clamp(1rem, 1.35vw, 1.3rem) !important;
+  line-height: 1.1 !important;
+  white-space: nowrap !important;
+  overflow: hidden !important;
+  text-overflow: clip !important;
+}
+html body header.app-header .readout-unit {
+  flex: 0 0 auto !important;
+  font-size: 10px !important;
+  white-space: nowrap !important;
+}
+@media (max-width: 760px) {
+  html body header.app-header #headerTotalEc,
+  html body header.app-header #headerTotalPh {
+    font-size: clamp(0.95rem, 4.2vw, 1.15rem) !important;
+  }
+}
