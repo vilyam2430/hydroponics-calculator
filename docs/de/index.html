@@ -1365,6 +1365,11 @@ html body .app-header #langDropdown{
 <style id="desktop-header-final-fix-v1815">
 /* Desktop: compact readout cards; prevent grid stretching and content collisions. */
 @media screen and (min-width:1101px) {
+  html body header.app-header .app-header-inner {
+    padding-top:16px!important;
+    padding-bottom:16px!important;
+    row-gap:12px!important;
+  }
   html body header.app-header .app-header-inner > div:nth-child(2) {
     grid-template-rows:auto auto auto!important;
     align-items:start!important;
