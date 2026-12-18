@@ -4627,44 +4627,48 @@ html body .modal-card.modal-card {
 }
 
 
-/* Header grouping: place EC/pH readouts immediately below social links and language selector. */
+/* Header grouping: center the complete social / EC-pH / tools stack. */
 html body header.app-header.app-header .app-header-inner > .header-controls {
   display:grid!important;
   grid-template-columns:minmax(0,1fr)!important;
   grid-template-areas:"social" "readouts" "tools"!important;
   align-items:center!important;
-  justify-items:stretch!important;
+  justify-items:center!important;
   gap:10px!important;
 }
 html body header.app-header.app-header .app-header-inner > .header-controls > .header-social-and-lang {
   grid-area:social!important;
-  justify-self:end!important;
+  justify-self:center!important;
+  max-width:100%!important;
 }
 html body header.app-header.app-header .app-header-inner > .header-controls > .readouts {
   grid-area:readouts!important;
   display:grid!important;
   grid-template-columns:repeat(2,minmax(0,1fr))!important;
-  justify-self:end!important;
+  justify-self:center!important;
   align-self:center!important;
   width:min(100%,400px)!important;
   max-width:100%!important;
-  margin:0!important;
+  margin:0 auto!important;
 }
 html body header.app-header.app-header .app-header-inner > .header-controls > .hdr-tools {
   grid-area:tools!important;
-  justify-content:flex-end!important;
-  justify-self:stretch!important;
+  justify-content:center!important;
+  justify-self:center!important;
+  width:auto!important;
+  max-width:100%!important;
 }
 @media(max-width:760px){
   html body header.app-header.app-header .app-header-inner > .header-controls > .header-social-and-lang,
-  html body header.app-header.app-header .app-header-inner > .header-controls > .readouts {
-    justify-self:end!important;
+  html body header.app-header.app-header .app-header-inner > .header-controls > .readouts,
+  html body header.app-header.app-header .app-header-inner > .header-controls > .hdr-tools {
+    justify-self:center!important;
   }
   html body header.app-header.app-header .app-header-inner > .header-controls > .readouts {
     width:min(100%,400px)!important;
   }
   html body header.app-header.app-header .app-header-inner > .header-controls > .hdr-tools {
-    justify-content:flex-end!important;
+    justify-content:center!important;
   }
 }
 
