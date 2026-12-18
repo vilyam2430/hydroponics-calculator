@@ -4447,7 +4447,7 @@ html body header.app-header .hdr-ecunit{display:flex!important;align-items:cente
 html body header.app-header .hdr-ecunit select{max-width:130px!important;min-width:90px!important}
 html body header.app-header .btn-share{white-space:nowrap!important}
 html body header.app-header .app-header-inner>.header-controls>.readouts{
-  grid-area:readouts!important;justify-self:center!important;display:grid!important;
+  grid-area:readouts!important;justify-self:end!important;display:grid!important;
   grid-template-columns:repeat(2,minmax(180px,190px))!important;align-items:stretch!important;
   gap:10px!important;width:auto!important;max-width:100%!important;min-width:0!important;margin:0!important
 }
@@ -4480,7 +4480,7 @@ html body header.app-header .readout-unit{font-size:11px!important;line-height:1
   html body header.app-header .app-header-inner>.header-controls{grid-template-columns:minmax(0,1fr)!important;grid-template-areas:"social" "tools" "readouts"!important;gap:9px!important}
   html body header.app-header .app-header-inner>.header-controls>.header-social-and-lang{justify-self:end!important}
   html body header.app-header .app-header-inner>.header-controls>.hdr-tools{justify-self:stretch!important;justify-content:flex-start!important;flex-wrap:wrap!important}
-  html body header.app-header .app-header-inner>.header-controls>.readouts{justify-self:center!important}
+  html body header.app-header .app-header-inner>.header-controls>.readouts{justify-self:end!important}
 }
 
 /* Mobile: compact brand, then controls, then equal metric cards. */
