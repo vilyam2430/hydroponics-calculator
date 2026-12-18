@@ -4402,310 +4402,127 @@ html body .app-header .header-social-links {
 
 
 
-/* Header layout v1.8.20 — one responsive system for Chromium, Firefox and Safari.
-   Replaces the accumulated viewport-specific header positioning rules. */
-html body header.app-header{
-  position:relative!important;
-  isolation:isolate!important;
-  overflow:visible!important;
-}
+/* v1.8.26 — clean, explicit header grid shared across desktop and mobile. */
+html body header.app-header{position:relative!important;isolation:isolate!important;overflow:visible!important}
 html body header.app-header .app-header-inner{
-  display:grid!important;
-  grid-template-columns:minmax(0,1fr) minmax(460px,680px)!important;
-  grid-template-rows:auto!important;
-  align-items:center!important;
-  justify-content:space-between!important;
-  gap:22px clamp(24px,3vw,44px)!important;
-  width:100%!important;
-  max-width:1600px!important;
-  min-width:0!important;
-  min-height:0!important;
-  height:auto!important;
-  margin-inline:auto!important;
-  padding:20px clamp(20px,3vw,40px)!important;
-  box-sizing:border-box!important;
+  display:grid!important;grid-template-columns:minmax(0,1fr) minmax(560px,700px)!important;
+  align-items:center!important;gap:22px clamp(24px,3vw,40px)!important;
+  width:100%!important;max-width:1600px!important;min-width:0!important;
+  height:auto!important;min-height:0!important;margin:0 auto!important;
+  padding:20px clamp(20px,3vw,40px)!important;box-sizing:border-box!important
 }
 html body header.app-header .app-header-inner>.header-left{
-  grid-column:1!important;grid-row:1!important;
-  display:flex!important;align-items:center!important;
-  gap:16px!important;width:auto!important;min-width:0!important;
-  margin:0!important;
+  grid-column:1!important;grid-row:1!important;display:flex!important;
+  align-items:center!important;gap:16px!important;min-width:0!important;margin:0!important
 }
-html body header.app-header .header-left>div:last-child{
-  min-width:0!important;max-width:100%!important;
-}
-html body header.app-header .brand-logo{
-  flex:0 0 52px!important;width:52px!important;height:52px!important;
-  border-radius:15px!important;
-}
-html body header.app-header .brand-logo svg{
-  width:34px!important;height:34px!important;
-}
-html body header.app-header .header-left h1{
-  margin:0!important;line-height:1.16!important;
-  font-size:clamp(1.35rem,1.8vw,1.75rem)!important;
-  overflow-wrap:anywhere!important;
-}
-html body header.app-header .app-sub{
-  margin:4px 0 0!important;line-height:1.4!important;
-}
-html body header.app-header .brand-chips{
-  display:flex!important;flex-wrap:wrap!important;
-  gap:5px!important;margin-top:7px!important;
-}
-html body header.app-header .brand-chips span{
-  padding:3px 8px!important;line-height:1.25!important;
-}
-html body header.app-header .app-header-inner>div:nth-child(2){
-  grid-column:2!important;grid-row:1!important;
-  display:grid!important;
+html body header.app-header .header-left>div:last-child{min-width:0!important;max-width:100%!important}
+html body header.app-header .brand-logo{flex:0 0 52px!important;width:52px!important;height:52px!important;border-radius:15px!important}
+html body header.app-header .brand-logo svg{width:34px!important;height:34px!important}
+html body header.app-header .header-left h1{margin:0!important;line-height:1.16!important;font-size:clamp(1.35rem,1.8vw,1.75rem)!important;overflow-wrap:anywhere!important}
+html body header.app-header .app-sub{margin:4px 0 0!important;line-height:1.4!important}
+html body header.app-header .brand-chips{display:flex!important;flex-wrap:wrap!important;gap:5px!important;margin-top:7px!important}
+html body header.app-header .brand-chips span{padding:3px 8px!important;line-height:1.25!important}
+
+html body header.app-header .header-controls{
+  grid-column:2!important;grid-row:1!important;display:grid!important;
   grid-template-columns:minmax(0,1fr) auto!important;
   grid-template-areas:"social tools" "readouts readouts"!important;
-  align-items:center!important;justify-items:stretch!important;
-  gap:12px 14px!important;
-  width:100%!important;max-width:100%!important;min-width:0!important;
-  margin:0!important;padding:0!important;box-sizing:border-box!important;
+  align-items:center!important;justify-items:stretch!important;align-content:center!important;
+  gap:10px 14px!important;width:100%!important;min-width:0!important;max-width:none!important;
+  margin:0!important;padding:0!important;box-sizing:border-box!important
 }
-html body header.app-header .header-social-and-lang{
-  grid-area:social!important;display:flex!important;
-  flex-wrap:nowrap!important;align-items:center!important;
-  justify-content:flex-start!important;gap:10px!important;
-  width:auto!important;max-width:100%!important;min-width:0!important;
-  margin:0!important;
+html body header.app-header .header-controls>.header-social-and-lang{
+  grid-area:social!important;justify-self:start!important;display:flex!important;
+  flex-flow:row nowrap!important;align-items:center!important;justify-content:flex-start!important;
+  gap:10px!important;width:auto!important;max-width:100%!important;min-width:0!important;margin:0!important
 }
-html body header.app-header .header-social-links{
-  display:flex!important;flex:0 0 auto!important;
-  align-items:center!important;gap:7px!important;
-}
+html body header.app-header .header-social-links{display:flex!important;flex:0 0 auto!important;align-items:center!important;gap:7px!important}
 html body header.app-header #langDropdown{flex:0 1 auto!important;min-width:0!important}
-html body header.app-header .hdr-tools{
-  grid-area:tools!important;display:flex!important;
-  flex-flow:row nowrap!important;align-items:center!important;
-  justify-content:flex-end!important;gap:9px!important;
-  width:auto!important;max-width:100%!important;min-width:0!important;
-  margin:0!important;
+html body header.app-header .header-controls>.hdr-tools{
+  grid-area:tools!important;justify-self:end!important;display:flex!important;
+  flex-flow:row nowrap!important;align-items:center!important;justify-content:flex-end!important;
+  gap:9px!important;width:auto!important;max-width:100%!important;min-width:0!important;margin:0!important
 }
-html body header.app-header .hdr-ecunit{
-  display:flex!important;align-items:center!important;
-  gap:7px!important;min-width:0!important;
-}
-html body header.app-header .hdr-ecunit select{
-  max-width:130px!important;min-width:90px!important;
-}
+html body header.app-header .hdr-ecunit{display:flex!important;align-items:center!important;gap:7px!important;min-width:0!important}
+html body header.app-header .hdr-ecunit select{max-width:130px!important;min-width:90px!important}
 html body header.app-header .btn-share{white-space:nowrap!important}
-html body header.app-header .readouts{
-  grid-area:readouts!important;display:grid!important;
-  grid-template-columns:repeat(2,minmax(0,1fr))!important;
-  justify-content:end!important;align-items:stretch!important;
-  gap:10px!important;width:min(100%,390px)!important;
-  max-width:100%!important;min-width:0!important;
-  justify-self:end!important;margin:0!important;
+html body header.app-header .header-controls>.readouts{
+  grid-area:readouts!important;justify-self:end!important;display:grid!important;
+  grid-template-columns:repeat(2,minmax(180px,190px))!important;align-items:stretch!important;
+  gap:10px!important;width:auto!important;max-width:100%!important;min-width:0!important;margin:0!important
 }
-html body header.app-header .readout{
-  display:flex!important;flex-direction:column!important;
-  align-items:flex-start!important;justify-content:center!important;
-  gap:5px!important;width:100%!important;min-width:0!important;
-  max-width:none!important;min-height:64px!important;height:auto!important;
-  padding:9px 14px!important;margin:0!important;
-  box-sizing:border-box!important;overflow:hidden!important;
+html body header.app-header .header-controls>.readouts>.readout{
+  display:flex!important;flex-direction:column!important;align-items:center!important;justify-content:center!important;
+  gap:4px!important;width:100%!important;min-width:0!important;max-width:none!important;
+  height:58px!important;min-height:58px!important;max-height:58px!important;
+  padding:6px 10px!important;margin:0!important;box-sizing:border-box!important;overflow:hidden!important;text-align:center!important
 }
-html body header.app-header .readout-label{
-  display:block!important;max-width:100%!important;
-  font-size:10px!important;line-height:1.25!important;
-  white-space:normal!important;overflow-wrap:anywhere!important;
+html body header.app-header .header-controls>.readouts .readout-label{
+  display:block!important;width:100%!important;max-width:100%!important;text-align:center!important;
+  font-size:10px!important;line-height:1.2!important;white-space:normal!important;overflow-wrap:anywhere!important
 }
-html body header.app-header .readout-value{
-  display:flex!important;align-items:baseline!important;
-  gap:6px!important;min-width:0!important;max-width:100%!important;
-  white-space:nowrap!important;line-height:1.15!important;
+html body header.app-header .header-controls>.readouts .readout-value{
+  display:flex!important;align-items:baseline!important;justify-content:center!important;gap:6px!important;
+  width:100%!important;min-width:0!important;max-width:100%!important;white-space:nowrap!important;line-height:1.1!important
 }
-html body header.app-header #headerTotalEc,
-html body header.app-header #headerTotalPh{
-  font-size:clamp(1.25rem,1.7vw,1.55rem)!important;
-  line-height:1.1!important;font-variant-numeric:tabular-nums!important;
+html body header.app-header #headerTotalEc,html body header.app-header #headerTotalPh{
+  font-size:clamp(1.25rem,1.7vw,1.55rem)!important;line-height:1.1!important;font-variant-numeric:tabular-nums!important
 }
 html body header.app-header .readout-unit{font-size:11px!important;line-height:1!important}
 
-/* Compact desktop and landscape tablets */
+/* Medium desktop and tablets: keep the brand on its own row, controls below. */
 @media (min-width:761px) and (max-width:1250px){
-  html body header.app-header .app-header-inner{
-    grid-template-columns:minmax(0,1fr)!important;
-    gap:14px!important;padding:16px 22px!important;
-  }
-  html body header.app-header .app-header-inner>.header-left{
-    grid-column:1!important;grid-row:1!important;
-  }
-  html body header.app-header .app-header-inner>div:nth-child(2){
-    grid-column:1!important;grid-row:2!important;
-    grid-template-columns:minmax(0,1fr) auto!important;
-    grid-template-areas:"social tools" "readouts readouts"!important;
-  }
-  html body header.app-header .readouts{width:min(100%,390px)!important}
+  html body header.app-header .app-header-inner{grid-template-columns:minmax(0,1fr)!important;gap:14px!important;padding:16px 22px!important}
+  html body header.app-header .app-header-inner>.header-left{grid-column:1!important;grid-row:1!important}
+  html body header.app-header .header-controls{grid-column:1!important;grid-row:2!important}
 }
-/* Narrow tablets: controls wrap naturally without compressing the brand. */
 @media (min-width:761px) and (max-width:920px){
-  html body header.app-header .app-header-inner>div:nth-child(2){
-    grid-template-columns:minmax(0,1fr)!important;
-    grid-template-areas:"social" "tools" "readouts"!important;
-    gap:10px!important;
-  }
-  html body header.app-header .hdr-tools{justify-content:flex-start!important;flex-wrap:wrap!important}
-  html body header.app-header .readouts{justify-self:start!important}
+  html body header.app-header .header-controls{grid-template-columns:minmax(0,1fr)!important;grid-template-areas:"social" "tools" "readouts"!important;gap:9px!important}
+  html body header.app-header .header-controls>.header-social-and-lang{justify-self:end!important}
+  html body header.app-header .header-controls>.hdr-tools{justify-self:stretch!important;justify-content:flex-start!important;flex-wrap:wrap!important}
+  html body header.app-header .header-controls>.readouts{justify-self:end!important}
 }
-/* Phones */
+
+/* Mobile: compact brand, then controls, then equal metric cards. */
 @media (max-width:760px){
   html body header.app-header .app-header-inner{
-    display:grid!important;grid-template-columns:minmax(0,1fr)!important;
-    gap:13px!important;padding:14px 14px 15px!important;
+    grid-template-columns:minmax(0,1fr)!important;gap:13px!important;padding:14px 14px 15px!important
   }
   html body header.app-header .app-header-inner>.header-left{
-    grid-column:1!important;grid-row:1!important;
-    gap:11px!important;align-items:center!important;
+    grid-column:1!important;grid-row:1!important;gap:11px!important;align-items:center!important
   }
-  html body header.app-header .brand-logo{
-    flex-basis:44px!important;width:44px!important;height:44px!important;
-    border-radius:13px!important;
-  }
+  html body header.app-header .brand-logo{flex-basis:44px!important;width:44px!important;height:44px!important;border-radius:13px!important}
   html body header.app-header .brand-logo svg{width:29px!important;height:29px!important}
-  html body header.app-header .header-left h1{
-    font-size:clamp(1.08rem,5vw,1.35rem)!important;line-height:1.15!important;
-  }
+  html body header.app-header .header-left h1{font-size:clamp(1.08rem,5vw,1.35rem)!important;line-height:1.15!important}
   html body header.app-header .app-sub{font-size:11px!important;line-height:1.35!important}
   html body header.app-header .brand-chips{margin-top:5px!important;gap:4px!important}
   html body header.app-header .brand-chips span{font-size:9px!important;padding:2px 7px!important}
-  html body header.app-header .app-header-inner>div:nth-child(2){
-    grid-column:1!important;grid-row:2!important;
-    grid-template-columns:minmax(0,1fr)!important;
-    grid-template-areas:"social" "tools" "readouts"!important;
-    gap:9px!important;
+  html body header.app-header .header-controls{
+    grid-column:1!important;grid-row:2!important;grid-template-columns:minmax(0,1fr)!important;
+    grid-template-areas:"social" "tools" "readouts"!important;gap:9px!important
   }
-  html body header.app-header .header-social-and-lang{
-    justify-content:flex-end!important;gap:7px!important;
-  }
+  html body header.app-header .header-controls>.header-social-and-lang{justify-self:end!important;gap:7px!important}
   html body header.app-header .header-social-links{gap:5px!important}
-  html body header.app-header .hdr-tools{
-    justify-content:flex-start!important;flex-wrap:wrap!important;gap:7px!important;
-  }
-  html body header.app-header .hdr-ecunit{
-    flex:1 1 150px!important;min-width:0!important;
-  }
+  html body header.app-header .header-controls>.hdr-tools{justify-self:stretch!important;justify-content:flex-start!important;flex-wrap:wrap!important;gap:7px!important}
+  html body header.app-header .hdr-ecunit{flex:1 1 150px!important;min-width:0!important}
   html body header.app-header .hdr-ecunit select{flex:1 1 auto!important;min-width:0!important}
   html body header.app-header .btn-share{flex:0 1 auto!important}
-  html body header.app-header .readouts{
-    justify-self:stretch!important;width:100%!important;
-    grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:8px!important;
+  html body header.app-header .header-controls>.readouts{
+    justify-self:stretch!important;width:100%!important;grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:8px!important
   }
-  html body header.app-header .readout{
-    min-height:58px!important;padding:8px 10px!important;border-radius:11px!important;
-  }
-  html body header.app-header .readout-label{font-size:9px!important}
-  html body header.app-header #headerTotalEc,
-  html body header.app-header #headerTotalPh{font-size:1.25rem!important}
+  html body header.app-header .header-controls>.readouts>.readout{height:auto!important;min-height:58px!important;max-height:none!important;padding:8px 10px!important;border-radius:11px!important}
+  html body header.app-header .header-controls>.readouts .readout-label{font-size:9px!important}
+  html body header.app-header #headerTotalEc,html body header.app-header #headerTotalPh{font-size:1.25rem!important}
 }
-/* Very small screens */
 @media (max-width:380px){
   html body header.app-header .app-header-inner{padding-inline:10px!important}
   html body header.app-header .header-left{gap:8px!important}
   html body header.app-header .brand-logo{flex-basis:40px!important;width:40px!important;height:40px!important}
   html body header.app-header .brand-chips span{font-size:8px!important;padding-inline:6px!important}
-  html body header.app-header .hdr-tools{gap:6px!important}
+  html body header.app-header .header-controls>.hdr-tools{gap:6px!important}
   html body header.app-header .btn-share{font-size:11px!important;padding-inline:8px!important}
-  html body header.app-header .readout{padding-inline:8px!important}
+  html body header.app-header .header-controls>.readouts>.readout{padding-inline:8px!important}
 }
-/* Respect reduced-motion settings and avoid layout animation during resize. */
 @media (prefers-reduced-motion:reduce){
-  html body header.app-header *,
-  html body header.app-header *::before,
-  html body header.app-header *::after{transition:none!important;animation:none!important}
-}
-
-/* Header metrics final sizing: prevent desktop grid stretch from making EC/pH cards tall. */
-@media screen and (min-width:1101px) {
-  html body header.app-header .app-header-inner > div[style*="display: flex"] > .readouts {
-    display:flex!important;
-    grid-template-columns:none!important;
-    align-items:center!important;
-    align-self:center!important;
-    justify-self:end!important;
-    width:max-content!important;
-    height:54px!important;
-    min-height:54px!important;
-    max-height:54px!important;
-    flex:0 0 auto!important;
-    gap:10px!important;
-  }
-  html body header.app-header .app-header-inner > div[style*="display: flex"] > .readouts > .readout {
-    display:flex!important;
-    flex:0 0 190px!important;
-    width:190px!important;
-    min-width:190px!important;
-    max-width:190px!important;
-    height:54px!important;
-    min-height:54px!important;
-    max-height:54px!important;
-    align-self:center!important;
-    box-sizing:border-box!important;
-    padding:5px 10px!important;
-    margin:0!important;
-    overflow:hidden!important;
-  }
-}
-
-
-/* v1.8.25 — explicit desktop header layout; avoid fragile inline-style/nth-child selectors. */
-@media screen and (min-width:1251px){
-  html body header.app-header .app-header-inner{
-    display:grid!important;
-    grid-template-columns:minmax(0,1fr) minmax(620px,760px)!important;
-    align-items:center!important;
-    column-gap:clamp(24px,3vw,44px)!important;
-  }
-  html body header.app-header .app-header-inner>.header-left{
-    grid-column:1!important;grid-row:1!important;
-    align-self:center!important;min-width:0!important;
-  }
-  html body header.app-header .app-header-inner>.header-controls{
-    grid-column:2!important;grid-row:1!important;
-    display:grid!important;
-    grid-template-columns:minmax(0,1fr) auto!important;
-    grid-template-areas:"social tools" "readouts readouts"!important;
-    align-items:center!important;justify-items:stretch!important;
-    align-content:center!important;
-    gap:10px 14px!important;
-    width:100%!important;min-width:0!important;max-width:none!important;
-    margin:0!important;padding:0!important;
-    box-sizing:border-box!important;
-  }
-  html body header.app-header .header-controls>.header-social-and-lang{
-    grid-area:social!important;justify-self:start!important;
-    display:flex!important;align-items:center!important;
-    flex-wrap:nowrap!important;min-width:0!important;
-  }
-  html body header.app-header .header-controls>.hdr-tools{
-    grid-area:tools!important;justify-self:end!important;
-    display:flex!important;align-items:center!important;
-    flex-flow:row nowrap!important;min-width:0!important;
-  }
-  html body header.app-header .header-controls>.readouts{
-    grid-area:readouts!important;justify-self:end!important;
-    display:flex!important;flex-flow:row nowrap!important;
-    align-items:center!important;justify-content:flex-end!important;
-    gap:10px!important;width:max-content!important;max-width:100%!important;
-    height:54px!important;min-height:54px!important;max-height:54px!important;
-    margin:0!important;
-  }
-  html body header.app-header .header-controls>.readouts>.readout{
-    display:flex!important;flex:0 0 190px!important;
-    width:190px!important;min-width:190px!important;max-width:190px!important;
-    height:54px!important;min-height:54px!important;max-height:54px!important;
-    flex-direction:column!important;align-items:center!important;
-    justify-content:center!important;text-align:center!important;
-    box-sizing:border-box!important;padding:5px 10px!important;margin:0!important;
-    overflow:hidden!important;
-  }
-  html body header.app-header .header-controls>.readouts>.readout .readout-label,
-  html body header.app-header .header-controls>.readouts>.readout .readout-value{
-    width:100%!important;text-align:center!important;justify-content:center!important;
-    line-height:1.15!important;
-  }
+  html body header.app-header *,html body header.app-header *::before,html body header.app-header *::after{transition:none!important;animation:none!important}
 }
