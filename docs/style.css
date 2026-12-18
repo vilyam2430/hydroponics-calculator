@@ -4665,3 +4665,16 @@ html body header.app-header .readout-unit{font-size:11px!important;line-height:1
     max-height: none !important;
   }
 }
+
+
+/* v1.8.30 — keep desktop metric cards anchored to the right control column. */
+@media (min-width: 761px) {
+  html body header.app-header .app-header-inner > .header-controls > .readouts {
+    justify-self: end !important;
+    margin-left: auto !important;
+    margin-right: 0 !important;
+    position: relative !important;
+    left: 0 !important;
+    transform: none !important;
+  }
+}
