@@ -32,7 +32,7 @@
 <link href="https://fonts.googleapis.com" rel="preconnect"/>
 <link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
 <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&amp;display=swap" rel="stylesheet"/>
-<link href="../style.css?v=header-values-fit-1831" rel="stylesheet"/>
+<link href="../style.css?v=header-values-fit-1832" rel="stylesheet"/>
 <link href="../manifest.webmanifest" rel="manifest"/>
 <link href="../icons/icon-192.png" rel="icon" sizes="192x192" type="image/png"/>
 <link href="../icons/icon-192.png" rel="apple-touch-icon"/>
@@ -1402,6 +1402,72 @@ html body .app-header #langDropdown{
     min-height:52px!important;
     padding-top:7px!important;
     padding-bottom:7px!important;
+  }
+}
+</style>
+
+
+<style id="header-readout-card-boundary-fix">
+/* Final header metric layout: constrain each value row to the card's content box. */
+html body header.app-header .app-header-inner > .header-controls > .readouts {
+  display:grid!important;
+  grid-template-columns:repeat(2,minmax(0,1fr))!important;
+  width:min(100%,400px)!important;
+  max-width:100%!important;
+  min-width:0!important;
+  gap:10px!important;
+  box-sizing:border-box!important;
+}
+html body header.app-header .app-header-inner > .header-controls > .readouts > .readout {
+  display:flex!important;
+  flex-direction:column!important;
+  align-items:center!important;
+  justify-content:center!important;
+  width:100%!important;
+  min-width:0!important;
+  max-width:100%!important;
+  overflow:hidden!important;
+  box-sizing:border-box!important;
+}
+html body header.app-header .app-header-inner > .header-controls > .readouts .readout-value {
+  display:flex!important;
+  flex-direction:row!important;
+  flex-wrap:nowrap!important;
+  align-items:baseline!important;
+  justify-content:center!important;
+  gap:3px!important;
+  width:100%!important;
+  min-width:0!important;
+  max-width:100%!important;
+  overflow:hidden!important;
+  box-sizing:border-box!important;
+  white-space:nowrap!important;
+}
+html body header.app-header #headerTotalEc,
+html body header.app-header #headerTotalPh {
+  display:block!important;
+  flex:0 1 auto!important;
+  min-width:0!important;
+  max-width:100%!important;
+  font-size:clamp(13px,1.25vw,19px)!important;
+  line-height:1.1!important;
+  letter-spacing:-.025em!important;
+  white-space:nowrap!important;
+}
+html body header.app-header .readout-unit {
+  flex:0 0 auto!important;
+  font-size:10px!important;
+  line-height:1!important;
+  white-space:nowrap!important;
+}
+@media (max-width:760px) {
+  html body header.app-header .app-header-inner > .header-controls > .readouts {
+    width:100%!important;
+    grid-template-columns:repeat(2,minmax(0,1fr))!important;
+  }
+  html body header.app-header #headerTotalEc,
+  html body header.app-header #headerTotalPh {
+    font-size:clamp(13px,4vw,17px)!important;
   }
 }
 </style>
