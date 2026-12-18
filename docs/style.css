@@ -4650,3 +4650,62 @@ html body header.app-header .readout-unit{font-size:11px!important;line-height:1
     overflow:hidden!important;
   }
 }
+
+
+/* v1.8.25 — explicit desktop header layout; avoid fragile inline-style/nth-child selectors. */
+@media screen and (min-width:1251px){
+  html body header.app-header .app-header-inner{
+    display:grid!important;
+    grid-template-columns:minmax(0,1fr) minmax(620px,760px)!important;
+    align-items:center!important;
+    column-gap:clamp(24px,3vw,44px)!important;
+  }
+  html body header.app-header .app-header-inner>.header-left{
+    grid-column:1!important;grid-row:1!important;
+    align-self:center!important;min-width:0!important;
+  }
+  html body header.app-header .app-header-inner>.header-controls{
+    grid-column:2!important;grid-row:1!important;
+    display:grid!important;
+    grid-template-columns:minmax(0,1fr) auto!important;
+    grid-template-areas:"social tools" "readouts readouts"!important;
+    align-items:center!important;justify-items:stretch!important;
+    align-content:center!important;
+    gap:10px 14px!important;
+    width:100%!important;min-width:0!important;max-width:none!important;
+    margin:0!important;padding:0!important;
+    box-sizing:border-box!important;
+  }
+  html body header.app-header .header-controls>.header-social-and-lang{
+    grid-area:social!important;justify-self:start!important;
+    display:flex!important;align-items:center!important;
+    flex-wrap:nowrap!important;min-width:0!important;
+  }
+  html body header.app-header .header-controls>.hdr-tools{
+    grid-area:tools!important;justify-self:end!important;
+    display:flex!important;align-items:center!important;
+    flex-flow:row nowrap!important;min-width:0!important;
+  }
+  html body header.app-header .header-controls>.readouts{
+    grid-area:readouts!important;justify-self:end!important;
+    display:flex!important;flex-flow:row nowrap!important;
+    align-items:center!important;justify-content:flex-end!important;
+    gap:10px!important;width:max-content!important;max-width:100%!important;
+    height:54px!important;min-height:54px!important;max-height:54px!important;
+    margin:0!important;
+  }
+  html body header.app-header .header-controls>.readouts>.readout{
+    display:flex!important;flex:0 0 190px!important;
+    width:190px!important;min-width:190px!important;max-width:190px!important;
+    height:54px!important;min-height:54px!important;max-height:54px!important;
+    flex-direction:column!important;align-items:center!important;
+    justify-content:center!important;text-align:center!important;
+    box-sizing:border-box!important;padding:5px 10px!important;margin:0!important;
+    overflow:hidden!important;
+  }
+  html body header.app-header .header-controls>.readouts>.readout .readout-label,
+  html body header.app-header .header-controls>.readouts>.readout .readout-value{
+    width:100%!important;text-align:center!important;justify-content:center!important;
+    line-height:1.15!important;
+  }
+}
