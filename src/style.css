@@ -4689,3 +4689,38 @@ html body header.app-header.app-header .app-header-inner > .header-controls > .r
     padding:13px 12px!important;
   }
 }
+
+
+/* Keep EC unit selector compact; never let it absorb the tools row width. */
+html body header.app-header.app-header .app-header-inner > .header-controls > .hdr-tools {
+  width:max-content!important;
+  max-width:100%!important;
+  justify-self:center!important;
+  justify-content:center!important;
+  flex:0 0 auto!important;
+}
+html body header.app-header.app-header .app-header-inner > .header-controls > .hdr-tools > .hdr-ecunit {
+  flex:0 0 auto!important;
+  width:max-content!important;
+  max-width:100%!important;
+}
+html body header.app-header.app-header .app-header-inner > .header-controls > .hdr-tools > .hdr-ecunit > select {
+  flex:0 0 auto!important;
+  width:auto!important;
+  min-width:104px!important;
+  max-width:150px!important;
+}
+@media(max-width:520px){
+  html body header.app-header.app-header .app-header-inner > .header-controls > .hdr-tools {
+    width:auto!important;
+    flex-wrap:wrap!important;
+  }
+  html body header.app-header.app-header .app-header-inner > .header-controls > .hdr-tools > .hdr-ecunit {
+    flex:0 0 auto!important;
+    width:auto!important;
+  }
+  html body header.app-header.app-header .app-header-inner > .header-controls > .hdr-tools > .hdr-ecunit > select {
+    flex:0 0 auto!important;
+    width:auto!important;
+  }
+}
