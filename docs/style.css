@@ -4251,3 +4251,72 @@ html body .app-header .header-social-links {
     justify-self: end !important;
   }
 }
+
+/* Desktop header correction: dedicate a full row to each control group. */
+@media (min-width: 1101px) {
+  html body header.app-header .app-header-inner {
+    grid-template-columns: minmax(300px, 1fr) minmax(500px, 620px) !important;
+    align-items: center !important;
+    column-gap: clamp(24px, 3vw, 46px) !important;
+    row-gap: 0 !important;
+    min-height: 0 !important;
+    height: auto !important;
+    padding: 24px clamp(24px, 2.4vw, 38px) !important;
+  }
+  html body header.app-header .app-header-inner > .header-left {
+    grid-column: 1 !important;
+    grid-row: 1 !important;
+    align-self: center !important;
+  }
+  html body header.app-header .app-header-inner > div:nth-child(2) {
+    grid-column: 2 !important;
+    grid-row: 1 !important;
+    display: grid !important;
+    grid-template-columns: minmax(0, 1fr) !important;
+    grid-template-areas: "social" "tools" "readouts" !important;
+    align-items: center !important;
+    justify-items: stretch !important;
+    justify-content: stretch !important;
+    gap: 12px !important;
+    width: 100% !important;
+    max-width: 100% !important;
+    min-width: 0 !important;
+    margin: 0 !important;
+  }
+  html body header.app-header .header-social-and-lang {
+    grid-area: social !important;
+    justify-self: end !important;
+    width: auto !important;
+    max-width: 100% !important;
+  }
+  html body header.app-header .hdr-tools {
+    grid-area: tools !important;
+    display: flex !important;
+    flex-wrap: nowrap !important;
+    justify-content: flex-end !important;
+    width: 100% !important;
+    min-width: 0 !important;
+  }
+  html body header.app-header .readouts {
+    grid-area: readouts !important;
+    justify-self: stretch !important;
+    display: grid !important;
+    grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+    width: 100% !important;
+    max-width: 100% !important;
+    gap: 10px !important;
+  }
+  html body header.app-header .readout {
+    width: 100% !important;
+    max-width: none !important;
+    min-width: 0 !important;
+    min-height: 72px !important;
+    box-sizing: border-box !important;
+  }
+}
+@media (min-width: 1101px) and (max-width: 1279px) {
+  html body header.app-header .app-header-inner {
+    grid-template-columns: minmax(230px, .8fr) minmax(420px, 1.2fr) !important;
+    column-gap: 18px !important;
+  }
+}
