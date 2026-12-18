@@ -296,9 +296,9 @@ self.addEventListener('fetch', e => {
     const approved = await getApproved();
     if (approved && await caches.has(approved)) {
       const cache = await caches.open(approved);
-      const hit = await cache.match(r, {
-        ignoreSearch: true
-      });
+      // Respect query-string cache-busters (for example style.css?v=...).
+      // Ignoring the search string can return a stale stylesheet after a normal refresh.
+      const hit = await cache.match(r);
       if (hit) return hit;
     }
     return fetch(r);
