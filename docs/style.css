@@ -4678,3 +4678,32 @@ html body header.app-header .readout-unit{font-size:11px!important;line-height:1
     transform: none !important;
   }
 }
+
+
+/* Header alignment correction: keep the metric pair centered within the RIGHT control column. */
+@media (min-width: 761px) {
+  html body header.app-header .app-header-inner {
+    grid-template-columns: minmax(0, 0.42fr) minmax(0, 0.58fr) !important;
+  }
+  html body header.app-header .app-header-inner > .header-controls {
+    grid-column: 2 !important;
+    justify-self: stretch !important;
+    width: 100% !important;
+    min-width: 0 !important;
+  }
+  html body header.app-header .app-header-inner > .header-controls > .readouts {
+    grid-column: 1 / -1 !important;
+    justify-self: center !important;
+    margin-inline: auto !important;
+    width: min(100%, 400px) !important;
+    max-width: 400px !important;
+    transform: none !important;
+    left: auto !important;
+  }
+}
+@media (min-width: 1101px) {
+  html body header.app-header .app-header-inner > .header-controls {
+    max-width: 700px !important;
+    justify-self: end !important;
+  }
+}
