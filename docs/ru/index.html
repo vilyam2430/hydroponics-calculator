@@ -1428,6 +1428,35 @@ html body .app-header #langDropdown{
   }
 }
 </style>
+<style id="desktop-header-centered-compact-v1817">
+/* Desktop: keep readout cards on the right, vertically centered in the controls column; reduce header height. */
+@media screen and (min-width:1101px){
+  html body header.app-header .app-header-inner{
+    padding-top:10px!important;
+    padding-bottom:10px!important;
+    row-gap:8px!important;
+    align-items:center!important;
+  }
+  html body header.app-header .app-header-inner > div:nth-child(2){
+    align-content:center!important;
+    justify-content:center!important;
+    row-gap:7px!important;
+  }
+  html body header.app-header .readouts{
+    justify-content:flex-end!important;
+    align-items:center!important;
+    align-self:center!important;
+    margin-left:auto!important;
+  }
+  html body header.app-header .readout{
+    align-self:center!important;
+    min-height:52px!important;
+    padding-top:7px!important;
+    padding-bottom:7px!important;
+  }
+}
+</style>
+
 </head>
 <body>
 <header class="app-header">
