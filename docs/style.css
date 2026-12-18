@@ -4405,7 +4405,7 @@ html body .app-header .header-social-links {
 /* v1.8.26 — clean, explicit header grid shared across desktop and mobile. */
 html body header.app-header{position:relative!important;isolation:isolate!important;overflow:visible!important}
 html body header.app-header .app-header-inner{
-  display:grid!important;grid-template-columns:minmax(0,1fr) minmax(560px,700px)!important;
+  display:grid!important;grid-template-columns:minmax(380px,0.4fr) minmax(0,0.6fr)!important;
   align-items:center!important;gap:22px clamp(24px,3vw,40px)!important;
   width:100%!important;max-width:1600px!important;min-width:0!important;
   height:auto!important;min-height:0!important;margin:0 auto!important;
@@ -4447,7 +4447,7 @@ html body header.app-header .hdr-ecunit{display:flex!important;align-items:cente
 html body header.app-header .hdr-ecunit select{max-width:130px!important;min-width:90px!important}
 html body header.app-header .btn-share{white-space:nowrap!important}
 html body header.app-header .app-header-inner>.header-controls>.readouts{
-  grid-area:readouts!important;justify-self:end!important;display:grid!important;
+  grid-area:readouts!important;justify-self:center!important;display:grid!important;
   grid-template-columns:repeat(2,minmax(180px,190px))!important;align-items:stretch!important;
   gap:10px!important;width:auto!important;max-width:100%!important;min-width:0!important;margin:0!important
 }
