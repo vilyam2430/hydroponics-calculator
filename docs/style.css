@@ -4618,3 +4618,35 @@ html body header.app-header .readout-unit{font-size:11px!important;line-height:1
   html body header.app-header *::before,
   html body header.app-header *::after{transition:none!important;animation:none!important}
 }
+
+/* Header metrics final sizing: prevent desktop grid stretch from making EC/pH cards tall. */
+@media screen and (min-width:1101px) {
+  html body header.app-header .app-header-inner > div[style*="display: flex"] > .readouts {
+    display:flex!important;
+    grid-template-columns:none!important;
+    align-items:center!important;
+    align-self:center!important;
+    justify-self:end!important;
+    width:max-content!important;
+    height:54px!important;
+    min-height:54px!important;
+    max-height:54px!important;
+    flex:0 0 auto!important;
+    gap:10px!important;
+  }
+  html body header.app-header .app-header-inner > div[style*="display: flex"] > .readouts > .readout {
+    display:flex!important;
+    flex:0 0 190px!important;
+    width:190px!important;
+    min-width:190px!important;
+    max-width:190px!important;
+    height:54px!important;
+    min-height:54px!important;
+    max-height:54px!important;
+    align-self:center!important;
+    box-sizing:border-box!important;
+    padding:5px 10px!important;
+    margin:0!important;
+    overflow:hidden!important;
+  }
+}
