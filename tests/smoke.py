@@ -37,6 +37,29 @@ with sync_playwright() as p:
             n = pg.evaluate("[...document.querySelectorAll('.how-card')].filter(e=>e.offsetParent).length")
             if tab in ('recipe', 'ph', 'ec', 'ab', 'log'):
                 check(f'[{lang}] how-card on {tab}', n == 1, n)
+
+    # ---- responsive layout audit across phone, tablet, laptop and wide desktop
+    for width in [320, 360, 390, 430, 768, 1024, 1366, 1920]:
+        pg.set_viewport_size({'width': width, 'height': 900})
+        pg.goto(BASE)
+        pg.wait_for_function('document.readyState==="complete"')
+        overflow = pg.evaluate("document.documentElement.scrollWidth > document.documentElement.clientWidth + 1")
+        check(f'[responsive {width}px] no page-level horizontal overflow', not overflow,
+              pg.evaluate("({scroll:document.documentElement.scrollWidth,client:document.documentElement.clientWidth})"))
+        metrics_fit = pg.evaluate("""() => [...document.querySelectorAll('.readouts .readout')].every(card => {
+            const value = card.querySelector('.readout-value');
+            if (!value) return false;
+            const a = card.getBoundingClientRect(), b = value.getBoundingClientRect();
+            return b.left >= a.left - 1 && b.right <= a.right + 1 &&
+                   value.scrollWidth <= value.clientWidth + 1;
+        })""")
+        check(f'[responsive {width}px] EC/pH values stay inside metric cards', metrics_fit)
+        for tab in ['recipe', 'ph', 'ec', 'ab', 'log']:
+            pg.evaluate(f"switchTab('{tab}')")
+            tab_overflow = pg.evaluate("document.documentElement.scrollWidth > document.documentElement.clientWidth + 1")
+            check(f'[responsive {width}px] {tab} tab has no page overflow', not tab_overflow,
+                  pg.evaluate("({scroll:document.documentElement.scrollWidth,client:document.documentElement.clientWidth})"))
+    pg.set_viewport_size({'width': 1200, 'height': 900})
     static = ctx.new_page(); static.route('**/*.js', lambda r: r.abort())
     static.goto(BASE + 'en/')
     check('static HTML (no JS) already English', 'Hydroponics Calculator' in static.title() and 'Fertilizer weights' in static.inner_text('body'))
