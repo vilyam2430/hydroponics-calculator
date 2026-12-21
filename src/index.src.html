@@ -42,7 +42,7 @@
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="{{ROOT}}style.css?v=header-desktop-layout-v98-20261221">
+    <link rel="stylesheet" href="{{ROOT}}style.css?v=header-readout-full-values-v99-20261221">
     <link rel="manifest" href="{{ROOT}}manifest.webmanifest">
     <link rel="icon" type="image/png" sizes="192x192" href="{{ROOT}}icons/icon-192.png">
     <link rel="apple-touch-icon" href="{{ROOT}}icons/icon-192.png">
@@ -1461,6 +1461,38 @@ html body .app-header #langDropdown{
   html body header.app-header .readouts .readout-value {
     display:flex!important;align-items:baseline!important;justify-content:center!important;
     width:100%!important;min-width:0!important;white-space:nowrap!important;
+  }
+}
+</style>
+
+
+<style id="header-readout-full-values-v99">
+/* Give EC/pH values enough room and prevent clipping inside the summary cards. */
+@media screen and (min-width:1101px) {
+  html body header.app-header .app-header-inner > .header-controls {
+    grid-template-columns:minmax(0,1fr) minmax(420px,440px)!important;
+  }
+  html body header.app-header .readouts {
+    grid-template-columns:repeat(2,minmax(0,1fr))!important;
+    width:100%!important;max-width:440px!important;
+    overflow:visible!important;
+  }
+  html body header.app-header .readouts > .readout {
+    min-width:0!important;overflow:visible!important;
+    padding-inline:8px!important;
+  }
+  html body header.app-header .readouts .readout-value {
+    min-width:0!important;overflow:visible!important;
+    gap:5px!important;
+  }
+  html body header.app-header #headerTotalEc,
+  html body header.app-header #headerTotalPh {
+    flex:0 1 auto!important;min-width:0!important;max-width:none!important;
+    font-size:clamp(18px,1.35vw,22px)!important;
+    letter-spacing:-.02em!important;white-space:nowrap!important;
+  }
+  html body header.app-header .readouts .readout-unit {
+    flex:0 0 auto!important;font-size:11px!important;white-space:nowrap!important;
   }
 }
 </style>
