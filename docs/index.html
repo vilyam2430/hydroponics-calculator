@@ -32,7 +32,7 @@
 <link href="https://fonts.googleapis.com" rel="preconnect"/>
 <link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
 <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&amp;display=swap" rel="stylesheet"/>
-<link href="./style.css?v=header-readout-full-values-v99-20261221" rel="stylesheet"/>
+<link href="./style.css?v=header-balance-left-v100-20261221" rel="stylesheet"/>
 <link href="./manifest.webmanifest" rel="manifest"/>
 <link href="./icons/icon-192.png" rel="icon" sizes="192x192" type="image/png"/>
 <link href="./icons/icon-192.png" rel="apple-touch-icon"/>
@@ -1595,6 +1595,17 @@ html body header.app-header .readout-unit {
   }
   html body header.app-header .readouts .readout-unit {
     flex:0 0 auto!important;font-size:11px!important;white-space:nowrap!important;
+  }
+}
+</style>
+
+
+<style id="header-balance-left-v100">
+/* Move the right-side header controls closer to the title and balance the composition. */
+@media screen and (min-width:1101px) {
+  html body header.app-header .app-header-inner {
+    grid-template-columns:minmax(340px,.78fr) minmax(760px,1.22fr)!important;
+    column-gap:clamp(18px,1.5vw,28px)!important;
   }
 }
 </style>
