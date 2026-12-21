@@ -1436,6 +1436,11 @@ html body .app-header #langDropdown{
 <h1 data-i18n="mainTitle">Hydroponik-Rechner</h1>
 <p class="app-sub" data-i18n="mainSub">Düngerdosierung, EC-Korrektur und Wassernachfüllung</p>
 <div aria-hidden="true" class="brand-chips"><span>EC</span><span>pH</span><span>NPK</span><span data-i18n="chipProfiles">14+ Profile</span></div>
+<div class="header-info-flow" aria-label="Mit dem Ausgangswasser beginnen">
+ <div class="header-info-step"><span class="header-info-number">1</span><span class="header-info-copy"><span class="header-info-title">Wasserwerte prüfen</span><span class="header-info-detail">EC · KH · pH</span></span></div>
+ <div class="header-info-step"><span class="header-info-number">2</span><span class="header-info-copy"><span class="header-info-title">Nährlösung berechnen</span><span class="header-info-detail">NPK · Ca · Mg</span></span></div>
+ <div class="header-info-step"><span class="header-info-number">3</span><span class="header-info-copy"><span class="header-info-title">EC und pH prüfen</span><span class="header-info-detail">Lösung überwachen</span></span></div>
+</div>
 </div>
 </div>
 <div class="header-controls">
@@ -2404,4 +2409,15 @@ html body .app-header :is(.header-social-link,.btn-share,#langDropdown):focus-vi
   html body header.app-header .app-header-inner>.header-left,html body header.app-header .app-header-inner>.header-controls{grid-column:1!important;grid-row:auto!important}
   html body header.app-header .app-header-inner>.header-controls{grid-template-columns:minmax(0,1fr) minmax(0,390px)!important}
 }
+
+/* Header information strip: three clear workflow steps */
+@media screen and (min-width:1101px){
+ html body header.app-header .header-info-flow{display:grid!important;grid-template-columns:repeat(3,minmax(0,1fr))!important;gap:7px!important;width:100%!important;margin-top:13px!important}
+ html body header.app-header .header-info-step{display:flex!important;align-items:flex-start!important;gap:7px!important;min-width:0!important;padding:8px 9px!important;border-radius:10px!important;background:linear-gradient(145deg,rgba(75,190,133,.10),rgba(70,125,170,.07))!important;border:1px solid rgba(117,190,157,.20)!important}
+ html body header.app-header .header-info-number{display:flex!important;flex:0 0 19px!important;width:19px!important;height:19px!important;align-items:center!important;justify-content:center!important;border-radius:50%!important;background:rgba(82,194,139,.18)!important;color:#8fe0b3!important;font-size:10px!important;font-weight:800!important;line-height:1!important}
+ html body header.app-header .header-info-copy{display:flex!important;flex-direction:column!important;gap:2px!important;min-width:0!important}
+ html body header.app-header .header-info-title{font-size:10px!important;font-weight:700!important;line-height:1.2!important;color:var(--text-primary,#e8f2ed)!important}
+ html body header.app-header .header-info-detail{font-size:9px!important;line-height:1.2!important;color:var(--text-muted,#9eafa6)!important}
+}
+@media screen and (max-width:1100px){html body header.app-header .header-info-flow{display:none!important}}
 </style>
