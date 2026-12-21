@@ -1074,7 +1074,7 @@ html body .app-header #langDropdown{
   }
   html body .app-header .app-header-inner > div:nth-child(2) > .readouts{
     grid-column:1 / -1!important;
-    grid-row:2!important;
+    
     justify-self:end!important;
     gap:8px!important;
   }
@@ -1160,7 +1160,7 @@ html body .app-header #langDropdown{
   html body .app-header #langDropdown{margin:0!important}
   html body .app-header .hdr-tools{
     grid-column:1!important;
-    grid-row:2!important;
+    
     justify-self:start!important;
     align-self:center!important;
     flex-wrap:wrap!important;
@@ -1172,7 +1172,7 @@ html body .app-header #langDropdown{
   html body .app-header .btn-share{min-height:34px!important;padding:5px 9px!important}
   html body .app-header .readouts{
     grid-column:2!important;
-    grid-row:2!important;
+    
     justify-self:end!important;
     align-self:center!important;
     display:flex!important;
@@ -1227,7 +1227,7 @@ html body .app-header #langDropdown{
     min-width:0!important;max-width:100%!important;
   }
   html body .app-header .hdr-tools{
-    grid-column:2!important;grid-row:2!important;justify-self:end!important;
+    grid-column:2!important;justify-self:end!important;
     display:flex!important;flex-wrap:wrap!important;justify-content:flex-end!important;
     min-width:0!important;max-width:100%!important;
   }
@@ -1423,7 +1423,7 @@ html body .app-header #langDropdown{
  html body header.app-header .header-left>div:last-child{min-width:0!important}
  html body header.app-header .header-controls{display:grid!important;grid-template-columns:minmax(0,1fr)!important;grid-template-areas:"social" "info" "bottom"!important;gap:10px!important;min-width:0!important;width:100%!important}
  html body header.app-header .header-social-and-lang{grid-area:social!important;display:flex!important;justify-content:flex-end!important;align-items:center!important;gap:12px!important;width:100%!important}
- html body header.app-header .header-info-flow{grid-area:info!important;display:grid!important;grid-template-columns:repeat(3,minmax(0,1fr))!important;gap:8px!important;width:100%!important;margin:0!important}
+ html body header.app-header .header-info-flow{display:grid!important;grid-template-columns:repeat(3,minmax(0,1fr))!important;gap:8px!important;width:100%!important;margin:0!important}
  html body header.app-header .header-bottom-row{grid-area:bottom!important;display:grid!important;grid-template-columns:minmax(0,1fr) minmax(260px,390px)!important;align-items:center!important;gap:12px!important;min-width:0!important}
  html body header.app-header .hdr-tools{display:flex!important;align-items:center!important;gap:9px!important;min-width:0!important;flex-wrap:nowrap!important}
  html body header.app-header .hdr-ecunit{min-width:0!important}
@@ -1453,7 +1453,7 @@ html body header.app-header .app-header-inner{display:grid!important;grid-templa
 html body header.app-header .header-left{display:flex!important;align-items:center!important;gap:16px!important;min-width:0!important}
 html body header.app-header .header-controls{display:grid!important;grid-template-areas:"social" "info" "bottom"!important;grid-template-columns:minmax(0,1fr)!important;gap:10px!important;min-width:0!important;width:100%!important}
 html body header.app-header .header-social-and-lang{grid-area:social!important;display:flex!important;justify-content:flex-end!important;align-items:center!important;gap:12px!important;width:100%!important}
-html body header.app-header .header-info-flow{grid-area:info!important;display:grid!important;grid-template-columns:repeat(3,minmax(0,1fr))!important;gap:8px!important;width:100%!important;margin:0!important}
+html body header.app-header .header-info-flow{display:grid!important;grid-template-columns:repeat(3,minmax(0,1fr))!important;gap:8px!important;width:100%!important;margin:0!important}
 html body header.app-header .header-bottom-row{grid-area:bottom!important;display:grid!important;grid-template-columns:minmax(0,1fr) minmax(260px,390px)!important;align-items:center!important;gap:12px!important;min-width:0!important}
 html body header.app-header .hdr-tools{display:flex!important;align-items:center!important;gap:9px!important;min-width:0!important;flex-wrap:nowrap!important}
 html body header.app-header .readouts{display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:8px!important;width:100%!important;max-width:390px!important;justify-self:end!important;min-width:0!important}
@@ -1537,23 +1537,7 @@ class="header-info-flow" aria-label="Start with source water">
  <div class="header-info-step"><span class="header-info-number">2</span><span class="header-info-copy"><span class="header-info-title">Build the nutrient recipe</span><span class="header-info-detail">NPK · Ca · Mg</span></span></div>
  <div class="header-info-step"><span class="header-info-number">3</span><span class="header-info-copy"><span class="header-info-title">Balance EC and pH</span><span class="header-info-detail">Раствор в рабочем диапазоне</span></span></div>
 </div>
-            </div></div><div class="header-info-flow" aria-label="Порядок роботи"><div class="header-info-step"><span class="header-info-number">1</span><span class="header-info-copy"><span class="header-info-title">Оцініть вихідну воду</span><span class="header-info-detail">EC · KH · pH</span></span></div><div class="header-info-step"><span class="header-info-number">2</span><span class="header-info-copy"><span class="header-info-title">Складіть поживний рецепт</span><span class="header-info-detail">NPK · Ca · Mg</span></span></div><div class="header-info-step"><span class="header-info-number">3</span><span class="header-info-copy"><span class="header-info-title">Перевірте баланс розчину</span><span class="header-info-detail">Робочі значення EC та pH</span></span></div></div><div class="header-bottom-row"><div class="hdr-tools">
-                <label class="hdr-ecunit" data-tip="tipEcUnit"><span data-i18n="ecUnitLabel">Одиниця EC:</span>
-                    <select id="ecUnit" onchange="changeEcUnit()" aria-label="EC unit">
-                        <option value="ms">mS/cm</option><option value="us">µS/cm</option>
-                        <option value="ppm500">ppm (×500)</option><option value="ppm700">ppm (×700)</option>
-                    </select></label>
-                <button type="button" class="btn-share" onclick="shareRecipe()" data-tip="tipShare" data-i18n="btnShare">🔗 Поділитися</button>
-            </div><div class="readouts">
-                <div class="readout">
-                <span class="readout-label" data-tip="tipTotalEc" tabindex="0" data-i18n="totalEcLabel">Підсумковий EC розчину</span>
-                <span class="readout-value"><span id="headerTotalEc">0.00</span><span class="readout-unit ec-unit-label">EC</span></span>
-            </div>
-    <div class="readout" id="headerPhBox" data-state="none" data-i18n-title="phHeaderHint" title="Очікуваний pH після корекції (вкладка pH)">
-                    <span class="readout-label" data-tip="tipTotalPh" tabindex="0" data-i18n="totalPhLabel">Підсумковий pH</span>
-                    <span class="readout-value"><span id="headerTotalPh">—</span><span class="readout-unit">pH</span></span>
-                </div>
-            </div></div></div></div></header>
+            </div></div></div></header>
 
 <div class="container">
 
@@ -2504,7 +2488,7 @@ html body .app-header :is(.header-social-link,.btn-share,#langDropdown):focus-vi
 /* Header information strip: three clear workflow steps */
 @media screen and (min-width:1101px){
  html body header.app-header .header-info-flow{
-   display:grid!important;grid-column:1 / -1!important;grid-row:2!important;grid-template-columns:repeat(3,minmax(0,1fr))!important;
+   display:grid!important;grid-column:1 / -1!important;grid-template-columns:repeat(3,minmax(0,1fr))!important;
    gap:7px!important;width:100%!important;margin-top:13px!important;
  }
  html body header.app-header .header-info-step{
