@@ -4674,18 +4674,23 @@ html body .modal-card.modal-card {
   html body header.app-header.app-header .header-controls .hdr-ecunit {
     display: inline-flex !important;
     flex: 0 0 auto !important;
-    width: max-content !important;
-    max-width: max-content !important;
+    width: fit-content !important;
+    max-width: fit-content !important;
     min-width: 0 !important;
+    padding: 5px 7px !important;
+    gap: 5px !important;
     white-space: nowrap !important;
   }
   html body header.app-header.app-header .header-controls .hdr-ecunit > span {
     white-space: nowrap !important;
   }
   html body header.app-header.app-header .header-controls .hdr-ecunit select {
-    width: 112px !important;
-    min-width: 112px !important;
-    max-width: 112px !important;
+    flex: 0 0 100px !important;
+    width: 100px !important;
+    min-width: 100px !important;
+    max-width: 100px !important;
+    padding: 0 23px 0 7px !important;
+    box-sizing: border-box !important;
   }
   html body header.app-header.app-header .header-controls .btn-share {
     flex: 0 0 auto !important;
