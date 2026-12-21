@@ -2438,3 +2438,36 @@ html body .app-header :is(.header-social-link,.btn-share,#langDropdown):focus-vi
 }
 @media screen and (max-width:1100px){html body header.app-header .header-info-flow{display:none!important}}
 </style>
+
+<style id="header-centering-final-v105">
+/* Final desktop centering pass: keep both header columns inside one centered frame. */
+@media (min-width:1280px){
+ html body header.app-header .app-header-inner{
+  display:grid!important;width:100%!important;max-width:1720px!important;
+  margin-inline:auto!important;box-sizing:border-box!important;
+  grid-template-columns:minmax(360px,.88fr) minmax(700px,1.12fr)!important;
+  align-items:center!important;justify-items:stretch!important;
+  column-gap:clamp(28px,3vw,52px)!important;
+  padding-inline:clamp(28px,4vw,72px)!important;
+ }
+ html body header.app-header .header-left{grid-column:1!important;justify-self:stretch!important;width:100%!important;margin:0!important}
+ html body header.app-header .header-controls{
+  grid-column:2!important;justify-self:stretch!important;width:100%!important;
+  max-width:none!important;margin:0!important;box-sizing:border-box!important;
+  grid-template-columns:minmax(0,1fr) minmax(0,390px)!important;
+  grid-template-areas:"social social" "info info" "tools readouts"!important;
+  justify-items:stretch!important;
+ }
+ html body header.app-header .header-social-and-lang,
+ html body header.app-header .header-info-flow{width:100%!important;max-width:none!important;margin-inline:0!important}
+ html body header.app-header .header-bottom-row{width:100%!important;max-width:none!important;margin:0!important}
+ html body header.app-header .readouts{justify-self:end!important;margin-right:0!important}
+}
+@media (min-width:761px) and (max-width:1279px){
+ html body header.app-header .app-header-inner{width:100%!important;max-width:1440px!important;margin-inline:auto!important;box-sizing:border-box!important;padding-inline:clamp(20px,3vw,40px)!important}
+ html body header.app-header .header-left,
+ html body header.app-header .header-controls{width:100%!important;max-width:none!important;margin:0!important;justify-self:stretch!important}
+ html body header.app-header .header-info-flow{width:100%!important;margin-inline:0!important}
+ html body header.app-header .header-bottom-row{width:100%!important;margin:0!important}
+}
+</style>
