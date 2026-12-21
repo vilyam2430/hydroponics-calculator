@@ -4672,8 +4672,10 @@ html body .modal-card.modal-card {
     gap: 10px !important;
   }
   html body header.app-header.app-header .header-controls .hdr-ecunit {
-    display: flex !important;
-    flex: 1 1 0 !important;
+    display: inline-flex !important;
+    flex: 0 0 auto !important;
+    width: max-content !important;
+    max-width: max-content !important;
     min-width: 0 !important;
     white-space: nowrap !important;
   }
