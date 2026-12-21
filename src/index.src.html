@@ -42,7 +42,7 @@
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="{{ROOT}}style.css?v=header-ec-share-size-v97-20261218">
+    <link rel="stylesheet" href="{{ROOT}}style.css?v=header-desktop-layout-v98-20261221">
     <link rel="manifest" href="{{ROOT}}manifest.webmanifest">
     <link rel="icon" type="image/png" sizes="192x192" href="{{ROOT}}icons/icon-192.png">
     <link rel="apple-touch-icon" href="{{ROOT}}icons/icon-192.png">
@@ -1367,6 +1367,101 @@ html body .app-header #langDropdown{
 @media (max-width: 360px) {
   html body #fertilizersTable tbody tr { gap: 6px !important; padding: 9px !important; }
   html body #fertilizersTable tbody td { padding: 4px 2px !important; }
+}
+</style>
+
+
+<style id="header-desktop-layout-v98">
+/* Stable desktop header layout: separate the language row, tools and metric cards. */
+@media screen and (min-width:1101px) {
+  html body header.app-header .app-header-inner {
+    display:grid!important;
+    grid-template-columns:minmax(380px, .9fr) minmax(650px, 1.1fr)!important;
+    grid-template-rows:auto!important;
+    align-items:center!important;
+    column-gap:clamp(28px,3vw,52px)!important;
+    row-gap:0!important;
+    padding:14px clamp(24px,4.3vw,80px)!important;
+    min-height:150px!important;
+    box-sizing:border-box!important;
+  }
+  html body header.app-header .app-header-inner > .header-left {
+    grid-column:1!important;grid-row:1!important;
+    align-self:center!important;min-width:0!important;
+  }
+  html body header.app-header .app-header-inner > .header-controls {
+    grid-column:2!important;grid-row:1!important;
+    display:grid!important;
+    grid-template-columns:minmax(0,1fr) minmax(330px,370px)!important;
+    grid-template-areas:"social social" "tools readouts"!important;
+    align-items:center!important;align-content:center!important;
+    justify-items:stretch!important;
+    gap:10px 16px!important;
+    width:100%!important;min-width:0!important;margin:0!important;
+  }
+  html body header.app-header .header-social-and-lang {
+    grid-area:social!important;
+    display:flex!important;flex-flow:row nowrap!important;
+    align-items:center!important;justify-content:flex-end!important;
+    gap:12px!important;width:100%!important;min-width:0!important;
+    margin:0!important;
+  }
+  html body header.app-header .header-social-links {
+    display:flex!important;flex:0 0 auto!important;
+    align-items:center!important;gap:8px!important;
+  }
+  html body header.app-header #langDropdown {
+    flex:0 1 260px!important;width:260px!important;
+    min-width:190px!important;max-width:260px!important;
+    margin:0!important;
+  }
+  html body header.app-header .hdr-tools {
+    grid-area:tools!important;
+    display:flex!important;flex-flow:row nowrap!important;
+    align-items:center!important;justify-content:flex-start!important;
+    gap:10px!important;width:100%!important;min-width:0!important;
+    margin:0!important;
+  }
+  html body header.app-header .hdr-ecunit {
+    display:flex!important;flex:0 1 auto!important;
+    flex-flow:row nowrap!important;align-items:center!important;
+    gap:6px!important;width:auto!important;min-width:0!important;
+    height:48px!important;min-height:48px!important;
+    box-sizing:border-box!important;padding:6px 9px!important;
+  }
+  html body header.app-header .hdr-ecunit > span {white-space:nowrap!important}
+  html body header.app-header .hdr-ecunit > select {
+    flex:0 1 145px!important;width:145px!important;
+    min-width:112px!important;max-width:145px!important;
+    height:32px!important;min-height:32px!important;
+    box-sizing:border-box!important;
+  }
+  html body header.app-header .btn-share {
+    flex:0 0 auto!important;height:48px!important;min-height:48px!important;
+    white-space:nowrap!important;box-sizing:border-box!important;
+  }
+  html body header.app-header .readouts {
+    grid-area:readouts!important;
+    display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr))!important;
+    gap:10px!important;width:100%!important;min-width:0!important;
+    max-width:370px!important;margin:0!important;justify-self:end!important;
+  }
+  html body header.app-header .readouts > .readout {
+    display:flex!important;flex-direction:column!important;
+    align-items:center!important;justify-content:center!important;
+    width:100%!important;min-width:0!important;max-width:none!important;
+    height:78px!important;min-height:78px!important;
+    box-sizing:border-box!important;margin:0!important;
+    padding:8px 10px!important;overflow:hidden!important;text-align:center!important;
+  }
+  html body header.app-header .readouts .readout-label {
+    display:block!important;width:100%!important;text-align:center!important;
+    white-space:normal!important;line-height:1.15!important;
+  }
+  html body header.app-header .readouts .readout-value {
+    display:flex!important;align-items:baseline!important;justify-content:center!important;
+    width:100%!important;min-width:0!important;white-space:nowrap!important;
+  }
 }
 </style>
 
