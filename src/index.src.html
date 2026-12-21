@@ -42,7 +42,7 @@
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="{{ROOT}}style.css?v=header-readout-full-values-v99-20261221">
+    <link rel="stylesheet" href="{{ROOT}}style.css?v=header-balance-left-v100-20261221">
     <link rel="manifest" href="{{ROOT}}manifest.webmanifest">
     <link rel="icon" type="image/png" sizes="192x192" href="{{ROOT}}icons/icon-192.png">
     <link rel="apple-touch-icon" href="{{ROOT}}icons/icon-192.png">
@@ -1493,6 +1493,17 @@ html body .app-header #langDropdown{
   }
   html body header.app-header .readouts .readout-unit {
     flex:0 0 auto!important;font-size:11px!important;white-space:nowrap!important;
+  }
+}
+</style>
+
+
+<style id="header-balance-left-v100">
+/* Move the right-side header controls closer to the title and balance the composition. */
+@media screen and (min-width:1101px) {
+  html body header.app-header .app-header-inner {
+    grid-template-columns:minmax(340px,.78fr) minmax(760px,1.22fr)!important;
+    column-gap:clamp(18px,1.5vw,28px)!important;
   }
 }
 </style>
