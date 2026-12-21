@@ -1463,7 +1463,27 @@ html body .app-header #langDropdown{
             
 
 
-            </div></div></div></header>
+            </div>
+<div class="hdr-tools">
+<label class="hdr-ecunit" data-tip="tipEcUnit"><span data-i18n="ecUnitLabel">Единица EC:</span>
+<select aria-label="EC unit" id="ecUnit" onchange="changeEcUnit()">
+<option value="ms">mS/cm</option><option value="us">µS/cm</option>
+<option value="ppm500">ppm (×500)</option><option value="ppm700">ppm (×700)</option>
+</select></label>
+<button class="btn-share" data-i18n="btnShare" data-tip="tipShare" onclick="shareRecipe()" type="button">🔗 Поделиться</button>
+</div>
+<div class="readouts">
+<div class="readout">
+<span class="readout-label" data-i18n="totalEcLabel" data-tip="tipTotalEc" tabindex="0">Итоговый EC раствора</span>
+<span class="readout-value"><span id="headerTotalEc">0.00</span><span class="readout-unit ec-unit-label">EC</span></span>
+</div>
+<div class="readout" data-i18n-title="phHeaderHint" data-state="none" id="headerPhBox" title="Ожидаемый pH после коррекции (вкладка pH)">
+<span class="readout-label" data-i18n="totalPhLabel" data-tip="tipTotalPh" tabindex="0">Итоговый pH</span>
+<span class="readout-value"><span id="headerTotalPh">—</span><span class="readout-unit">pH</span></span>
+</div>
+</div>
+</div>
+</div></div></header>
 
 <div class="container">
 
