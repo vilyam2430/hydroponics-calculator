@@ -42,7 +42,7 @@
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="{{ROOT}}style.css?v=header-balance-right-v101-20261221">
+    <link rel="stylesheet" href="{{ROOT}}style.css?v=header-desktop-responsive-right-v102-20261221">
     <link rel="manifest" href="{{ROOT}}manifest.webmanifest">
     <link rel="icon" type="image/png" sizes="192x192" href="{{ROOT}}icons/icon-192.png">
     <link rel="apple-touch-icon" href="{{ROOT}}icons/icon-192.png">
@@ -1515,6 +1515,45 @@ html body .app-header #langDropdown{
   html body header.app-header .app-header-inner {
     grid-template-columns:minmax(340px,1fr) minmax(760px,1fr)!important;
     column-gap:clamp(28px,2.4vw,44px)!important;
+  }
+}
+</style>
+
+
+<style id="header-desktop-responsive-right-v102">
+/* Desktop-only responsive header tuning. Mobile rules remain untouched. */
+@media screen and (min-width:1101px) and (max-width:1279px) {
+  html body header.app-header .app-header-inner {
+    grid-template-columns:minmax(0,1fr)!important;
+    row-gap:14px!important;
+  }
+  html body header.app-header .app-header-inner > .header-left {
+    grid-column:1!important;grid-row:1!important;
+  }
+  html body header.app-header .app-header-inner > .header-controls {
+    grid-column:1!important;grid-row:2!important;
+    width:100%!important;max-width:100%!important;
+    grid-template-columns:minmax(0,1fr) minmax(400px,440px)!important;
+  }
+}
+@media screen and (min-width:1280px) and (max-width:1599px) {
+  html body header.app-header .app-header-inner {
+    grid-template-columns:minmax(340px,.88fr) minmax(760px,1.12fr)!important;
+    column-gap:clamp(28px,2.2vw,38px)!important;
+  }
+  html body header.app-header .app-header-inner > .header-controls {
+    width:calc(100% - clamp(18px,2vw,30px))!important;
+    justify-self:end!important;
+  }
+}
+@media screen and (min-width:1600px) {
+  html body header.app-header .app-header-inner {
+    grid-template-columns:minmax(380px,1fr) minmax(800px,1fr)!important;
+    column-gap:clamp(36px,3vw,56px)!important;
+  }
+  html body header.app-header .app-header-inner > .header-controls {
+    width:calc(100% - clamp(32px,2.8vw,52px))!important;
+    justify-self:end!important;
   }
 }
 </style>
