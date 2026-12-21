@@ -4628,25 +4628,50 @@ html body .modal-card.modal-card {
 }
 
 
-/* Final alignment: anchor the entire controls group to the right edge. */
+/* Header controls: keep a deliberate two-row layout on wide desktop. */
 html body header.app-header.app-header .app-header-inner > .header-controls {
   display: grid !important;
-  grid-template-columns: max-content !important;
-  grid-template-areas: "social" "readouts" "tools" !important;
-  justify-content: end !important;
-  justify-items: end !important;
+  grid-template-columns: minmax(0, 1fr) !important;
+  grid-template-areas: "social" "tools" "readouts" !important;
+  justify-content: stretch !important;
+  justify-items: stretch !important;
   align-items: center !important;
-  justify-self: stretch !important;
   width: 100% !important;
-  margin-left: auto !important;
+  min-width: 0 !important;
+  margin: 0 !important;
   gap: 10px !important;
 }
 html body header.app-header.app-header .app-header-inner > .header-controls > .header-social-and-lang {
   grid-area: social !important;
+  display: flex !important;
+  justify-content: flex-end !important;
   justify-self: end !important;
   width: max-content !important;
   max-width: 100% !important;
   margin-left: auto !important;
+}
+html body header.app-header.app-header .app-header-inner > .header-controls > .hdr-tools {
+  grid-area: tools !important;
+  display: flex !important;
+  flex-flow: row nowrap !important;
+  align-items: center !important;
+  justify-content: flex-end !important;
+  justify-self: end !important;
+  width: 100% !important;
+  max-width: 100% !important;
+  min-width: 0 !important;
+  margin-left: auto !important;
+  gap: 10px !important;
+}
+html body header.app-header.app-header .app-header-inner > .header-controls > .hdr-tools > .hdr-ecunit {
+  display: flex !important;
+  flex: 1 1 150px !important;
+  min-width: 0 !important;
+  align-items: center !important;
+}
+html body header.app-header.app-header .app-header-inner > .header-controls > .hdr-tools > .hdr-ecunit select {
+  min-width: 0 !important;
+  width: 100% !important;
 }
 html body header.app-header.app-header .app-header-inner > .header-controls > .readouts {
   grid-area: readouts !important;
@@ -4655,28 +4680,58 @@ html body header.app-header.app-header .app-header-inner > .header-controls > .r
   justify-self: end !important;
   width: min(100%, 400px) !important;
   max-width: 100% !important;
+  min-width: 0 !important;
   margin: 0 0 0 auto !important;
 }
-html body header.app-header.app-header .app-header-inner > .header-controls > .hdr-tools {
-  grid-area: tools !important;
-  display: flex !important;
-  justify-content: flex-end !important;
-  justify-self: end !important;
-  width: max-content !important;
-  max-width: 100% !important;
-  margin-left: auto !important;
+@media (min-width: 1280px) {
+  html body header.app-header.app-header .app-header-inner > .header-controls {
+    grid-template-columns: minmax(0, 1fr) minmax(300px, 360px) !important;
+    grid-template-areas: "social social" "tools readouts" !important;
+    align-items: center !important;
+    column-gap: 12px !important;
+    row-gap: 10px !important;
+  }
+  html body header.app-header.app-header .app-header-inner > .header-controls > .header-social-and-lang {
+    grid-column: 1 / -1 !important;
+    justify-self: end !important;
+  }
+  html body header.app-header.app-header .app-header-inner > .header-controls > .hdr-tools {
+    width: 100% !important;
+    justify-self: stretch !important;
+    flex-wrap: nowrap !important;
+  }
+  html body header.app-header.app-header .app-header-inner > .header-controls > .readouts {
+    width: 100% !important;
+    max-width: none !important;
+    justify-self: stretch !important;
+  }
+}
+@media (min-width: 761px) and (max-width: 1279px) {
+  html body header.app-header.app-header .app-header-inner > .header-controls > .hdr-tools {
+    justify-self: end !important;
+    width: max-content !important;
+    max-width: 100% !important;
+  }
+  html body header.app-header.app-header .app-header-inner > .header-controls > .readouts {
+    width: min(100%, 400px) !important;
+  }
 }
 @media (max-width: 760px) {
   html body header.app-header.app-header .app-header-inner > .header-controls {
     grid-template-columns: minmax(0, 1fr) !important;
+    grid-template-areas: "social" "tools" "readouts" !important;
   }
-  html body header.app-header.app-header .app-header-inner > .header-controls > .header-social-and-lang,
-  html body header.app-header.app-header .app-header-inner > .header-controls > .readouts,
-  html body header.app-header.app-header .app-header-inner > .header-controls > .hdr-tools {
+  html body header.app-header.app-header .app-header-inner > .header-controls > .header-social-and-lang {
     justify-self: end !important;
-    margin-left: auto !important;
   }
   html body header.app-header.app-header .app-header-inner > .header-controls > .hdr-tools {
-    justify-content: flex-end !important;
+    justify-self: stretch !important;
+    width: 100% !important;
+    flex-wrap: wrap !important;
+  }
+  html body header.app-header.app-header .app-header-inner > .header-controls > .readouts {
+    width: 100% !important;
+    max-width: none !important;
+    justify-self: stretch !important;
   }
 }
