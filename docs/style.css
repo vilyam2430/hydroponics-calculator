@@ -4628,110 +4628,75 @@ html body .modal-card.modal-card {
 }
 
 
-/* Header controls: keep a deliberate two-row layout on wide desktop. */
-html body header.app-header.app-header .app-header-inner > .header-controls {
-  display: grid !important;
-  grid-template-columns: minmax(0, 1fr) !important;
-  grid-template-areas: "social" "tools" "readouts" !important;
-  justify-content: stretch !important;
-  justify-items: stretch !important;
-  align-items: center !important;
-  width: 100% !important;
-  min-width: 0 !important;
-  margin: 0 !important;
-  gap: 10px !important;
-}
-html body header.app-header.app-header .app-header-inner > .header-controls > .header-social-and-lang {
-  grid-area: social !important;
-  display: flex !important;
-  justify-content: flex-end !important;
-  justify-self: end !important;
-  width: max-content !important;
-  max-width: 100% !important;
-  margin-left: auto !important;
-}
-html body header.app-header.app-header .app-header-inner > .header-controls > .hdr-tools {
-  grid-area: tools !important;
-  display: flex !important;
-  flex-flow: row nowrap !important;
-  align-items: center !important;
-  justify-content: flex-end !important;
-  justify-self: end !important;
-  width: 100% !important;
-  max-width: 100% !important;
-  min-width: 0 !important;
-  margin-left: auto !important;
-  gap: 10px !important;
-}
-html body header.app-header.app-header .app-header-inner > .header-controls > .hdr-tools > .hdr-ecunit {
-  display: flex !important;
-  flex: 1 1 150px !important;
-  min-width: 0 !important;
-  align-items: center !important;
-}
-html body header.app-header.app-header .app-header-inner > .header-controls > .hdr-tools > .hdr-ecunit select {
-  min-width: 0 !important;
-  width: 100% !important;
-}
-html body header.app-header.app-header .app-header-inner > .header-controls > .readouts {
-  grid-area: readouts !important;
-  display: grid !important;
-  grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
-  justify-self: end !important;
-  width: min(100%, 400px) !important;
-  max-width: 100% !important;
-  min-width: 0 !important;
-  margin: 0 0 0 auto !important;
-}
+/* Desktop header: flatten the social wrapper so controls cannot overlap it. */
 @media (min-width: 1280px) {
   html body header.app-header.app-header .app-header-inner > .header-controls {
+    display: grid !important;
     grid-template-columns: minmax(0, 1fr) minmax(300px, 360px) !important;
-    grid-template-areas: "social social" "tools readouts" !important;
+    grid-template-rows: auto auto !important;
+    grid-template-areas: "social lang" "tools readouts" !important;
     align-items: center !important;
+    justify-items: stretch !important;
     column-gap: 12px !important;
     row-gap: 10px !important;
+    min-width: 0 !important;
   }
   html body header.app-header.app-header .app-header-inner > .header-controls > .header-social-and-lang {
-    grid-column: 1 / -1 !important;
+    display: contents !important;
+  }
+  html body header.app-header.app-header .header-controls .header-social-links {
+    grid-area: social !important;
     justify-self: end !important;
+    display: flex !important;
+    align-items: center !important;
+    gap: 8px !important;
   }
-  html body header.app-header.app-header .app-header-inner > .header-controls > .hdr-tools {
-    width: 100% !important;
-    justify-self: stretch !important;
-    flex-wrap: nowrap !important;
-  }
-  html body header.app-header.app-header .app-header-inner > .header-controls > .readouts {
-    width: 100% !important;
-    max-width: none !important;
-    justify-self: stretch !important;
-  }
-}
-@media (min-width: 761px) and (max-width: 1279px) {
-  html body header.app-header.app-header .app-header-inner > .header-controls > .hdr-tools {
+  html body header.app-header.app-header .header-controls #langDropdown {
+    grid-area: lang !important;
     justify-self: end !important;
-    width: max-content !important;
+    width: 190px !important;
     max-width: 100% !important;
+    min-width: 0 !important;
   }
-  html body header.app-header.app-header .app-header-inner > .header-controls > .readouts {
-    width: min(100%, 400px) !important;
-  }
-}
-@media (max-width: 760px) {
-  html body header.app-header.app-header .app-header-inner > .header-controls {
-    grid-template-columns: minmax(0, 1fr) !important;
-    grid-template-areas: "social" "tools" "readouts" !important;
-  }
-  html body header.app-header.app-header .app-header-inner > .header-controls > .header-social-and-lang {
-    justify-self: end !important;
-  }
-  html body header.app-header.app-header .app-header-inner > .header-controls > .hdr-tools {
+  html body header.app-header.app-header .header-controls > .hdr-tools,
+  html body header.app-header.app-header .header-controls .hdr-tools {
+    grid-area: tools !important;
+    display: flex !important;
+    flex-flow: row nowrap !important;
+    align-items: center !important;
+    justify-content: flex-end !important;
     justify-self: stretch !important;
     width: 100% !important;
-    flex-wrap: wrap !important;
+    min-width: 0 !important;
+    margin: 0 !important;
+    gap: 10px !important;
+  }
+  html body header.app-header.app-header .header-controls .hdr-ecunit {
+    display: flex !important;
+    flex: 1 1 0 !important;
+    min-width: 0 !important;
+    white-space: nowrap !important;
+  }
+  html body header.app-header.app-header .header-controls .hdr-ecunit > span {
+    white-space: nowrap !important;
+  }
+  html body header.app-header.app-header .header-controls .hdr-ecunit select {
+    width: 112px !important;
+    min-width: 112px !important;
+    max-width: 112px !important;
+  }
+  html body header.app-header.app-header .header-controls .btn-share {
+    flex: 0 0 auto !important;
+    white-space: nowrap !important;
   }
   html body header.app-header.app-header .app-header-inner > .header-controls > .readouts {
+    grid-area: readouts !important;
+    display: grid !important;
+    grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
     width: 100% !important;
     max-width: none !important;
+    min-width: 0 !important;
     justify-self: stretch !important;
+    margin: 0 !important;
   }
 }
