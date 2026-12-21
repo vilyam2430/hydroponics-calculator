@@ -42,7 +42,7 @@
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="{{ROOT}}style.css?v=header-balance-left-v100-20261221">
+    <link rel="stylesheet" href="{{ROOT}}style.css?v=header-balance-right-v101-20261221">
     <link rel="manifest" href="{{ROOT}}manifest.webmanifest">
     <link rel="icon" type="image/png" sizes="192x192" href="{{ROOT}}icons/icon-192.png">
     <link rel="apple-touch-icon" href="{{ROOT}}icons/icon-192.png">
@@ -1504,6 +1504,17 @@ html body .app-header #langDropdown{
   html body header.app-header .app-header-inner {
     grid-template-columns:minmax(340px,.78fr) minmax(760px,1.22fr)!important;
     column-gap:clamp(18px,1.5vw,28px)!important;
+  }
+}
+</style>
+
+
+<style id="header-balance-right-v101">
+/* Shift the controls group right to restore balanced spacing from the title. */
+@media screen and (min-width:1101px) {
+  html body header.app-header .app-header-inner {
+    grid-template-columns:minmax(340px,1fr) minmax(760px,1fr)!important;
+    column-gap:clamp(28px,2.4vw,44px)!important;
   }
 }
 </style>
