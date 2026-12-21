@@ -4628,34 +4628,34 @@ html body .modal-card.modal-card {
 }
 
 
-/* Header grouping: center the complete social / EC-pH / tools stack. */
+/* Header grouping: align the complete controls stack to the right edge. */
 html body header.app-header.app-header .app-header-inner > .header-controls {
   display:grid!important;
   grid-template-columns:minmax(0,1fr)!important;
   grid-template-areas:"social" "readouts" "tools"!important;
   align-items:center!important;
-  justify-items:center!important;
+  justify-items:end!important;
   gap:10px!important;
 }
 html body header.app-header.app-header .app-header-inner > .header-controls > .header-social-and-lang {
   grid-area:social!important;
-  justify-self:center!important;
+  justify-self:end!important;
   max-width:100%!important;
 }
 html body header.app-header.app-header .app-header-inner > .header-controls > .readouts {
   grid-area:readouts!important;
   display:grid!important;
   grid-template-columns:repeat(2,minmax(0,1fr))!important;
-  justify-self:center!important;
+  justify-self:end!important;
   align-self:center!important;
   width:min(100%,400px)!important;
   max-width:100%!important;
-  margin:0 auto!important;
+  margin:0 0 0 auto!important;
 }
 html body header.app-header.app-header .app-header-inner > .header-controls > .hdr-tools {
   grid-area:tools!important;
-  justify-content:center!important;
-  justify-self:center!important;
+  justify-content:flex-end!important;
+  justify-self:end!important;
   width:auto!important;
   max-width:100%!important;
 }
@@ -4663,13 +4663,14 @@ html body header.app-header.app-header .app-header-inner > .header-controls > .h
   html body header.app-header.app-header .app-header-inner > .header-controls > .header-social-and-lang,
   html body header.app-header.app-header .app-header-inner > .header-controls > .readouts,
   html body header.app-header.app-header .app-header-inner > .header-controls > .hdr-tools {
-    justify-self:center!important;
+    justify-self:end!important;
   }
   html body header.app-header.app-header .app-header-inner > .header-controls > .readouts {
     width:min(100%,400px)!important;
+    margin-left:auto!important;
   }
   html body header.app-header.app-header .app-header-inner > .header-controls > .hdr-tools {
-    justify-content:center!important;
+    justify-content:flex-end!important;
   }
 }
 
