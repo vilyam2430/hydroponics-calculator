@@ -1436,12 +1436,7 @@ html body .app-header #langDropdown{
 <h1 data-i18n="mainTitle">Калькулятор гидропоники</h1>
 <p class="app-sub" data-i18n="mainSub">Навески удобрений, коррекция EC и долив воды</p>
 <div aria-hidden="true" class="brand-chips"><span>EC</span><span>pH</span><span>NPK</span><span data-i18n="chipProfiles">14+ профилей</span></div>
-<div class="header-info-flow" aria-label="Начните с исходной воды">
- <div class="header-info-step"><span class="header-info-number">1</span><span class="header-info-copy"><span class="header-info-title">Оцените исходную воду</span><span class="header-info-detail">EC · KH · pH</span></span></div>
- <div class="header-info-step"><span class="header-info-number">2</span><span class="header-info-copy"><span class="header-info-title">Рассчитайте питание</span><span class="header-info-detail">NPK · Ca · Mg</span></span></div>
- <div class="header-info-step"><span class="header-info-number">3</span><span class="header-info-copy"><span class="header-info-title">Проверьте EC и pH</span><span class="header-info-detail">Раствор в рабочем диапазоне</span></span></div>
-</div>
-</div>
+
 </div>
 <div class="header-controls">
 <div class="header-social-and-lang">
@@ -1487,7 +1482,14 @@ html body .app-header #langDropdown{
 </div>
 </div>
 </div>
-<div class="hdr-tools">
+<div class="header-info-flow" aria-label="Начните с исходной воды">
+ <div class="header-info-step"><span class="header-info-number">1</span><span class="header-info-copy"><span class="header-info-title">Оцените исходную воду</span><span class="header-info-detail">EC · KH · pH</span></span></div>
+ <div class="header-info-step"><span class="header-info-number">2</span><span class="header-info-copy"><span class="header-info-title">Рассчитайте питание</span><span class="header-info-detail">NPK · Ca · Mg</span></span></div>
+ <div class="header-info-step"><span class="header-info-number">3</span><span class="header-info-copy"><span class="header-info-title">Проверьте EC и pH</span><span class="header-info-detail">Раствор в рабочем диапазоне</span></span></div>
+</div>
+</div>
+
+            <div class="hdr-tools">
 <label class="hdr-ecunit" data-tip="tipEcUnit"><span data-i18n="ecUnitLabel">Единица EC:</span>
 <select aria-label="EC unit" id="ecUnit" onchange="changeEcUnit()">
 <option value="ms">mS/cm</option><option value="us">µS/cm</option>
@@ -2353,11 +2355,11 @@ html body .app-header :is(.header-social-link,.btn-share,#langDropdown):focus-vi
   html body header.app-header .app-header-inner>.header-controls{
     grid-column:2!important;grid-row:1!important;display:grid!important;
     grid-template-columns:minmax(0,1fr) minmax(0,390px)!important;
-    grid-template-areas:"social social" "tools readouts"!important;
+    grid-template-areas:"social social" "info info" "tools readouts"!important;
     align-items:center!important;align-content:center!important;justify-items:stretch!important;
     gap:10px 14px!important;width:100%!important;min-width:0!important;margin:0!important;
   }
-  html body header.app-header .header-social-and-lang{
+  html body header.app-header .header-social-and-lang{grid-area:social!important;
     grid-area:social!important;display:flex!important;flex-flow:row nowrap!important;
     align-items:center!important;justify-content:flex-end!important;gap:12px!important;
     width:100%!important;min-width:0!important;margin:0!important;
@@ -2366,7 +2368,7 @@ html body .app-header :is(.header-social-link,.btn-share,#langDropdown):focus-vi
   html body header.app-header #langDropdown{
     flex:0 1 240px!important;width:240px!important;min-width:180px!important;max-width:240px!important;margin:0!important;
   }
-  html body header.app-header .hdr-tools{
+  html body header.app-header .hdr-tools{grid-area:tools!important;
     grid-area:tools!important;display:flex!important;flex-flow:row nowrap!important;align-items:center!important;
     justify-content:flex-start!important;gap:9px!important;width:max-content!important;max-width:100%!important;min-width:0!important;margin:0!important;
   }
@@ -2384,7 +2386,7 @@ html body .app-header :is(.header-social-link,.btn-share,#langDropdown):focus-vi
     flex:0 0 auto!important;height:48px!important;min-height:48px!important;display:inline-flex!important;
     align-items:center!important;justify-content:center!important;white-space:nowrap!important;box-sizing:border-box!important;
   }
-  html body header.app-header .readouts{
+  html body header.app-header .readouts{grid-area:readouts!important;
     grid-area:readouts!important;display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr))!important;
     gap:9px!important;width:100%!important;min-width:0!important;max-width:390px!important;margin:0!important;justify-self:end!important;
   }
@@ -2413,7 +2415,7 @@ html body .app-header :is(.header-social-link,.btn-share,#langDropdown):focus-vi
 /* Header information strip: three clear workflow steps */
 @media screen and (min-width:1101px){
  html body header.app-header .header-info-flow{
-   display:grid!important;grid-template-columns:repeat(3,minmax(0,1fr))!important;
+   display:grid!important;grid-column:1 / -1!important;grid-row:2!important;grid-template-columns:repeat(3,minmax(0,1fr))!important;
    gap:7px!important;width:100%!important;margin-top:13px!important;
  }
  html body header.app-header .header-info-step{
