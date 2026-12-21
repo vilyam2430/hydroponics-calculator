@@ -32,7 +32,7 @@
 <link href="https://fonts.googleapis.com" rel="preconnect"/>
 <link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
 <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&amp;display=swap" rel="stylesheet"/>
-<link href="./style.css?v=header-desktop-responsive-right-v102-20261221" rel="stylesheet"/>
+<link href="./style.css?v=header-desktop-clean-v103-20261221" rel="stylesheet"/>
 <link href="./manifest.webmanifest" rel="manifest"/>
 <link href="./icons/icon-192.png" rel="icon" sizes="192x192" type="image/png"/>
 <link href="./icons/icon-192.png" rel="apple-touch-icon"/>
@@ -1377,195 +1377,13 @@ html body .app-header #langDropdown{
   }
 }
 </style>
-<style id="desktop-header-centered-compact-v1817">
-/* Desktop: keep readout cards on the right, vertically centered in the controls column; reduce header height. */
-@media screen and (min-width:1101px){
-  html body header.app-header .app-header-inner{
-    padding-top:10px!important;
-    padding-bottom:10px!important;
-    row-gap:8px!important;
-    align-items:center!important;
-  }
-  html body header.app-header .app-header-inner > div:nth-child(2){
-    align-content:center!important;
-    justify-content:center!important;
-    row-gap:7px!important;
-  }
-  html body header.app-header .readouts{
-    justify-content:flex-end!important;
-    align-items:center!important;
-    align-self:center!important;
-    margin-left:auto!important;
-  }
-  html body header.app-header .readout{
-    align-self:center!important;
-    min-height:52px!important;
-    padding-top:7px!important;
-    padding-bottom:7px!important;
-  }
-}
-</style>
 
 
-<style id="header-readout-card-boundary-fix">
-/* Final header metric layout: constrain each value row to the card's content box. */
-html body header.app-header .app-header-inner > .header-controls > .readouts {
-  display:grid!important;
-  grid-template-columns:repeat(2,minmax(0,1fr))!important;
-  width:min(100%,400px)!important;
-  max-width:100%!important;
-  min-width:0!important;
-  gap:10px!important;
-  box-sizing:border-box!important;
-}
-html body header.app-header .app-header-inner > .header-controls > .readouts > .readout {
-  display:flex!important;
-  flex-direction:column!important;
-  align-items:center!important;
-  justify-content:center!important;
-  width:100%!important;
-  min-width:0!important;
-  max-width:100%!important;
-  overflow:hidden!important;
-  box-sizing:border-box!important;
-}
-html body header.app-header .app-header-inner > .header-controls > .readouts .readout-value {
-  display:flex!important;
-  flex-direction:row!important;
-  flex-wrap:nowrap!important;
-  align-items:baseline!important;
-  justify-content:center!important;
-  gap:3px!important;
-  width:100%!important;
-  min-width:0!important;
-  max-width:100%!important;
-  overflow:hidden!important;
-  box-sizing:border-box!important;
-  white-space:nowrap!important;
-}
-html body header.app-header #headerTotalEc,
-html body header.app-header #headerTotalPh {
-  display:block!important;
-  flex:0 1 auto!important;
-  min-width:0!important;
-  max-width:100%!important;
-  font-size:clamp(13px,1.25vw,19px)!important;
-  line-height:1.1!important;
-  letter-spacing:-.025em!important;
-  white-space:nowrap!important;
-}
-html body header.app-header .readout-unit {
-  flex:0 0 auto!important;
-  font-size:10px!important;
-  line-height:1!important;
-  white-space:nowrap!important;
-}
-@media (max-width:760px) {
-  html body header.app-header .app-header-inner > .header-controls > .readouts {
-    width:100%!important;
-    grid-template-columns:repeat(2,minmax(0,1fr))!important;
-  }
-  html body header.app-header #headerTotalEc,
-  html body header.app-header #headerTotalPh {
-    font-size:clamp(13px,4vw,17px)!important;
-  }
-}
-</style>
 
 
-<style id="header-desktop-layout-v98">
-/* Stable desktop header layout: separate the language row, tools and metric cards. */
-@media screen and (min-width:1101px) {
-  html body header.app-header .app-header-inner {
-    display:grid!important;
-    grid-template-columns:minmax(380px, .9fr) minmax(650px, 1.1fr)!important;
-    grid-template-rows:auto!important;
-    align-items:center!important;
-    column-gap:clamp(28px,3vw,52px)!important;
-    row-gap:0!important;
-    padding:14px clamp(24px,4.3vw,80px)!important;
-    min-height:150px!important;
-    box-sizing:border-box!important;
-  }
-  html body header.app-header .app-header-inner > .header-left {
-    grid-column:1!important;grid-row:1!important;
-    align-self:center!important;min-width:0!important;
-  }
-  html body header.app-header .app-header-inner > .header-controls {
-    grid-column:2!important;grid-row:1!important;
-    display:grid!important;
-    grid-template-columns:minmax(0,1fr) minmax(330px,370px)!important;
-    grid-template-areas:"social social" "tools readouts"!important;
-    align-items:center!important;align-content:center!important;
-    justify-items:stretch!important;
-    gap:10px 16px!important;
-    width:100%!important;min-width:0!important;margin:0!important;
-  }
-  html body header.app-header .header-social-and-lang {
-    grid-area:social!important;
-    display:flex!important;flex-flow:row nowrap!important;
-    align-items:center!important;justify-content:flex-end!important;
-    gap:12px!important;width:100%!important;min-width:0!important;
-    margin:0!important;
-  }
-  html body header.app-header .header-social-links {
-    display:flex!important;flex:0 0 auto!important;
-    align-items:center!important;gap:8px!important;
-  }
-  html body header.app-header #langDropdown {
-    flex:0 1 260px!important;width:260px!important;
-    min-width:190px!important;max-width:260px!important;
-    margin:0!important;
-  }
-  html body header.app-header .hdr-tools {
-    grid-area:tools!important;
-    display:flex!important;flex-flow:row nowrap!important;
-    align-items:center!important;justify-content:flex-start!important;
-    gap:10px!important;width:100%!important;min-width:0!important;
-    margin:0!important;
-  }
-  html body header.app-header .hdr-ecunit {
-    display:flex!important;flex:0 1 auto!important;
-    flex-flow:row nowrap!important;align-items:center!important;
-    gap:6px!important;width:auto!important;min-width:0!important;
-    height:48px!important;min-height:48px!important;
-    box-sizing:border-box!important;padding:6px 9px!important;
-  }
-  html body header.app-header .hdr-ecunit > span {white-space:nowrap!important}
-  html body header.app-header .hdr-ecunit > select {
-    flex:0 1 145px!important;width:145px!important;
-    min-width:112px!important;max-width:145px!important;
-    height:32px!important;min-height:32px!important;
-    box-sizing:border-box!important;
-  }
-  html body header.app-header .btn-share {
-    flex:0 0 auto!important;height:48px!important;min-height:48px!important;
-    white-space:nowrap!important;box-sizing:border-box!important;
-  }
-  html body header.app-header .readouts {
-    grid-area:readouts!important;
-    display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr))!important;
-    gap:10px!important;width:100%!important;min-width:0!important;
-    max-width:370px!important;margin:0!important;justify-self:end!important;
-  }
-  html body header.app-header .readouts > .readout {
-    display:flex!important;flex-direction:column!important;
-    align-items:center!important;justify-content:center!important;
-    width:100%!important;min-width:0!important;max-width:none!important;
-    height:78px!important;min-height:78px!important;
-    box-sizing:border-box!important;margin:0!important;
-    padding:8px 10px!important;overflow:hidden!important;text-align:center!important;
-  }
-  html body header.app-header .readouts .readout-label {
-    display:block!important;width:100%!important;text-align:center!important;
-    white-space:normal!important;line-height:1.15!important;
-  }
-  html body header.app-header .readouts .readout-value {
-    display:flex!important;align-items:baseline!important;justify-content:center!important;
-    width:100%!important;min-width:0!important;white-space:nowrap!important;
-  }
-}
-</style>
+
+
+
 
 
 <style id="header-readout-full-values-v99">
@@ -1600,65 +1418,13 @@ html body header.app-header .readout-unit {
 </style>
 
 
-<style id="header-balance-left-v100">
-/* Move the right-side header controls closer to the title and balance the composition. */
-@media screen and (min-width:1101px) {
-  html body header.app-header .app-header-inner {
-    grid-template-columns:minmax(340px,.78fr) minmax(760px,1.22fr)!important;
-    column-gap:clamp(18px,1.5vw,28px)!important;
-  }
-}
-</style>
 
 
-<style id="header-balance-right-v101">
-/* Shift the controls group right to restore balanced spacing from the title. */
-@media screen and (min-width:1101px) {
-  html body header.app-header .app-header-inner {
-    grid-template-columns:minmax(340px,1fr) minmax(760px,1fr)!important;
-    column-gap:clamp(28px,2.4vw,44px)!important;
-  }
-}
-</style>
 
 
-<style id="header-desktop-responsive-right-v102">
-/* Desktop-only responsive header tuning. Mobile rules remain untouched. */
-@media screen and (min-width:1101px) and (max-width:1279px) {
-  html body header.app-header .app-header-inner {
-    grid-template-columns:minmax(0,1fr)!important;
-    row-gap:14px!important;
-  }
-  html body header.app-header .app-header-inner > .header-left {
-    grid-column:1!important;grid-row:1!important;
-  }
-  html body header.app-header .app-header-inner > .header-controls {
-    grid-column:1!important;grid-row:2!important;
-    width:100%!important;max-width:100%!important;
-    grid-template-columns:minmax(0,1fr) minmax(400px,440px)!important;
-  }
-}
-@media screen and (min-width:1280px) and (max-width:1599px) {
-  html body header.app-header .app-header-inner {
-    grid-template-columns:minmax(340px,.88fr) minmax(760px,1.12fr)!important;
-    column-gap:clamp(28px,2.2vw,38px)!important;
-  }
-  html body header.app-header .app-header-inner > .header-controls {
-    width:calc(100% - clamp(18px,2vw,30px))!important;
-    justify-self:end!important;
-  }
-}
-@media screen and (min-width:1600px) {
-  html body header.app-header .app-header-inner {
-    grid-template-columns:minmax(380px,1fr) minmax(800px,1fr)!important;
-    column-gap:clamp(36px,3vw,56px)!important;
-  }
-  html body header.app-header .app-header-inner > .header-controls {
-    width:calc(100% - clamp(32px,2.8vw,52px))!important;
-    justify-self:end!important;
-  }
-}
-</style>
+
+
+
 
 </head>
 <body>
@@ -2562,85 +2328,10 @@ html body .app-header :is(.header-social-link,.btn-share,#langDropdown):focus-vi
 }
 </style>
 
-<style id="desktop-header-final-override-v1818">
-/* Final desktop override: keep EC/pH cards at the right and center them vertically; reduce overall header height. */
-@media screen and (min-width:1101px){
-  html body header.app-header .app-header-inner{
-    padding-top:8px!important;
-    padding-bottom:8px!important;
-    row-gap:6px!important;
-    align-items:center!important;
-  }
-  html body header.app-header .brand-logo{
-    width:48px!important;
-    height:48px!important;
-    flex:0 0 48px!important;
-  }
-  html body header.app-header .brand-logo svg{
-    width:34px!important;
-    height:34px!important;
-  }
-  html body header.app-header .app-header-inner > div:nth-child(2){
-    align-items:center!important;
-    align-content:center!important;
-    justify-content:center!important;
-    row-gap:8px!important;
-  }
-  html body header.app-header .app-header-inner > div:nth-child(2) > .readouts{
-    align-self:center!important;
-    align-items:center!important;
-    justify-content:flex-end!important;
-    margin-left:auto!important;
-  }
-  html body header.app-header .app-header-inner > div:nth-child(2) > .readouts > .readout{
-    align-self:center!important;
-    min-height:50px!important;
-    padding-top:6px!important;
-    padding-bottom:6px!important;
-  }
-}
-</style>
 
 
-<style id="desktop-header-card-alignment-v1819">
-/* Align the EC and pH summary cards on one baseline with identical dimensions. */
-@media screen and (min-width:1101px){
-  html body header.app-header .app-header-inner > div:nth-child(2) > .readouts{
-    display:flex!important;
-    flex:0 0 auto!important;
-    flex-direction:row!important;
-    align-items:center!important;
-    justify-content:flex-end!important;
-    align-self:center!important;
-    gap:10px!important;
-    width:auto!important;
-    margin-left:auto!important;
-    margin-top:0!important;
-  }
-  html body header.app-header .app-header-inner > div:nth-child(2) > .readouts > .readout{
-    display:flex!important;
-    flex:0 0 190px!important;
-    width:190px!important;
-    min-width:190px!important;
-    height:50px!important;
-    min-height:50px!important;
-    box-sizing:border-box!important;
-    flex-direction:column!important;
-    align-items:center!important;
-    justify-content:center!important;
-    text-align:center!important;
-    padding:5px 10px!important;
-    margin:0!important;
-  }
-  html body header.app-header .app-header-inner > div:nth-child(2) > .readouts > .readout .readout-label,
-  html body header.app-header .app-header-inner > div:nth-child(2) > .readouts > .readout .readout-value{
-    width:100%!important;
-    text-align:center!important;
-    justify-content:center!important;
-    line-height:1.15!important;
-  }
-}
-</style>
+
+
 
 <style id="header-desktop-clean-v103">
 /* Consolidated desktop header layout. Mobile rules remain unchanged. */
