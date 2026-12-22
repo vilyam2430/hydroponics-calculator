@@ -37,7 +37,7 @@ jobs:
           TS_BIN="$(command -v tsc)"
           TS_PATH="$(dirname "$(dirname "$(readlink -f "$TS_BIN")")")"
           echo "TS_PATH=$TS_PATH" >> "$GITHUB_ENV"
-          node -e "const ts=require(process.env.TS_PATH); if(typeof ts.transpileModule!=='function') process.exit(1)"
+          node -e "const ts=require(process.argv[1]); if(typeof ts.transpileModule!=='function') process.exit(1)" "$TS_PATH"
           python -m playwright install --with-deps chromium
       - name: Run calculation unit tests
         run: node --test tests/calc.test.js
