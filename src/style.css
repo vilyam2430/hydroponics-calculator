@@ -4148,34 +4148,36 @@ html body .app-header .header-social-links {
 }
 
 
-/* responsive-layout-v91 — use a true two-column header layout on laptop widths.
-   The header's right-hand wrapper is an inline flex container, not a grid item;
-   constrain the outer flex layout first, then place readouts and controls explicitly. */
+/* responsive-layout-v92 — keep the laptop header in one compact horizontal band.
+   The previous column layout stacked the title and controls, making the background
+   unnecessarily tall even after removing the old min-height. */
 @media (min-width: 1101px) and (max-width: 1439px) {
   html body .app-header .app-header-inner {
-    display: flex !important;
-    flex-direction: column !important;
-    align-items: stretch !important;
-    justify-content: flex-start !important;
-    gap: 14px !important;
+    display: grid !important;
+    grid-template-columns: minmax(0, 1fr) minmax(430px, auto) !important;
+    align-items: center !important;
+    justify-content: space-between !important;
+    gap: 14px 22px !important;
     width: 100% !important;
-    max-width: 100% !important;
+    max-width: 1550px !important;
+    min-height: 0 !important;
+    padding: 18px 24px !important;
     box-sizing: border-box !important;
   }
   html body .app-header .app-header-inner > .header-left {
-    width: 100% !important;
+    width: auto !important;
     min-width: 0 !important;
     max-width: 100% !important;
-    box-sizing: border-box !important;
+    align-self: center !important;
   }
   html body .app-header .app-header-inner > div[style*="display: flex"] {
     display: grid !important;
-    grid-template-columns: minmax(0, 1fr) auto !important;
+    grid-template-columns: minmax(170px, 1fr) auto !important;
     grid-template-rows: auto auto !important;
     align-items: center !important;
-    column-gap: 18px !important;
-    row-gap: 10px !important;
-    width: 100% !important;
+    column-gap: 14px !important;
+    row-gap: 8px !important;
+    width: auto !important;
     min-width: 0 !important;
     max-width: 100% !important;
     box-sizing: border-box !important;
@@ -4191,7 +4193,7 @@ html body .app-header .header-social-links {
     grid-column: 2 !important;
     grid-row: 2 !important;
     display: flex !important;
-    flex-wrap: wrap !important;
+    flex-wrap: nowrap !important;
     justify-content: flex-end !important;
     min-width: 0 !important;
     max-width: 100% !important;
@@ -4201,12 +4203,16 @@ html body .app-header .header-social-links {
     grid-row: 1 / span 2 !important;
     display: grid !important;
     grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
-    align-self: stretch !important;
+    align-self: center !important;
     width: 100% !important;
     min-width: 0 !important;
     max-width: 100% !important;
-    gap: 12px !important;
+    gap: 8px !important;
     box-sizing: border-box !important;
+  }
+  html body .app-header .readout {
+    min-height: 0 !important;
+    padding: 9px 12px !important;
   }
   html body .app-header .readout,
   html body .app-header .readout-label,
