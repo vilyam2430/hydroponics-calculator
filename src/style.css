@@ -4222,3 +4222,21 @@ html body .app-header .header-social-links {
     box-sizing: border-box !important;
   }
 }
+
+
+/* responsive-layout-v93 — compact header band on wide desktop monitors.
+   The laptop-only rule above does not apply at 1440px and wider; remove the
+   oversized desktop min-height and vertical padding without moving the cards. */
+@media (min-width: 1440px) {
+  html body .app-header .app-header-inner {
+    min-height: 0 !important;
+    padding-top: 18px !important;
+    padding-bottom: 18px !important;
+    box-sizing: border-box !important;
+  }
+  html body .app-header .readout {
+    min-height: 0 !important;
+    padding-top: 9px !important;
+    padding-bottom: 9px !important;
+  }
+}
