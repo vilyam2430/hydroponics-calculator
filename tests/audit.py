@@ -193,6 +193,7 @@ with sync_playwright() as p:
     if pg.evaluate("document.querySelectorAll('#fertilizersBody tr').length") != n1: bad('fertilizer rows not restored after reload')
     print('D. behaviour checks done')
 
+    # Desktop header geometry is also asserted at laptop and wide-monitor widths.
     # ------------------------------------------------------------------ E. responsive layout across phones, tablets, laptops and wide monitors
     responsive_widths = [320, 360, 390, 430, 768, 1024, 1366, 1920]
     for width in responsive_widths:
