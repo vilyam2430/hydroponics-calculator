@@ -61,11 +61,11 @@ TS_CANDIDATES = typescript_candidates()
 def transpile(code):
     """Downlevel modern syntax (?? , ?. ...) to ES2017 so older iPhones can run the scripts.
     Requires TypeScript so production output is never silently shipped without downleveling."""
-    runner = ("let ts=null;for(const c of JSON.parse(process.argv[1])){if(!c)continue;try{ts=require(c);break}catch(e){}}"
+    runner = ("let ts=null;for(const c of JSON.parse(process.env.TS_CANDIDATES_JSON || '[]')){if(!c)continue;try{ts=require(c);break}catch(e){}}"
               "if(!ts){process.exit(3)}"
               "const src=require('fs').readFileSync(0,'utf8');"
               "process.stdout.write(ts.transpileModule(src,{compilerOptions:{target:'ES2017',module:'None',removeComments:false}}).outputText)")
-    r = subprocess.run(['node', '-e', runner, json.dumps(TS_CANDIDATES)], input=code, capture_output=True, text=True, encoding='utf-8')
+    env = os.environ.copy()\n    env['TS_CANDIDATES_JSON'] = json.dumps(TS_CANDIDATES)\n    r = subprocess.run(['node', '-e', runner], input=code, capture_output=True, text=True, encoding='utf-8', env=env)
     if r.returncode == 3:
         sys.exit('ERROR: TypeScript not found. Install it with npm install --global typescript, or set TS_PATH. Checked: ' + repr(TS_CANDIDATES))
     if r.returncode != 0:
