@@ -4912,3 +4912,27 @@ html body header.app-header.app-header .btn-share {
     white-space:nowrap!important;
   }
 }
+
+
+/* Mobile header: the outer two-column grid was leaving controls in an
+   intrinsic-width auto track. Give the controls the full second row width. */
+@media (max-width:760px) {
+  html body header.app-header.app-header .app-header-inner {
+    grid-template-columns:minmax(0,1fr)!important;
+    width:100%!important;
+  }
+  html body header.app-header.app-header .app-header-inner > .header-controls {
+    grid-column:1!important;
+    width:100%!important;
+    min-width:0!important;
+    justify-self:stretch!important;
+  }
+  html body header.app-header.app-header .app-header-inner > .header-controls > .readouts {
+    width:min(100%,400px)!important;
+    min-width:0!important;
+    justify-self:center!important;
+  }
+  html body header.app-header.app-header .app-header-inner > .header-controls > .readouts > .readout {
+    min-width:0!important;
+  }
+}
