@@ -33,11 +33,9 @@ jobs:
         run: |
           python -m pip install --upgrade pip
           python -m pip install beautifulsoup4 playwright
-          TS_PREFIX="$RUNNER_TEMP/typescript"
-          npm install --prefix "$TS_PREFIX" typescript
-          TS_MODULE="$TS_PREFIX/node_modules/typescript"
-          test -f "$TS_MODULE/lib/typescript.js"
-          echo "TS_PATH=$TS_MODULE" >> "$GITHUB_ENV"
+          npm install --no-save --no-package-lock typescript
+          node -e "const ts=require('typescript'); if(typeof ts.transpileModule!=='function') process.exit(1)"
+          echo "TS_PATH=$GITHUB_WORKSPACE/node_modules/typescript" >> "$GITHUB_ENV"
           python -m playwright install --with-deps chromium
       - name: Run calculation unit tests
         run: node --test tests/calc.test.js
