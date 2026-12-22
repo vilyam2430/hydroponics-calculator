@@ -2403,3 +2403,24 @@ html body .app-header :is(.header-social-link,.btn-share,#langDropdown):focus-vi
   }
 }
 </style>
+
+
+<style id="desktop-header-background-height-v1">
+/* Remove the oversized desktop hero area after the readout cards were compacted.
+   Let the header background follow the actual content height; keep mobile unchanged. */
+@media (min-width:1101px){
+  html body .app-header{
+    height:auto!important;
+    min-height:0!important;
+    padding-top:0!important;
+    padding-bottom:0!important;
+  }
+  html body .app-header .app-header-inner{
+    height:auto!important;
+    min-height:0!important;
+    padding-top:22px!important;
+    padding-bottom:22px!important;
+    align-items:center!important;
+  }
+}
+</style>
