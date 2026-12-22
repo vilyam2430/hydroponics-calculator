@@ -4240,3 +4240,88 @@ html body .app-header .header-social-links {
     padding-bottom: 9px !important;
   }
 }
+
+
+/* responsive-layout-v94 — compact wide desktop header composition.
+   Keep the brand, readouts and control groups in one balanced band.
+   The mobile/tablet layout remains governed by the existing breakpoints. */
+@media (min-width: 1440px) {
+  html body .app-header-inner {
+    display: grid !important;
+    grid-template-columns: minmax(360px, 1fr) minmax(320px, 430px) minmax(300px, auto) !important;
+    grid-template-rows: auto auto !important;
+    align-items: center !important;
+    column-gap: 22px !important;
+    row-gap: 8px !important;
+    min-height: 0 !important;
+    padding: 14px 28px !important;
+    box-sizing: border-box !important;
+  }
+  html body .app-header-inner > .header-left {
+    grid-column: 1 !important;
+    grid-row: 1 / span 2 !important;
+    align-self: center !important;
+    min-width: 0 !important;
+  }
+  html body .app-header-inner > div:nth-child(2) {
+    display: contents !important;
+  }
+  html body .app-header .readouts {
+    grid-column: 2 !important;
+    grid-row: 1 / span 2 !important;
+    justify-self: stretch !important;
+    align-self: center !important;
+    width: 100% !important;
+    max-width: 430px !important;
+    grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+    gap: 8px !important;
+  }
+  html body .app-header .header-social-and-lang {
+    grid-column: 3 !important;
+    grid-row: 1 !important;
+    justify-self: end !important;
+    align-self: end !important;
+    display: flex !important;
+    align-items: center !important;
+    justify-content: flex-end !important;
+    gap: 12px !important;
+    min-width: 0 !important;
+  }
+  html body .app-header .hdr-tools {
+    grid-column: 3 !important;
+    grid-row: 2 !important;
+    justify-self: end !important;
+    align-self: start !important;
+    display: flex !important;
+    flex-wrap: nowrap !important;
+    justify-content: flex-end !important;
+    gap: 8px !important;
+    min-width: 0 !important;
+  }
+  html body .app-header .readout {
+    min-width: 0 !important;
+    min-height: 66px !important;
+    padding: 9px 12px !important;
+  }
+  html body .app-header .readout-label {
+    line-height: 1.25 !important;
+  }
+  html body .app-header .brand-logo {
+    width: 60px !important;
+    height: 60px !important;
+    flex-basis: 60px !important;
+  }
+  html body .app-header .brand-logo svg {
+    width: 43px !important;
+    height: 43px !important;
+  }
+  html body .app-header h1 {
+    font-size: clamp(24px, 1.8vw, 30px) !important;
+  }
+  html body .app-header .app-sub {
+    margin-top: 5px !important;
+  }
+  html body .app-header .brand-chips {
+    margin-top: 8px !important;
+  }
+}
