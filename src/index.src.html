@@ -2381,3 +2381,25 @@ html body .app-header :is(.header-social-link,.btn-share,#langDropdown):focus-vi
   }
 }
 </style>
+
+
+<style id="desktop-readout-card-height-v1">
+/* Keep desktop readout cards content-sized instead of stretching to header height. */
+@media (min-width:1101px){
+  html body .app-header .readouts{
+    height:auto!important;
+    min-height:0!important;
+    max-height:none!important;
+    align-self:flex-end!important;
+    align-items:stretch!important;
+  }
+  html body .app-header .readout{
+    height:104px!important;
+    min-height:104px!important;
+    max-height:104px!important;
+    padding:12px 10px!important;
+    justify-content:center!important;
+    box-sizing:border-box!important;
+  }
+}
+</style>
