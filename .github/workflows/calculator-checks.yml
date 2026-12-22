@@ -34,7 +34,7 @@ jobs:
           python -m pip install --upgrade pip
           python -m pip install beautifulsoup4 playwright
           TS_PREFIX="$RUNNER_TEMP/typescript"
-          npm install --prefix "$TS_PREFIX" --no-save --no-package-lock typescript
+          npm install --prefix "$TS_PREFIX" --no-save --no-package-lock typescript@5.9.3
           TS_FILE="$(find "$TS_PREFIX" -type f -path '*/typescript/lib/typescript.js' -print -quit)"
           if [ -z "$TS_FILE" ]; then
             echo "TypeScript installation not found under $TS_PREFIX"
