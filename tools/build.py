@@ -71,7 +71,7 @@ def transpile(code):
     if r.returncode == 3:
         sys.exit('ERROR: TypeScript not found. Install it with npm install --global typescript, or set TS_PATH. Checked: ' + repr(TS_CANDIDATES))
     if r.returncode != 0:
-        sys.exit('transpile failed: ' + r.stderr[:400])
+        sys.exit('transpile failed (exit %s):\n%s' % (r.returncode, r.stderr[-3000:]))
     return r.stdout
 
 
