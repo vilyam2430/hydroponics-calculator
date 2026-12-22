@@ -4865,3 +4865,50 @@ html body header.app-header.app-header .btn-share {
     font-size:9px!important;
   }
 }
+
+
+/* Mobile metric-card fit: constrain the EC/pH value row and its children. */
+@media (max-width:760px) {
+  html body header.app-header .app-header-inner > .header-controls > .readouts {
+    min-width:0!important;
+    width:100%!important;
+    max-width:400px!important;
+  }
+  html body header.app-header .app-header-inner > .header-controls > .readouts > .readout {
+    min-width:0!important;
+    max-width:100%!important;
+    overflow:hidden!important;
+    box-sizing:border-box!important;
+  }
+  html body header.app-header .app-header-inner > .header-controls > .readouts .readout-value {
+    display:flex!important;
+    align-items:baseline!important;
+    justify-content:center!important;
+    gap:3px!important;
+    width:100%!important;
+    min-width:0!important;
+    max-width:100%!important;
+    overflow:hidden!important;
+    box-sizing:border-box!important;
+    white-space:nowrap!important;
+  }
+  html body header.app-header .app-header-inner > .header-controls > .readouts #headerTotalEc,
+  html body header.app-header .app-header-inner > .header-controls > .readouts #headerTotalPh {
+    display:block!important;
+    flex:0 1 auto!important;
+    min-width:0!important;
+    max-width:calc(100% - 24px)!important;
+    font-size:clamp(10px,3.1vw,12px)!important;
+    line-height:1.1!important;
+    letter-spacing:-.04em!important;
+    white-space:nowrap!important;
+    overflow:hidden!important;
+  }
+  html body header.app-header .app-header-inner > .header-controls > .readouts .readout-unit {
+    flex:0 0 auto!important;
+    min-width:0!important;
+    font-size:8px!important;
+    line-height:1.1!important;
+    white-space:nowrap!important;
+  }
+}
