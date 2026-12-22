@@ -202,6 +202,26 @@ with sync_playwright() as p:
             overflow = pg.evaluate("document.documentElement.scrollWidth - document.documentElement.clientWidth")
             if overflow > 1:
                 bad(f'responsive {width}px/{tab}: document horizontal overflow {overflow}px')
+            if width >= 1280:
+                layout = pg.evaluate("""() => {
+                    const rect = s => {
+                        const e = document.querySelector(s);
+                        if (!e) return null;
+                        const r = e.getBoundingClientRect();
+                        return {x:r.x,y:r.y,right:r.right,bottom:r.bottom,width:r.width,height:r.height};
+                    };
+                    return {social:rect('.header-social-links'), language:rect('#langDropdown'),
+                        tools:rect('.hdr-tools'), readouts:rect('.readouts'), selector:rect('#ecUnit')};
+                }""")
+                if any(layout[k] is None for k in layout):
+                    bad(f'desktop header {width}px/{tab}: missing control: {layout}')
+                else:
+                    if layout['social']['y'] >= layout['tools']['y'] or layout['language']['y'] >= layout['readouts']['y']:
+                        bad(f'desktop header {width}px/{tab}: top row must sit above bottom row: {layout}')
+                    if layout['tools']['right'] > layout['readouts']['x'] + 2:
+                        bad(f'desktop header {width}px/{tab}: tools overlap readouts: {layout}')
+                    if layout['selector']['width'] > 125:
+                        bad(f'desktop header {width}px/{tab}: EC selector too wide: {layout}')
             header_overflow = pg.evaluate("""() => [...document.querySelectorAll('.app-header *')].map(e => {
                 const r = e.getBoundingClientRect();
                 return {tag:e.tagName,id:e.id,cls:typeof e.className==='string'?e.className:'',left:Math.round(r.left),right:Math.round(r.right)};
