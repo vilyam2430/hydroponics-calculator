@@ -2,7 +2,7 @@ name: Calculator checks
 
 on:
   push:
-    branches: [main, 'audit/**']
+    branches: [main, test, 'audit/**']
   pull_request:
     branches: [main]
   workflow_dispatch:
