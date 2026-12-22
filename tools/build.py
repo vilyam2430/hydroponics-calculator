@@ -61,7 +61,7 @@ TS_CANDIDATES = typescript_candidates()
 def transpile(code):
     """Downlevel modern syntax (?? , ?. ...) to ES2017 so older iPhones can run the scripts.
     Requires TypeScript so production output is never silently shipped without downleveling."""
-    runner = ("let ts=null;for(const c of JSON.parse(process.env.TS_CANDIDATES_JSON || '[]')){if(!c)continue;try{ts=require(c);break}catch(e){}}"
+    runner = ("let ts=null;for(const c of JSON.parse(process.env.TS_CANDIDATES_JSON || '[]')){if(!c)continue;try{const candidate=require(c);if(candidate && typeof candidate.transpileModule==='function'){ts=candidate;break}}catch(e){}}"
               "if(!ts){process.exit(3)}"
               "const src=require('fs').readFileSync(0,'utf8');"
               "process.stdout.write(ts.transpileModule(src,{compilerOptions:{target:'ES2017',module:'None',removeComments:false}}).outputText)")
