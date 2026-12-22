@@ -24,20 +24,44 @@ def read(name):
         return f.read()
 
 
-TS_CANDIDATES = [os.environ.get('TS_PATH', ''), 'typescript', os.path.join(os.environ.get('APPDATA', ''), 'npm', 'node_modules', 'typescript'), '/home/claude/.npm-global/lib/node_modules/typescript']
+def typescript_candidates():
+    """Find TypeScript, including packages installed globally by npm in CI."""
+    candidates = [
+        os.environ.get('TS_PATH', ''),
+        'typescript',
+        os.path.join(os.environ.get('APPDATA', ''), 'npm', 'node_modules', 'typescript'),
+        '/home/claude/.npm-global/lib/node_modules/typescript',
+    ]
+    for entry in os.environ.get('NODE_PATH', '').split(os.pathsep):
+        if entry:
+            candidates.append(os.path.join(entry, 'typescript'))
+    tsc = shutil.which('tsc')
+    if tsc:
+        candidates.append(os.path.dirname(os.path.dirname(os.path.realpath(tsc))))
+    npm = shutil.which('npm')
+    if npm:
+        try:
+            root = subprocess.run([npm, 'root', '-g'], capture_output=True, text=True, timeout=10)
+            if root.returncode == 0 and root.stdout.strip():
+                candidates.append(os.path.join(root.stdout.strip(), 'typescript'))
+        except (OSError, subprocess.SubprocessError):
+            pass
+    return list(dict.fromkeys(candidate for candidate in candidates if candidate))
+
+
+TS_CANDIDATES = typescript_candidates()
 
 
 def transpile(code):
     """Downlevel modern syntax (?? , ?. ...) to ES2017 so older iPhones can run the scripts.
-    Falls back to the original code (with a warning) when TypeScript is not installed."""
+    Requires TypeScript so production output is never silently shipped without downleveling."""
     runner = ("let ts=null;for(const c of JSON.parse(process.argv[1])){if(!c)continue;try{ts=require(c);break}catch(e){}}"
               "if(!ts){process.exit(3)}"
               "const src=require('fs').readFileSync(0,'utf8');"
               "process.stdout.write(ts.transpileModule(src,{compilerOptions:{target:'ES2017',module:'None',removeComments:false}}).outputText)")
     r = subprocess.run(['node', '-e', runner, json.dumps(TS_CANDIDATES)], input=code, capture_output=True, text=True, encoding='utf-8')
     if r.returncode == 3:
-        print('WARNING: typescript not found, scripts left untranspiled (iOS 13.4+ required)', file=sys.stderr)
-        return code
+        sys.exit('ERROR: TypeScript not found. Install it with npm install --global typescript, or set TS_PATH.')
     if r.returncode != 0:
         sys.exit('transpile failed: ' + r.stderr[:400])
     return r.stdout
