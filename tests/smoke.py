@@ -53,7 +53,21 @@ with sync_playwright() as p:
             return b.left >= a.left - 1 && b.right <= a.right + 1 &&
                    value.scrollWidth <= value.clientWidth + 1;
         })""")
-        check(f'[responsive {width}px] EC/pH values stay inside metric cards', metrics_fit)
+        metrics_diag = pg.evaluate("""() => [...document.querySelectorAll('.readouts .readout')].map(card => {
+            const value = card.querySelector('.readout-value');
+            if (!value) return {card:card.id, missingValue:true};
+            const a=value.parentElement.getBoundingClientRect(), b=value.getBoundingClientRect();
+            return {card:card.id, cardRect:{left:a.left,right:a.right,width:a.width},
+                valueRect:{left:b.left,right:b.right,width:b.width},
+                valueScroll:value.scrollWidth,valueClient:value.clientWidth,
+                valueDisplay:getComputedStyle(value).display,valueWidth:getComputedStyle(value).width,
+                children:[...value.children].map(e=>({id:e.id,text:e.textContent,
+                    left:e.getBoundingClientRect().left,right:e.getBoundingClientRect().right,
+                    width:e.getBoundingClientRect().width,scroll:e.scrollWidth,client:e.clientWidth,
+                    display:getComputedStyle(e).display,minWidth:getComputedStyle(e).minWidth,
+                    flex:getComputedStyle(e).flex}))};
+        })""") if not metrics_fit else []
+        check(f'[responsive {width}px] EC/pH values stay inside metric cards', metrics_fit, metrics_diag)
         for tab in ['recipe', 'ph', 'ec', 'ab', 'log']:
             pg.evaluate(f"switchTab('{tab}')")
             tab_overflow = pg.evaluate("document.documentElement.scrollWidth > document.documentElement.clientWidth + 1")
