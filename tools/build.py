@@ -28,6 +28,7 @@ def typescript_candidates():
     """Find TypeScript, including packages installed globally by npm in CI."""
     candidates = [
         os.environ.get('TS_PATH', ''),
+        os.path.join(ROOT, 'node_modules', 'typescript'),
         'typescript',
         os.path.join(os.environ.get('APPDATA', ''), 'npm', 'node_modules', 'typescript'),
         '/home/claude/.npm-global/lib/node_modules/typescript',
