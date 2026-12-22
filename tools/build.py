@@ -65,7 +65,9 @@ def transpile(code):
               "if(!ts){process.exit(3)}"
               "const src=require('fs').readFileSync(0,'utf8');"
               "process.stdout.write(ts.transpileModule(src,{compilerOptions:{target:'ES2017',module:'None',removeComments:false}}).outputText)")
-    env = os.environ.copy()\n    env['TS_CANDIDATES_JSON'] = json.dumps(TS_CANDIDATES)\n    r = subprocess.run(['node', '-e', runner], input=code, capture_output=True, text=True, encoding='utf-8', env=env)
+    env = os.environ.copy()
+    env['TS_CANDIDATES_JSON'] = json.dumps(TS_CANDIDATES)
+    r = subprocess.run(['node', '-e', runner], input=code, capture_output=True, text=True, encoding='utf-8', env=env)
     if r.returncode == 3:
         sys.exit('ERROR: TypeScript not found. Install it with npm install --global typescript, or set TS_PATH. Checked: ' + repr(TS_CANDIDATES))
     if r.returncode != 0:
