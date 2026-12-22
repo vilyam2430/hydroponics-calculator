@@ -4798,3 +4798,70 @@ html body header.app-header.app-header .btn-share {
     min-width: 0 !important; margin: 0 !important;
   }
 }
+
+
+/* Final responsive header corrections: keep the desktop two-row grid authoritative
+   and allow metric values to shrink before they can escape their cards. */
+@media (min-width:1280px) {
+  html body header.app-header.app-header .app-header-inner > .header-controls {
+    display:grid!important;
+    grid-template-columns:minmax(0,1fr) minmax(0,1fr)!important;
+    grid-template-rows:auto auto!important;
+    grid-template-areas:"social lang" "tools readouts"!important;
+    align-items:center!important;
+    justify-items:stretch!important;
+    column-gap:12px!important;
+    row-gap:10px!important;
+    width:100%!important;
+    min-width:0!important;
+  }
+  html body header.app-header.app-header .app-header-inner > .header-controls > .header-social-and-lang {
+    display:contents!important;
+  }
+  html body header.app-header.app-header .app-header-inner > .header-controls .header-social-links {
+    grid-area:social!important;
+    justify-self:end!important;
+  }
+  html body header.app-header.app-header .app-header-inner > .header-controls #langDropdown {
+    grid-area:lang!important;
+    justify-self:end!important;
+    width:190px!important;
+    max-width:100%!important;
+  }
+  html body header.app-header.app-header .app-header-inner > .header-controls > .hdr-tools {
+    grid-area:tools!important;
+    justify-self:end!important;
+    width:max-content!important;
+    max-width:100%!important;
+    min-width:0!important;
+    flex-wrap:nowrap!important;
+  }
+  html body header.app-header.app-header .app-header-inner > .header-controls > .readouts {
+    grid-area:readouts!important;
+    justify-self:stretch!important;
+    width:100%!important;
+    min-width:0!important;
+    max-width:none!important;
+  }
+}
+@media (max-width:760px) {
+  html body header.app-header.app-header .app-header-inner > .header-controls > .readouts .readout-value {
+    gap:2px!important;
+    min-width:0!important;
+    font-size:clamp(11px,3.4vw,14px)!important;
+    letter-spacing:-.035em!important;
+  }
+  html body header.app-header.app-header #headerTotalEc,
+  html body header.app-header.app-header #headerTotalPh {
+    flex:0 1 auto!important;
+    min-width:0!important;
+    max-width:100%!important;
+    font-size:clamp(11px,3.5vw,14px)!important;
+    letter-spacing:-.045em!important;
+  }
+  html body header.app-header.app-header .readout-unit {
+    flex:0 1 auto!important;
+    min-width:0!important;
+    font-size:9px!important;
+  }
+}
