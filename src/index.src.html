@@ -2327,6 +2327,11 @@ html body .app-header :is(.header-social-link,.btn-share,#langDropdown):focus-vi
   html body .app-header .readout{min-height:52px!important;border-radius:12px!important}
   html body .app-header .hdr-tools{gap:8px!important}
 }
+@media (max-width:760px){
+  /* Keep social icons inside their row; the previous positive offset overlapped the language control. */
+  html body .app-header .header-social-links{transform:none!important}
+  html body .app-header .header-social-and-lang{gap:6px!important}
+}
 @media (prefers-reduced-motion:reduce){
   html body .app-header .btn-share{transition:none!important}
 }
