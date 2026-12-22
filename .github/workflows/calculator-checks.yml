@@ -34,9 +34,15 @@ jobs:
           python -m pip install --upgrade pip
           python -m pip install beautifulsoup4 playwright
           TS_PREFIX="$RUNNER_TEMP/typescript"
-          npm install --prefix "$TS_PREFIX" --no-package-lock typescript
-          TS_MODULE="$(npm root --prefix "$TS_PREFIX")/typescript"
-          test -f "$TS_MODULE/lib/typescript.js"
+          npm install --prefix "$TS_PREFIX" --no-save --no-package-lock typescript
+          TS_FILE="$(find "$TS_PREFIX" -type f -path '*/typescript/lib/typescript.js' -print -quit)"
+          if [ -z "$TS_FILE" ]; then
+            echo "TypeScript installation not found under $TS_PREFIX"
+            find "$TS_PREFIX" -maxdepth 5 -type f | head -80
+            exit 1
+          fi
+          TS_MODULE="${TS_FILE%/lib/typescript.js}"
+          echo "Resolved TypeScript module: $TS_MODULE"
           echo "TS_PATH=$TS_MODULE" >> "$GITHUB_ENV"
           python -m playwright install --with-deps chromium
       - name: Run calculation unit tests
