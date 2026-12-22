@@ -1079,7 +1079,7 @@ body { background:
 .app-header-inner { padding: 24px 28px 78px; }
 .brand-logo { width: 78px; height: 78px; background: none !important; border: 0 !important; box-shadow: none !important; }
 .brand-logo svg { width: 76px; height: 76px; filter: drop-shadow(0 6px 10px rgba(0,0,0,.28)); }
-h1 { font-size: 2.1rem; font-weight: 800; letter-spacing: -.025em; color: #fff; line-height: 1.1; }
+h1 { font-size: 2.1rem; font-weight: 400; letter-spacing: -.025em; color: #fff; line-height: 1.1; }
 .app-sub { color: #cfe9da; font-size: 15.5px; margin-top: 6px; }
 .brand-chips { display: none; }
 .dropdown-selected { background: rgba(255,255,255,.12); border-color: rgba(255,255,255,.28); border-radius: 12px; height: 40px; }
