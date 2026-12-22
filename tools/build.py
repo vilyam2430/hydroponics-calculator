@@ -46,7 +46,12 @@ def typescript_candidates():
                 candidates.append(os.path.join(root.stdout.strip(), 'typescript'))
         except (OSError, subprocess.SubprocessError):
             pass
-    return list(dict.fromkeys(candidate for candidate in candidates if candidate))
+    expanded = []
+    for candidate in candidates:
+        if candidate:
+            expanded.append(candidate)
+            expanded.append(os.path.join(candidate, 'lib', 'typescript.js'))
+    return list(dict.fromkeys(expanded))
 
 
 TS_CANDIDATES = typescript_candidates()
@@ -61,7 +66,7 @@ def transpile(code):
               "process.stdout.write(ts.transpileModule(src,{compilerOptions:{target:'ES2017',module:'None',removeComments:false}}).outputText)")
     r = subprocess.run(['node', '-e', runner, json.dumps(TS_CANDIDATES)], input=code, capture_output=True, text=True, encoding='utf-8')
     if r.returncode == 3:
-        sys.exit('ERROR: TypeScript not found. Install it with npm install --global typescript, or set TS_PATH. Checked: ' + repr(TS_CANDIDATES) + '; tsc=' + repr(shutil.which('tsc')) + '; npm=' + repr(shutil.which('npm')))
+        sys.exit('ERROR: TypeScript not found. Install it with npm install --global typescript, or set TS_PATH. Checked: ' + repr(TS_CANDIDATES))
     if r.returncode != 0:
         sys.exit('transpile failed: ' + r.stderr[:400])
     return r.stdout
