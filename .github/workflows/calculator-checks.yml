@@ -52,6 +52,7 @@ jobs:
       - name: Run browser smoke tests
         run: python tests/smoke.py
       - name: Run deep calculation and behaviour audit
+        if: always()
         run: python tests/audit.py
       - name: Build production site files
         if: github.event_name == 'push' && github.ref == 'refs/heads/main'
