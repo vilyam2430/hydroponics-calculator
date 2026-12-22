@@ -2336,3 +2336,48 @@ html body .app-header :is(.header-social-link,.btn-share,#langDropdown):focus-vi
   html body .app-header .btn-share{transition:none!important}
 }
 </style>
+
+<style id="desktop-header-grouping-v1">
+/* Match the mobile header grouping on desktop: social/language first,
+   then unit/share controls, then the EC and pH cards together. */
+@media (min-width:1101px){
+  html body .app-header .app-header-inner > div:nth-child(2){
+    display:flex!important;
+    flex-direction:column!important;
+    align-items:stretch!important;
+    justify-content:center!important;
+    gap:8px!important;
+    width:100%!important;
+    min-width:0!important;
+  }
+  html body .app-header .header-social-and-lang{
+    order:1!important;
+    align-self:flex-end!important;
+    width:auto!important;
+    justify-content:flex-end!important;
+  }
+  html body .app-header .hdr-tools{
+    order:2!important;
+    align-self:flex-end!important;
+    justify-content:flex-end!important;
+    flex-wrap:nowrap!important;
+    width:auto!important;
+    gap:8px!important;
+  }
+  html body .app-header .readouts{
+    order:3!important;
+    align-self:flex-end!important;
+    display:grid!important;
+    grid-template-columns:repeat(2,minmax(140px,1fr))!important;
+    width:min(100%,420px)!important;
+    min-width:0!important;
+    gap:8px!important;
+  }
+  html body .app-header .readout{
+    width:100%!important;
+    min-width:0!important;
+    max-width:100%!important;
+    box-sizing:border-box!important;
+  }
+}
+</style>
