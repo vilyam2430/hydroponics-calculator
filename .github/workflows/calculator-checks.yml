@@ -33,13 +33,11 @@ jobs:
         run: |
           python -m pip install --upgrade pip
           python -m pip install beautifulsoup4 playwright
-          mkdir -p "$RUNNER_TEMP/ts"
-          cd "$RUNNER_TEMP/ts"
-          npm init -y
-          npm install typescript
-          echo "TS_PATH=$RUNNER_TEMP/ts/node_modules/typescript" >> "$GITHUB_ENV"
-          test -f "$RUNNER_TEMP/ts/node_modules/typescript/lib/typescript.js"
-          cd "$GITHUB_WORKSPACE"
+          npm install --global typescript
+          TS_BIN="$(command -v tsc)"
+          TS_PATH="$(dirname "$(dirname "$(readlink -f "$TS_BIN")")")"
+          echo "TS_PATH=$TS_PATH" >> "$GITHUB_ENV"
+          node -e "const ts=require(process.env.TS_PATH); if(typeof ts.transpileModule!=='function') process.exit(1)"
           python -m playwright install --with-deps chromium
       - name: Run calculation unit tests
         run: node --test tests/calc.test.js
