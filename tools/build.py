@@ -316,12 +316,28 @@ self.addEventListener('fetch', e => {
   if (r.method !== 'GET' || new URL(r.url).origin !== location.origin) return;
   const requestPath = new URL(r.url).pathname;
   if (requestPath.endsWith('/version.json')) return;
-  // Always load navigations, stylesheets and the application script from
-  // the current deployment. The approved offline cache can intentionally
-  // retain an older release, but must never roll back a deployed page or CSS
-  // during an ordinary browser refresh.
+  // Prefer the current deployment while online, but fall back to the approved
+  // offline cache when navigation or a core asset cannot reach the network.
   if (r.mode === 'navigate' || requestPath.endsWith('/style.css') || requestPath.endsWith('/app.js')) {
-    e.respondWith(fetch(new Request(r, { cache: 'no-store' })));
+    e.respondWith((async () => {
+      try {
+        return await fetch(new Request(r, { cache: 'no-store' }));
+      } catch (error) {
+        const approved = await getApproved();
+        if (approved && await caches.has(approved)) {
+          const cache = await caches.open(approved);
+          const hit = await cache.match(r, { ignoreSearch: true });
+          if (hit) return hit;
+          if (r.mode === 'navigate') {
+            const rootIndex = await cache.match(new URL('./index.html', self.location).href);
+            if (rootIndex) return rootIndex;
+            const rootPage = await cache.match(new URL('./', self.location).href);
+            if (rootPage) return rootPage;
+          }
+        }
+        throw error;
+      }
+    })());
     return;
   }
 
