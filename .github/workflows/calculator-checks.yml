@@ -34,9 +34,6 @@ jobs:
           python -m pip install --upgrade pip
           python -m pip install beautifulsoup4 playwright
           npm install --global typescript
-          echo "Global npm root: $(npm root -g)"
-          echo "tsc path: $(command -v tsc)"
-          readlink -f "$(command -v tsc)"
           python -m playwright install --with-deps chromium
       - name: Run calculation unit tests
         run: node --test tests/calc.test.js
