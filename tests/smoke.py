@@ -57,10 +57,19 @@ with sync_playwright() as p:
             const value = card.querySelector('.readout-value');
             if (!value) return {card:card.id, missingValue:true};
             const a=value.parentElement.getBoundingClientRect(), b=value.getBoundingClientRect();
+            const ancestors = [];
+            for (let e=card; e && ancestors.length<6; e=e.parentElement) {
+                const r=e.getBoundingClientRect(), cs=getComputedStyle(e);
+                ancestors.push({tag:e.tagName,cls:typeof e.className==='string'?e.className:'',
+                    id:e.id,left:r.left,right:r.right,width:r.width,display:cs.display,
+                    widthCss:cs.width,minWidth:cs.minWidth,maxWidth:cs.maxWidth,
+                    flex:cs.flex,gridColumns:cs.gridTemplateColumns,justifySelf:cs.justifySelf});
+            }
             return {card:card.id, cardRect:{left:a.left,right:a.right,width:a.width},
                 valueRect:{left:b.left,right:b.right,width:b.width},
                 valueScroll:value.scrollWidth,valueClient:value.clientWidth,
                 valueDisplay:getComputedStyle(value).display,valueWidth:getComputedStyle(value).width,
+                ancestors,
                 children:[...value.children].map(e=>({id:e.id,text:e.textContent,
                     left:e.getBoundingClientRect().left,right:e.getBoundingClientRect().right,
                     width:e.getBoundingClientRect().width,scroll:e.scrollWidth,client:e.clientWidth,
