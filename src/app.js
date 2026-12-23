@@ -808,14 +808,24 @@ function fertSummary(d) {
     return parts.join(' · ');
 }
 
+// A row the person adds by hand: on phones it goes to the top of the list, next to the buttons.
+function addNewFertilizerRow() {
+    addFertilizerRow();
+    const body = document.getElementById('fertilizersBody');
+    const row = body.lastElementChild;
+    if (window.matchMedia && window.matchMedia('(max-width: 760px)').matches) {
+        body.prepend(row);
+        calculateAll();   // saves the new order
+    }
+    return row;
+}
+
 // The row a picked fertilizer goes into: the row the catalog was opened from,
 // or a fresh row when it was opened from the "Fertilizer database" button.
 function ensureTargetRow() {
     let row = window._activeFertRow;
     if (!row || !row.isConnected) {
-        addFertilizerRow();
-        const rows = document.querySelectorAll('#fertilizersBody tr');
-        row = rows[rows.length - 1];
+        row = addNewFertilizerRow();
         window._activeFertRow = row;
     }
     return row;
@@ -3294,7 +3304,7 @@ new MutationObserver(() => useDecimalKeypad(document)).observe(document.body, { 
     const quick = document.createElement('div');
     quick.className = 'fert-quick';
     quick.innerHTML = '<button type="button" class="btn-action btn-secondary"></button><button type="button" class="btn-action btn-secondary"></button>';
-    quick.firstChild.onclick = () => addFertilizerRow();
+    quick.firstChild.onclick = () => addNewFertilizerRow();
     quick.lastChild.onclick = () => openFertCatalogModal(null);
     table.parentElement.before(quick);
     const label = (tr, b) => { const open = tr.classList.contains('open'); b.textContent = w()[0] + (open ? ' ▴' : ' ▾'); b.setAttribute('aria-expanded', String(open)); };
@@ -3311,9 +3321,6 @@ new MutationObserver(() => useDecimalKeypad(document)).observe(document.body, { 
                 b.className = 'fert-more';
                 b.onclick = () => { tr.classList.toggle('open'); label(tr, b); };
                 cell.appendChild(b);
-                // an empty row is one the person is about to fill in
-                const filled = Array.from(tr.cells).slice(3).some(td => { const i = td.querySelector('input'); return i && parseFloat(i.value) > 0; });
-                setTimeout(() => { const now = Array.from(tr.cells).slice(3).some(td => { const i = td.querySelector('input'); return i && parseFloat(i.value) > 0; }); if (!filled && !now) { tr.classList.add('open'); label(tr, b); } }, 0);
             }
             label(tr, b);
         });
