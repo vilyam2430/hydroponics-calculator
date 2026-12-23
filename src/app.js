@@ -3329,3 +3329,50 @@ new MutationObserver(() => useDecimalKeypad(document)).observe(document.body, { 
     new MutationObserver(sync).observe(document.documentElement, { attributes: true, attributeFilter: ['lang'] });
     sync();
 })();
+
+// EC unit: the same kind of drop-down as the language menu. The hidden <select> stays the source of the value.
+(function () {
+    const sel = document.getElementById('ecUnit');
+    const wrap = sel && sel.closest('.hdr-ecunit');
+    if (!wrap) return;
+    const dd = document.createElement('div');
+    dd.className = 'custom-dropdown ec-dropdown';
+    dd.innerHTML = '<button type="button" class="dropdown-selected" aria-haspopup="listbox" aria-expanded="false"><span></span><span class="arrow" aria-hidden="true">▼</span></button><div class="dropdown-list" role="listbox"></div>';
+    const btn = dd.firstChild, list = dd.lastChild;
+    const paint = () => {
+        btn.firstChild.textContent = sel.options[sel.selectedIndex].text;
+        btn.setAttribute('aria-label', 'EC: ' + btn.firstChild.textContent);
+        list.querySelectorAll('[role="option"]').forEach(i => i.setAttribute('aria-selected', String(i.dataset.value === sel.value)));
+    };
+    const show = open => {
+        dd.classList.toggle('open', open);
+        btn.setAttribute('aria-expanded', String(open));
+        document.body.classList.toggle('ec-menu-open', open);   // hides the hint that would cover the list
+    };
+    Array.from(sel.options).forEach(o => {
+        const item = document.createElement('button');
+        item.type = 'button';
+        item.className = 'dropdown-item';
+        item.setAttribute('role', 'option');
+        item.dataset.value = o.value;
+        item.textContent = o.text;
+        item.onclick = e => { e.preventDefault(); e.stopPropagation(); sel.value = o.value; changeEcUnit(); paint(); show(false); btn.focus(); };
+        list.appendChild(item);
+    });
+    btn.onclick = e => {
+        e.preventDefault(); e.stopPropagation();
+        const open = !dd.classList.contains('open');
+        const lang = document.getElementById('langDropdown');
+        if (lang) lang.classList.remove('open');
+        paint(); show(open);
+    };
+    document.addEventListener('click', e => { if (!dd.contains(e.target)) show(false); }, true);
+    document.addEventListener('keydown', e => { if (e.key === 'Escape') show(false); });
+    sel.classList.add('ec-native');          // invisible, but still the real value holder
+    sel.setAttribute('aria-hidden', 'true');
+    sel.tabIndex = -1;
+    sel.before(dd);
+    const update = updateEcUnitUi;
+    updateEcUnitUi = function () { update(); paint(); };
+    paint();
+})();
