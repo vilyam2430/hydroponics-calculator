@@ -2600,10 +2600,13 @@ function registerServiceWorker() {
         if (r.bottom < 0 || r.top > window.innerHeight) { hide(); return; }
         const bw = box.offsetWidth, bh = box.offsetHeight;
         const left = Math.max(8, Math.min(r.left + r.width / 2 - bw / 2, window.innerWidth - bw - 8));
-        let top = r.top - bh - 10;
-        if (top < 8) top = r.bottom + 10;
+        let top = r.top - bh - 22;
+        if (top < 8) top = r.bottom + 22;
         box.style.left = left + 'px';
         box.style.top = top + 'px';
+        // the pointer stays over the element even when the box is pushed in from a screen edge
+        box.style.setProperty('--tip-x', Math.max(16, Math.min(r.left + r.width / 2 - left, bw - 16)) + 'px');
+        box.classList.toggle('below', top > r.top);
     }
 
     function show(el, isSticky) {
