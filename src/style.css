@@ -2212,3 +2212,23 @@ html body #fertilizersTable tbody td { padding: 4px 2px !important; }
 button, select, input, summary, a { -webkit-tap-highlight-color: transparent; touch-action: manipulation; }
 .toast { bottom: calc(24px + env(safe-area-inset-bottom, 0px)); }
 body { padding-bottom: env(safe-area-inset-bottom, 0px); }
+
+/* ---------- 2.3.0: calmer, single-palette look ---------- */
+body { background: #eef4f0; }
+.dcard, .about-card, .how-card { border: 1px solid #dbe8e0; border-radius: 18px; box-shadow: 0 1px 2px rgba(8,48,31,.05), 0 8px 24px rgba(8,48,31,.06); }
+/* one header style for every card; colour is left for values that need attention */
+.dash .dcard .dcard-head, .dash-wide .dcard .dcard-head, .dcard.sum-card .dcard-head { background: #fff; border-bottom: 1px solid #e3eee7; }
+.dcard .dcard-head, .dcard .dcard-head h2, .dcard .dcard-head h3 { color: #0e4a33; }
+/* the two main read-outs are the focus of the results */
+.dcard.c-blue .dcard-body > :first-child > * { background: linear-gradient(135deg, #0e4a33, #1a6b45); border-color: transparent; }
+.dcard.c-blue .dcard-body > :first-child > * * { color: #fff; }
+.tab-btn, .btn-action, .btn-copy { border-radius: 12px; }
+.crop-item { transition: background-color .15s, transform .15s; }
+@media (hover: hover) { .crop-item:hover { background: #e6f4ec; transform: translateX(2px); } }
+button:focus-visible, select:focus-visible, input:focus-visible, summary:focus-visible { outline: 3px solid #7fd3a4; outline-offset: 1px; }
+/* fertilizer table: readable names, no spinner arrows stealing width */
+#fertilizersTable input[type="number"] { -moz-appearance: textfield; appearance: textfield; text-align: center; }
+#fertilizersTable input[type="number"]::-webkit-inner-spin-button, #fertilizersTable input[type="number"]::-webkit-outer-spin-button { -webkit-appearance: none; margin: 0; }
+@media (min-width: 900px) { #fertilizersTable tbody td:first-child { min-width: 300px; } }
+#fertilizersTable .input-name { text-overflow: ellipsis; }
+#fertilizersTable tbody tr:hover td { background: #f1f8f4; }
