@@ -3283,3 +3283,42 @@ new MutationObserver(() => useDecimalKeypad(document)).observe(document.body, { 
     new MutationObserver(paint).observe(document.documentElement, { attributes: true, attributeFilter: ['lang'] });
     paint();
 })();
+
+// Phones: each fertilizer is a short card (name, norm, EC); the composition opens on demand.
+(function () {
+    const table = document.getElementById('fertilizersTable');
+    if (!table) return;
+    const body = table.tBodies[0];
+    const words = { uk: ['Склад', '+ Добриво', '📚 База'], ru: ['Состав', '+ Удобрение', '📚 База'], en: ['Composition', '+ Fertilizer', '📚 Library'], fr: ['Composition', '+ Engrais', '📚 Base'], de: ['Zusammensetzung', '+ Dünger', '📚 Datenbank'], es: ['Composición', '+ Fertilizante', '📚 Base'] };
+    const w = () => words[(document.documentElement.lang || 'uk').slice(0, 2)] || words.en;
+    const quick = document.createElement('div');
+    quick.className = 'fert-quick';
+    quick.innerHTML = '<button type="button" class="btn-action btn-secondary"></button><button type="button" class="btn-action btn-secondary"></button>';
+    quick.firstChild.onclick = () => addFertilizerRow();
+    quick.lastChild.onclick = () => openFertCatalogModal(null);
+    table.parentElement.before(quick);
+    const label = (tr, b) => { const open = tr.classList.contains('open'); b.textContent = w()[0] + (open ? ' ▴' : ' ▾'); b.setAttribute('aria-expanded', String(open)); };
+    function sync() {
+        quick.firstChild.textContent = w()[1];
+        quick.lastChild.textContent = w()[2];
+        body.querySelectorAll('tr').forEach(tr => {
+            let b = tr.querySelector('.fert-more');
+            if (!b) {
+                const cell = tr.cells[0];
+                if (!cell) return;
+                b = document.createElement('button');
+                b.type = 'button';
+                b.className = 'fert-more';
+                b.onclick = () => { tr.classList.toggle('open'); label(tr, b); };
+                cell.appendChild(b);
+                // an empty row is one the person is about to fill in
+                const filled = Array.from(tr.cells).slice(3).some(td => { const i = td.querySelector('input'); return i && parseFloat(i.value) > 0; });
+                setTimeout(() => { const now = Array.from(tr.cells).slice(3).some(td => { const i = td.querySelector('input'); return i && parseFloat(i.value) > 0; }); if (!filled && !now) { tr.classList.add('open'); label(tr, b); } }, 0);
+            }
+            label(tr, b);
+        });
+    }
+    new MutationObserver(sync).observe(body, { childList: true });
+    new MutationObserver(sync).observe(document.documentElement, { attributes: true, attributeFilter: ['lang'] });
+    sync();
+})();
