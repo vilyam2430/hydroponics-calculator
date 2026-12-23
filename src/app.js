@@ -25,21 +25,21 @@ const fertNames = {
 
 // Расширенная база удобрений (% содержание элементов)
 const FERTILIZERS_DATABASE = {
-    calciumNitrate: { nameKey: "calciumNitrate", n: 15.5, no3: 14.4, nh4: 1.1, p: 0, k: 0, ca: 19.0, mg: 0, s: 0, fe: 0, mn: 0, b: 0, zn: 0, cu: 0, mo: 0, ecFactor: 0.95 },
-    yaraCalcinit: { nameKey: "yaraCalcinit", n: 15.5, no3: 14.4, nh4: 1.1, p: 0, k: 0, ca: 18.8, mg: 0, s: 0, fe: 0, mn: 0, b: 0, zn: 0, cu: 0, mo: 0, ecFactor: 0.95 },
-    potassiumNitrate: { nameKey: "potassiumNitrate", n: 13.5, no3: 13.5, nh4: 0, p: 0, k: 38.0, ca: 0, mg: 0, s: 0, fe: 0, mn: 0, b: 0, zn: 0, cu: 0, mo: 0, ecFactor: 1.05 },
-    ammoniumNitrate: { nameKey: "ammoniumNitrate", n: 34.4, no3: 17.2, nh4: 17.2, p: 0, k: 0, ca: 0, mg: 0, s: 0, fe: 0, mn: 0, b: 0, zn: 0, cu: 0, mo: 0, ecFactor: 1.10 },
-    magnesiumNitrate: { nameKey: "magnesiumNitrate", n: 11.0, no3: 11.0, nh4: 0, p: 0, k: 0, ca: 0, mg: 9.5, s: 0, fe: 0, mn: 0, b: 0, zn: 0, cu: 0, mo: 0, ecFactor: 0.90 },
-    mkp: { nameKey: "mkp", n: 0, no3: 0, nh4: 0, p: 22.7, k: 28.2, ca: 0, mg: 0, s: 0, fe: 0, mn: 0, b: 0, zn: 0, cu: 0, mo: 0, ecFactor: 0.85 },
-    map: { nameKey: "map", n: 12.0, no3: 0, nh4: 12.0, p: 26.1, k: 0, ca: 0, mg: 0, s: 0, fe: 0, mn: 0, b: 0, zn: 0, cu: 0, mo: 0, ecFactor: 0.90 },
-    magnesiumSulf: { nameKey: "magnesiumSulf", n: 0, no3: 0, nh4: 0, p: 0, k: 0, ca: 0, mg: 9.6, s: 13.0, fe: 0, mn: 0, b: 0, zn: 0, cu: 0, mo: 0, ecFactor: 0.85 },
-    potassiumSulf: { nameKey: "potassiumSulf", n: 0, no3: 0, nh4: 0, p: 0, k: 42.0, ca: 0, mg: 0, s: 18.0, fe: 0, mn: 0, b: 0, zn: 0, cu: 0, mo: 0, ecFactor: 0.95 },
+    calciumNitrate: { nameKey: "calciumNitrate", n: 15.5, no3: 14.4, nh4: 1.1, p: 0, k: 0, ca: 19.0, mg: 0, s: 0, fe: 0, mn: 0, b: 0, zn: 0, cu: 0, mo: 0, ecFactor: 1.15 },
+    yaraCalcinit: { nameKey: "yaraCalcinit", n: 15.5, no3: 14.4, nh4: 1.1, p: 0, k: 0, ca: 18.8, mg: 0, s: 0, fe: 0, mn: 0, b: 0, zn: 0, cu: 0, mo: 0, ecFactor: 1.15 },
+    potassiumNitrate: { nameKey: "potassiumNitrate", n: 13.5, no3: 13.5, nh4: 0, p: 0, k: 38.0, ca: 0, mg: 0, s: 0, fe: 0, mn: 0, b: 0, zn: 0, cu: 0, mo: 0, ecFactor: 1.30 },
+    ammoniumNitrate: { nameKey: "ammoniumNitrate", n: 34.4, no3: 17.2, nh4: 17.2, p: 0, k: 0, ca: 0, mg: 0, s: 0, fe: 0, mn: 0, b: 0, zn: 0, cu: 0, mo: 0, ecFactor: 1.60 },
+    magnesiumNitrate: { nameKey: "magnesiumNitrate", n: 11.0, no3: 11.0, nh4: 0, p: 0, k: 0, ca: 0, mg: 9.5, s: 0, fe: 0, mn: 0, b: 0, zn: 0, cu: 0, mo: 0, ecFactor: 0.85 },
+    mkp: { nameKey: "mkp", n: 0, no3: 0, nh4: 0, p: 22.7, k: 28.2, ca: 0, mg: 0, s: 0, fe: 0, mn: 0, b: 0, zn: 0, cu: 0, mo: 0, ecFactor: 0.70 },
+    map: { nameKey: "map", n: 12.0, no3: 0, nh4: 12.0, p: 26.1, k: 0, ca: 0, mg: 0, s: 0, fe: 0, mn: 0, b: 0, zn: 0, cu: 0, mo: 0, ecFactor: 0.85 },
+    magnesiumSulf: { nameKey: "magnesiumSulf", n: 0, no3: 0, nh4: 0, p: 0, k: 0, ca: 0, mg: 9.6, s: 13.0, fe: 0, mn: 0, b: 0, zn: 0, cu: 0, mo: 0, ecFactor: 0.75 },
+    potassiumSulf: { nameKey: "potassiumSulf", n: 0, no3: 0, nh4: 0, p: 0, k: 42.0, ca: 0, mg: 0, s: 18.0, fe: 0, mn: 0, b: 0, zn: 0, cu: 0, mo: 0, ecFactor: 1.40 },
     superphosphate: { nameKey: "superphosphate", n: 0, no3: 0, nh4: 0, p: 8.5, k: 0, ca: 14.0, mg: 0, s: 12.0, fe: 0, mn: 0, b: 0, zn: 0, cu: 0, mo: 0, ecFactor: 0.60 },
-    urea: { nameKey: "urea", n: 46.2, no3: 0, nh4: 0, p: 0, k: 0, ca: 0, mg: 0, s: 0, fe: 0, mn: 0, b: 0, zn: 0, cu: 0, mo: 0, ecFactor: 0.20 },
-    kristalonBrown: { nameKey: "kristalonBrown", n: 3.0, no3: 3.0, nh4: 0, p: 4.8, k: 31.6, ca: 0, mg: 2.4, s: 11.0, fe: 0.07, mn: 0.04, b: 0.025, zn: 0.025, cu: 0.01, mo: 0.004, ecFactor: 0.90 },
-    kristalonRed: { nameKey: "kristalonRed", n: 12.0, no3: 10.1, nh4: 1.9, p: 5.2, k: 29.9, ca: 0, mg: 0.6, s: 1.0, fe: 0.07, mn: 0.04, b: 0.025, zn: 0.025, cu: 0.01, mo: 0.004, ecFactor: 0.90 },
-    kristalonYellow: { nameKey: "kristalonYellow", n: 13.0, no3: 4.4, nh4: 8.6, p: 17.5, k: 10.8, ca: 0, mg: 0, s: 0, fe: 0.07, mn: 0.04, b: 0.025, zn: 0.025, cu: 0.01, mo: 0.004, ecFactor: 0.85 },
-    kristalonWhite: { nameKey: "kristalonWhite", n: 15.0, no3: 11.3, nh4: 3.7, p: 2.2, k: 24.9, ca: 0, mg: 1.8, s: 2.0, fe: 0.07, mn: 0.04, b: 0.025, zn: 0.025, cu: 0.01, mo: 0.004, ecFactor: 0.90 },
+    urea: { nameKey: "urea", n: 46.2, no3: 0, nh4: 0, p: 0, k: 0, ca: 0, mg: 0, s: 0, fe: 0, mn: 0, b: 0, zn: 0, cu: 0, mo: 0, ecFactor: 0 },
+    kristalonBrown: { nameKey: "kristalonBrown", n: 3.0, no3: 3.0, nh4: 0, p: 4.8, k: 31.6, ca: 0, mg: 2.4, s: 11.0, fe: 0.07, mn: 0.04, b: 0.025, zn: 0.025, cu: 0.01, mo: 0.004, ecFactor: 1.25 },
+    kristalonRed: { nameKey: "kristalonRed", n: 12.0, no3: 10.1, nh4: 1.9, p: 5.2, k: 29.9, ca: 0, mg: 0.6, s: 1.0, fe: 0.07, mn: 0.04, b: 0.025, zn: 0.025, cu: 0.01, mo: 0.004, ecFactor: 1.20 },
+    kristalonYellow: { nameKey: "kristalonYellow", n: 13.0, no3: 4.4, nh4: 8.6, p: 17.5, k: 10.8, ca: 0, mg: 0, s: 0, fe: 0.07, mn: 0.04, b: 0.025, zn: 0.025, cu: 0.01, mo: 0.004, ecFactor: 1.00 },
+    kristalonWhite: { nameKey: "kristalonWhite", n: 15.0, no3: 11.3, nh4: 3.7, p: 2.2, k: 24.9, ca: 0, mg: 1.8, s: 2.0, fe: 0.07, mn: 0.04, b: 0.025, zn: 0.025, cu: 0.01, mo: 0.004, ecFactor: 1.30 },
     kristalonSpecial: { nameKey: "kristalonSpecial", n: 18.0, no3: 4.9, nh4: 3.3, p: 7.9, k: 14.9, ca: 0, mg: 1.8, s: 2.0, fe: 0.07, mn: 0.04, b: 0.025, zn: 0.025, cu: 0.01, mo: 0.004, ecFactor: 0.90 },
     ironChelate: { nameKey: "ironChelate", n: 0, no3: 0, nh4: 0, p: 0, k: 0, ca: 0, mg: 0, s: 0, fe: 6.0, mn: 0, b: 0, zn: 0, cu: 0, mo: 0, ecFactor: 0.30 }
 };
@@ -153,109 +153,112 @@ function changeLanguage(lang) {
     if (typeof refreshUpdateTexts === 'function') refreshUpdateTexts();
 }
 
+// Fertilizers of a built-in profile, taken from the database; auto-fit finds the rates.
+function fertSet(...keys) { return keys.map(key => ({ ...FERTILIZERS_DATABASE[key], key })); }
+
 const presetProfilesData = {
     start_general: {
         targetElements: { n: 9.0, no3: 7.5, nh4: 1.5, p: 2.5, k: 12.0, ca: 8.0, mg: 2.5, s: 5.0, fe: 0.12, mn: 0.02, b: 0.015, zn: 0.015, cu: 0.004, mo: 0.0015 },
         fertilizers: [
-            { key: "calciumNitrate", n: 15.5, no3: 14.4, nh4: 1.1, p: 0, k: 0, ca: 19, mg: 0, s: 0, fe: 0, mn: 0, b: 0, zn: 0, cu: 0, mo: 0, ecFactor: 0.95 },
-            { key: "kristalonBrown", n: 3, no3: 3, nh4: 0, p: 4.80, k: 31.55, ca: 0, mg: 2.4, s: 11, fe: 0.07, mn: 0.04, b: 0.025, zn: 0.025, cu: 0.01, mo: 0.004, ecFactor: 0.90 },
-            { key: "magnesiumSulf",  n: 0, no3: 0, nh4: 0, p: 0, k: 0, ca: 0, mg: 9.6, s: 13, fe: 0, mn: 0, b: 0, zn: 0, cu: 0, mo: 0, ecFactor: 0.85 },
+            { key: "calciumNitrate", n: 15.5, no3: 14.4, nh4: 1.1, p: 0, k: 0, ca: 19, mg: 0, s: 0, fe: 0, mn: 0, b: 0, zn: 0, cu: 0, mo: 0, ecFactor: 1.15 },
+            { key: "kristalonBrown", n: 3, no3: 3, nh4: 0, p: 4.80, k: 31.55, ca: 0, mg: 2.4, s: 11, fe: 0.07, mn: 0.04, b: 0.025, zn: 0.025, cu: 0.01, mo: 0.004, ecFactor: 1.25 },
+            { key: "magnesiumSulf",  n: 0, no3: 0, nh4: 0, p: 0, k: 0, ca: 0, mg: 9.6, s: 13, fe: 0, mn: 0, b: 0, zn: 0, cu: 0, mo: 0, ecFactor: 0.75 },
             { key: "ironChelate", n: 0, no3: 0, nh4: 0, p: 0, k: 0, ca: 0, mg: 0, s: 0, fe: 6, mn: 0, b: 0, zn: 0, cu: 0, mo: 0, ecFactor: 0.30 }
         ]
     },
     cucumber_start: {
         targetElements: { n: 11.0, no3: 9.0, nh4: 2.0, p: 3.0, k: 15.0, ca: 9.5, mg: 3.0, s: 6.5, fe: 0.15, mn: 0.025, b: 0.02, zn: 0.015, cu: 0.005, mo: 0.002 },
         fertilizers: [
-            { key: "calciumNitrate", n: 15.5, no3: 14.4, nh4: 1.1, p: 0, k: 0, ca: 19, mg: 0, s: 0, fe: 0, mn: 0, b: 0, zn: 0, cu: 0, mo: 0, ecFactor: 0.95 },
-            { key: "kristalonBrown", n: 3, no3: 3, nh4: 0, p: 4.80, k: 31.55, ca: 0, mg: 2.4, s: 11, fe: 0.07, mn: 0.04, b: 0.025, zn: 0.025, cu: 0.01, mo: 0.004, ecFactor: 0.90 },
-            { key: "magnesiumSulf",  n: 0, no3: 0, nh4: 0, p: 0, k: 0, ca: 0, mg: 9.6, s: 13, fe: 0, mn: 0, b: 0, zn: 0, cu: 0, mo: 0, ecFactor: 0.85 },
+            { key: "calciumNitrate", n: 15.5, no3: 14.4, nh4: 1.1, p: 0, k: 0, ca: 19, mg: 0, s: 0, fe: 0, mn: 0, b: 0, zn: 0, cu: 0, mo: 0, ecFactor: 1.15 },
+            { key: "kristalonBrown", n: 3, no3: 3, nh4: 0, p: 4.80, k: 31.55, ca: 0, mg: 2.4, s: 11, fe: 0.07, mn: 0.04, b: 0.025, zn: 0.025, cu: 0.01, mo: 0.004, ecFactor: 1.25 },
+            { key: "magnesiumSulf",  n: 0, no3: 0, nh4: 0, p: 0, k: 0, ca: 0, mg: 9.6, s: 13, fe: 0, mn: 0, b: 0, zn: 0, cu: 0, mo: 0, ecFactor: 0.75 },
             { key: "ironChelate", n: 0, no3: 0, nh4: 0, p: 0, k: 0, ca: 0, mg: 0, s: 0, fe: 6, mn: 0, b: 0, zn: 0, cu: 0, mo: 0, ecFactor: 0.30 }
         ]
     },
     cucumber_fruit: {
         targetElements: { n: 12.4, no3: 11.4, nh4: 1.0, p: 2.9, k: 18.0, ca: 11.4, mg: 3.4, s: 7.0, fe: 0.15, mn: 0.025, b: 0.02, zn: 0.015, cu: 0.005, mo: 0.002 },
         fertilizers: [
-            { key: "calciumNitrate", n: 15.5, no3: 14.4, nh4: 1.1, p: 0, k: 0, ca: 19, mg: 0, s: 0, fe: 0, mn: 0, b: 0, zn: 0, cu: 0, mo: 0, ecFactor: 0.95 },
-            { key: "kristalonBrown", n: 3, no3: 3, nh4: 0, p: 4.80, k: 31.55, ca: 0, mg: 2.4, s: 11, fe: 0.07, mn: 0.04, b: 0.025, zn: 0.025, cu: 0.01, mo: 0.004, ecFactor: 0.90 },
-            { key: "magnesiumNitrate", n: 11, no3: 11, nh4: 0, p: 0, k: 0, ca: 0, mg: 9.5, s: 0, fe: 0, mn: 0, b: 0, zn: 0, cu: 0, mo: 0, ecFactor: 0.90 },
+            { key: "calciumNitrate", n: 15.5, no3: 14.4, nh4: 1.1, p: 0, k: 0, ca: 19, mg: 0, s: 0, fe: 0, mn: 0, b: 0, zn: 0, cu: 0, mo: 0, ecFactor: 1.15 },
+            { key: "kristalonBrown", n: 3, no3: 3, nh4: 0, p: 4.80, k: 31.55, ca: 0, mg: 2.4, s: 11, fe: 0.07, mn: 0.04, b: 0.025, zn: 0.025, cu: 0.01, mo: 0.004, ecFactor: 1.25 },
+            { key: "magnesiumNitrate", n: 11, no3: 11, nh4: 0, p: 0, k: 0, ca: 0, mg: 9.5, s: 0, fe: 0, mn: 0, b: 0, zn: 0, cu: 0, mo: 0, ecFactor: 0.85 },
             { key: "ironChelate", n: 0, no3: 0, nh4: 0, p: 0, k: 0, ca: 0, mg: 0, s: 0, fe: 6, mn: 0, b: 0, zn: 0, cu: 0, mo: 0, ecFactor: 0.30 }
         ]
     },
-    tomato_start: { targetElements: { n: 10.5, no3: 8.5, nh4: 2.0, p: 3.2, k: 14.0, ca: 9.0, mg: 3.0, s: 6.5, fe: 0.15, mn: 0.025, b: 0.02, zn: 0.015, cu: 0.005, mo: 0.002 }, fertilizers: [] },
-    tomato_fruit: { targetElements: { n: 14.0, no3: 12.5, nh4: 1.5, p: 3.2, k: 23.0, ca: 12.0, mg: 4.0, s: 9.0, fe: 0.20, mn: 0.03, b: 0.025, zn: 0.02, cu: 0.005, mo: 0.002 }, fertilizers: [] },
-    pepper_start: { targetElements: { n: 10.0, no3: 8.5, nh4: 1.5, p: 2.8, k: 13.5, ca: 9.0, mg: 3.0, s: 6.0, fe: 0.15, mn: 0.02, b: 0.018, zn: 0.015, cu: 0.004, mo: 0.0018 }, fertilizers: [] },
-    pepper_fruit: { targetElements: { n: 13.0, no3: 11.5, nh4: 1.5, p: 3.5, k: 20.0, ca: 12.0, mg: 4.0, s: 8.0, fe: 0.18, mn: 0.025, b: 0.02, zn: 0.018, cu: 0.005, mo: 0.002 }, fertilizers: [] },
-    strawberry_start: { targetElements: { n: 8.5, no3: 7.5, nh4: 1.0, p: 2.2, k: 11.0, ca: 7.5, mg: 2.2, s: 5.0, fe: 0.12, mn: 0.018, b: 0.012, zn: 0.012, cu: 0.004, mo: 0.0015 }, fertilizers: [] },
-    strawberry_fruit: { targetElements: { n: 11.0, no3: 10.0, nh4: 1.0, p: 2.5, k: 17.0, ca: 9.5, mg: 3.0, s: 7.0, fe: 0.15, mn: 0.02, b: 0.015, zn: 0.015, cu: 0.005, mo: 0.002 }, fertilizers: [] },
-    salad: { targetElements: { n: 9.0, no3: 8.0, nh4: 1.0, p: 2.0, k: 13.0, ca: 8.0, mg: 2.5, s: 5.5, fe: 0.10, mn: 0.015, b: 0.01, zn: 0.01, cu: 0.004, mo: 0.0015 }, fertilizers: [] },
+    tomato_start: { targetElements: { n: 10.5, no3: 8.5, nh4: 2.0, p: 3.2, k: 14.0, ca: 9.0, mg: 3.0, s: 6.5, fe: 0.15, mn: 0.025, b: 0.02, zn: 0.015, cu: 0.005, mo: 0.002 }, fertilizers: fertSet('calciumNitrate', 'kristalonBrown', 'kristalonRed', 'magnesiumSulf', 'map', 'ironChelate') },
+    tomato_fruit: { targetElements: { n: 14.0, no3: 12.5, nh4: 1.5, p: 3.2, k: 23.0, ca: 12.0, mg: 4.0, s: 9.0, fe: 0.20, mn: 0.03, b: 0.025, zn: 0.02, cu: 0.005, mo: 0.002 }, fertilizers: fertSet('calciumNitrate', 'kristalonBrown', 'kristalonRed', 'magnesiumSulf', 'potassiumSulf', 'ironChelate') },
+    pepper_start: { targetElements: { n: 10.0, no3: 8.5, nh4: 1.5, p: 2.8, k: 13.5, ca: 9.0, mg: 3.0, s: 6.0, fe: 0.15, mn: 0.02, b: 0.018, zn: 0.015, cu: 0.004, mo: 0.0018 }, fertilizers: fertSet('calciumNitrate', 'kristalonBrown', 'kristalonRed', 'magnesiumSulf', 'map', 'ironChelate') },
+    pepper_fruit: { targetElements: { n: 13.0, no3: 11.5, nh4: 1.5, p: 3.5, k: 20.0, ca: 12.0, mg: 4.0, s: 8.0, fe: 0.18, mn: 0.025, b: 0.02, zn: 0.018, cu: 0.005, mo: 0.002 }, fertilizers: fertSet('calciumNitrate', 'kristalonBrown', 'kristalonRed', 'mkp', 'magnesiumSulf', 'ironChelate') },
+    strawberry_start: { targetElements: { n: 8.5, no3: 7.5, nh4: 1.0, p: 2.2, k: 11.0, ca: 7.5, mg: 2.2, s: 5.0, fe: 0.12, mn: 0.018, b: 0.012, zn: 0.012, cu: 0.004, mo: 0.0015 }, fertilizers: fertSet('calciumNitrate', 'kristalonBrown', 'kristalonRed', 'magnesiumSulf', 'map', 'ironChelate') },
+    strawberry_fruit: { targetElements: { n: 11.0, no3: 10.0, nh4: 1.0, p: 2.5, k: 17.0, ca: 9.5, mg: 3.0, s: 7.0, fe: 0.15, mn: 0.02, b: 0.015, zn: 0.015, cu: 0.005, mo: 0.002 }, fertilizers: fertSet('calciumNitrate', 'kristalonBrown', 'kristalonRed', 'magnesiumSulf', 'potassiumSulf', 'ironChelate') },
+    salad: { targetElements: { n: 9.0, no3: 8.0, nh4: 1.0, p: 2.0, k: 13.0, ca: 8.0, mg: 2.5, s: 5.5, fe: 0.10, mn: 0.015, b: 0.01, zn: 0.01, cu: 0.004, mo: 0.0015 }, fertilizers: fertSet('calciumNitrate', 'kristalonBrown', 'kristalonRed', 'magnesiumSulf', 'ironChelate') },
     // greens:start
     herb_basil: { targetElements: { n: 11.7, no3: 10.9, nh4: 0.8, p: 2.4, k: 16.4, ca: 7.0, mg: 1.9, s: 2.9, fe: 0.1, mn: 0.025, b: 0.016, zn: 0.013, cu: 0.0023, mo: 0.0024 }, range: { ec: [1.0, 1.6], ph: [5.5, 6.0] }, fertilizers: [
-            { key: "calciumNitrate", n: 15.5, no3: 14.4, nh4: 1.1, p: 0, k: 0, ca: 19, mg: 0, s: 0, fe: 0, mn: 0, b: 0, zn: 0, cu: 0, mo: 0, ecFactor: 0.95 },
-            { key: "kristalonRed", n: 12.0, no3: 10.1, nh4: 1.9, p: 5.2, k: 29.9, ca: 0, mg: 0.6, s: 1.0, fe: 0.07, mn: 0.04, b: 0.025, zn: 0.025, cu: 0.01, mo: 0.004, ecFactor: 0.90 },
-            { key: "potassiumNitrate", n: 13.5, no3: 13.5, nh4: 0, p: 0, k: 38.0, ca: 0, mg: 0, s: 0, fe: 0, mn: 0, b: 0, zn: 0, cu: 0, mo: 0, ecFactor: 1.05 },
-            { key: "mkp", n: 0, no3: 0, nh4: 0, p: 22.7, k: 28.2, ca: 0, mg: 0, s: 0, fe: 0, mn: 0, b: 0, zn: 0, cu: 0, mo: 0, ecFactor: 0.85 },
-            { key: "magnesiumSulf",  n: 0, no3: 0, nh4: 0, p: 0, k: 0, ca: 0, mg: 9.6, s: 13, fe: 0, mn: 0, b: 0, zn: 0, cu: 0, mo: 0, ecFactor: 0.85 },
+            { key: "calciumNitrate", n: 15.5, no3: 14.4, nh4: 1.1, p: 0, k: 0, ca: 19, mg: 0, s: 0, fe: 0, mn: 0, b: 0, zn: 0, cu: 0, mo: 0, ecFactor: 1.15 },
+            { key: "kristalonRed", n: 12.0, no3: 10.1, nh4: 1.9, p: 5.2, k: 29.9, ca: 0, mg: 0.6, s: 1.0, fe: 0.07, mn: 0.04, b: 0.025, zn: 0.025, cu: 0.01, mo: 0.004, ecFactor: 1.20 },
+            { key: "potassiumNitrate", n: 13.5, no3: 13.5, nh4: 0, p: 0, k: 38.0, ca: 0, mg: 0, s: 0, fe: 0, mn: 0, b: 0, zn: 0, cu: 0, mo: 0, ecFactor: 1.30 },
+            { key: "mkp", n: 0, no3: 0, nh4: 0, p: 22.7, k: 28.2, ca: 0, mg: 0, s: 0, fe: 0, mn: 0, b: 0, zn: 0, cu: 0, mo: 0, ecFactor: 0.70 },
+            { key: "magnesiumSulf",  n: 0, no3: 0, nh4: 0, p: 0, k: 0, ca: 0, mg: 9.6, s: 13, fe: 0, mn: 0, b: 0, zn: 0, cu: 0, mo: 0, ecFactor: 0.75 },
             { key: "ironChelate", n: 0, no3: 0, nh4: 0, p: 0, k: 0, ca: 0, mg: 0, s: 0, fe: 6, mn: 0, b: 0, zn: 0, cu: 0, mo: 0, ecFactor: 0.30 }
         ] },
     herb_arugula: { targetElements: { n: 15.3, no3: 14.3, nh4: 1.0, p: 3.2, k: 21.4, ca: 9.2, mg: 2.4, s: 3.8, fe: 0.1, mn: 0.025, b: 0.016, zn: 0.013, cu: 0.0023, mo: 0.0024 }, range: { ec: [1.4, 1.8], ph: [5.5, 6.5] }, fertilizers: [
-            { key: "calciumNitrate", n: 15.5, no3: 14.4, nh4: 1.1, p: 0, k: 0, ca: 19, mg: 0, s: 0, fe: 0, mn: 0, b: 0, zn: 0, cu: 0, mo: 0, ecFactor: 0.95 },
-            { key: "kristalonRed", n: 12.0, no3: 10.1, nh4: 1.9, p: 5.2, k: 29.9, ca: 0, mg: 0.6, s: 1.0, fe: 0.07, mn: 0.04, b: 0.025, zn: 0.025, cu: 0.01, mo: 0.004, ecFactor: 0.90 },
-            { key: "potassiumNitrate", n: 13.5, no3: 13.5, nh4: 0, p: 0, k: 38.0, ca: 0, mg: 0, s: 0, fe: 0, mn: 0, b: 0, zn: 0, cu: 0, mo: 0, ecFactor: 1.05 },
-            { key: "mkp", n: 0, no3: 0, nh4: 0, p: 22.7, k: 28.2, ca: 0, mg: 0, s: 0, fe: 0, mn: 0, b: 0, zn: 0, cu: 0, mo: 0, ecFactor: 0.85 },
-            { key: "magnesiumSulf",  n: 0, no3: 0, nh4: 0, p: 0, k: 0, ca: 0, mg: 9.6, s: 13, fe: 0, mn: 0, b: 0, zn: 0, cu: 0, mo: 0, ecFactor: 0.85 },
+            { key: "calciumNitrate", n: 15.5, no3: 14.4, nh4: 1.1, p: 0, k: 0, ca: 19, mg: 0, s: 0, fe: 0, mn: 0, b: 0, zn: 0, cu: 0, mo: 0, ecFactor: 1.15 },
+            { key: "kristalonRed", n: 12.0, no3: 10.1, nh4: 1.9, p: 5.2, k: 29.9, ca: 0, mg: 0.6, s: 1.0, fe: 0.07, mn: 0.04, b: 0.025, zn: 0.025, cu: 0.01, mo: 0.004, ecFactor: 1.20 },
+            { key: "potassiumNitrate", n: 13.5, no3: 13.5, nh4: 0, p: 0, k: 38.0, ca: 0, mg: 0, s: 0, fe: 0, mn: 0, b: 0, zn: 0, cu: 0, mo: 0, ecFactor: 1.30 },
+            { key: "mkp", n: 0, no3: 0, nh4: 0, p: 22.7, k: 28.2, ca: 0, mg: 0, s: 0, fe: 0, mn: 0, b: 0, zn: 0, cu: 0, mo: 0, ecFactor: 0.70 },
+            { key: "magnesiumSulf",  n: 0, no3: 0, nh4: 0, p: 0, k: 0, ca: 0, mg: 9.6, s: 13, fe: 0, mn: 0, b: 0, zn: 0, cu: 0, mo: 0, ecFactor: 0.75 },
             { key: "ironChelate", n: 0, no3: 0, nh4: 0, p: 0, k: 0, ca: 0, mg: 0, s: 0, fe: 6, mn: 0, b: 0, zn: 0, cu: 0, mo: 0, ecFactor: 0.30 }
         ] },
     herb_spinach: { targetElements: { n: 20.6, no3: 19.2, nh4: 1.4, p: 4.2, k: 28.8, ca: 12.3, mg: 3.3, s: 5.1, fe: 0.1, mn: 0.025, b: 0.016, zn: 0.013, cu: 0.0023, mo: 0.0024 }, range: { ec: [1.8, 2.3], ph: [6.0, 7.0] }, fertilizers: [
-            { key: "calciumNitrate", n: 15.5, no3: 14.4, nh4: 1.1, p: 0, k: 0, ca: 19, mg: 0, s: 0, fe: 0, mn: 0, b: 0, zn: 0, cu: 0, mo: 0, ecFactor: 0.95 },
-            { key: "kristalonRed", n: 12.0, no3: 10.1, nh4: 1.9, p: 5.2, k: 29.9, ca: 0, mg: 0.6, s: 1.0, fe: 0.07, mn: 0.04, b: 0.025, zn: 0.025, cu: 0.01, mo: 0.004, ecFactor: 0.90 },
-            { key: "potassiumNitrate", n: 13.5, no3: 13.5, nh4: 0, p: 0, k: 38.0, ca: 0, mg: 0, s: 0, fe: 0, mn: 0, b: 0, zn: 0, cu: 0, mo: 0, ecFactor: 1.05 },
-            { key: "mkp", n: 0, no3: 0, nh4: 0, p: 22.7, k: 28.2, ca: 0, mg: 0, s: 0, fe: 0, mn: 0, b: 0, zn: 0, cu: 0, mo: 0, ecFactor: 0.85 },
-            { key: "magnesiumSulf",  n: 0, no3: 0, nh4: 0, p: 0, k: 0, ca: 0, mg: 9.6, s: 13, fe: 0, mn: 0, b: 0, zn: 0, cu: 0, mo: 0, ecFactor: 0.85 },
+            { key: "calciumNitrate", n: 15.5, no3: 14.4, nh4: 1.1, p: 0, k: 0, ca: 19, mg: 0, s: 0, fe: 0, mn: 0, b: 0, zn: 0, cu: 0, mo: 0, ecFactor: 1.15 },
+            { key: "kristalonRed", n: 12.0, no3: 10.1, nh4: 1.9, p: 5.2, k: 29.9, ca: 0, mg: 0.6, s: 1.0, fe: 0.07, mn: 0.04, b: 0.025, zn: 0.025, cu: 0.01, mo: 0.004, ecFactor: 1.20 },
+            { key: "potassiumNitrate", n: 13.5, no3: 13.5, nh4: 0, p: 0, k: 38.0, ca: 0, mg: 0, s: 0, fe: 0, mn: 0, b: 0, zn: 0, cu: 0, mo: 0, ecFactor: 1.30 },
+            { key: "mkp", n: 0, no3: 0, nh4: 0, p: 22.7, k: 28.2, ca: 0, mg: 0, s: 0, fe: 0, mn: 0, b: 0, zn: 0, cu: 0, mo: 0, ecFactor: 0.70 },
+            { key: "magnesiumSulf",  n: 0, no3: 0, nh4: 0, p: 0, k: 0, ca: 0, mg: 9.6, s: 13, fe: 0, mn: 0, b: 0, zn: 0, cu: 0, mo: 0, ecFactor: 0.75 },
             { key: "ironChelate", n: 0, no3: 0, nh4: 0, p: 0, k: 0, ca: 0, mg: 0, s: 0, fe: 6, mn: 0, b: 0, zn: 0, cu: 0, mo: 0, ecFactor: 0.30 }
         ] },
     herb_parsley: { targetElements: { n: 20.0, no3: 18.6, nh4: 1.3, p: 4.1, k: 27.9, ca: 12.0, mg: 3.2, s: 4.9, fe: 0.1, mn: 0.025, b: 0.016, zn: 0.013, cu: 0.0023, mo: 0.0024 }, range: { ec: [1.8, 2.2], ph: [6.0, 6.5] }, fertilizers: [
-            { key: "calciumNitrate", n: 15.5, no3: 14.4, nh4: 1.1, p: 0, k: 0, ca: 19, mg: 0, s: 0, fe: 0, mn: 0, b: 0, zn: 0, cu: 0, mo: 0, ecFactor: 0.95 },
-            { key: "kristalonRed", n: 12.0, no3: 10.1, nh4: 1.9, p: 5.2, k: 29.9, ca: 0, mg: 0.6, s: 1.0, fe: 0.07, mn: 0.04, b: 0.025, zn: 0.025, cu: 0.01, mo: 0.004, ecFactor: 0.90 },
-            { key: "potassiumNitrate", n: 13.5, no3: 13.5, nh4: 0, p: 0, k: 38.0, ca: 0, mg: 0, s: 0, fe: 0, mn: 0, b: 0, zn: 0, cu: 0, mo: 0, ecFactor: 1.05 },
-            { key: "mkp", n: 0, no3: 0, nh4: 0, p: 22.7, k: 28.2, ca: 0, mg: 0, s: 0, fe: 0, mn: 0, b: 0, zn: 0, cu: 0, mo: 0, ecFactor: 0.85 },
-            { key: "magnesiumSulf",  n: 0, no3: 0, nh4: 0, p: 0, k: 0, ca: 0, mg: 9.6, s: 13, fe: 0, mn: 0, b: 0, zn: 0, cu: 0, mo: 0, ecFactor: 0.85 },
+            { key: "calciumNitrate", n: 15.5, no3: 14.4, nh4: 1.1, p: 0, k: 0, ca: 19, mg: 0, s: 0, fe: 0, mn: 0, b: 0, zn: 0, cu: 0, mo: 0, ecFactor: 1.15 },
+            { key: "kristalonRed", n: 12.0, no3: 10.1, nh4: 1.9, p: 5.2, k: 29.9, ca: 0, mg: 0.6, s: 1.0, fe: 0.07, mn: 0.04, b: 0.025, zn: 0.025, cu: 0.01, mo: 0.004, ecFactor: 1.20 },
+            { key: "potassiumNitrate", n: 13.5, no3: 13.5, nh4: 0, p: 0, k: 38.0, ca: 0, mg: 0, s: 0, fe: 0, mn: 0, b: 0, zn: 0, cu: 0, mo: 0, ecFactor: 1.30 },
+            { key: "mkp", n: 0, no3: 0, nh4: 0, p: 22.7, k: 28.2, ca: 0, mg: 0, s: 0, fe: 0, mn: 0, b: 0, zn: 0, cu: 0, mo: 0, ecFactor: 0.70 },
+            { key: "magnesiumSulf",  n: 0, no3: 0, nh4: 0, p: 0, k: 0, ca: 0, mg: 9.6, s: 13, fe: 0, mn: 0, b: 0, zn: 0, cu: 0, mo: 0, ecFactor: 0.75 },
             { key: "ironChelate", n: 0, no3: 0, nh4: 0, p: 0, k: 0, ca: 0, mg: 0, s: 0, fe: 6, mn: 0, b: 0, zn: 0, cu: 0, mo: 0, ecFactor: 0.30 }
         ] },
     herb_dill: { targetElements: { n: 15.3, no3: 14.3, nh4: 1.0, p: 3.2, k: 21.4, ca: 9.2, mg: 2.4, s: 3.8, fe: 0.1, mn: 0.025, b: 0.016, zn: 0.013, cu: 0.0023, mo: 0.0024 }, range: { ec: [1.4, 1.8], ph: [5.5, 6.5] }, fertilizers: [
-            { key: "calciumNitrate", n: 15.5, no3: 14.4, nh4: 1.1, p: 0, k: 0, ca: 19, mg: 0, s: 0, fe: 0, mn: 0, b: 0, zn: 0, cu: 0, mo: 0, ecFactor: 0.95 },
-            { key: "kristalonRed", n: 12.0, no3: 10.1, nh4: 1.9, p: 5.2, k: 29.9, ca: 0, mg: 0.6, s: 1.0, fe: 0.07, mn: 0.04, b: 0.025, zn: 0.025, cu: 0.01, mo: 0.004, ecFactor: 0.90 },
-            { key: "potassiumNitrate", n: 13.5, no3: 13.5, nh4: 0, p: 0, k: 38.0, ca: 0, mg: 0, s: 0, fe: 0, mn: 0, b: 0, zn: 0, cu: 0, mo: 0, ecFactor: 1.05 },
-            { key: "mkp", n: 0, no3: 0, nh4: 0, p: 22.7, k: 28.2, ca: 0, mg: 0, s: 0, fe: 0, mn: 0, b: 0, zn: 0, cu: 0, mo: 0, ecFactor: 0.85 },
-            { key: "magnesiumSulf",  n: 0, no3: 0, nh4: 0, p: 0, k: 0, ca: 0, mg: 9.6, s: 13, fe: 0, mn: 0, b: 0, zn: 0, cu: 0, mo: 0, ecFactor: 0.85 },
+            { key: "calciumNitrate", n: 15.5, no3: 14.4, nh4: 1.1, p: 0, k: 0, ca: 19, mg: 0, s: 0, fe: 0, mn: 0, b: 0, zn: 0, cu: 0, mo: 0, ecFactor: 1.15 },
+            { key: "kristalonRed", n: 12.0, no3: 10.1, nh4: 1.9, p: 5.2, k: 29.9, ca: 0, mg: 0.6, s: 1.0, fe: 0.07, mn: 0.04, b: 0.025, zn: 0.025, cu: 0.01, mo: 0.004, ecFactor: 1.20 },
+            { key: "potassiumNitrate", n: 13.5, no3: 13.5, nh4: 0, p: 0, k: 38.0, ca: 0, mg: 0, s: 0, fe: 0, mn: 0, b: 0, zn: 0, cu: 0, mo: 0, ecFactor: 1.30 },
+            { key: "mkp", n: 0, no3: 0, nh4: 0, p: 22.7, k: 28.2, ca: 0, mg: 0, s: 0, fe: 0, mn: 0, b: 0, zn: 0, cu: 0, mo: 0, ecFactor: 0.70 },
+            { key: "magnesiumSulf",  n: 0, no3: 0, nh4: 0, p: 0, k: 0, ca: 0, mg: 9.6, s: 13, fe: 0, mn: 0, b: 0, zn: 0, cu: 0, mo: 0, ecFactor: 0.75 },
             { key: "ironChelate", n: 0, no3: 0, nh4: 0, p: 0, k: 0, ca: 0, mg: 0, s: 0, fe: 6, mn: 0, b: 0, zn: 0, cu: 0, mo: 0, ecFactor: 0.30 }
         ] },
     herb_cilantro: { targetElements: { n: 15.3, no3: 14.3, nh4: 1.0, p: 3.2, k: 21.4, ca: 9.2, mg: 2.4, s: 3.8, fe: 0.1, mn: 0.025, b: 0.016, zn: 0.013, cu: 0.0023, mo: 0.0024 }, range: { ec: [1.4, 1.8], ph: [6.0, 6.5] }, fertilizers: [
-            { key: "calciumNitrate", n: 15.5, no3: 14.4, nh4: 1.1, p: 0, k: 0, ca: 19, mg: 0, s: 0, fe: 0, mn: 0, b: 0, zn: 0, cu: 0, mo: 0, ecFactor: 0.95 },
-            { key: "kristalonRed", n: 12.0, no3: 10.1, nh4: 1.9, p: 5.2, k: 29.9, ca: 0, mg: 0.6, s: 1.0, fe: 0.07, mn: 0.04, b: 0.025, zn: 0.025, cu: 0.01, mo: 0.004, ecFactor: 0.90 },
-            { key: "potassiumNitrate", n: 13.5, no3: 13.5, nh4: 0, p: 0, k: 38.0, ca: 0, mg: 0, s: 0, fe: 0, mn: 0, b: 0, zn: 0, cu: 0, mo: 0, ecFactor: 1.05 },
-            { key: "mkp", n: 0, no3: 0, nh4: 0, p: 22.7, k: 28.2, ca: 0, mg: 0, s: 0, fe: 0, mn: 0, b: 0, zn: 0, cu: 0, mo: 0, ecFactor: 0.85 },
-            { key: "magnesiumSulf",  n: 0, no3: 0, nh4: 0, p: 0, k: 0, ca: 0, mg: 9.6, s: 13, fe: 0, mn: 0, b: 0, zn: 0, cu: 0, mo: 0, ecFactor: 0.85 },
+            { key: "calciumNitrate", n: 15.5, no3: 14.4, nh4: 1.1, p: 0, k: 0, ca: 19, mg: 0, s: 0, fe: 0, mn: 0, b: 0, zn: 0, cu: 0, mo: 0, ecFactor: 1.15 },
+            { key: "kristalonRed", n: 12.0, no3: 10.1, nh4: 1.9, p: 5.2, k: 29.9, ca: 0, mg: 0.6, s: 1.0, fe: 0.07, mn: 0.04, b: 0.025, zn: 0.025, cu: 0.01, mo: 0.004, ecFactor: 1.20 },
+            { key: "potassiumNitrate", n: 13.5, no3: 13.5, nh4: 0, p: 0, k: 38.0, ca: 0, mg: 0, s: 0, fe: 0, mn: 0, b: 0, zn: 0, cu: 0, mo: 0, ecFactor: 1.30 },
+            { key: "mkp", n: 0, no3: 0, nh4: 0, p: 22.7, k: 28.2, ca: 0, mg: 0, s: 0, fe: 0, mn: 0, b: 0, zn: 0, cu: 0, mo: 0, ecFactor: 0.70 },
+            { key: "magnesiumSulf",  n: 0, no3: 0, nh4: 0, p: 0, k: 0, ca: 0, mg: 9.6, s: 13, fe: 0, mn: 0, b: 0, zn: 0, cu: 0, mo: 0, ecFactor: 0.75 },
             { key: "ironChelate", n: 0, no3: 0, nh4: 0, p: 0, k: 0, ca: 0, mg: 0, s: 0, fe: 6, mn: 0, b: 0, zn: 0, cu: 0, mo: 0, ecFactor: 0.30 }
         ] },
     herb_mint: { targetElements: { n: 22.2, no3: 20.7, nh4: 1.5, p: 4.6, k: 31.1, ca: 13.3, mg: 3.6, s: 5.5, fe: 0.1, mn: 0.025, b: 0.016, zn: 0.013, cu: 0.0023, mo: 0.0024 }, range: { ec: [2.0, 2.4], ph: [5.5, 6.5] }, fertilizers: [
-            { key: "calciumNitrate", n: 15.5, no3: 14.4, nh4: 1.1, p: 0, k: 0, ca: 19, mg: 0, s: 0, fe: 0, mn: 0, b: 0, zn: 0, cu: 0, mo: 0, ecFactor: 0.95 },
-            { key: "kristalonRed", n: 12.0, no3: 10.1, nh4: 1.9, p: 5.2, k: 29.9, ca: 0, mg: 0.6, s: 1.0, fe: 0.07, mn: 0.04, b: 0.025, zn: 0.025, cu: 0.01, mo: 0.004, ecFactor: 0.90 },
-            { key: "potassiumNitrate", n: 13.5, no3: 13.5, nh4: 0, p: 0, k: 38.0, ca: 0, mg: 0, s: 0, fe: 0, mn: 0, b: 0, zn: 0, cu: 0, mo: 0, ecFactor: 1.05 },
-            { key: "mkp", n: 0, no3: 0, nh4: 0, p: 22.7, k: 28.2, ca: 0, mg: 0, s: 0, fe: 0, mn: 0, b: 0, zn: 0, cu: 0, mo: 0, ecFactor: 0.85 },
-            { key: "magnesiumSulf",  n: 0, no3: 0, nh4: 0, p: 0, k: 0, ca: 0, mg: 9.6, s: 13, fe: 0, mn: 0, b: 0, zn: 0, cu: 0, mo: 0, ecFactor: 0.85 },
+            { key: "calciumNitrate", n: 15.5, no3: 14.4, nh4: 1.1, p: 0, k: 0, ca: 19, mg: 0, s: 0, fe: 0, mn: 0, b: 0, zn: 0, cu: 0, mo: 0, ecFactor: 1.15 },
+            { key: "kristalonRed", n: 12.0, no3: 10.1, nh4: 1.9, p: 5.2, k: 29.9, ca: 0, mg: 0.6, s: 1.0, fe: 0.07, mn: 0.04, b: 0.025, zn: 0.025, cu: 0.01, mo: 0.004, ecFactor: 1.20 },
+            { key: "potassiumNitrate", n: 13.5, no3: 13.5, nh4: 0, p: 0, k: 38.0, ca: 0, mg: 0, s: 0, fe: 0, mn: 0, b: 0, zn: 0, cu: 0, mo: 0, ecFactor: 1.30 },
+            { key: "mkp", n: 0, no3: 0, nh4: 0, p: 22.7, k: 28.2, ca: 0, mg: 0, s: 0, fe: 0, mn: 0, b: 0, zn: 0, cu: 0, mo: 0, ecFactor: 0.70 },
+            { key: "magnesiumSulf",  n: 0, no3: 0, nh4: 0, p: 0, k: 0, ca: 0, mg: 9.6, s: 13, fe: 0, mn: 0, b: 0, zn: 0, cu: 0, mo: 0, ecFactor: 0.75 },
             { key: "ironChelate", n: 0, no3: 0, nh4: 0, p: 0, k: 0, ca: 0, mg: 0, s: 0, fe: 6, mn: 0, b: 0, zn: 0, cu: 0, mo: 0, ecFactor: 0.30 }
         ] },
     // greens:end
-    lemon: { targetElements: { n: 11.0, no3: 9.5, nh4: 1.5, p: 2.5, k: 16.0, ca: 10.0, mg: 3.0, s: 7.0, fe: 0.20, mn: 0.02, b: 0.015, zn: 0.015, cu: 0.005, mo: 0.002 }, fertilizers: [] },
+    lemon: { targetElements: { n: 11.0, no3: 9.5, nh4: 1.5, p: 2.5, k: 16.0, ca: 10.0, mg: 3.0, s: 7.0, fe: 0.20, mn: 0.02, b: 0.015, zn: 0.015, cu: 0.005, mo: 0.002 }, fertilizers: fertSet('calciumNitrate', 'kristalonBrown', 'magnesiumSulf', 'magnesiumNitrate', 'ironChelate') },
     lemon_sub: { targetElements: { n: 9.0, no3: 8.5, nh4: 0.5, p: 2.0, k: 11.0, ca: 8.0, mg: 2.5, s: 4.0, fe: 0.15, mn: 0.02, b: 0.012, zn: 0.012, cu: 0.004, mo: 0.0015 }, fertilizers: [
-            { key: "calciumNitrate", n: 15.5, no3: 14.4, nh4: 1.1, p: 0, k: 0, ca: 19, mg: 0, s: 0, fe: 0, mn: 0, b: 0, zn: 0, cu: 0, mo: 0, ecFactor: 0.95 },
-            { key: "kristalonBrown", n: 3, no3: 3, nh4: 0, p: 4.80, k: 31.55, ca: 0, mg: 2.4, s: 11, fe: 0.07, mn: 0.04, b: 0.025, zn: 0.025, cu: 0.01, mo: 0.004, ecFactor: 0.90 },
-            { key: "magnesiumNitrate", n: 11, no3: 11, nh4: 0, p: 0, k: 0, ca: 0, mg: 9.5, s: 0, fe: 0, mn: 0, b: 0, zn: 0, cu: 0, mo: 0, ecFactor: 0.90 },
+            { key: "calciumNitrate", n: 15.5, no3: 14.4, nh4: 1.1, p: 0, k: 0, ca: 19, mg: 0, s: 0, fe: 0, mn: 0, b: 0, zn: 0, cu: 0, mo: 0, ecFactor: 1.15 },
+            { key: "kristalonBrown", n: 3, no3: 3, nh4: 0, p: 4.80, k: 31.55, ca: 0, mg: 2.4, s: 11, fe: 0.07, mn: 0.04, b: 0.025, zn: 0.025, cu: 0.01, mo: 0.004, ecFactor: 1.25 },
+            { key: "magnesiumNitrate", n: 11, no3: 11, nh4: 0, p: 0, k: 0, ca: 0, mg: 9.5, s: 0, fe: 0, mn: 0, b: 0, zn: 0, cu: 0, mo: 0, ecFactor: 0.85 },
             { key: "ironChelate", n: 0, no3: 0, nh4: 0, p: 0, k: 0, ca: 0, mg: 0, s: 0, fe: 6, mn: 0, b: 0, zn: 0, cu: 0, mo: 0, ecFactor: 0.30 }
         ] },
-    lime_work: { targetElements: { n: 19.6, no3: 17.58, nh4: 2.02, p: 3.14, k: 17.93, ca: 15.2, mg: 3.94, s: 5.2, fe: 0.20, mn: 0.02, b: 0.015, zn: 0.015, cu: 0.005, mo: 0.002 }, fertilizers: [] },
-    watermelon: { targetElements: { n: 13.5, no3: 12.0, nh4: 1.5, p: 3.5, k: 21.0, ca: 12.0, mg: 4.0, s: 8.5, fe: 0.15, mn: 0.025, b: 0.02, zn: 0.02, cu: 0.006, mo: 0.002 }, fertilizers: [] },
-    banana: { targetElements: { n: 13.0, no3: 11.5, nh4: 1.5, p: 3.0, k: 22.0, ca: 11.0, mg: 3.5, s: 8.0, fe: 0.15, mn: 0.025, b: 0.02, zn: 0.015, cu: 0.006, mo: 0.002 }, fertilizers: [] }
+    lime_work: { targetElements: { n: 19.6, no3: 17.58, nh4: 2.02, p: 3.14, k: 17.93, ca: 15.2, mg: 3.94, s: 5.2, fe: 0.20, mn: 0.02, b: 0.015, zn: 0.015, cu: 0.005, mo: 0.002 }, fertilizers: fertSet('calciumNitrate', 'kristalonRed', 'potassiumNitrate', 'mkp', 'magnesiumSulf', 'magnesiumNitrate', 'ironChelate') },
+    watermelon: { targetElements: { n: 13.5, no3: 12.0, nh4: 1.5, p: 3.5, k: 21.0, ca: 12.0, mg: 4.0, s: 8.5, fe: 0.15, mn: 0.025, b: 0.02, zn: 0.02, cu: 0.006, mo: 0.002 }, fertilizers: fertSet('calciumNitrate', 'kristalonBrown', 'kristalonRed', 'mkp', 'magnesiumSulf', 'ironChelate') },
+    banana: { targetElements: { n: 13.0, no3: 11.5, nh4: 1.5, p: 3.0, k: 22.0, ca: 11.0, mg: 3.5, s: 8.0, fe: 0.15, mn: 0.025, b: 0.02, zn: 0.015, cu: 0.006, mo: 0.002 }, fertilizers: fertSet('calciumNitrate', 'kristalonBrown', 'magnesiumNitrate', 'potassiumSulf', 'ironChelate') }
 };
 
 const TARGET_FIELDS = [
@@ -317,13 +320,28 @@ function changeEcUnit() {
     try { renderLog(); } catch (e) {}
 }
 
-function toast(msg) {
+function toast(msg, action) {
     const el = $('toast');
     if (!el) return;
     el.textContent = msg;
+    if (action) {
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.textContent = action.label;
+        btn.addEventListener('click', () => { el.classList.remove('show'); action.run(); });
+        el.appendChild(btn);
+    }
     el.classList.add('show');
     clearTimeout(toast._t);
-    toast._t = setTimeout(() => el.classList.remove('show'), 3200);
+    toast._t = setTimeout(() => el.classList.remove('show'), action ? 12000 : 3200);
+}
+
+// The recipe is saved on every keystroke, so a full or blocked storage is reported once, not every time.
+let storageFailShown = false;
+function reportStorageFail() {
+    if (storageFailShown) return;
+    storageFailShown = true;
+    toast(t('alertSaveFail'));
 }
 
 function parseVal(val) {
@@ -591,6 +609,12 @@ function applyPresetProfile() {
 
     if (!profileObj) return;
 
+    // The new profile replaces the table: keep the rates the user may have typed, so one click cannot lose them.
+    const before = getFertilizersFromTable().some(f => f.norm > 0) ? {
+        profile: presetSelect.dataset.prev || 'custom', targets: getTargetElementsBase(),
+        ferts: getFertilizersFromTable(), targetPh: $('targetPh').value
+    } : null;
+
     setTargetElementsFromBase(profileObj.targetElements || {});
     if (profileObj.range) document.getElementById('targetPh').value = +((profileObj.range.ph[0] + profileObj.range.ph[1]) / 2).toFixed(1);
 
@@ -603,8 +627,22 @@ function applyPresetProfile() {
     if (ferts.length) {
         document.getElementById('fertilizersBody').innerHTML = '';
         ferts.forEach(f => addFertilizerRow(isCustomProfile ? f : { ...f, norm: 0 }));
+        clearAutoFitUndo();     // it belongs to the rows that were just replaced
+        if (before) toast(t('profileReplaced'), { label: t('profileUndo'), run: () => restoreRecipe(before) });
     }
 
+    calculateAll();
+}
+
+function restoreRecipe(saved) {
+    const sel = $('presetProfile');
+    sel.value = [...sel.options].some(o => o.value === saved.profile) ? saved.profile : 'custom';
+    sel.dataset.prev = sel.value;
+    setTargetElementsFromBase(saved.targets);
+    $('targetPh').value = saved.targetPh;
+    $('fertilizersBody').innerHTML = '';
+    saved.ferts.forEach(f => addFertilizerRow(f));
+    clearAutoFitUndo();
     calculateAll();
 }
 
@@ -688,6 +726,23 @@ function initTable() {
 
 const CUSTOM_FERTS_STORAGE_KEY = 'hydro_custom_fertilizers_v1';
 
+// EC factors shipped before 2.2.0 (mostly too low). Saved recipes and shared links that still carry
+// such a default get the corrected one; a value the user has calibrated differs from it and is kept.
+const LEGACY_EC = { calciumNitrate: 0.95, yaraCalcinit: 0.95, potassiumNitrate: 1.05, ammoniumNitrate: 1.1, magnesiumNitrate: 0.9, mkp: 0.85, map: 0.9, magnesiumSulf: 0.85, potassiumSulf: 0.95, urea: 0.2, kristalonBrown: 0.9, kristalonRed: 0.9, kristalonYellow: 0.85, kristalonWhite: 0.9 };
+
+function currentEcFactor(data) {
+    const ec = Number(data.ecFactor) || 0;
+    if (data.key && LEGACY_EC[data.key] === ec) return FERTILIZERS_DATABASE[data.key].ecFactor;
+    if (!(ec > 0) && data.name) {
+        const own = getCustomFertilizersDB()[data.name];
+        if (own) return customEcFactor(own);
+    }
+    return ec;
+}
+
+// EC per 1 g/L of a user fertilizer: the entered value, otherwise an estimate from the composition.
+function customEcFactor(d) { return d.ecFactor > 0 ? Number(d.ecFactor) : Calc.ecEstimate(d); }
+
 
 function getCustomFertilizersDB() {
     try {
@@ -700,7 +755,8 @@ function getCustomFertilizersDB() {
 function setCustomFertilizersDB(db) {
     try {
         localStorage.setItem(CUSTOM_FERTS_STORAGE_KEY, JSON.stringify(db));
-    } catch (e) {}
+        return true;
+    } catch (e) { return false; }
 }
 
 function readFertilizerFromRow(row) {
@@ -793,6 +849,11 @@ function openFertFormModal(editName) {
         <div class="cf-grid">${FERT_FORM_FIELDS.macro.map(field).join('')}</div>
         <div class="cf-section">${t('cfMicro')}</div>
         <div class="cf-grid">${FERT_FORM_FIELDS.micro.map(field).join('')}</div>
+        <div class="cf-name cf-ec">
+            <label for="cfEc">${t('cfEc')}</label>
+            <input type="text" inputmode="decimal" autocomplete="off" id="cfEc" placeholder="${cur.name ? '≈ ' + Calc.ecEstimate(cur) : ''}" value="${val('ecFactor')}">
+            <small>${t('cfEcHint')}</small>
+        </div>
         <label class="cf-check"><input type="checkbox" id="cfOxide"><span>${t('cfOxide')}</span></label>
         <p class="cf-error" id="cfMsg" role="alert"></p>
         <div class="modal-buttons cf-actions">
@@ -834,13 +895,18 @@ function saveFertForm(encodedEditName) {
     if (macroSum > 100.5) return fail(t('cfErrSum', { sum: +macroSum.toFixed(1) }));
     if (!all.some(([k]) => d[k] > 0)) return fail(t('cfErrEmpty'));
 
+    // Left empty: not stored, customEcFactor() estimates it from the composition.
+    const ec = parseFormNumber(document.getElementById('cfEc').value);
+    if (!isFinite(ec) || ec > 10) return fail(t('cfErrEc'));
+    if (ec > 0) d.ecFactor = ec;
+
     d.name = name;
 
     const db = getCustomFertilizersDB();
     if (db[name] && name !== editName && !confirm(t('overwriteCustomFert', { name }))) return;
     if (editName && editName !== name) delete db[editName];
     db[name] = d;
-    setCustomFertilizersDB(db);
+    if (!setCustomFertilizersDB(db)) return fail(t('alertSaveFail'));
     toast(t('savedCustomFertAlert', { name }));
     openFertCatalogModal(window._activeFertRow);
 }
@@ -965,7 +1031,7 @@ function selectCustomCatalogFertilizer(name) {
     const data = db[name];
     if (!data) return;
     const row = ensureTargetRow();
-    applyFertilizerDataToRow(row, data, name, '');
+    applyFertilizerDataToRow(row, { ...data, ecFactor: customEcFactor(data) }, name, '');
 }
 
 // A uk/ru decimal keypad sends "," and <input type="number"> discards any value it
@@ -1042,6 +1108,7 @@ function enhanceSteppers(root, selector) {
 }
 
 function addFertilizerRow(data = null) {
+    if (data) data = { ...data, ecFactor: currentEcFactor(data) };
     const tbody = document.getElementById('fertilizersBody');
     const tr = document.createElement('tr');
     
@@ -1165,7 +1232,7 @@ function saveToStorage() {
     const data = { tankVolume: volume, boostTankVol, bgEc, curPh, targetPh, curEc, targetEc, waterCurEc, waterTargetEc, waterCurVol, waterTargetVol, waterCa, waterMg, targetElements, fertilizers, selectedProfile };
     try {
         localStorage.setItem('hydro_calc_data', JSON.stringify(data));
-    } catch (e) {}
+    } catch (e) { reportStorageFail(); }
 }
 
 
@@ -1192,7 +1259,7 @@ function autoFitNorms() {
     const fit = Calc.fitRates(te, ferts, FIT_ELEMENTS, water);
     if (!fit.elements.length) {
         const excess = FIT_ELEMENTS.filter(e => te[e.key] > 0 && (water[e.key] || 0) > te[e.key] * 1.05)
-            .map(e => `${e.label}: ${(water[e.key] || 0).toFixed(2)} / ${te[e.key].toFixed(2)}`);
+            .map(e => fitPair(e, water[e.key] || 0, te[e.key]));
         return show(excess.length ? t('autoFitExcess', { list: excess.join('; ') }) : t('autoFitNoTargets'));
     }
 
@@ -1224,26 +1291,31 @@ function autoFitNorms() {
 
     const fresh = getFertilizersFromTable();
     let devSum = 0;
-    const poor = [];
     fit.elements.forEach(e => {
         const actual = fresh.reduce((acc, f) => acc + f.norm * (f[e.key] || 0), 0) + (water[e.key] || 0);
         const dev = Math.abs(actual - te[e.key]) / te[e.key] * 100;
         devSum += dev;
-        if (dev > 25) poor.push(e.label);
     });
     const avg = (devSum / fit.elements.length).toFixed(1);
     // Check every target after fitting, including elements excluded from optimization
     // because the source water already exceeds their target.
-    const excess = FIT_ELEMENTS.filter(e => te[e.key] > 0).map(e => {
+    const high = [], low = [];
+    FIT_ELEMENTS.filter(e => te[e.key] > 0).forEach(e => {
         const actual = fresh.reduce((acc, f) => acc + f.norm * (f[e.key] || 0), 0) + (water[e.key] || 0);
-        return { label: e.label, actual, target: te[e.key] };
-    }).filter(e => e.actual > e.target * 1.05)
-      .map(e => `${e.label}: ${e.actual.toFixed(2)} / ${e.target.toFixed(2)}`);
-    if (excess.length) {
-        show(t('autoFitExcess', { list: excess.join('; ') }));
-    } else {
-        show(poor.length ? t('autoFitPoor', { list: poor.join(', ') }) : t('autoFitDone', { avg }));
-    }
+        const dev = (actual - te[e.key]) / te[e.key] * 100;
+        // A few percent of a trace element is rounding, not an overdose.
+        if (dev > (MICRO_KEYS.includes(e.key) ? 25 : 5)) high.push(fitPair(e, actual, te[e.key]));
+        if (dev < -25) low.push(fitPair(e, actual, te[e.key]));
+    });
+    show([t('autoFitDone', { avg }),
+        high.length ? t('autoFitExcess', { list: high.join('; ') }) : '',
+        low.length ? t('autoFitLow', { list: low.join('; ') }) : ''].filter(Boolean).join(' '));
+}
+
+const MICRO_KEYS = ['fe', 'mn', 'b', 'zn', 'cu', 'mo'];
+function fitPair(e, actual, target) {
+    const dec = e.key === 'mo' ? 4 : (e.key !== 'fe' && MICRO_KEYS.includes(e.key) ? 3 : 2);
+    return `${e.label}: ${actual.toFixed(dec)} / ${target.toFixed(dec)}`;
 }
 
 function undoAutoFitNorms() {
@@ -1256,24 +1328,23 @@ function undoAutoFitNorms() {
         if (input && index < snapshot.length) input.value = snapshot[index];
     });
     window.__autoFitWriting = false;
+    clearAutoFitUndo();
+    calculateAll();
+}
+
+function clearAutoFitUndo() {
     window.__autoFitUndo = null;
     const button = document.getElementById('undoAutoFitBtn');
     if (button) {
         button.hidden = true;
         button.style.setProperty('display', 'none', 'important');
     }
-    calculateAll();
 }
 
 document.addEventListener('input', event => {
     if (window.__autoFitWriting) return;
     if (event.target && event.target.matches('#fertilizersBody .norm-input')) {
-        window.__autoFitUndo = null;
-        const button = document.getElementById('undoAutoFitBtn');
-        if (button) {
-            button.hidden = true;
-            button.style.display = 'none';
-        }
+        clearAutoFitUndo();
     }
 });
 
@@ -1377,7 +1448,7 @@ function exportReport() {
 }
 
 function formatComparison(actual, target, decimals = 1) {
-    if (target <= 0) return `<span class="val-diff-ok">${actual.toFixed(decimals)}</span>`;
+    if (target <= 0) return `<span class="val-diff-none">${actual.toFixed(decimals)}</span>`;
     const diffPercent = ((actual - target) / target) * 100;
     const absDiff = Math.abs(diffPercent);
 
@@ -1405,7 +1476,8 @@ function acidNutrientNote(ml, volume) {
     const mgL = (ml * a.eqMl / preset.n) * preset.mass * 1000 / volume;
     return mgL >= 0.5 ? '<br>' + t(preset.noteKey, { mg: mgL.toFixed(1) }) : '';
 }
-const ACID_IDS = ['acidType', 'acidPct', 'acidDensity', 'acidMolar', 'acidBasic', 'acidAlkUnit', 'acidAlk', 'acidDose', 'baseType', 'basePct', 'baseDensity'];
+const ACID_IDS = ['acidType', 'acidPct', 'acidDensity', 'acidMolar', 'acidBasic', 'acidAlkUnit', 'acidAlk', 'acidDose', 'baseType', 'basePct', 'baseDensity', 'phSample']
+    .filter(id => document.getElementById(id));     // a page of the previous release may lack the newest field
 const PKA1 = 6.35;
 
 function applyAcidPreset() {
@@ -1415,6 +1487,13 @@ function applyAcidPreset() {
     document.getElementById('acidDensity').value = p.rho;
     document.getElementById('acidMolar').value = p.m;
     document.getElementById('acidBasic').value = p.n;
+}
+
+// Typing another strength must change the density too, otherwise the dose comes out too small.
+function syncDensity(kind) {
+    const base = kind === 'base';
+    const rho = Calc.solutionDensity(base ? 'koh' : $('acidType').value, parseVal($(base ? 'basePct' : 'acidPct').value));
+    if (rho !== null) $(base ? 'baseDensity' : 'acidDensity').value = rho;
 }
 
 function saveAcid() {
@@ -1432,6 +1511,10 @@ function loadAcid() {
         if (o) ACID_IDS.forEach(id => { if (o[id] !== undefined) document.getElementById(id).value = o[id]; });
         const sel = document.getElementById('acidType');
         if (!ACID_PRESETS[sel.value]) { sel.value = 'phos'; applyAcidPreset(); }
+        // Saved by an older version: another strength, but still the density of the preset.
+        const p = ACID_PRESETS[sel.value];
+        if (parseVal($('acidPct').value) !== p.pct && parseVal($('acidDensity').value) === p.rho) syncDensity('acid');
+        if (parseVal($('basePct').value) !== 45 && parseVal($('baseDensity').value) === 1.456) syncDensity('base');
     } catch (e) {}
 }
 
@@ -1448,16 +1531,17 @@ function nutrientLoad() {
     return { pMmol: p * 10 / 30.974, nh4Mmol: nh4 * 10 / 14.007, no3Mmol: no3 * 10 / 14.007 };
 }
 
-function phosLoadEq(ph) {
-    return Calc.phosLoadEq(NUT.pMmol, ph);
+// What the user measured: source water (default) or the finished solution. See buffers() in calc.js.
+function phSample() {
+    return ($('phSample') || {}).value === 'solution' ? 'solution' : 'water';
 }
 
 function phAfterDose(dose, curPh, volume) {
     const a = acidState();
-    return Calc.phAfterDose({ dose, curPh, volume, eqMl: a.eqMl, alkEq: a.alkEq, pMmol: NUT.pMmol });
+    return Calc.phAfterDose({ dose, curPh, volume, eqMl: a.eqMl, alkEq: a.alkEq, pMmol: NUT.pMmol, sample: phSample() });
 }
 
-function updateFertInfo(targetPh, volume) {
+function updateFertInfo(curPh, targetPh, volume) {
     const box = document.getElementById('phFertInfo');
     const n = NUT.nh4Mmol + NUT.no3Mmol;
     let html = '';
@@ -1470,10 +1554,13 @@ function updateFertInfo(targetPh, volume) {
             key = share < 8 ? 'trendBase' : (share <= 25 ? 'trendOk' : (share <= 35 ? 'trendAcid' : 'trendHigh'));
             html += (html ? '<br>' : '') + t('phFertN', { share: share.toFixed(0), trend: t(key) });
         }
-        const a = acidState();
-        if (NUT.pMmol > 0 && a.eqMl > 0 && a.alkEq > 0 && volume > 0 && targetPh > 0) {
-            const ml = phosLoadEq(targetPh) * volume / a.eqMl;
-            if (ml >= 0.05) html += (html ? '<br>' : '') + t('phFertP', { ml: ml.toFixed(2) });
+        // Real effect of the phosphate on the dose shown: with it minus without it.
+        if (NUT.pMmol > 0 && targetPh > 0 && curPh > targetPh) {
+            const withP = acidNeededMl(curPh, targetPh, volume);
+            const diff = withP === null ? 0 : withP - acidNeededMl(curPh, targetPh, volume, 0);
+            if (Math.abs(diff) >= 0.05) {
+                html += (html ? '<br>' : '') + t(diff < 0 ? 'phFertP' : 'phFertPMore', { ml: Math.abs(diff).toFixed(2) });
+            }
         }
     }
     box.dataset.trend = key;
@@ -1508,9 +1595,9 @@ function changeAlkUnit() {
     calculateAll();
 }
 
-function acidNeededMl(curPh, targetPh, volume) {
+function acidNeededMl(curPh, targetPh, volume, pMmol = NUT.pMmol) {
     const a = acidState();
-    return Calc.acidNeededMl({ curPh, targetPh, volume, eqMl: a.eqMl, alkEq: a.alkEq, pMmol: NUT.pMmol });
+    return Calc.acidNeededMl({ curPh, targetPh, volume, eqMl: a.eqMl, alkEq: a.alkEq, pMmol, sample: phSample() });
 }
 
 // Base (to raise pH): KOH solution is dosed in ml, KHCO3 powder in g.
@@ -1525,7 +1612,7 @@ function baseState() {
 function baseDose(curPh, targetPh, volume) {
     const b = baseState();
     const a = acidState();
-    return Calc.baseNeeded({ curPh, targetPh, volume, eqPerUnit: b.eqPerUnit, alkEq: a.alkEq, pMmol: NUT.pMmol });
+    return Calc.baseNeeded({ curPh, targetPh, volume, eqPerUnit: b.eqPerUnit, alkEq: a.alkEq, pMmol: NUT.pMmol, sample: phSample() });
 }
 
 function chooseBase(v) {
@@ -1675,7 +1762,7 @@ function renderPhPanel(ctx) {
         updateHeaderPh(curPh, 0, volume);
     }
 
-    updateFertInfo(targetPh, volume);
+    updateFertInfo(curPh, targetPh, volume);
 }
 
 function renderRecipeAndNutrients(ctx) {
@@ -1695,6 +1782,7 @@ function renderRecipeAndNutrients(ctx) {
     let sumFe = 0, sumMn = 0, sumB = 0, sumZn = 0, sumCu = 0, sumMo = 0;
 
     let fertilizerDataList = [];
+    const noEcNames = [];
     let mainTankHtml = '';
 
     rows.forEach(row => {
@@ -1736,6 +1824,8 @@ function renderRecipeAndNutrients(ctx) {
         sumMo += norm * moVal;
 
         totalEcGain += norm * ecFactor;
+
+        if (norm > 0 && !(ecFactor > 0) && Calc.ecEstimate({ no3: no3Val, nh4: nh4Val, p: pVal, k: kVal, ca: caVal, mg: mgVal, s: sVal }) > 0.05) noEcNames.push(name);
 
         fertilizerDataList.push({ name: name, norm: norm, totalWeight: totalWeight, boostTotalWeight: norm * boostVolume });
         
@@ -1799,7 +1889,10 @@ function renderRecipeAndNutrients(ctx) {
     const relDiffN = sumN > 0 ? (absDiffN / sumN) * 100 : 0;
     
     const msgs = [];
-    if (absDiffN > 1.5 && relDiffN > 5) {
+    if (noEcNames.length) msgs.push(t('ecMissing', { list: escapeHtml(noEcNames.join(', ')) }));
+    if (sumN - nitrogenSum > 1.5 && relDiffN > 5) {
+        msgs.push(t('nitrogenAmide', { amide: ((sumN - nitrogenSum) * uMult).toFixed(dMacro), n: (sumN * uMult).toFixed(dMacro) }));
+    } else if (absDiffN > 1.5 && relDiffN > 5) {
         msgs.push(t('nitrogenImbalance', {
             no3: (sumNo3 * uMult).toFixed(dMacro),
             nh4: (sumNh4 * uMult).toFixed(dMacro),
@@ -2117,8 +2210,12 @@ function renderAb(ctx) {
     const stockVol = parseVal($('abStockVol').value);
     if (!isInitializing) { abState.factor = factor || 100; abState.vol = stockVol; saveAb(); }
 
+    const used = {};
     const items = getFertilizersFromTable().filter(f => f.norm > 0).map(f => {
-        const id = f.key || f.name;
+        // Two rows of the same fertilizer are moved between the tanks separately.
+        const base = f.key || f.name;
+        used[base] = (used[base] || 0) + 1;
+        const id = used[base] > 1 ? base + '#' + used[base] : base;
         return { id, name: f.name, norm: f.norm, ca: f.ca, p: f.p, s: f.s, tank: abState.over[id] || Calc.defaultTank(f) };
     });
     if (!items.length) {
@@ -2139,7 +2236,7 @@ function renderAb(ctx) {
     }).join('');
 
     const tankName = k => t(k === 'A' ? 'abTankA' : 'abTankB');
-    const warns = plan.warnings.map(w => w.code === 'conflict'
+    const warns = plan.warnings.map(w => w.code === 'self' ? t('abWarnSelf', { name: w.name }) : w.code === 'conflict'
         ? t('abWarnConflict', { tank: tankName(w.tank) })
         : t('abWarnConc', { tank: tankName(w.tank), gl: plan.gPerL[w.tank].toFixed(0) }));
     warnBox.innerHTML = warns.length
@@ -2186,7 +2283,7 @@ function saveLogSystems() {
     try {
         localStorage.setItem(LOG_SYSTEMS_KEY, JSON.stringify(logSystems));
         localStorage.setItem(LOG_ACTIVE_KEY, activeLogSystemId);
-    } catch (e) {}
+    } catch (e) { toast(t('alertSaveFail')); }
 }
 function activeLogSystem() { return logSystems.find(s => s.id === activeLogSystemId) || logSystems[0]; }
 function getLog() { const system = activeLogSystem(); return system ? system.entries : []; }
@@ -2261,8 +2358,8 @@ function addLogEntry() {
     const msg = $('logMsg');
     const ecInput = $('logEc').value.trim();
     const phInput = $('logPh').value.trim();
-    const ecRaw = ecInput !== '' ? Number(ecInput) : null;
-    const phRaw = phInput !== '' ? Number(phInput) : null;
+    const ecRaw = ecInput !== '' ? parseFormNumber(ecInput) : null;
+    const phRaw = phInput !== '' ? parseFormNumber(phInput) : null;
     if (ecRaw !== null && (!Number.isFinite(ecRaw) || ecRaw < 0)) { msg.textContent = logUiText('invalidEc'); return; }
     if (phRaw !== null && (!Number.isFinite(phRaw) || phRaw < 0 || phRaw > 14)) { msg.textContent = logUiText('invalidPh'); return; }
     const ec = ecInput !== '' ? readEc('logEc') : 0;
@@ -2272,8 +2369,8 @@ function addLogEntry() {
     const log = getLog();
     const tempInput = $('logTemp').value.trim();
     const volumeInput = $('logVolume').value.trim();
-    const temp = tempInput !== '' ? Number(tempInput) : null;
-    const volume = volumeInput !== '' ? Number(volumeInput) : null;
+    const temp = tempInput !== '' ? parseFormNumber(tempInput) : null;
+    const volume = volumeInput !== '' ? parseFormNumber(volumeInput) : null;
     if (temp !== null && (!Number.isFinite(temp) || temp < 0 || temp > 60)) { msg.textContent = logUiText('invalidTemp'); return; }
     if (volume !== null && (!Number.isFinite(volume) || volume < 0)) { msg.textContent = logUiText('invalidVolume'); return; }
     log.push({ t: $('logWhen').value || nowLocalInput(), ec: ec > 0 ? +ec.toFixed(4) : null, ph: ph > 0 ? ph : null, temp, volume, fertilizer: $('logFertilizer').value.trim().slice(0, 120), note: $('logNote').value.trim().slice(0, 120) });
@@ -2399,6 +2496,8 @@ function shareRecipe() {
     try { data = JSON.parse(localStorage.getItem('hydro_calc_data') || 'null'); } catch (e) {}
     if (!data) data = {};
     const payload = { v: 1, d: Object.assign({}, data, { fertilizers: undefined }), f: (data.fertilizers || []).map(f => FERT_FIELDS.map(k => f[k] ?? (k === 'name' || k === 'key' ? '' : 0))) };
+    payload.a = {};
+    ACID_IDS.forEach(id => { payload.a[id] = $(id).value; });
     const b64 = btoa(unescape(encodeURIComponent(JSON.stringify(payload)))).replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, '');
     const url = location.href.split('#')[0] + '#r=' + b64;
     const done = () => toast(t('shareCopied'));
@@ -2423,9 +2522,25 @@ function importSharedHash() {
             FERT_FIELDS.forEach((k, i) => { o[k] = (k === 'name' || k === 'key') ? String(a[i] ?? '').slice(0, 120) : num(a[i]); });
             return o;
         });
-        if (confirm(t('shareImport'))) localStorage.setItem('hydro_calc_data', JSON.stringify(d));
+        const acid = readSharedAcid(p.a);
+        if (confirm(t('shareImport'))) {
+            localStorage.setItem('hydro_calc_data', JSON.stringify(d));
+            if (acid) localStorage.setItem('hydro_acid', JSON.stringify(acid));
+        }
     } catch (e) { /* ignore a malformed link */ }
     try { history.replaceState(null, '', location.pathname + location.search); } catch (e) {}
+}
+
+// Alkalinity, acid and base from a shared link: known choices and plain numbers only. Older links have none.
+function readSharedAcid(a) {
+    if (!a || typeof a !== 'object') return null;
+    const out = {};
+    ACID_IDS.forEach(id => {
+        const el = $(id), v = String(a[id] ?? '').slice(0, 20);
+        if (el.tagName === 'SELECT') { if ([...el.options].some(o => o.value === v)) out[id] = v; }
+        else if (v !== '') out[id] = String(parseVal(v));
+    });
+    return out;
 }
 
 function isPreviewHost() {
@@ -2433,7 +2548,7 @@ function isPreviewHost() {
 }
 
 function registerServiceWorker() {
-    if (!('serviceWorker' in navigator) || !/^https?:$/.test(location.protocol)) return;
+    if (!window.__LANG__ || !('serviceWorker' in navigator) || !/^https?:$/.test(location.protocol)) return;
 
     // raw.githack is a temporary preview CDN, not the production origin.
     // A service worker there can keep presenting stale preview assets and
@@ -2916,7 +3031,7 @@ async function installUpdate() {
 }
 
 async function checkForNewVersion(force) {
-    if (isPreviewHost() || !/^https?:$/.test(location.protocol) || !APP_VERSION) {
+    if (!window.__LANG__ || isPreviewHost() || !/^https?:$/.test(location.protocol) || !APP_VERSION) {
         hideUpdateBanner();
         return null;
     }
@@ -2934,7 +3049,7 @@ async function checkForNewVersion(force) {
     const btn = document.getElementById('updateBtn');
     // Preview builds are served from a mutable CDN path. Version prompts and
     // the production service-worker update flow are intentionally disabled.
-    if (isPreviewHost()) {
+    if (isPreviewHost() || !window.__LANG__) {       // no __LANG__: the single-file build
         if (btn) btn.hidden = true;
         hideUpdateBanner();
         return;
@@ -3041,6 +3156,7 @@ function renderDashboardSummary() {
 
     // status: how many main elements are within 15 / 25 % of the target (the colours already used in the composition grid)
     let ok = 0, warn = 0, bad = 0;
+    const hasRecipe = getFertilizersFromTable().some(f => f.norm > 0);
     ['fN', 'fP', 'fK', 'fCa', 'fMg', 'fS'].forEach(id => {     // the six main elements, like the tiles in the design
         const sp = document.querySelector('#' + id + ' span');
         if (!sp) return;
@@ -3048,12 +3164,20 @@ function renderDashboardSummary() {
         else if (sp.classList.contains('val-diff-warn')) warn++;
         else if (sp.classList.contains('val-diff-ok')) ok++;
     });
-    const state = bad ? 'bad' : warn ? 'warn' : ok ? 'ok' : 'none';
+    let state = !hasRecipe ? 'none' : bad ? 'bad' : warn ? 'warn' : ok ? 'ok' : 'none';
+    let statusText = t({ ok: 'dashStatusOk', warn: 'dashStatusWarn', bad: 'dashStatusBad', none: 'dashStatusNone' }[state]);
+    if (state === 'ok') {
+        // "All good" needs more than the six main elements: trace elements and the EC range of the profile count too.
+        const notes = [];
+        const micro = TARGET_FIELDS.filter(f => f.tier !== 'macro' && document.querySelector('#f' + f.id.slice(6) + ' .val-diff-danger')).map(f => f.id.slice(6));
+        if (micro.length) notes.push(t('dashStatusMicro', { list: micro.join(', ') }));
+        if (profileEcState() === 'out') notes.push(t('dashStatusEc'));
+        if (notes.length) { state = 'warn'; statusText = t('dashStatusMain') + ' ' + notes.join(' '); }
+    }
     const status = document.getElementById('dashStatus');
     if (status) {
-        const text = t({ ok: 'dashStatusOk', warn: 'dashStatusWarn', bad: 'dashStatusBad', none: 'dashStatusNone' }[state]);
         if (status.dataset.state !== state) status.dataset.state = state;
-        if (status.textContent !== text) status.textContent = text;
+        if (status.textContent !== statusText) status.textContent = statusText;
     }
 
     // pH correction card
@@ -3080,16 +3204,22 @@ function renderDashboardSummary() {
     }
 }
 
+// 'in' / 'out' of the EC range recommended by the selected profile, 'none' without a range or a recipe.
+function profileEcState() {
+    const r = (getProfile($('presetProfile').value) || {}).range;
+    const total = parseFloat(dashText('headerTotalEc').replace(',', '.')) || 0;
+    if (!r || !total) return 'none';
+    return total < parseFloat(fmtEc(r.ec[0])) || total > parseFloat(fmtEc(r.ec[1])) ? 'out' : 'in';
+}
+
 function renderHerbRange() {                        // recommended EC / pH for the selected herb
     const box = document.getElementById('herbRange'), sel = document.getElementById('presetProfile');
     if (!box || !sel) return;
     const r = (getProfile(sel.value) || {}).range;
     box.hidden = !r;
     if (!r) return;
-    const total = parseFloat(dashText('headerTotalEc').replace(',', '.')) || 0;
-    const lo = parseFloat(fmtEc(r.ec[0])), hi = parseFloat(fmtEc(r.ec[1]));
     let text = t('herbRange', { ec: `${fmtEc(r.ec[0])}–${fmtEc(r.ec[1])} ${ecLabel()}`, ph: `${r.ph[0].toFixed(1)}–${r.ph[1].toFixed(1)}` });
-    const state = !total ? 'none' : total < lo || total > hi ? 'out' : 'in';
+    const state = profileEcState();
     text += ' ' + t(state === 'none' ? 'herbFit' : state === 'out' ? 'herbOut' : 'herbIn');
     if (box.textContent !== text) box.textContent = text;
     box.dataset.state = state;

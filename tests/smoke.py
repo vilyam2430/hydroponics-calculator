@@ -84,6 +84,12 @@ with sync_playwright() as p:
     pg.fill('#curPh', '7.8'); pg.fill('#targetPh', '5.8')
     acid = pg.inner_text('#phBigNum')
     check('acid dose computed', acid not in ('—', ''), acid)
+    # fertilizer phosphate must lower the dose for source water; the finished solution at the same pH needs more
+    pg.evaluate("NUT.pMmol = 1")
+    doses = pg.evaluate("['water', 'solution'].map(v => { $('phSample').value = v; return acidNeededMl(7.8, 5.8, 20); })")
+    no_p = pg.evaluate("acidNeededMl(7.8, 5.8, 20, 0)")
+    check('acid dose depends on what was measured', doses[0] < no_p < doses[1], (doses, no_p))
+    pg.select_option('#phSample', 'water')
     pg.fill('#curPh', '5.0'); pg.fill('#targetPh', '6.0')
     kmL = pg.inner_text('#phBigNum'); unit = pg.inner_text('#phBigUnit')
     check('KOH dose in ml', kmL not in ('—', '') and 'мл' in unit, (kmL, unit))
@@ -165,6 +171,56 @@ with sync_playwright() as p:
     check('bad share link does not crash', pg2.evaluate('document.readyState') == 'complete')
     ctx2.close()
 
+    # ---- 2.2.0: own fertilizer EC, decimal comma, undo, statuses, density, share of pH inputs
+    nx = b.new_context(viewport={'width': 1200, 'height': 900}, has_touch=True); np = nx.new_page(); np.route('**/fonts.g*/**', lambda r: r.abort())
+    np.on('dialog', lambda d: d.accept())
+    n_errs = []; np.on('pageerror', lambda e: n_errs.append(str(e)))
+    np.goto(BASE)
+    np.evaluate("chooseProfile('tomato_fruit'); renderDashboard()")
+    check('no verdict without rates', np.evaluate("document.getElementById('dashStatus').dataset.state") == 'none')
+    np.evaluate("autoFitNorms(); renderDashboard()")
+    check('status after auto-fit is not an error', np.evaluate("document.getElementById('dashStatus').dataset.state") in ('ok', 'warn'), np.inner_text('#dashStatus'))
+    empty = np.evaluate("Object.keys(presetProfilesData).filter(k => !presetProfilesData[k].fertilizers.length)")
+    check('every built-in profile has fertilizers', empty == [], empty)
+    fits = np.evaluate("""() => Object.keys(presetProfilesData).map(k => { chooseProfile(k); autoFitNorms();
+        const f = getFertilizersFromTable(), te = presetProfilesData[k].targetElements;
+        const worst = Math.max(...['n','p','k','ca','mg','s'].filter(e => te[e] > 0).map(e => Math.abs(f.reduce((a, x) => a + x.norm * x[e], 0) - te[e]) / te[e] * 100));
+        return [k, Math.round(worst)]; }).filter(x => x[1] > 30)""")
+    check('auto-fit reaches the main elements of every profile (30 %)', fits == [], fits)
+
+    np.evaluate("chooseProfile('cucumber_fruit'); autoFitNorms()")
+    before = np.evaluate("JSON.stringify(getFertilizersFromTable())")
+    np.evaluate("chooseProfile('salad')")
+    np.click('#toast button')
+    check('profile change can be undone', np.evaluate("JSON.stringify(getFertilizersFromTable())") == before and np.input_value('#presetProfile') == 'cucumber_fruit')
+
+    np.evaluate("openFertCatalogModal(null); openFertFormModal()")
+    np.fill('#cfName', 'My KNO3'); np.fill('#cf_no3', '13,85'); np.fill('#cf_k', '38,67'); np.fill('#cfEc', '')
+    np.evaluate("saveFertForm(''); window._activeFertRow = null; selectCustomCatalogFertilizer('My KNO3')")
+    check('own fertilizer: EC estimated from composition', abs(np.evaluate("getFertilizersFromTable().pop().ecFactor") - 1.3) < 0.05, np.evaluate("getFertilizersFromTable().pop()"))
+
+    np.evaluate("switchTab('log')")
+    np.fill('#logEc', '1,8'); np.fill('#logPh', '5,9')
+    np.click('button[onclick="addLogEntry()"]')
+    check('diary accepts a decimal comma', np.evaluate("getLog().length && getLog()[0].ec") == 1.8, np.inner_text('#logMsg'))
+
+    np.evaluate("switchTab('ph'); document.querySelectorAll('details').forEach(d => d.open = true)")
+    np.fill('#acidPct', '40')
+    check('density follows the concentration', abs(float(np.input_value('#acidDensity')) - 1.254) < 0.002, np.input_value('#acidDensity'))
+    np.fill('#acidAlk', '123'); np.select_option('#phSample', 'solution')
+    np.evaluate("Object.defineProperty(navigator,'clipboard',{value:{writeText:t=>{window.__shared=t;return Promise.resolve()}},configurable:true}); shareRecipe()")
+    link = np.evaluate('window.__shared')
+    sx = b.new_context(); xp = sx.new_page(); xp.route('**/fonts.g*/**', lambda r: r.abort()); xp.on('dialog', lambda d: d.accept())
+    xp.goto(link); xp.wait_for_function('document.readyState==="complete"')
+    check('share link carries the pH inputs', [xp.input_value('#acidAlk'), xp.input_value('#acidPct'), xp.input_value('#phSample')] == ['123', '40', 'solution'], [xp.input_value('#acidAlk'), xp.input_value('#acidPct')])
+    sx.close()
+
+    np.evaluate("switchTab('recipe'); chooseProfile('salad'); autoFitNorms(); addFertilizerRow({ ...FERTILIZERS_DATABASE.calciumNitrate, key: 'calciumNitrate', norm: 0.1 }); switchTab('ab')")
+    ids = np.evaluate("[...document.querySelectorAll('#abBody select')].map(s => s.dataset.ab).filter(x => x.startsWith('calciumNitrate'))")
+    check('A/B: same fertilizer twice has separate tanks', len(ids) == 2 and len(set(ids)) == 2, ids)
+    check('no JS errors in the 2.2.0 scenarios', n_errs == [], n_errs)
+    nx.close()
+
     # persistence across reload (incl. unit and tab)
     pg.select_option('#ecUnit', 'us'); pg.reload()
     check('EC unit persisted', pg.input_value('#ecUnit') == 'us')
@@ -181,6 +237,12 @@ with sync_playwright() as p:
     try:
         pg.reload(); pg.wait_for_function('document.readyState==="complete"')
         check('works offline (service worker)', 'гідропоніки' in pg.title().lower() or 'Калькулятор' in pg.inner_text('h1'))
+        # The title is static HTML: the scripts must load as well, and a cold start must calculate.
+        cold = ctx.new_page(); cold.goto(BASE + 'index.html'); cold.wait_for_timeout(300)
+        check('offline cold start: scripts loaded', cold.evaluate("typeof calculateAll") == 'function')
+        cold.evaluate("chooseProfile('salad'); autoFitNorms()")
+        check('offline cold start: calculates', float(cold.inner_text('#resTotalEc')) > 0.5, cold.inner_text('#resTotalEc'))
+        cold.close()
     except Exception as e:
         check('works offline (service worker)', False, str(e)[:120])
     ctx.set_offline(False)

@@ -41,6 +41,33 @@ test('phosphate correction is based on the change from the measured state', () =
     assert.ok(dose > noPhosphate, 'protonating phosphate as pH falls must add to the acid demand');
 });
 
+// Cucumber (fruiting) recipe: P 28.3 mg/L, water KH 100 mg/L CaCO3, pH 7.5 -> 5.8, 100 L, 85 % H3PO4.
+const CUCUMBER = { curPh: 7.5, targetPh: 5.8, volume: 100, eqMl: PHOS, alkEq: 100 / 50000, pMmol: 28.3 / 30.974 };
+
+test('measured source water: fertilizer phosphate lowers the acid dose', () => {
+    const ml = C.acidNeededMl({ ...CUCUMBER, sample: 'water' });
+    near(ml, 10.22, 0.02);
+    assert.ok(ml < C.acidNeededMl({ ...CUCUMBER, pMmol: 0, sample: 'water' }));
+    near(C.phAfterDose({ ...CUCUMBER, dose: ml, sample: 'water' }).ph, 5.8, 1e-6);
+});
+
+test('same tank, same dose: measuring the water or the mixed solution gives one answer', () => {
+    for (const kh of [40, 100, 250]) {
+        for (const curPh of [7, 7.5, 8.2]) {
+            const o = { ...CUCUMBER, curPh, alkEq: kh / 50000 };
+            // pH of the tank once the fertilizers are dissolved, before any acid
+            const mixedPh = C.phAfterDose({ ...o, dose: 1e-9, sample: 'water' }).ph;
+            assert.ok(mixedPh < curPh);
+            near(C.acidNeededMl({ ...o, curPh: mixedPh, sample: 'solution' }), C.acidNeededMl({ ...o, sample: 'water' }), 1e-3);
+        }
+    }
+});
+
+test('water sample without phosphate equals solution sample without phosphate', () => {
+    const o = { ...CUCUMBER, pMmol: 0 };
+    assert.equal(C.acidNeededMl({ ...o, sample: 'water' }), C.acidNeededMl({ ...o, sample: 'solution' }));
+});
+
 test('phAfterDose reports an exhausted buffer for a huge dose', () => {
     const r = C.phAfterDose({ dose: 50, curPh: 7.8, volume: 10, eqMl: PHOS, alkEq: 0.003, pMmol: 0 });
     assert.equal(r.exhausted, true);
@@ -134,4 +161,32 @@ test('nonNegativeFinite never returns a non-finite number for extreme input', ()
         assert.ok(Number.isFinite(C.nonNegativeFinite(value)));
         assert.ok(C.nonNegativeFinite(value) >= 0);
     }
+});
+
+test('density of pH solutions follows the concentration', () => {
+    assert.equal(C.solutionDensity('phos', 85), 1.685);
+    assert.equal(C.solutionDensity('nitric', 60), 1.37);
+    assert.equal(C.solutionDensity('sulf', 96), 1.84);
+    assert.equal(C.solutionDensity('koh', 45), 1.456);
+    assert.ok(Math.abs(C.solutionDensity('phos', 40) - 1.254) < 0.002);
+    assert.ok(Math.abs(C.solutionDensity('koh', 25) - 1.232) < 0.002);
+    assert.equal(C.solutionDensity('phos', 0), null);
+    assert.equal(C.solutionDensity('phos', 99), null);
+    assert.equal(C.solutionDensity('unknown', 50), null);
+});
+
+test('EC estimate agrees with published conductivity', () => {
+    // Haifa: KNO3 0.1 % = 1.30 mS/cm; CRC tables scaled to 25 C: K2SO4 and KH2PO4
+    assert.ok(Math.abs(C.ecEstimate({ no3: 13.85, k: 38.67 }) - 1.30) < 0.05);
+    assert.ok(Math.abs(C.ecEstimate({ k: 44.87, s: 18.4 }) - 1.41) < 0.1);
+    assert.ok(Math.abs(C.ecEstimate({ p: 22.76, k: 28.73 }) - 0.71) < 0.05);
+    assert.equal(C.ecEstimate({ n: 46 }), 0);           // urea does not conduct
+    assert.equal(C.ecEstimate({}), 0);
+});
+
+test('A/B: superphosphate warns about itself, not about a neighbour', () => {
+    const items = [{ name: 'Superphosphate', norm: 0.3, ca: 20, p: 8, s: 12 }, { name: 'MKP', norm: 0.2, ca: 0, p: 22.7, s: 0 }];
+    const w = C.stockPlan({ items: items.map(i => ({ ...i, tank: C.defaultTank(i) })), factor: 100, stockVol: 10, tankVol: 100 }).warnings;
+    assert.deepEqual(w.map(x => x.code), ['self']);
+    assert.equal(w[0].name, 'Superphosphate');
 });

@@ -322,9 +322,11 @@ input:focus, select:focus { border-color: var(--accent); }
 /* ---- pH tab clarity additions ---- */
 .ph-sub + .ph-sub { margin-top: 16px; padding-top: 14px; border-top: 1px dashed rgba(0,0,0,.14); }
 .ph-sub-title { font-size: 12px; font-weight: 700; text-transform: uppercase; letter-spacing: .05em; color: var(--ink-3); margin-bottom: 10px; }
+.ph-sample { max-width: 420px; margin-bottom: 16px; }
+.ph-sample select { width: 100%; }
 .ph-inline { display: flex; gap: 8px; align-items: stretch; }
 .ph-inline .input-unit { flex: 1 1 110px; min-width: 0; }
-.ph-inline .input-unit input { padding-right: 12px; }
+#phCard .ph-inline .input-unit input { padding-right: 12px; }
 .ph-inline select { flex: 1 1 150px; min-width: 0; }
 .ph-target { max-width: 360px; }
 .ph-alk .ph-alk-badge { margin-top: 6px; }
@@ -641,7 +643,7 @@ td { padding: 6px 3px; border-bottom: 1px solid var(--line); background: var(--p
 .comp-el { font-size: 12px; font-weight: 700; color: var(--ink-2); }
 .comp-val { font-size: 1.1rem; font-weight: 700; font-variant-numeric: tabular-nums; }
 .comp-tgt { font-size: 11.5px; color: var(--ink-3); font-variant-numeric: tabular-nums; font-weight: 500; }
-.val-diff-ok, .val-diff-warn, .val-diff-danger { display: inline-block; font-weight: 700; border-radius: 4px; }
+.val-diff-ok, .val-diff-warn, .val-diff-danger, .val-diff-none { display: inline-block; font-weight: 700; border-radius: 4px; }
 .val-diff-ok { color: var(--accent); }
 .val-diff-warn { color: var(--warn); background: var(--warn-bg); padding: 1px 6px; margin: -1px -6px; border: 1px solid var(--warn-line); }
 .val-diff-danger { color: var(--danger); background: var(--danger-bg); padding: 1px 6px; margin: -1px -6px; border: 1px solid var(--danger-line); }
@@ -932,6 +934,12 @@ h1 { font-size: 1.55rem; }
 .lang-links a:hover { text-decoration: underline; }
 .toast { position: fixed; left: 50%; bottom: 24px; transform: translate(-50%, 20px); opacity: 0; pointer-events: none; z-index: 100; background: #102218; color: #fff; padding: 12px 18px; border-radius: 10px; font-size: 14px; font-weight: 600; max-width: min(92vw, 520px); box-shadow: 0 10px 30px rgba(0,0,0,.3); transition: opacity .2s, transform .2s; }
 .toast.show { opacity: 1; transform: translate(-50%, 0); }
+.toast.show button { pointer-events: auto; }
+.toast:has(button) { width: max-content; }
+.toast button { margin-left: 12px; min-height: 36px; padding: 6px 12px; border: 1px solid rgba(255,255,255,.45); border-radius: 8px; background: transparent; color: #fff; font: inherit; cursor: pointer; }
+.toast button:hover, .toast button:focus-visible { background: rgba(255,255,255,.16); }
+.cf-ec { margin-top: 14px; }
+.cf-ec small { display: block; margin-top: 6px; font-size: 12px; font-weight: 400; line-height: 1.45; color: var(--ink-3); }
 @media (max-width: 650px) { .hdr-tools { width: 100%; } }
 
 /* grid children may shrink below their content width (fixes sideways scroll on phones) */

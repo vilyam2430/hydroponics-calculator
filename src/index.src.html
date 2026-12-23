@@ -553,6 +553,14 @@
 
             <div class="ph-sub">
                 <div class="ph-sub-title" data-i18n="phSub1">Що показують ваші тести</div>
+                <div class="field ph-sample">
+                    <label for="phSample" data-i18n="phSampleLabel">Що ви міряли?</label>
+                    <select id="phSample" onchange="calculateAll()">
+                        <option value="water" data-i18n="phSampleWater">Воду, до внесення добрив</option>
+                        <option value="solution" data-i18n="phSampleSolution">Готовий розчин із добривами</option>
+                    </select>
+                    <div class="ph-field-help" data-i18n="phSampleHelp">Від цього залежить доза. KH вказуйте для вихідної води, а якщо кислоту вже додавали — виміряйте KH розчину заново.</div>
+                </div>
                 <div class="ph-grid">
                     <div class="field">
                         <label for="curPh" data-tip="tipCurPh" data-i18n="labelCurPh">Поточний pH</label>
@@ -626,7 +634,7 @@
                     <div class="field">
                         <label for="acidPct" data-tip="tipAcidPct" data-i18n="acidPct">Концентрація кислоти</label>
                         <div class="input-unit">
-                            <input type="number" id="acidPct" value="85" min="0" step="0.1" oninput="calculateAll()">
+                            <input type="number" id="acidPct" value="85" min="0" step="0.1" oninput="syncDensity('acid'); calculateAll()">
                             <span class="unit">%</span>
                         </div>
                     </div>
@@ -671,7 +679,7 @@
                 <summary data-i18n="baseAdvanced">Параметри лугу</summary>
                 <div class="toolbar">
                     <div class="field"><label for="basePct" data-tip="tipBasePct" data-i18n="basePct">Концентрація розчину KOH</label>
-                        <div class="input-unit"><input type="number" id="basePct" value="45" min="0" max="100" step="0.1" oninput="calculateAll()"><span class="unit">%</span></div></div>
+                        <div class="input-unit"><input type="number" id="basePct" value="45" min="0" max="100" step="0.1" oninput="syncDensity('base'); calculateAll()"><span class="unit">%</span></div></div>
                     <div class="field"><label for="baseDensity" data-tip="tipDensity" data-i18n="baseDensity">Густина розчину</label>
                         <div class="input-unit"><input type="number" id="baseDensity" value="1.456" min="0" step="0.001" oninput="calculateAll()"><span class="unit" data-i18n="unitGml">г/мл</span></div></div>
                 </div>

@@ -279,26 +279,23 @@ self.addEventListener('activate', e => e.waitUntil((async () => {
   await self.clients.claim();
 })()));
 
+// Every file of the app, app.js included, comes from ONE approved cache. Loading a single file from the
+// network would mix two releases (new script + old page) and would break the app when there is no connection.
 self.addEventListener('fetch', e => {
   const r = e.request;
   if (r.method !== 'GET' || new URL(r.url).origin !== location.origin) return;
-  const requestPath = new URL(r.url).pathname;
-  if (requestPath.endsWith('/version.json')) return;
-  // Always load the application script from the current deployment.
-  // The approved offline cache may contain an older app.js and must not
-  // override a freshly deployed form or calculation fix.
-  if (requestPath.endsWith('/app.js')) {
-    e.respondWith(fetch(new Request(r, { cache: 'no-store' })));
-    return;
-  }
+  if (new URL(r.url).pathname.endsWith('/version.json')) return;
 
   e.respondWith((async () => {
     const approved = await getApproved();
-    if (approved && await caches.has(approved)) {
-      const cache = await caches.open(approved);
-      const hit = await cache.match(r, {
-        ignoreSearch: true
-      });
+    const name = approved && await caches.has(approved) ? approved : CACHE;
+    if (await caches.has(name)) {
+      const cache = await caches.open(name);
+      let hit = await cache.match(r, { ignoreSearch: true });
+      // Older releases cached "./" but not "./index.html": same page, keep it from the same release.
+      if (!hit && r.mode === 'navigate' && /\/index\.html$/.test(new URL(r.url).pathname)) {
+        hit = await cache.match(r.url.replace(/index\.html([?#].*)?$/, ''), { ignoreSearch: true });
+      }
       if (hit) return hit;
     }
     return fetch(r);
@@ -372,7 +369,7 @@ def bump_version(kind, notes):
     open(VERSION_FILE, 'w', encoding='utf-8').write('%s %s\n' % (new, today))
     text = open(CHANGELOG_FILE, encoding='utf-8').read()
     entry = '## %s - %s\n%s\n\n' % (new, today, '\n'.join('- ' + n for n in (notes or ['Обновление.'])))
-    i = text.index('\n## ')
+    i = -1 if text.startswith('## ') else text.index('\n## ')     # the file may start with an entry
     open(CHANGELOG_FILE, 'w', encoding='utf-8').write(text[:i + 1] + entry + text[i + 1:])
     return new, today
 
