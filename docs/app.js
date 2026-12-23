@@ -3299,8 +3299,8 @@ new MutationObserver(() => useDecimalKeypad(document)).observe(document.body, { 
     table.parentElement.before(quick);
     const label = (tr, b) => { const open = tr.classList.contains('open'); b.textContent = w()[0] + (open ? ' ▴' : ' ▾'); b.setAttribute('aria-expanded', String(open)); };
     function sync() {
-        quick.firstChild.textContent = w()[1];
-        quick.lastChild.textContent = w()[2];
+        quick.firstChild.textContent = t('btnAddFert');   // same full labels as on the computer
+        quick.lastChild.textContent = t('btnMyBase');
         body.querySelectorAll('tr').forEach(tr => {
             let b = tr.querySelector('.fert-more');
             if (!b) {
