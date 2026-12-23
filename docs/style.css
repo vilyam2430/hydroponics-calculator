@@ -2193,3 +2193,22 @@ html body #fertilizersTable tbody td { padding: 4px 2px !important; }
 .about-card ul { padding-left:20px; }
 .crop-picker { position: static; }
 @media (min-width:1200px) { .app-header .app-sub { max-width: 390px; } }
+
+/* ---------- 2.2.1: compact phone header ---------- */
+@media (max-width: 640px) {
+    .app-header-inner { padding: calc(10px + env(safe-area-inset-top, 0px)) max(12px, env(safe-area-inset-right, 0px)) 68px max(12px, env(safe-area-inset-left, 0px)); gap: 10px; }
+    .app-header .header-left { display: flex; flex-direction: row; align-items: center; gap: 10px; width: 100%; }
+    .app-header .brand-logo, .app-header .brand-logo svg { width: 44px; height: 44px; flex: none; }
+    .app-header h1 { font-size: 1.15rem; line-height: 1.25; margin: 0; }
+    .app-header .app-sub { display: none; }   /* the same text is in "About the calculator" lower on the page */
+    .app-header .hdr-tools { gap: 8px; width: 100%; }
+    .app-header .hdr-ecunit > span:first-child { display: none; }
+    .app-header .readouts { display: flex; gap: 8px; width: 100%; }
+    .app-header .readout { flex: 1 1 0; min-width: 0; padding: 6px 12px; }
+    .app-header .readout-label { font-size: 10px; letter-spacing: .03em; }
+    .app-header .readout-value { font-size: 1.35rem; }
+}
+/* iPhone: no tap flash or double-tap zoom, keep clear of the home indicator */
+button, select, input, summary, a { -webkit-tap-highlight-color: transparent; touch-action: manipulation; }
+.toast { bottom: calc(24px + env(safe-area-inset-bottom, 0px)); }
+body { padding-bottom: env(safe-area-inset-bottom, 0px); }

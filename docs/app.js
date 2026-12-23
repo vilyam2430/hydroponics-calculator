@@ -3250,3 +3250,8 @@ function scheduleDashboard() { if (!dashRaf) dashRaf = requestAnimationFrame(ren
     scheduleDashboard();
     window.addEventListener('load', scheduleDashboard);
 })();
+
+// iPhone: number fields open the decimal keypad (also for rows added later).
+function useDecimalKeypad(root) { root.querySelectorAll('input[type="number"]:not([inputmode])').forEach(i => i.setAttribute('inputmode', 'decimal')); }
+useDecimalKeypad(document);
+new MutationObserver(() => useDecimalKeypad(document)).observe(document.body, { childList: true, subtree: true });
