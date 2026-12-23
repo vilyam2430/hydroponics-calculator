@@ -2404,3 +2404,19 @@ button:focus-visible, select:focus-visible, input:focus-visible, summary:focus-v
 /* no faked bold or italic, and browser-default bold is one step lighter */
 body { font-synthesis: none; text-rendering: optimizeLegibility; }
 h1, h2, h3, h4, h5, h6, b, strong, th, summary, button { font-weight: 600; text-shadow: none; }
+
+/* ---------- 2.6.0: compact fertilizer cards on phones, dark theme ---------- */
+.fert-more, .fert-quick { display: none; }
+@media (max-width: 760px) {
+    html body #fertilizersTable tbody td:first-child { flex-direction: column; }
+    html body #fertilizersTable tbody td .fert-more { display: block; flex: 1 0 100%; min-height: 40px; margin-top: 4px; border: 1px solid var(--line-strong); border-radius: 10px; background: transparent; color: var(--accent); font: 600 14px inherit; font-family: inherit; }
+    html body #fertilizersTable tbody tr:not(.open) td:nth-child(n+4) { display: none !important; }
+    .fert-quick { display: flex; gap: 8px; margin: 0 0 10px; }
+    .fert-quick button { flex: 1; min-height: 44px; }
+}
+:root[data-theme="dark"] body #fertilizersTable tbody tr { background: #13201a !important; border-color: #356a4e !important; }
+:root[data-theme="dark"] body #fertilizersTable tbody td, :root[data-theme="dark"] body .container .table-wrap:has(> #fertilizersTable), :root[data-theme="dark"] body #fertilizersTable { background: transparent !important; }
+:root[data-theme="dark"] body #fertilizersTable tbody td input { background-color: #0d1712; color: var(--ink); border-color: var(--line-strong); }
+:root[data-theme="dark"] body #fertilizersTable tbody td input.norm-input { background-color: #183427; color: var(--accent); }
+@media (max-width: 760px) { html body #fertilizersTable tbody tr td:first-child { flex-flow: column nowrap !important; align-items: stretch !important; justify-content: flex-start !important; height: auto !important; } html body #fertilizersTable tbody tr td:first-child button.fert-more { flex: 0 0 40px !important; width: 100% !important; height: 40px !important; } }
+:root[data-theme="dark"] body #fertilizersTable tbody tr td:first-child { border-bottom-color: var(--line) !important; }
