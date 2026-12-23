@@ -1658,6 +1658,59 @@ const i18nPhClear = {
 };
 Object.keys(i18nPhClear).forEach(lang => Object.assign(i18n[lang], i18nPhClear[lang]));
 
+// pH tab: was the source water or the finished solution measured? Changes how fertilizer phosphate is counted.
+const i18nPhSample = {
+    "uk": {
+        "phSampleLabel": "Що ви міряли?",
+        "phSampleWater": "Воду, до внесення добрив",
+        "phSampleSolution": "Готовий розчин із добривами",
+        "phSampleHelp": "Від цього залежить доза. KH вказуйте для вихідної води, а якщо кислоту вже додавали — виміряйте KH розчину заново.",
+        "helpCurPh": "Виміряйте тестом або pH-метром саме те, що обрано вище.",
+        "phFertPMore": "Фосфати добрив у розчині теж поглинають кислоту: ≈{ml} мл уже враховано в дозі."
+    },
+    "ru": {
+        "phSampleLabel": "Что вы измеряли?",
+        "phSampleWater": "Воду, до внесения удобрений",
+        "phSampleSolution": "Готовый раствор с удобрениями",
+        "phSampleHelp": "От этого зависит доза. KH указывайте для исходной воды, а если кислоту уже добавляли — измерьте KH раствора заново.",
+        "helpCurPh": "Измерьте тестом или pH-метром именно то, что выбрано выше.",
+        "phFertPMore": "Фосфаты удобрений в растворе тоже поглощают кислоту: ≈{ml} мл уже учтено в дозе."
+    },
+    "en": {
+        "phSampleLabel": "What did you measure?",
+        "phSampleWater": "Water, before adding fertilisers",
+        "phSampleSolution": "Finished solution with fertilisers",
+        "phSampleHelp": "The dose depends on this. Use the KH of the source water; if acid has already been added, measure the KH of the solution again.",
+        "helpCurPh": "Use a test kit or pH meter on exactly what is selected above.",
+        "phFertPMore": "Fertiliser phosphate in the solution also takes up acid: about {ml} mL is already included in the dose."
+    },
+    "fr": {
+        "phSampleLabel": "Qu'avez-vous mesuré ?",
+        "phSampleWater": "L'eau, avant d'ajouter les engrais",
+        "phSampleSolution": "La solution prête, avec engrais",
+        "phSampleHelp": "La dose en dépend. Indiquez le KH de l'eau de départ ; si de l'acide a déjà été ajouté, mesurez à nouveau le KH de la solution.",
+        "helpCurPh": "Mesurez avec un test ou un pH-mètre exactement ce qui est choisi ci-dessus.",
+        "phFertPMore": "Les phosphates des engrais dans la solution absorbent aussi de l'acide : environ {ml} mL sont déjà inclus dans la dose."
+    },
+    "de": {
+        "phSampleLabel": "Was haben Sie gemessen?",
+        "phSampleWater": "Wasser, vor der Düngerzugabe",
+        "phSampleSolution": "Fertige Lösung mit Dünger",
+        "phSampleHelp": "Davon hängt die Dosis ab. Geben Sie die KH des Ausgangswassers an; wurde bereits Säure zugegeben, messen Sie die KH der Lösung neu.",
+        "helpCurPh": "Messen Sie mit Test oder pH-Meter genau das, was oben ausgewählt ist.",
+        "phFertPMore": "Das Phosphat der Dünger in der Lösung verbraucht ebenfalls Säure: etwa {ml} mL sind in der Dosis bereits enthalten."
+    },
+    "es": {
+        "phSampleLabel": "¿Qué ha medido?",
+        "phSampleWater": "El agua, antes de añadir fertilizantes",
+        "phSampleSolution": "La solución lista, con fertilizantes",
+        "phSampleHelp": "La dosis depende de esto. Indique el KH del agua de partida; si ya ha añadido ácido, vuelva a medir el KH de la solución.",
+        "helpCurPh": "Mida con un test o un medidor de pH exactamente lo que ha elegido arriba.",
+        "phFertPMore": "El fosfato de los fertilizantes en la solución también absorbe ácido: unos {ml} mL ya están incluidos en la dosis."
+    }
+};
+Object.keys(i18nPhSample).forEach(lang => Object.assign(i18n[lang], i18nPhSample[lang]));
+
 // SEO meta + header chip, kept in sync with the selected language.
 const i18nSeo = {
     "uk": {
@@ -1938,3 +1991,86 @@ Object.keys(i18nUpdate).forEach(lang => Object.assign(i18n[lang], i18nUpdate[lan
 
 const i18nUpdate2 = {"uk": {"updNewTitle": "Доступна нова версія калькулятора", "updNewVersions": "Ваша версія: {cur} → нова: {new}", "updNow": "Оновити", "updLater": "Пізніше", "updFoundVersion": "Знайдено нову версію {new} (у вас {cur}), завантажую…"}, "ru": {"updNewTitle": "Доступна новая версия калькулятора", "updNewVersions": "Ваша версия: {cur} → новая: {new}", "updNow": "Обновить", "updLater": "Позже", "updFoundVersion": "Найдена новая версия {new} (у вас {cur}), скачиваю…"}, "en": {"updNewTitle": "A new version of the calculator is available", "updNewVersions": "Your version: {cur} → new: {new}", "updNow": "Update", "updLater": "Later", "updFoundVersion": "New version {new} found (you have {cur}), downloading…"}, "fr": {"updNewTitle": "Une nouvelle version du calculateur est disponible", "updNewVersions": "Votre version : {cur} → nouvelle : {new}", "updNow": "Mettre à jour", "updLater": "Plus tard", "updFoundVersion": "Nouvelle version {new} trouvée (vous avez {cur}), téléchargement…"}, "de": {"updNewTitle": "Eine neue Version des Rechners ist verfügbar", "updNewVersions": "Ihre Version: {cur} → neu: {new}", "updNow": "Aktualisieren", "updLater": "Später", "updFoundVersion": "Neue Version {new} gefunden (Sie haben {cur}), wird geladen…"}, "es": {"updNewTitle": "Hay una nueva versión de la calculadora", "updNewVersions": "Su versión: {cur} → nueva: {new}", "updNow": "Actualizar", "updLater": "Más tarde", "updFoundVersion": "Nueva versión {new} encontrada (tiene {cur}), descargando…"}};
 Object.keys(i18nUpdate2).forEach(lang => Object.assign(i18n[lang], i18nUpdate2[lang]));
+
+// 2.2.0: own-fertilizer EC, undo of a profile change, clearer statuses and warnings.
+const i18nFixes220 = {
+    "uk": {
+        "cfErrEc": "Поле «EC»: введіть число від 0 до 10 мСм/см або залиште порожнім.",
+        "cfEcHint": "EC розчину 1 г добрива на 1 л чистої води, з етикетки або виміряний. Якщо не знаєте, залиште порожнім — оцінимо за складом.",
+        "ecMissing": "⚠ Не вказано EC на 1 г/л: {list}. Загальний EC і дози корекції EC будуть неточними. Впишіть значення в таблицю або скористайтесь калібровкою EC.",
+        "profileReplaced": "Профіль змінено, норми добрив замінено.",
+        "profileUndo": "↶ Повернути",
+        "autoFitLow": "⚠ Нижче цілі: {list}. Додайте добриво з цими елементами й повторіть підбір.",
+        "dashStatusMain": "Основні елементи в межах цілі.",
+        "dashStatusMicro": "Мікроелементи відхиляються більш ніж на 25 %: {list}.",
+        "dashStatusEc": "Розрахунковий EC поза діапазоном профілю.",
+        "abWarnSelf": "⚠ «{name}» саме містить кальцій разом із фосфатами або сульфатами. Для концентрованих баків A/B воно не підходить — розчиняйте його окремо, у робочому розчині.",
+        "nitrogenAmide": "Амідний азот (сечовина): {amide} із {n} загального N. Він не дає EC, і рослини засвоюють його повільніше. Якщо у ваших добривах немає сечовини, перевірте їхній склад."
+    },
+    "ru": {
+        "cfErrEc": "Поле «EC»: введите число от 0 до 10 мСм/см или оставьте пустым.",
+        "cfEcHint": "EC раствора 1 г удобрения на 1 л чистой воды, с этикетки или измеренный. Если не знаете, оставьте пустым — оценим по составу.",
+        "ecMissing": "⚠ Не указан EC на 1 г/л: {list}. Общий EC и дозы коррекции EC будут неточными. Впишите значение в таблицу или используйте калибровку EC.",
+        "profileReplaced": "Профиль изменён, нормы удобрений заменены.",
+        "profileUndo": "↶ Вернуть",
+        "autoFitLow": "⚠ Ниже цели: {list}. Добавьте удобрение с этими элементами и повторите подбор.",
+        "dashStatusMain": "Основные элементы в пределах цели.",
+        "dashStatusMicro": "Микроэлементы отклоняются более чем на 25 %: {list}.",
+        "dashStatusEc": "Расчётный EC вне диапазона профиля.",
+        "abWarnSelf": "⚠ «{name}» само содержит кальций вместе с фосфатами или сульфатами. Для концентрированных баков A/B оно не подходит — растворяйте его отдельно, в рабочем растворе.",
+        "nitrogenAmide": "Амидный азот (мочевина): {amide} из {n} общего N. Он не даёт EC, и растения усваивают его медленнее. Если в ваших удобрениях нет мочевины, проверьте их состав."
+    },
+    "en": {
+        "cfErrEc": "EC field: enter a number from 0 to 10 mS/cm or leave it empty.",
+        "cfEcHint": "EC of 1 g of the fertiliser in 1 L of pure water, from the label or measured. If you do not know it, leave it empty and it is estimated from the composition.",
+        "ecMissing": "⚠ No EC per 1 g/L: {list}. The total EC and the EC correction doses will be inaccurate. Enter the value in the table or use the EC calibration.",
+        "profileReplaced": "Profile changed, fertiliser rates replaced.",
+        "profileUndo": "↶ Restore",
+        "autoFitLow": "⚠ Below target: {list}. Add a fertiliser with these elements and fit again.",
+        "dashStatusMain": "Main elements are within the target.",
+        "dashStatusMicro": "Trace elements are off by more than 25 %: {list}.",
+        "dashStatusEc": "The calculated EC is outside the profile range.",
+        "abWarnSelf": "⚠ “{name}” itself contains calcium together with phosphate or sulfate. It is not suitable for concentrated A/B tanks: dissolve it separately, in the working solution.",
+        "nitrogenAmide": "Amide nitrogen (urea): {amide} of {n} total N. It adds no EC and plants take it up more slowly. If your fertilisers contain no urea, check their composition."
+    },
+    "fr": {
+        "cfErrEc": "Champ EC : saisissez un nombre de 0 à 10 mS/cm ou laissez vide.",
+        "cfEcHint": "EC de 1 g d'engrais dans 1 L d'eau pure, indiquée sur l'étiquette ou mesurée. Si vous ne la connaissez pas, laissez vide : elle sera estimée d'après la composition.",
+        "ecMissing": "⚠ EC pour 1 g/L non indiquée : {list}. L'EC totale et les doses de correction seront imprécises. Saisissez la valeur dans le tableau ou utilisez l'étalonnage EC.",
+        "profileReplaced": "Profil modifié, doses d'engrais remplacées.",
+        "profileUndo": "↶ Rétablir",
+        "autoFitLow": "⚠ Sous la cible : {list}. Ajoutez un engrais contenant ces éléments et relancez l'ajustement.",
+        "dashStatusMain": "Les éléments principaux sont dans la cible.",
+        "dashStatusMicro": "Oligo-éléments à plus de 25 % de la cible : {list}.",
+        "dashStatusEc": "L'EC calculée est hors de la plage du profil.",
+        "abWarnSelf": "⚠ « {name} » contient déjà du calcium avec des phosphates ou des sulfates. Il ne convient pas aux bacs concentrés A/B : dissolvez-le à part, dans la solution de travail.",
+        "nitrogenAmide": "Azote uréique : {amide} sur {n} de N total. Il n'apporte pas d'EC et les plantes l'absorbent plus lentement. Si vos engrais ne contiennent pas d'urée, vérifiez leur composition."
+    },
+    "de": {
+        "cfErrEc": "Feld EC: Zahl von 0 bis 10 mS/cm eingeben oder leer lassen.",
+        "cfEcHint": "EC von 1 g Dünger in 1 L reinem Wasser, laut Etikett oder gemessen. Falls unbekannt, leer lassen: Der Wert wird aus der Zusammensetzung geschätzt.",
+        "ecMissing": "⚠ Keine EC je 1 g/L angegeben: {list}. Gesamt-EC und EC-Korrekturmengen werden ungenau. Tragen Sie den Wert in die Tabelle ein oder nutzen Sie die EC-Kalibrierung.",
+        "profileReplaced": "Profil gewechselt, Düngermengen ersetzt.",
+        "profileUndo": "↶ Zurückholen",
+        "autoFitLow": "⚠ Unter dem Ziel: {list}. Fügen Sie einen Dünger mit diesen Elementen hinzu und passen Sie erneut an.",
+        "dashStatusMain": "Hauptelemente liegen im Zielbereich.",
+        "dashStatusMicro": "Spurenelemente weichen um mehr als 25 % ab: {list}.",
+        "dashStatusEc": "Die berechnete EC liegt außerhalb des Profilbereichs.",
+        "abWarnSelf": "⚠ „{name}“ enthält selbst Calcium zusammen mit Phosphat oder Sulfat. Für konzentrierte A/B-Tanks ist es ungeeignet: separat in der Gebrauchslösung auflösen.",
+        "nitrogenAmide": "Amidstickstoff (Harnstoff): {amide} von {n} Gesamt-N. Er liefert keine EC und wird langsamer aufgenommen. Enthalten Ihre Dünger keinen Harnstoff, prüfen Sie die Zusammensetzung."
+    },
+    "es": {
+        "cfErrEc": "Campo EC: escriba un número de 0 a 10 mS/cm o déjelo vacío.",
+        "cfEcHint": "EC de 1 g de fertilizante en 1 L de agua pura, según la etiqueta o medida. Si no la conoce, déjelo vacío: se estimará a partir de la composición.",
+        "ecMissing": "⚠ Sin EC por 1 g/L: {list}. La EC total y las dosis de corrección serán inexactas. Escriba el valor en la tabla o use la calibración de EC.",
+        "profileReplaced": "Perfil cambiado, dosis de fertilizantes reemplazadas.",
+        "profileUndo": "↶ Restaurar",
+        "autoFitLow": "⚠ Por debajo del objetivo: {list}. Añada un fertilizante con estos elementos y repita el ajuste.",
+        "dashStatusMain": "Los elementos principales están dentro del objetivo.",
+        "dashStatusMicro": "Microelementos con más del 25 % de desviación: {list}.",
+        "dashStatusEc": "La EC calculada está fuera del rango del perfil.",
+        "abWarnSelf": "⚠ «{name}» ya contiene calcio junto con fosfatos o sulfatos. No sirve para tanques concentrados A/B: disuélvalo aparte, en la solución de trabajo.",
+        "nitrogenAmide": "Nitrógeno ureico: {amide} de {n} de N total. No aporta EC y las plantas lo absorben más despacio. Si sus fertilizantes no contienen urea, revise su composición."
+    }
+};
+Object.keys(i18nFixes220).forEach(lang => Object.assign(i18n[lang], i18nFixes220[lang]));
