@@ -2460,3 +2460,19 @@ html body .ec-dropdown .dropdown-item { display: block; width: 100%; text-align:
 html body .ec-dropdown .dropdown-item:not([aria-selected="true"]) { font-weight: 400; }
 html body .ec-dropdown .dropdown-item[aria-selected="true"] { font-weight: 600; box-shadow: inset 3px 0 0 #2fbf71; }
 body.ec-menu-open .tip-box { display: none !important; }
+
+/* ---------- 2.9.0: tooltips in the calculator's own style, light and dark ---------- */
+html body .tip-box { overflow: visible; max-width: min(300px, calc(100vw - 16px)); padding: 12px 14px 12px 16px; border-radius: 14px;
+    background: #fff; color: #17352a; border: 1px solid #cfe5d8; font-size: 13.5px; font-weight: 500; line-height: 1.5; text-align: left;
+    box-shadow: 0 12px 32px rgba(8, 48, 31, .18), 0 2px 6px rgba(8, 48, 31, .08); animation: none; }
+html body .tip-box::before { content: ""; position: absolute; left: 0; top: 12px; bottom: 12px; width: 4px; height: auto; inset: 12px auto 12px 0; border-radius: 0 4px 4px 0; background: linear-gradient(180deg, #2fbf71, #30aaeb); animation: none; }
+html body .tip-box::after { content: ""; position: absolute; left: var(--tip-x, 50%); top: auto; right: auto; bottom: -6px; width: 10px; height: 10px; margin-left: -5px;
+    background: inherit; border: solid #cfe5d8; border-width: 0 1px 1px 0; transform: rotate(45deg); animation: none; }
+html body .tip-box.below::after { top: -6px; bottom: auto; border-width: 1px 0 0 1px; }
+:root[data-theme="dark"] body .tip-box { background: #12241b; color: #e8f2ec; border-color: #356a4e; box-shadow: 0 0 24px rgba(46, 214, 132, .25), 0 14px 34px rgba(0, 0, 0, .55); }
+:root[data-theme="dark"] body .tip-box::after { border-color: #356a4e; }
+body.ec-menu-open .tip-box { display: none !important; }
+
+/* ---------- 2.9.1: longer pointer on tooltips ---------- */
+html body .tip-box::after { width: 16px; height: 20px; margin-left: -8px; bottom: -20px; border: 0; transform: none; background: #2fbf71; clip-path: polygon(0 0, 100% 0, 50% 100%); }
+html body .tip-box.below::after { top: -20px; bottom: auto; border: 0; clip-path: polygon(50% 0, 100% 100%, 0 100%); }
