@@ -2383,3 +2383,19 @@ button:focus-visible, select:focus-visible, input:focus-visible, summary:focus-v
 :root[data-theme="dark"] .ph-step h3, :root[data-theme="dark"] .ph-step h4, :root[data-theme="dark"] .ph-step [class*="title"] { color: var(--ink); }
 :root[data-theme="dark"] .ph-step .ph-field-help, :root[data-theme="dark"] .ph-step .ph-info, :root[data-theme="dark"] .ph-step .ph-help { background-color: transparent; color: var(--ink-2); }
 :root[data-theme="dark"] .sum-open, :root[data-theme="dark"] .ph-empty { background: #182720 !important; color: var(--ink) !important; border-color: var(--line) !important; }
+
+/* ---------- 2.5.0: background glow (dark theme only) ---------- */
+/* A fixed layer instead of background-attachment: fixed, which iPhone Safari ignores. */
+:root[data-theme="dark"] body { background: #08110d; }
+:root[data-theme="dark"] body::before { content: ""; position: fixed; inset: -10%; z-index: -1; pointer-events: none;
+    background:
+        radial-gradient(circle at 8% 30%, rgba(46, 214, 132, .42), transparent 38%),
+        radial-gradient(circle at 92% 55%, rgba(48, 170, 235, .36), transparent 40%),
+        radial-gradient(circle at 40% 100%, rgba(150, 230, 90, .26), transparent 42%);
+    animation: glowDrift 18s ease-in-out infinite alternate; }
+@keyframes glowDrift { from { transform: translate3d(-2%, -1%, 0) scale(1); } to { transform: translate3d(3%, 2%, 0) scale(1.08); } }
+:root[data-theme="dark"] .dcard, :root[data-theme="dark"] .about-card, :root[data-theme="dark"] .how-card { border-color: rgba(85, 199, 140, .26); box-shadow: 0 0 34px rgba(46, 214, 132, .22), 0 10px 28px rgba(0, 0, 0, .35); }
+:root[data-theme="dark"] .dcard.c-blue .dcard-body > :first-child > *, :root[data-theme="dark"] .tabs .tab-btn.active { box-shadow: 0 0 22px rgba(46, 214, 132, .38); }
+@media (prefers-reduced-motion: reduce) { :root[data-theme="dark"] body::before { animation: none; } }
+:root[data-theme="dark"] .dash .dcard, :root[data-theme="dark"] .dash-wide .dcard, :root[data-theme="dark"] .crop-picker, :root[data-theme="dark"] .about-card, :root[data-theme="dark"] .how-card { background-color: rgba(17, 32, 25, .78); }
+:root[data-theme="dark"] .dash .dcard .dcard-head, :root[data-theme="dark"] .dash-wide .dcard .dcard-head { background: transparent; }
