@@ -3255,3 +3255,31 @@ function scheduleDashboard() { if (!dashRaf) dashRaf = requestAnimationFrame(ren
 function useDecimalKeypad(root) { root.querySelectorAll('input[type="number"]:not([inputmode])').forEach(i => i.setAttribute('inputmode', 'decimal')); }
 useDecimalKeypad(document);
 new MutationObserver(() => useDecimalKeypad(document)).observe(document.body, { childList: true, subtree: true });
+
+// Theme card in the header. The first visit follows the phone's setting; a tap is remembered.
+(function () {
+    const box = document.querySelector('.app-header .readouts');
+    if (!box) return;
+    const card = document.createElement('button');
+    card.type = 'button';
+    card.className = 'readout theme-card';
+    card.innerHTML = '<span class="readout-label"></span><b aria-hidden="true"></b>';
+    box.appendChild(card);
+    const names = { uk: ['Тема', 'Темна тема'], ru: ['Тема', 'Тёмная тема'], en: ['Theme', 'Dark theme'], fr: ['Thème', 'Thème sombre'], de: ['Design', 'Dunkles Design'], es: ['Tema', 'Tema oscuro'] };
+    const paint = () => {
+        const dark = document.documentElement.getAttribute('data-theme') === 'dark';
+        const n = names[(document.documentElement.lang || 'uk').slice(0, 2)] || names.en;
+        card.firstChild.textContent = n[0];
+        card.lastChild.textContent = dark ? '☀️' : '🌙';
+        card.setAttribute('aria-label', n[1]);
+        card.setAttribute('aria-pressed', String(dark));
+    };
+    card.onclick = () => {
+        const next = document.documentElement.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
+        document.documentElement.setAttribute('data-theme', next);
+        try { localStorage.setItem('hydro_theme', next); } catch (e) {}
+        paint();
+    };
+    new MutationObserver(paint).observe(document.documentElement, { attributes: true, attributeFilter: ['lang'] });
+    paint();
+})();
