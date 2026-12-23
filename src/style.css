@@ -2420,3 +2420,8 @@ h1, h2, h3, h4, h5, h6, b, strong, th, summary, button { font-weight: 600; text-
 :root[data-theme="dark"] body #fertilizersTable tbody td input.norm-input { background-color: #183427; color: var(--accent); }
 @media (max-width: 760px) { html body #fertilizersTable tbody tr td:first-child { flex-flow: column nowrap !important; align-items: stretch !important; justify-content: flex-start !important; height: auto !important; } html body #fertilizersTable tbody tr td:first-child button.fert-more { flex: 0 0 40px !important; width: 100% !important; height: 40px !important; } }
 :root[data-theme="dark"] body #fertilizersTable tbody tr td:first-child { border-bottom-color: var(--line) !important; }
+
+/* ---------- 2.6.1: fertilizer library rows in the dark theme ---------- */
+:root[data-theme="dark"] body .dropdown-item { background: #13201a !important; color: var(--ink) !important; border-color: var(--line) !important; }
+:root[data-theme="dark"] body .dropdown-item small, :root[data-theme="dark"] body .dropdown-item small * { color: var(--ink-3) !important; }
+:root[data-theme="dark"] body .dropdown-item:hover { background: #1d3327 !important; }
