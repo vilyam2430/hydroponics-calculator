@@ -3239,9 +3239,38 @@ function renderHerbRange() {                        // recommended EC / pH for t
     box.dataset.state = state;
 }
 
+// Link from the crop list to the ready recipe page of the selected plant (the pages come from tools/crop_pages.py).
+const CROP_PAGE = { cucumber_start: 'cucumber', cucumber_fruit: 'cucumber', tomato_start: 'tomato', tomato_fruit: 'tomato',
+    pepper_start: 'pepper', pepper_fruit: 'pepper', strawberry_start: 'strawberry', strawberry_fruit: 'strawberry', salad: 'lettuce',
+    herb_basil: 'basil', herb_arugula: 'arugula', herb_spinach: 'spinach', herb_parsley: 'parsley', herb_dill: 'dill',
+    herb_cilantro: 'cilantro', herb_mint: 'mint', lemon: 'lemon', lemon_sub: 'lemon', lime_work: 'lime', watermelon: 'watermelon', banana: 'banana' };
+const CROP_PAGE_TEXT = { uk: ['Готовий рецепт для цієї культури', 'Рецепти за культурами'], ru: ['Готовый рецепт для этой культуры', 'Рецепты по культурам'],
+    en: ['Ready recipe for this crop', 'Recipes by crop'], fr: ['Recette prête pour cette culture', 'Recettes par culture'],
+    de: ['Fertiges Rezept für diese Kultur', 'Rezepte nach Kultur'], es: ['Receta lista para este cultivo', 'Recetas por cultivo'] };
+
+function renderCropPageLink() {
+    const picker = document.getElementById('cropPicker');
+    if (!picker || !window.__LANG__) return;          // the single-file build has no plant pages
+    let a = document.getElementById('cropPageLink');
+    if (!a) {
+        a = document.createElement('a');
+        a.id = 'cropPageLink';
+        a.className = 'crop-page-link';
+        picker.appendChild(a);
+    }
+    const slug = CROP_PAGE[$('presetProfile').value];
+    const text = CROP_PAGE_TEXT[currentLang] || CROP_PAGE_TEXT.en;
+    // relative to the language the page was loaded in; another language chosen later has its own folder
+    const root = window.__ROOT__ + (currentLang === 'uk' ? '' : currentLang + '/');
+    const href = root + 'crops/' + (slug ? slug + '/' : '');
+    const label = '📖 ' + text[slug ? 0 : 1] + ' →';
+    if (a.getAttribute('href') !== href) a.setAttribute('href', href);
+    if (a.textContent !== label) a.textContent = label;
+}
+
 function renderDashboard() {
     dashRaf = 0;
-    try { renderCropPicker(); renderDashboardSummary(); renderHerbRange(); } catch (e) { /* the dashboard is decoration: never break the calculator */ }
+    try { renderCropPicker(); renderDashboardSummary(); renderHerbRange(); renderCropPageLink(); } catch (e) { /* the dashboard is decoration: never break the calculator */ }
 }
 function scheduleDashboard() { if (!dashRaf) dashRaf = requestAnimationFrame(renderDashboard); }
 

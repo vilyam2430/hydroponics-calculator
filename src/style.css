@@ -2482,3 +2482,8 @@ html body .tip-box.below::after { top: -20px; bottom: auto; border: 0; clip-path
 :root[data-theme="dark"] body :not(h1):not(h2):not(h3):not(.figure):not(.readout-value):not(.readout-value *) { font-weight: 400; }
 :root[data-theme="dark"] body :is(h1, h2, h3, .figure, .readout-value, b, strong, th, button, .stat-value, .comp-val) { font-weight: 500; text-shadow: none; }
 :root[data-theme="dark"] body .btn-danger-action { background: #b3362c !important; color: #fff !important; border-color: #d85a50 !important; }
+
+/* Link to the ready recipe page, under the crop list */
+.crop-page-link { display: block; margin-top: 10px; padding: 10px 12px; border: 1px solid #b9e1c7; border-radius: 12px; background: #eef8f1; color: #0f4d2c; font-weight: 600; font-size: 14px; line-height: 1.35; text-align: center; text-decoration: none; }
+.crop-page-link:hover { background: #e3f6e9; }
+:root[data-theme="dark"] .crop-page-link { background: #182d1f; border-color: #2d533a; color: #d3f4e2; }
