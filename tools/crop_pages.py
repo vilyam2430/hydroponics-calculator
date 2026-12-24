@@ -152,22 +152,42 @@ def info(slug, lang):
     c, i = CROPS[slug], ('uk', 'ru').index(lang)
     return c[2][i], c[3][i], c[4][i]
 
-# the same background glow as the calculator's dark theme (chosen on the site, or taken from the phone)
-GLOW = (':root[data-theme=dark] body{background:#08110d}:root[data-theme=dark] body::before{content:"";position:fixed;inset:-10%;z-index:-1;pointer-events:none;background:radial-gradient(circle at 8% 30%,rgba(46,214,132,.42),transparent 38%),radial-gradient(circle at 92% 55%,rgba(48,170,235,.36),transparent 40%),radial-gradient(circle at 40% 100%,rgba(150,230,90,.26),transparent 42%);animation:glow 18s ease-in-out infinite alternate}:root[data-theme=dark] section{background:rgba(17,32,25,.78);border-color:rgba(85,199,140,.26);box-shadow:0 0 34px rgba(46,214,132,.22),0 10px 28px rgba(0,0,0,.35)}'
-        '@media(prefers-color-scheme:dark){:root:not([data-theme=light]) body{background:#08110d}:root:not([data-theme=light]) body::before{content:"";position:fixed;inset:-10%;z-index:-1;pointer-events:none;background:radial-gradient(circle at 8% 30%,rgba(46,214,132,.42),transparent 38%),radial-gradient(circle at 92% 55%,rgba(48,170,235,.36),transparent 40%),radial-gradient(circle at 40% 100%,rgba(150,230,90,.26),transparent 42%);animation:glow 18s ease-in-out infinite alternate}:root:not([data-theme=light]) section{background:rgba(17,32,25,.78);border-color:rgba(85,199,140,.26);box-shadow:0 0 34px rgba(46,214,132,.22),0 10px 28px rgba(0,0,0,.35)}}'
-        '@keyframes glow{from{transform:translate3d(-2%,-1%,0)}to{transform:translate3d(3%,2%,0) scale(1.08)}}'
-        '@media(prefers-reduced-motion:reduce){body::before{animation:none!important}}')
+# one stylesheet for both themes; the theme chosen in the calculator wins over the phone setting
+_DARK = ('color-scheme:dark;--bg:#08130e;--card:#11221a;--tx:#e8f3ec;--mut:#9db5a7;--line:#264034;--ac:#55d399;--on:#06180f;'
+         '--soft:#17301f;--g1:rgba(46,214,132,.24);--g2:rgba(48,170,235,.20);--sh:0 10px 30px rgba(0,0,0,.35)')
 
-CSS = ('<style>:root{color-scheme:light dark;--bg:#f4f7f5;--card:#fff;--tx:#14231b;--mut:#55665c;--line:#d9e4dd;--ac:#17734a}'
-       '@media(prefers-color-scheme:dark){:root:not([data-theme=light]){--bg:#0c1611;--card:#13221a;--tx:#e6f0ea;--mut:#9fb3a7;--line:#26392f;--ac:#4cc48a}}:root[data-theme=dark]{color-scheme:dark;--bg:#0c1611;--card:#13221a;--tx:#e6f0ea;--mut:#9fb3a7;--line:#26392f;--ac:#4cc48a}:root[data-theme=light]{color-scheme:light}'
-       '*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--tx);font:16px/1.55 system-ui,sans-serif}'
-       '.langs{gap:10px;font-size:.9rem}main{max-width:760px;margin:auto;padding:16px}a{color:var(--ac)}nav{display:flex;gap:16px;flex-wrap:wrap}h1{font-size:1.6rem;line-height:1.25}'
-       'section{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:0 14px 14px;margin:16px 0}'
-       'table{width:100%;border-collapse:collapse;margin:8px 0;font-size:.95rem}td,th{border-bottom:1px solid var(--line);padding:6px 4px;text-align:right}'
-       'td:first-child,th:first-child{text-align:left}.btn{display:inline-block;background:var(--ac);color:var(--bg);padding:11px 18px;border-radius:9px;text-decoration:none;font-weight:600}'
-       '.mut{color:var(--mut);font-size:.9rem}.list{columns:2;padding-left:18px}.list li{margin:6px 0}</style>'
-       # the theme chosen in the calculator wins over the phone setting
-       '<script>try{var t=localStorage.getItem("hydro_theme");if(t==="dark"||t==="light")document.documentElement.setAttribute("data-theme",t)}catch(e){}</script>')
+STYLE = (':root{color-scheme:light;--bg:#eef6f0;--card:#fff;--tx:#12271c;--mut:#52675a;--line:#d3e5d9;--ac:#137348;--on:#fff;'
+         '--soft:#e3f3e8;--g1:rgba(92,205,128,.28);--g2:rgba(90,180,235,.22);--sh:0 8px 24px rgba(20,80,48,.09)}'
+         '@media(prefers-color-scheme:dark){:root:not([data-theme=light]){' + _DARK + '}}:root[data-theme=dark]{' + _DARK + '}'
+         '*{box-sizing:border-box}body{margin:0;min-height:100vh;color:var(--tx);font:16px/1.55 system-ui,sans-serif;'
+         'background:radial-gradient(circle at 0 0,var(--g1),transparent 45%),radial-gradient(circle at 100% 40%,var(--g2),transparent 45%),var(--bg) fixed}'
+         'main{max-width:760px;margin:auto;padding:16px}a{color:var(--ac)}a:focus-visible,button:focus-visible{outline:3px solid var(--ac);outline-offset:2px}'
+         'nav{display:flex;gap:8px;flex-wrap:wrap;margin:0 0 10px}nav a,nav b{padding:6px 13px;border-radius:99px;border:1px solid var(--line);'
+         'background:var(--card);text-decoration:none;font-size:.9rem;font-weight:500}nav a:hover{border-color:var(--ac)}'
+         '.langs{gap:6px}.langs a,.langs b{padding:3px 10px;font-size:.82rem}.langs b{background:var(--ac);border-color:var(--ac);color:var(--on)}'
+         'h1{font-size:clamp(1.6rem,6vw,2.3rem);line-height:1.15;letter-spacing:-.02em;margin:24px 0 8px}h1+p{color:var(--mut);margin:0 0 20px}'
+         'section{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:2px 16px 16px;margin:16px 0;box-shadow:var(--sh);overflow-x:auto}'
+         'h2{font-size:1.2rem}table{width:100%;border-collapse:collapse;margin:8px 0 14px;font-size:.95rem;font-variant-numeric:tabular-nums}'
+         'th{background:var(--soft);font-size:.85rem}td,th{border-bottom:1px solid var(--line);padding:8px 6px;text-align:right}'
+         'td:first-child,th:first-child{text-align:left}li{margin:6px 0}li::marker{color:var(--ac);font-weight:700}'
+         '.btn{display:inline-block;background:var(--ac);color:var(--on);padding:12px 20px;border-radius:12px;text-decoration:none;font-weight:600}'
+         '.btn:hover{filter:brightness(1.1)}.mut{color:var(--mut);font-size:.9rem}'
+         '.list{list-style:none;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(140px,1fr));gap:12px}.list li{margin:0;display:flex}'
+         '.list a{flex:1;display:flex;flex-direction:column;align-items:center;gap:8px;padding:18px 8px 14px;text-align:center;text-decoration:none;'
+         'color:var(--tx);font-weight:600;background:var(--card);border:1px solid var(--line);border-radius:18px;box-shadow:var(--sh);transition:border-color .15s,background .15s}'
+         '.list a:hover{border-color:var(--ac);background:var(--soft)}.ico{font-size:2rem;line-height:1;width:60px;height:60px;border-radius:50%;background:var(--soft);display:grid;place-items:center}'
+         '.theme{float:right;width:38px;height:38px;border-radius:50%;border:1px solid var(--line);background:var(--card);color:var(--tx);font-size:1.1rem;cursor:pointer;margin-left:8px}')
+
+SCRIPT = ('<script>(function(){var d=document.documentElement,k="hydro_theme";'
+          'try{var t=localStorage.getItem(k);if(t==="dark"||t==="light")d.setAttribute("data-theme",t)}catch(e){}'
+          'document.addEventListener("DOMContentLoaded",function(){var b=document.createElement("button"),m=matchMedia("(prefers-color-scheme:dark)");'
+          'function dark(){var a=d.getAttribute("data-theme");return a?a==="dark":m.matches}'
+          'function paint(){b.textContent=dark()?"\\u2600\\ufe0f":"\\ud83c\\udf19"}'
+          'b.type="button";b.className="theme";b.setAttribute("aria-label","Light / dark");'
+          'b.onclick=function(){var n=dark()?"light":"dark";d.setAttribute("data-theme",n);try{localStorage.setItem(k,n)}catch(e){}paint()};'
+          'paint();document.querySelector("main").prepend(b)})})()</script>')
+
+CSS = '<style>' + STYLE + '</style>' + SCRIPT
 
 
 def collect(out):
@@ -241,7 +261,7 @@ def shell(site, lang, path, title, desc, body, version):
                  '<meta property="og:image" content="%s/preview.png">') % (esc(title), esc(desc), url(lang), site.rstrip('/'))
     return ('<!doctype html><html lang="%s"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">'
             '<title>%s</title><meta name="description" content="%s"><meta name="app-version" content="%s">%s%s</head><body><main>%s</main></body></html>\n') % (
-        lang, esc(title), esc(desc), version, head, CSS + '<style>%s</style>' % GLOW, body)
+        lang, esc(title), esc(desc), version, head, CSS, body)
 
 
 def build(out, site, version, write):
@@ -266,7 +286,7 @@ def build(out, site, version, write):
                 t['mix'], ''.join('<li>%s</li>' % x for x in t['steps']), t['warn'], nav)
             write(os.path.join(out, prefix + 'crops', slug, 'index.html'),
                   shell(site, lang, 'crops/%s/' % slug, t['title'] % gen, t['desc'] % gen, body, version))
-        items = ''.join('<li><a href="%s/">%s %s</a></li>' % (slug, c[1], info(slug, lang)[0]) for slug, c in CROPS.items())
+        items = ''.join('<li><a href="%s/"><span class="ico" aria-hidden="true">%s</span>%s</a></li>' % (slug, c[1], info(slug, lang)[0]) for slug, c in CROPS.items())
         body = '<nav><a href="../">%s</a></nav>%s<h1>%s</h1><p>%s</p><ul class="list">%s</ul>' % (
             t['calc'], languages('../' + ('../' if prefix else ''), 'crops/'), t['idx'], t['idxd'], items)
         write(os.path.join(out, prefix + 'crops', 'index.html'), shell(site, lang, 'crops/', t['idx'], t['idxd'], body, version))
