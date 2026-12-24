@@ -192,7 +192,7 @@ const presetProfilesData = {
     strawberry_fruit: { targetElements: { n: 11.0, no3: 10.0, nh4: 1.0, p: 2.5, k: 17.0, ca: 9.5, mg: 3.0, s: 7.0, fe: 0.15, mn: 0.02, b: 0.015, zn: 0.015, cu: 0.005, mo: 0.002 }, fertilizers: fertSet('calciumNitrate', 'kristalonBrown', 'kristalonRed', 'magnesiumSulf', 'potassiumSulf', 'ironChelate') },
     salad: { targetElements: { n: 9.0, no3: 8.0, nh4: 1.0, p: 2.0, k: 13.0, ca: 8.0, mg: 2.5, s: 5.5, fe: 0.10, mn: 0.015, b: 0.01, zn: 0.01, cu: 0.004, mo: 0.0015 }, fertilizers: fertSet('calciumNitrate', 'kristalonBrown', 'kristalonRed', 'magnesiumSulf', 'ironChelate') },
     // greens:start
-    herb_basil: { targetElements: { n: 11.7, no3: 10.9, nh4: 0.8, p: 2.4, k: 16.4, ca: 7.0, mg: 1.9, s: 2.9, fe: 0.1, mn: 0.025, b: 0.016, zn: 0.013, cu: 0.0023, mo: 0.0024 }, range: { ec: [1.0, 1.6], ph: [5.5, 6.0] }, fertilizers: [
+    herb_basil: { targetElements: { n: 11.7, no3: 10.9, nh4: 0.8, p: 2.4, k: 16.4, ca: 7.0, mg: 1.9, s: 2.9, fe: 0.1, mn: 0.025, b: 0.016, zn: 0.013, cu: 0.005, mo: 0.0024 }, range: { ec: [1.0, 1.6], ph: [5.5, 6.0] }, fertilizers: [
             { key: "calciumNitrate", n: 15.5, no3: 14.4, nh4: 1.1, p: 0, k: 0, ca: 19, mg: 0, s: 0, fe: 0, mn: 0, b: 0, zn: 0, cu: 0, mo: 0, ecFactor: 1.15 },
             { key: "kristalonRed", n: 12.0, no3: 10.1, nh4: 1.9, p: 5.2, k: 29.9, ca: 0, mg: 0.6, s: 1.0, fe: 0.07, mn: 0.04, b: 0.025, zn: 0.025, cu: 0.01, mo: 0.004, ecFactor: 1.20 },
             { key: "potassiumNitrate", n: 13.5, no3: 13.5, nh4: 0, p: 0, k: 38.0, ca: 0, mg: 0, s: 0, fe: 0, mn: 0, b: 0, zn: 0, cu: 0, mo: 0, ecFactor: 1.30 },
@@ -200,7 +200,7 @@ const presetProfilesData = {
             { key: "magnesiumSulf",  n: 0, no3: 0, nh4: 0, p: 0, k: 0, ca: 0, mg: 9.6, s: 13, fe: 0, mn: 0, b: 0, zn: 0, cu: 0, mo: 0, ecFactor: 0.75 },
             { key: "ironChelate", n: 0, no3: 0, nh4: 0, p: 0, k: 0, ca: 0, mg: 0, s: 0, fe: 6, mn: 0, b: 0, zn: 0, cu: 0, mo: 0, ecFactor: 0.30 }
         ] },
-    herb_arugula: { targetElements: { n: 15.3, no3: 14.3, nh4: 1.0, p: 3.2, k: 21.4, ca: 9.2, mg: 2.4, s: 3.8, fe: 0.1, mn: 0.025, b: 0.016, zn: 0.013, cu: 0.0023, mo: 0.0024 }, range: { ec: [1.4, 1.8], ph: [5.5, 6.5] }, fertilizers: [
+    herb_arugula: { targetElements: { n: 15.3, no3: 14.3, nh4: 1.0, p: 3.2, k: 21.4, ca: 9.2, mg: 2.4, s: 3.8, fe: 0.1, mn: 0.025, b: 0.016, zn: 0.013, cu: 0.005, mo: 0.0024 }, range: { ec: [1.4, 1.8], ph: [5.5, 6.5] }, fertilizers: [
             { key: "calciumNitrate", n: 15.5, no3: 14.4, nh4: 1.1, p: 0, k: 0, ca: 19, mg: 0, s: 0, fe: 0, mn: 0, b: 0, zn: 0, cu: 0, mo: 0, ecFactor: 1.15 },
             { key: "kristalonRed", n: 12.0, no3: 10.1, nh4: 1.9, p: 5.2, k: 29.9, ca: 0, mg: 0.6, s: 1.0, fe: 0.07, mn: 0.04, b: 0.025, zn: 0.025, cu: 0.01, mo: 0.004, ecFactor: 1.20 },
             { key: "potassiumNitrate", n: 13.5, no3: 13.5, nh4: 0, p: 0, k: 38.0, ca: 0, mg: 0, s: 0, fe: 0, mn: 0, b: 0, zn: 0, cu: 0, mo: 0, ecFactor: 1.30 },
@@ -208,7 +208,7 @@ const presetProfilesData = {
             { key: "magnesiumSulf",  n: 0, no3: 0, nh4: 0, p: 0, k: 0, ca: 0, mg: 9.6, s: 13, fe: 0, mn: 0, b: 0, zn: 0, cu: 0, mo: 0, ecFactor: 0.75 },
             { key: "ironChelate", n: 0, no3: 0, nh4: 0, p: 0, k: 0, ca: 0, mg: 0, s: 0, fe: 6, mn: 0, b: 0, zn: 0, cu: 0, mo: 0, ecFactor: 0.30 }
         ] },
-    herb_spinach: { targetElements: { n: 20.6, no3: 19.2, nh4: 1.4, p: 4.2, k: 28.8, ca: 12.3, mg: 3.3, s: 5.1, fe: 0.1, mn: 0.025, b: 0.016, zn: 0.013, cu: 0.0023, mo: 0.0024 }, range: { ec: [1.8, 2.3], ph: [6.0, 7.0] }, fertilizers: [
+    herb_spinach: { targetElements: { n: 20.6, no3: 19.2, nh4: 1.4, p: 4.2, k: 28.8, ca: 12.3, mg: 3.3, s: 5.1, fe: 0.1, mn: 0.025, b: 0.016, zn: 0.013, cu: 0.005, mo: 0.0024 }, range: { ec: [1.8, 2.3], ph: [6.0, 7.0] }, fertilizers: [
             { key: "calciumNitrate", n: 15.5, no3: 14.4, nh4: 1.1, p: 0, k: 0, ca: 19, mg: 0, s: 0, fe: 0, mn: 0, b: 0, zn: 0, cu: 0, mo: 0, ecFactor: 1.15 },
             { key: "kristalonRed", n: 12.0, no3: 10.1, nh4: 1.9, p: 5.2, k: 29.9, ca: 0, mg: 0.6, s: 1.0, fe: 0.07, mn: 0.04, b: 0.025, zn: 0.025, cu: 0.01, mo: 0.004, ecFactor: 1.20 },
             { key: "potassiumNitrate", n: 13.5, no3: 13.5, nh4: 0, p: 0, k: 38.0, ca: 0, mg: 0, s: 0, fe: 0, mn: 0, b: 0, zn: 0, cu: 0, mo: 0, ecFactor: 1.30 },
@@ -216,7 +216,7 @@ const presetProfilesData = {
             { key: "magnesiumSulf",  n: 0, no3: 0, nh4: 0, p: 0, k: 0, ca: 0, mg: 9.6, s: 13, fe: 0, mn: 0, b: 0, zn: 0, cu: 0, mo: 0, ecFactor: 0.75 },
             { key: "ironChelate", n: 0, no3: 0, nh4: 0, p: 0, k: 0, ca: 0, mg: 0, s: 0, fe: 6, mn: 0, b: 0, zn: 0, cu: 0, mo: 0, ecFactor: 0.30 }
         ] },
-    herb_parsley: { targetElements: { n: 20.0, no3: 18.6, nh4: 1.3, p: 4.1, k: 27.9, ca: 12.0, mg: 3.2, s: 4.9, fe: 0.1, mn: 0.025, b: 0.016, zn: 0.013, cu: 0.0023, mo: 0.0024 }, range: { ec: [1.8, 2.2], ph: [6.0, 6.5] }, fertilizers: [
+    herb_parsley: { targetElements: { n: 20.0, no3: 18.6, nh4: 1.3, p: 4.1, k: 27.9, ca: 12.0, mg: 3.2, s: 4.9, fe: 0.1, mn: 0.025, b: 0.016, zn: 0.013, cu: 0.005, mo: 0.0024 }, range: { ec: [1.8, 2.2], ph: [6.0, 6.5] }, fertilizers: [
             { key: "calciumNitrate", n: 15.5, no3: 14.4, nh4: 1.1, p: 0, k: 0, ca: 19, mg: 0, s: 0, fe: 0, mn: 0, b: 0, zn: 0, cu: 0, mo: 0, ecFactor: 1.15 },
             { key: "kristalonRed", n: 12.0, no3: 10.1, nh4: 1.9, p: 5.2, k: 29.9, ca: 0, mg: 0.6, s: 1.0, fe: 0.07, mn: 0.04, b: 0.025, zn: 0.025, cu: 0.01, mo: 0.004, ecFactor: 1.20 },
             { key: "potassiumNitrate", n: 13.5, no3: 13.5, nh4: 0, p: 0, k: 38.0, ca: 0, mg: 0, s: 0, fe: 0, mn: 0, b: 0, zn: 0, cu: 0, mo: 0, ecFactor: 1.30 },
@@ -224,7 +224,7 @@ const presetProfilesData = {
             { key: "magnesiumSulf",  n: 0, no3: 0, nh4: 0, p: 0, k: 0, ca: 0, mg: 9.6, s: 13, fe: 0, mn: 0, b: 0, zn: 0, cu: 0, mo: 0, ecFactor: 0.75 },
             { key: "ironChelate", n: 0, no3: 0, nh4: 0, p: 0, k: 0, ca: 0, mg: 0, s: 0, fe: 6, mn: 0, b: 0, zn: 0, cu: 0, mo: 0, ecFactor: 0.30 }
         ] },
-    herb_dill: { targetElements: { n: 15.3, no3: 14.3, nh4: 1.0, p: 3.2, k: 21.4, ca: 9.2, mg: 2.4, s: 3.8, fe: 0.1, mn: 0.025, b: 0.016, zn: 0.013, cu: 0.0023, mo: 0.0024 }, range: { ec: [1.4, 1.8], ph: [5.5, 6.5] }, fertilizers: [
+    herb_dill: { targetElements: { n: 15.3, no3: 14.3, nh4: 1.0, p: 3.2, k: 21.4, ca: 9.2, mg: 2.4, s: 3.8, fe: 0.1, mn: 0.025, b: 0.016, zn: 0.013, cu: 0.005, mo: 0.0024 }, range: { ec: [1.4, 1.8], ph: [5.5, 6.5] }, fertilizers: [
             { key: "calciumNitrate", n: 15.5, no3: 14.4, nh4: 1.1, p: 0, k: 0, ca: 19, mg: 0, s: 0, fe: 0, mn: 0, b: 0, zn: 0, cu: 0, mo: 0, ecFactor: 1.15 },
             { key: "kristalonRed", n: 12.0, no3: 10.1, nh4: 1.9, p: 5.2, k: 29.9, ca: 0, mg: 0.6, s: 1.0, fe: 0.07, mn: 0.04, b: 0.025, zn: 0.025, cu: 0.01, mo: 0.004, ecFactor: 1.20 },
             { key: "potassiumNitrate", n: 13.5, no3: 13.5, nh4: 0, p: 0, k: 38.0, ca: 0, mg: 0, s: 0, fe: 0, mn: 0, b: 0, zn: 0, cu: 0, mo: 0, ecFactor: 1.30 },
@@ -232,7 +232,7 @@ const presetProfilesData = {
             { key: "magnesiumSulf",  n: 0, no3: 0, nh4: 0, p: 0, k: 0, ca: 0, mg: 9.6, s: 13, fe: 0, mn: 0, b: 0, zn: 0, cu: 0, mo: 0, ecFactor: 0.75 },
             { key: "ironChelate", n: 0, no3: 0, nh4: 0, p: 0, k: 0, ca: 0, mg: 0, s: 0, fe: 6, mn: 0, b: 0, zn: 0, cu: 0, mo: 0, ecFactor: 0.30 }
         ] },
-    herb_cilantro: { targetElements: { n: 15.3, no3: 14.3, nh4: 1.0, p: 3.2, k: 21.4, ca: 9.2, mg: 2.4, s: 3.8, fe: 0.1, mn: 0.025, b: 0.016, zn: 0.013, cu: 0.0023, mo: 0.0024 }, range: { ec: [1.4, 1.8], ph: [6.0, 6.5] }, fertilizers: [
+    herb_cilantro: { targetElements: { n: 15.3, no3: 14.3, nh4: 1.0, p: 3.2, k: 21.4, ca: 9.2, mg: 2.4, s: 3.8, fe: 0.1, mn: 0.025, b: 0.016, zn: 0.013, cu: 0.005, mo: 0.0024 }, range: { ec: [1.4, 1.8], ph: [6.0, 6.5] }, fertilizers: [
             { key: "calciumNitrate", n: 15.5, no3: 14.4, nh4: 1.1, p: 0, k: 0, ca: 19, mg: 0, s: 0, fe: 0, mn: 0, b: 0, zn: 0, cu: 0, mo: 0, ecFactor: 1.15 },
             { key: "kristalonRed", n: 12.0, no3: 10.1, nh4: 1.9, p: 5.2, k: 29.9, ca: 0, mg: 0.6, s: 1.0, fe: 0.07, mn: 0.04, b: 0.025, zn: 0.025, cu: 0.01, mo: 0.004, ecFactor: 1.20 },
             { key: "potassiumNitrate", n: 13.5, no3: 13.5, nh4: 0, p: 0, k: 38.0, ca: 0, mg: 0, s: 0, fe: 0, mn: 0, b: 0, zn: 0, cu: 0, mo: 0, ecFactor: 1.30 },
@@ -240,7 +240,7 @@ const presetProfilesData = {
             { key: "magnesiumSulf",  n: 0, no3: 0, nh4: 0, p: 0, k: 0, ca: 0, mg: 9.6, s: 13, fe: 0, mn: 0, b: 0, zn: 0, cu: 0, mo: 0, ecFactor: 0.75 },
             { key: "ironChelate", n: 0, no3: 0, nh4: 0, p: 0, k: 0, ca: 0, mg: 0, s: 0, fe: 6, mn: 0, b: 0, zn: 0, cu: 0, mo: 0, ecFactor: 0.30 }
         ] },
-    herb_mint: { targetElements: { n: 22.2, no3: 20.7, nh4: 1.5, p: 4.6, k: 31.1, ca: 13.3, mg: 3.6, s: 5.5, fe: 0.1, mn: 0.025, b: 0.016, zn: 0.013, cu: 0.0023, mo: 0.0024 }, range: { ec: [2.0, 2.4], ph: [5.5, 6.5] }, fertilizers: [
+    herb_mint: { targetElements: { n: 22.2, no3: 20.7, nh4: 1.5, p: 4.6, k: 31.1, ca: 13.3, mg: 3.6, s: 5.5, fe: 0.1, mn: 0.025, b: 0.016, zn: 0.013, cu: 0.005, mo: 0.0024 }, range: { ec: [2.0, 2.4], ph: [5.5, 6.5] }, fertilizers: [
             { key: "calciumNitrate", n: 15.5, no3: 14.4, nh4: 1.1, p: 0, k: 0, ca: 19, mg: 0, s: 0, fe: 0, mn: 0, b: 0, zn: 0, cu: 0, mo: 0, ecFactor: 1.15 },
             { key: "kristalonRed", n: 12.0, no3: 10.1, nh4: 1.9, p: 5.2, k: 29.9, ca: 0, mg: 0.6, s: 1.0, fe: 0.07, mn: 0.04, b: 0.025, zn: 0.025, cu: 0.01, mo: 0.004, ecFactor: 1.20 },
             { key: "potassiumNitrate", n: 13.5, no3: 13.5, nh4: 0, p: 0, k: 38.0, ca: 0, mg: 0, s: 0, fe: 0, mn: 0, b: 0, zn: 0, cu: 0, mo: 0, ecFactor: 1.30 },
