@@ -3390,3 +3390,14 @@ document.addEventListener('change', function (e) {
         i.dispatchEvent(new Event('input', { bubbles: true }));
     }
 }, true);
+
+// A link from a plant page (?crop=herb_basil) opens the calculator with that profile and fitted rates.
+window.addEventListener('load', () => setTimeout(() => {
+    const key = new URLSearchParams(location.search).get('crop');
+    if (!key || !Object.prototype.hasOwnProperty.call(presetProfilesData, key)) return;
+    document.getElementById('presetProfile').value = key;
+    applyPresetProfile();
+    autoFitNorms();
+    scheduleDashboard();
+    try { history.replaceState(null, '', location.pathname + location.hash); } catch (e) {}
+}, 0));
