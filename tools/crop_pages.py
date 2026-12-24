@@ -152,6 +152,12 @@ def info(slug, lang):
     c, i = CROPS[slug], ('uk', 'ru').index(lang)
     return c[2][i], c[3][i], c[4][i]
 
+# the same background glow as the calculator's dark theme (chosen on the site, or taken from the phone)
+GLOW = (':root[data-theme=dark] body{background:#08110d}:root[data-theme=dark] body::before{content:"";position:fixed;inset:-10%;z-index:-1;pointer-events:none;background:radial-gradient(circle at 8% 30%,rgba(46,214,132,.42),transparent 38%),radial-gradient(circle at 92% 55%,rgba(48,170,235,.36),transparent 40%),radial-gradient(circle at 40% 100%,rgba(150,230,90,.26),transparent 42%);animation:glow 18s ease-in-out infinite alternate}:root[data-theme=dark] section{background:rgba(17,32,25,.78);border-color:rgba(85,199,140,.26);box-shadow:0 0 34px rgba(46,214,132,.22),0 10px 28px rgba(0,0,0,.35)}'
+        '@media(prefers-color-scheme:dark){:root:not([data-theme=light]) body{background:#08110d}:root:not([data-theme=light]) body::before{content:"";position:fixed;inset:-10%;z-index:-1;pointer-events:none;background:radial-gradient(circle at 8% 30%,rgba(46,214,132,.42),transparent 38%),radial-gradient(circle at 92% 55%,rgba(48,170,235,.36),transparent 40%),radial-gradient(circle at 40% 100%,rgba(150,230,90,.26),transparent 42%);animation:glow 18s ease-in-out infinite alternate}:root:not([data-theme=light]) section{background:rgba(17,32,25,.78);border-color:rgba(85,199,140,.26);box-shadow:0 0 34px rgba(46,214,132,.22),0 10px 28px rgba(0,0,0,.35)}}'
+        '@keyframes glow{from{transform:translate3d(-2%,-1%,0)}to{transform:translate3d(3%,2%,0) scale(1.08)}}'
+        '@media(prefers-reduced-motion:reduce){body::before{animation:none!important}}')
+
 CSS = ('<style>:root{color-scheme:light dark;--bg:#f4f7f5;--card:#fff;--tx:#14231b;--mut:#55665c;--line:#d9e4dd;--ac:#17734a}'
        '@media(prefers-color-scheme:dark){:root:not([data-theme=light]){--bg:#0c1611;--card:#13221a;--tx:#e6f0ea;--mut:#9fb3a7;--line:#26392f;--ac:#4cc48a}}:root[data-theme=dark]{color-scheme:dark;--bg:#0c1611;--card:#13221a;--tx:#e6f0ea;--mut:#9fb3a7;--line:#26392f;--ac:#4cc48a}:root[data-theme=light]{color-scheme:light}'
        '*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--tx);font:16px/1.55 system-ui,sans-serif}'
@@ -235,7 +241,7 @@ def shell(site, lang, path, title, desc, body, version):
                  '<meta property="og:image" content="%s/preview.png">') % (esc(title), esc(desc), url(lang), site.rstrip('/'))
     return ('<!doctype html><html lang="%s"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">'
             '<title>%s</title><meta name="description" content="%s"><meta name="app-version" content="%s">%s%s</head><body><main>%s</main></body></html>\n') % (
-        lang, esc(title), esc(desc), version, head, CSS, body)
+        lang, esc(title), esc(desc), version, head, CSS + '<style>%s</style>' % GLOW, body)
 
 
 def build(out, site, version, write):
