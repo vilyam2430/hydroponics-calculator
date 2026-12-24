@@ -2476,3 +2476,9 @@ body.ec-menu-open .tip-box { display: none !important; }
 /* ---------- 2.9.1: longer pointer on tooltips ---------- */
 html body .tip-box::after { width: 16px; height: 20px; margin-left: -8px; bottom: -20px; border: 0; transform: none; background: #2fbf71; clip-path: polygon(0 0, 100% 0, 50% 100%); }
 html body .tip-box.below::after { top: -20px; bottom: auto; border: 0; clip-path: polygon(50% 0, 100% 100%, 0 100%); }
+
+
+/* ---------- 2.14.0: dark theme: lighter weights, sharper text, readable delete button ---------- */
+:root[data-theme="dark"] body :not(h1):not(h2):not(h3):not(.figure):not(.readout-value):not(.readout-value *) { font-weight: 400; }
+:root[data-theme="dark"] body :is(h1, h2, h3, .figure, .readout-value, b, strong, th, button, .stat-value, .comp-val) { font-weight: 500; text-shadow: none; }
+:root[data-theme="dark"] body .btn-danger-action { background: #b3362c !important; color: #fff !important; border-color: #d85a50 !important; }

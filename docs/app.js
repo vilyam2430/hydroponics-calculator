@@ -1982,6 +1982,7 @@ function renderWaterTopUp(ctx, recipe) {
     const unitG = t('unitG');
     document.getElementById('waterAddNeededDisplay').textContent = (waterToAdd >= 0 ? waterToAdd.toFixed(1) : "0.0") + ` ${unitL}`;
     document.getElementById('waterNewVolDisplay').textContent = waterTargetVol.toFixed(1);
+    document.getElementById('displayTargetEcLabel').textContent = fmtEc(waterTargetEc);
 
     let waterListHtml = '';
     if (waterToAdd > 0) {
@@ -3379,3 +3380,13 @@ new MutationObserver(() => useDecimalKeypad(document)).observe(document.body, { 
     updateEcUnitUi = function () { update(); paint(); };
     paint();
 })();
+
+
+// Volumes, concentrations and grams cannot be negative: a typed minus is reset to zero.
+document.addEventListener('change', function (e) {
+    const i = e.target;
+    if (i && i.type === 'number' && !/^log/.test(i.id) && parseFloat(i.value) < 0) {   // the diary reports its own errors
+        i.value = 0;
+        i.dispatchEvent(new Event('input', { bubbles: true }));
+    }
+}, true);
