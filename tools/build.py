@@ -175,9 +175,10 @@ def build_page(src_html, lang, d, args, rel_root):
     boot = '<script>window.__LANG__=%s;window.__ROOT__=%s;</script>' % (json.dumps(lang), json.dumps(rel_root))
     nav = ' '.join('<a href="%s%s" hreflang="%s"%s>%s</a>' % (
         rel_root, '' if l == 'uk' else l + '/', l, ' aria-current="page"' if l == lang else '', NAMES[l]) for l in LANGS)
-    # link to the plant pages, only in the single-language site builds that have them
-    if rel_root and lang in ('uk', 'ru'):
-        label = {'uk': 'Розчини за культурами', 'ru': 'Растворы по культурам'}[lang]
+    # link to the plant pages (the single-file build has none)
+    if rel_root:
+        label = {'uk': 'Розчини за культурами', 'ru': 'Растворы по культурам', 'en': 'Solutions by crop', 'fr': 'Solutions par culture',
+                 'de': 'Lösungen nach Kultur', 'es': 'Soluciones por cultivo'}[lang]
         out = out.replace('{{LANG_LINKS}}', '<a href="crops/"><b>%s</b></a> ' % label + '{{LANG_LINKS}}')
     out = (out.replace('{{ROOT}}', rel_root).replace('{{HREFLANG}}', hreflang)
               .replace('{{LANG_BOOT}}', boot).replace('{{LANG_LINKS}}', nav)
@@ -437,7 +438,7 @@ def main():
     write(os.path.join(args.out, 'sw.js'), sw)
     write(os.path.join(args.out, 'version.json'), json.dumps({'version': APP['version'], 'build': ver, 'date': APP['date']}))
 
-    # one page per plant (ru, uk)
+    # one page per plant and language
     import crop_pages
     crop_paths = crop_pages.build(args.out, args.site, APP['version'], write)
 
@@ -454,6 +455,7 @@ def main():
         for path in crop_paths:
             for l, prefix in crop_pages.LANGS.items():
                 alts = ''.join('<xhtml:link rel="alternate" hreflang="%s" href="%s%s%s"/>' % (x, base, p, path) for x, p in crop_pages.LANGS.items())
+                alts += '<xhtml:link rel="alternate" hreflang="x-default" href="%sen/%s"/>' % (base, path)
                 urls.append('  <url><loc>%s%s%s</loc>%s</url>' % (base, prefix, path, alts))
         write(os.path.join(args.out, 'sitemap.xml'),
               '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">\n' + '\n'.join(urls) + '\n</urlset>\n')

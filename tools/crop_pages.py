@@ -1,8 +1,9 @@
-"""Static per-plant pages (ru, uk). Every number is read from the freshly built calculator, so pages never drift from it."""
+"""Static per-plant pages (all site languages). Every number is read from the freshly built calculator, so pages never drift from it."""
 import functools, html, http.server, json, os, threading
 from playwright.sync_api import sync_playwright
 
-LANGS = {'uk': '', 'ru': 'ru/'}
+LANGS = {'uk': '', 'ru': 'ru/', 'en': 'en/', 'fr': 'fr/', 'de': 'de/', 'es': 'es/'}
+NAMES = {'uk': 'Українська', 'ru': 'Русский', 'en': 'English', 'fr': 'Français', 'de': 'Deutsch', 'es': 'Español'}
 ELEMENTS = [('n', 'N'), ('p', 'P'), ('k', 'K'), ('ca', 'Ca'), ('mg', 'Mg'), ('s', 'S'), ('fe', 'Fe'),
             ('mn', 'Mn'), ('b', 'B'), ('zn', 'Zn'), ('cu', 'Cu'), ('mo', 'Mo')]
 
@@ -64,23 +65,103 @@ T = {
         'ec': 'Розрахунковий EC', 'ph': 'pH', 'open': 'Порахувати на свій об’єм', 'off': 'Відхилення понад 25 %% від цілі: %s.', 'mix': 'Як замішувати',
         'steps': ['Налийте у бак приблизно 3/4 води.', 'Кожне добриво розчиніть окремо і вливайте по черзі, перемішуючи.', 'Не змішуйте концентрати кальцієвої селітри з сульфатами та фосфатами.', 'Долийте воду до потрібного об’єму, виміряйте EC і pH та за потреби скоригуйте pH.'],
         'warn': 'Розрахунок орієнтовний і зроблений для води без кальцію та магнію. Якщо ваша вода жорстка, вкажіть це в калькуляторі. Мікродози зважуйте на точних вагах (0,01 г) або робіть концентрат.',
-        'all': 'Усі культури', 'calc': 'Калькулятор', 'idx': 'Розчини для гідропоніки за культурами', 'idxd': 'Склад і дозування поживного розчину для овочів, зелені, ягід і цитрусових.', 'other': 'Українська', 'link': 'Розчини за культурами'},
+        'all': 'Усі культури', 'calc': 'Калькулятор', 'idx': 'Розчини для гідропоніки за культурами', 'idxd': 'Склад і дозування поживного розчину для овочів, зелені, ягід і цитрусових.', 'link': 'Розчини за культурами'},
  'ru': {'title': 'Раствор для %s на гидропонике: состав и дозировка', 'desc': 'Сколько граммов удобрений нужно на 10 и 100 л раствора для %s: состав в мг/л, EC и pH. Бесплатный калькулятор.',
         'h1': 'Раствор для %s на гидропонике', 'fert': 'Удобрение', 'g10': 'г на 10 л', 'g100': 'г на 100 л', 'el': 'Элемент', 'target': 'Цель, мг/л', 'got': 'Получится, мг/л',
         'ec': 'Расчётный EC', 'ph': 'pH', 'open': 'Посчитать на свой объём', 'off': 'Отклонение больше 25 %% от цели: %s.', 'mix': 'Как замешивать',
         'steps': ['Налейте в бак примерно 3/4 воды.', 'Каждое удобрение растворите отдельно и вливайте по очереди, перемешивая.', 'Не смешивайте концентраты кальциевой селитры с сульфатами и фосфатами.', 'Долейте воду до нужного объёма, измерьте EC и pH и при необходимости скорректируйте pH.'],
         'warn': 'Расчёт ориентировочный и сделан для воды без кальция и магния. Если ваша вода жёсткая, укажите это в калькуляторе. Микродозы взвешивайте на точных весах (0,01 г) или делайте концентрат.',
-        'all': 'Все культуры', 'calc': 'Калькулятор', 'idx': 'Растворы для гидропоники по культурам', 'idxd': 'Состав и дозировка питательного раствора для овощей, зелени, ягод и цитрусовых.', 'other': 'Русский', 'link': 'Растворы по культурам'},
+        'all': 'Все культуры', 'calc': 'Калькулятор', 'idx': 'Растворы для гидропоники по культурам', 'idxd': 'Состав и дозировка питательного раствора для овощей, зелени, ягод и цитрусовых.', 'link': 'Растворы по культурам'},
 }
 
+# name, "solution for ..." form, note
+EXTRA = {'en': {'cucumber': ('Cucumber', 'cucumbers', 'Cucumbers grow fast and drink a lot, so check the reservoir level and EC daily. Potassium demand rises during fruiting.'),
+  'tomato': ('Tomato', 'tomatoes', 'Blossom end rot is often linked to a lack of calcium in the fruit, including from uneven water supply. Do not let the roots dry out.'),
+  'pepper': ('Pepper', 'peppers', 'Peppers grow more slowly than cucumbers. Watch that EC does not build up in the reservoir: top up with water when needed.'),
+  'strawberry': ('Strawberry', 'strawberries', 'Strawberries are sensitive to salt build-up, so do not raise the concentration too far. The crown should not sit in water.'),
+  'lettuce': ('Lettuce', 'lettuce', 'Lettuce needs a weaker solution than fruiting crops. Tip burn appears more often in warm conditions and at high EC.'),
+  'basil': ('Basil', 'basil', 'Basil likes warmth: do not chill the roots or leaves. Regular pinching of the tips gives a bushier plant.'),
+  'arugula': ('Arugula', 'arugula', 'Arugula grows fast. In hot weather it bolts earlier and the leaves turn more bitter.'),
+  'spinach': ('Spinach', 'spinach', 'Spinach prefers cool conditions. Heat and long days make it bolt quickly.'),
+  'parsley': ('Parsley', 'parsley', 'Parsley seeds germinate slowly, sometimes over several weeks. When harvesting, leave the young leaves in the centre.'),
+  'dill': ('Dill', 'dill', 'Dill does not like transplanting, so sow it straight into the medium where it will grow.'),
+  'cilantro': ('Cilantro', 'cilantro', 'Cilantro quickly starts to flower in heat. Sow again every few weeks for a steady supply.'),
+  'mint': ('Mint', 'mint', 'Mint has vigorous rhizomes: keep it in its own container. Sources disagree on the best solution.'),
+  'lemon': ('Lemon', 'lemon trees', 'Lemon grows slowly and reacts to feeding changes with a delay. The root collar must not be submerged.'),
+  'lime': ('Lime', 'lime trees', 'Lime likes more warmth than lemon. Give it plenty of light and air around the roots.'),
+  'watermelon': ('Watermelon and melon', 'watermelon and melon', 'Melons need warmth, lots of light and a support or net for the heavy fruit.'),
+  'banana': ('Banana', 'bananas', 'Bananas use a lot of water and potassium and need a large container, warmth and space.')},
+ 'fr': {'cucumber': ('Concombre', 'le concombre', 'Le concombre pousse vite et boit beaucoup : vérifiez chaque jour le niveau et l’EC du réservoir. Les besoins en potassium augmentent pendant la fructification.'),
+  'tomato': ('Tomate', 'la tomate', 'La nécrose apicale est souvent liée à un manque de calcium dans le fruit, notamment à cause d’un arrosage irrégulier. Ne laissez pas les racines sécher.'),
+  'pepper': ('Poivron', 'le poivron', 'Le poivron pousse plus lentement que le concombre. Évitez que l’EC s’accumule dans le réservoir : complétez avec de l’eau si besoin.'),
+  'strawberry': ('Fraisier', 'le fraisier', 'Le fraisier est sensible à la salinité : ne concentrez pas trop la solution. Le collet ne doit pas rester dans l’eau.'),
+  'lettuce': ('Laitue', 'la laitue', 'La laitue demande une solution plus faible que les légumes-fruits. La brûlure du bord des feuilles apparaît plus souvent à la chaleur et avec une EC élevée.'),
+  'basil': ('Basilic', 'le basilic', 'Le basilic aime la chaleur : ne refroidissez ni les racines ni les feuilles. Un pincement régulier donne un plant plus touffu.'),
+  'arugula': ('Roquette', 'la roquette', 'La roquette pousse vite. À la chaleur, elle monte plus tôt en graines et devient plus amère.'),
+  'spinach': ('Épinard', 'l’épinard', 'L’épinard préfère la fraîcheur. La chaleur et les jours longs le font vite monter en graines.'),
+  'parsley': ('Persil', 'le persil', 'Les graines de persil germent lentement, parfois en plusieurs semaines. À la récolte, laissez les jeunes feuilles au centre.'),
+  'dill': ('Aneth', 'l’aneth', 'L’aneth supporte mal le repiquage : semez-le directement dans son substrat définitif.'),
+  'cilantro': ('Coriandre', 'la coriandre', 'La coriandre fleurit vite à la chaleur. Semez à nouveau toutes les quelques semaines.'),
+  'mint': ('Menthe', 'la menthe', 'La menthe a des rhizomes vigoureux : gardez-la dans un bac séparé. Les sources divergent sur la solution idéale.'),
+  'lemon': ('Citronnier', 'le citronnier', 'Le citronnier pousse lentement et réagit avec retard aux changements de nutrition. Le collet ne doit pas être immergé.'),
+  'lime': ('Limettier', 'le limettier', 'Le limettier aime plus de chaleur que le citronnier. Offrez-lui beaucoup de lumière et de l’air aux racines.'),
+  'watermelon': ('Pastèque et melon', 'la pastèque et le melon', 'Il leur faut de la chaleur, beaucoup de lumière et un support ou un filet pour les fruits lourds.'),
+  'banana': ('Bananier', 'le bananier', 'Le bananier consomme beaucoup d’eau et de potassium et demande un grand bac, de la chaleur et de la place.')},
+ 'de': {'cucumber': ('Gurke', 'Gurken', 'Gurken wachsen schnell und trinken viel, prüfen Sie daher täglich Füllstand und EC im Tank. In der Fruchtphase steigt der Kaliumbedarf.'),
+  'tomato': ('Tomate', 'Tomaten', 'Blütenendfäule hängt oft mit Calciummangel in der Frucht zusammen, auch durch ungleichmäßige Wasserversorgung. Lassen Sie die Wurzeln nicht austrocknen.'),
+  'pepper': ('Paprika', 'Paprika', 'Paprika wächst langsamer als Gurken. Achten Sie darauf, dass sich die EC im Tank nicht erhöht: bei Bedarf Wasser nachfüllen.'),
+  'strawberry': ('Erdbeere', 'Erdbeeren', 'Erdbeeren sind salzempfindlich, erhöhen Sie die Konzentration daher nicht zu stark. Das Herz der Pflanze darf nicht im Wasser stehen.'),
+  'lettuce': ('Salat', 'Salat', 'Salat braucht eine schwächere Lösung als Fruchtgemüse. Blattrandnekrosen treten bei Wärme und hoher EC häufiger auf.'),
+  'basil': ('Basilikum', 'Basilikum', 'Basilikum mag Wärme: Wurzeln und Blätter nicht unterkühlen. Regelmäßiges Entspitzen macht die Pflanze buschiger.'),
+  'arugula': ('Rucola', 'Rucola', 'Rucola wächst schnell. Bei Hitze schießt er früher und die Blätter werden bitterer.'),
+  'spinach': ('Spinat', 'Spinat', 'Spinat mag es kühl. Hitze und lange Tage lassen ihn schnell schießen.'),
+  'parsley': ('Petersilie', 'Petersilie', 'Petersiliensamen keimen langsam, manchmal erst nach Wochen. Beim Ernten die jungen Blätter in der Mitte stehen lassen.'),
+  'dill': ('Dill', 'Dill', 'Dill verträgt das Umpflanzen schlecht, säen Sie ihn direkt in das endgültige Substrat.'),
+  'cilantro': ('Koriander', 'Koriander', 'Koriander blüht bei Hitze schnell. Für stetige Ernte alle paar Wochen neu säen.'),
+  'mint': ('Minze', 'Minze', 'Minze hat kräftige Ausläufer: halten Sie sie in einem eigenen Gefäß. Die Quellen zur besten Lösung sind uneinig.'),
+  'lemon': ('Zitrone', 'Zitronenbäume', 'Zitronen wachsen langsam und reagieren verzögert auf Änderungen der Düngung. Der Wurzelhals darf nicht unter Wasser stehen.'),
+  'lime': ('Limette', 'Limettenbäume', 'Die Limette braucht mehr Wärme als die Zitrone. Sorgen Sie für viel Licht und Luft an den Wurzeln.'),
+  'watermelon': ('Wassermelone und Melone', 'Wassermelonen und Melonen', 'Melonen brauchen Wärme, viel Licht und eine Stütze oder ein Netz für die schweren Früchte.'),
+  'banana': ('Banane', 'Bananen', 'Bananen verbrauchen viel Wasser und Kalium und brauchen ein großes Gefäß, Wärme und Platz.')},
+ 'es': {'cucumber': ('Pepino', 'pepino', 'El pepino crece rápido y bebe mucho: revise cada día el nivel y la EC del depósito. En la fructificación aumenta la demanda de potasio.'),
+  'tomato': ('Tomate', 'tomate', 'La podredumbre apical suele relacionarse con la falta de calcio en el fruto, entre otras causas por un riego irregular. No deje secar las raíces.'),
+  'pepper': ('Pimiento', 'pimiento', 'El pimiento crece más despacio que el pepino. Vigile que la EC no se acumule en el depósito: añada agua si es necesario.'),
+  'strawberry': ('Fresa', 'fresa', 'La fresa es sensible a la salinidad, así que no suba demasiado la concentración. La corona no debe quedar en el agua.'),
+  'lettuce': ('Lechuga', 'lechuga', 'La lechuga necesita una solución más suave que los cultivos de fruto. La quemadura del borde aparece más con calor y EC alta.'),
+  'basil': ('Albahaca', 'albahaca', 'A la albahaca le gusta el calor: no enfríe las raíces ni las hojas. Despuntarla con regularidad la hace más frondosa.'),
+  'arugula': ('Rúcula', 'rúcula', 'La rúcula crece rápido. Con calor se espiga antes y las hojas amargan más.'),
+  'spinach': ('Espinaca', 'espinaca', 'La espinaca prefiere el fresco. El calor y los días largos la hacen espigar pronto.'),
+  'parsley': ('Perejil', 'perejil', 'Las semillas de perejil germinan despacio, a veces en varias semanas. Al cosechar, deje las hojas jóvenes del centro.'),
+  'dill': ('Eneldo', 'eneldo', 'El eneldo tolera mal el trasplante: siémbrelo directamente en el sustrato definitivo.'),
+  'cilantro': ('Cilantro', 'cilantro', 'El cilantro florece pronto con calor. Vuelva a sembrar cada pocas semanas.'),
+  'mint': ('Menta', 'menta', 'La menta tiene rizomas vigorosos: manténgala en un recipiente aparte. Las fuentes no coinciden sobre la solución ideal.'),
+  'lemon': ('Limonero', 'limonero', 'El limonero crece despacio y responde con retraso a los cambios de nutrición. El cuello de la raíz no debe quedar sumergido.'),
+  'lime': ('Limero', 'limero', 'El limero quiere más calor que el limonero. Dele mucha luz y aire en las raíces.'),
+  'watermelon': ('Sandía y melón', 'sandía y melón', 'Necesitan calor, mucha luz y un soporte o red para los frutos pesados.'),
+  'banana': ('Banano', 'banano', 'El banano consume mucha agua y potasio y necesita un recipiente grande, calor y espacio.')}}
+UI = {'en': {'title': 'Hydroponic nutrient solution for %s: recipe and dosage', 'desc': 'Grams of fertilizer per 10 and 100 L of nutrient solution for %s: mg/L profile, EC and pH. Free calculator.', 'h1': 'Nutrient solution for %s', 'fert': 'Fertilizer', 'g10': 'g per 10 L', 'g100': 'g per 100 L', 'el': 'Element', 'target': 'Target, mg/L', 'got': 'Result, mg/L', 'ec': 'Estimated EC', 'ph': 'pH', 'open': 'Calculate for your volume', 'off': 'More than 25 %% off target: %s.', 'mix': 'How to mix', 'steps': ['Fill the reservoir about 3/4 full of water.', 'Dissolve each fertilizer separately and add them one by one, stirring.', 'Do not mix concentrates of calcium nitrate with sulfates or phosphates.', 'Top up to the final volume, measure EC and pH, and adjust pH if needed.'], 'warn': 'The figures are estimates for water without calcium and magnesium. If your water is hard, enter it in the calculator. Weigh tiny doses on precise scales (0.01 g) or make a concentrate.', 'all': 'All crops', 'calc': 'Calculator', 'idx': 'Hydroponic nutrient solutions by crop', 'idxd': 'Recipes and dosage of nutrient solution for vegetables, herbs, berries and citrus.'},
+ 'fr': {'title': 'Solution nutritive hydroponique pour %s : composition et dosage', 'desc': 'Grammes d’engrais pour 10 et 100 L de solution pour %s : profil en mg/L, EC et pH. Calculateur gratuit.', 'h1': 'Solution nutritive pour %s', 'fert': 'Engrais', 'g10': 'g pour 10 L', 'g100': 'g pour 100 L', 'el': 'Élément', 'target': 'Cible, mg/L', 'got': 'Résultat, mg/L', 'ec': 'EC estimée', 'ph': 'pH', 'open': 'Calculer pour mon volume', 'off': 'Écart de plus de 25 %% par rapport à la cible : %s.', 'mix': 'Comment préparer', 'steps': ['Remplissez le réservoir d’eau aux 3/4 environ.', 'Dissolvez chaque engrais séparément et ajoutez-les un par un en remuant.', 'Ne mélangez pas les concentrés de nitrate de calcium avec les sulfates ou les phosphates.', 'Complétez au volume voulu, mesurez l’EC et le pH, puis corrigez le pH si nécessaire.'], 'warn': 'Valeurs indicatives, calculées pour une eau sans calcium ni magnésium. Si votre eau est dure, indiquez-le dans le calculateur. Pesez les microdoses sur une balance précise (0,01 g) ou préparez un concentré.', 'all': 'Toutes les cultures', 'calc': 'Calculateur', 'idx': 'Solutions nutritives par culture', 'idxd': 'Composition et dosage pour légumes, herbes, petits fruits et agrumes.'},
+ 'de': {'title': 'Nährlösung für %s in der Hydroponik: Rezept und Dosierung', 'desc': 'Gramm Dünger für 10 und 100 l Nährlösung für %s: Werte in mg/l, EC und pH. Kostenloser Rechner.', 'h1': 'Nährlösung für %s', 'fert': 'Dünger', 'g10': 'g je 10 l', 'g100': 'g je 100 l', 'el': 'Element', 'target': 'Ziel, mg/l', 'got': 'Ergebnis, mg/l', 'ec': 'Berechnete EC', 'ph': 'pH', 'open': 'Für mein Volumen berechnen', 'off': 'Mehr als 25 %% Abweichung vom Ziel: %s.', 'mix': 'So wird angemischt', 'steps': ['Den Tank zu etwa 3/4 mit Wasser füllen.', 'Jeden Dünger einzeln auflösen und nacheinander unter Rühren zugeben.', 'Konzentrate von Calciumnitrat nicht mit Sulfaten oder Phosphaten mischen.', 'Auf das Endvolumen auffüllen, EC und pH messen und den pH bei Bedarf anpassen.'], 'warn': 'Die Werte sind Richtwerte für Wasser ohne Calcium und Magnesium. Bei hartem Wasser geben Sie dies im Rechner an. Kleinstmengen auf einer Feinwaage (0,01 g) wiegen oder als Konzentrat ansetzen.', 'all': 'Alle Kulturen', 'calc': 'Rechner', 'idx': 'Nährlösungen nach Kultur', 'idxd': 'Rezepte und Dosierung für Gemüse, Kräuter, Beeren und Zitrusfrüchte.'},
+ 'es': {'title': 'Solución nutritiva hidropónica para %s: composición y dosis', 'desc': 'Gramos de fertilizante para 10 y 100 L de solución para %s: perfil en mg/L, EC y pH. Calculadora gratuita.', 'h1': 'Solución nutritiva para %s', 'fert': 'Fertilizante', 'g10': 'g por 10 L', 'g100': 'g por 100 L', 'el': 'Elemento', 'target': 'Objetivo, mg/L', 'got': 'Resultado, mg/L', 'ec': 'EC estimada', 'ph': 'pH', 'open': 'Calcular para mi volumen', 'off': 'Desviación de más del 25 %% respecto al objetivo: %s.', 'mix': 'Cómo preparar', 'steps': ['Llene el depósito con unas 3/4 partes de agua.', 'Disuelva cada fertilizante por separado y añádalos uno a uno removiendo.', 'No mezcle concentrados de nitrato de calcio con sulfatos o fosfatos.', 'Complete hasta el volumen final, mida EC y pH y ajuste el pH si hace falta.'], 'warn': 'Las cifras son orientativas y para agua sin calcio ni magnesio. Si su agua es dura, indíquelo en la calculadora. Pese las microdosis en una báscula precisa (0,01 g) o prepare un concentrado.', 'all': 'Todos los cultivos', 'calc': 'Calculadora', 'idx': 'Soluciones nutritivas por cultivo', 'idxd': 'Composición y dosis para hortalizas, hierbas, frutos rojos y cítricos.'}}
+T.update(UI)
+
+
+def info(slug, lang):
+    if lang in EXTRA:
+        return EXTRA[lang][slug]
+    c, i = CROPS[slug], ('uk', 'ru').index(lang)
+    return c[2][i], c[3][i], c[4][i]
+
 CSS = ('<style>:root{color-scheme:light dark;--bg:#f4f7f5;--card:#fff;--tx:#14231b;--mut:#55665c;--line:#d9e4dd;--ac:#17734a}'
-       '@media(prefers-color-scheme:dark){:root{--bg:#0c1611;--card:#13221a;--tx:#e6f0ea;--mut:#9fb3a7;--line:#26392f;--ac:#4cc48a}}'
+       '@media(prefers-color-scheme:dark){:root:not([data-theme=light]){--bg:#0c1611;--card:#13221a;--tx:#e6f0ea;--mut:#9fb3a7;--line:#26392f;--ac:#4cc48a}}:root[data-theme=dark]{color-scheme:dark;--bg:#0c1611;--card:#13221a;--tx:#e6f0ea;--mut:#9fb3a7;--line:#26392f;--ac:#4cc48a}:root[data-theme=light]{color-scheme:light}'
        '*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--tx);font:16px/1.55 system-ui,sans-serif}'
-       'main{max-width:760px;margin:auto;padding:16px}a{color:var(--ac)}nav{display:flex;gap:16px;flex-wrap:wrap}h1{font-size:1.6rem;line-height:1.25}'
+       '.langs{gap:10px;font-size:.9rem}main{max-width:760px;margin:auto;padding:16px}a{color:var(--ac)}nav{display:flex;gap:16px;flex-wrap:wrap}h1{font-size:1.6rem;line-height:1.25}'
        'section{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:0 14px 14px;margin:16px 0}'
        'table{width:100%;border-collapse:collapse;margin:8px 0;font-size:.95rem}td,th{border-bottom:1px solid var(--line);padding:6px 4px;text-align:right}'
        'td:first-child,th:first-child{text-align:left}.btn{display:inline-block;background:var(--ac);color:var(--bg);padding:11px 18px;border-radius:9px;text-decoration:none;font-weight:600}'
-       '.mut{color:var(--mut);font-size:.9rem}.list{columns:2;padding-left:18px}.list li{margin:6px 0}</style>')
+       '.mut{color:var(--mut);font-size:.9rem}.list{columns:2;padding-left:18px}.list li{margin:6px 0}</style>'
+       # the theme chosen in the calculator wins over the phone setting
+       '<script>try{var t=localStorage.getItem("hydro_theme");if(t==="dark"||t==="light")document.documentElement.setAttribute("data-theme",t)}catch(e){}</script>')
 
 
 def collect(out):
@@ -115,8 +196,9 @@ def collect(out):
     return data
 
 
-def num(x):
-    return ('%.3f' % x if x < 0.1 else '%.2f' % x if x < 10 else '%.1f' % x).replace('.', ',')
+def num(x, lang):
+    s = '%.3f' % x if x < 0.1 else '%.2f' % x if x < 10 else '%.1f' % x
+    return s if lang == 'en' else s.replace('.', ',')
 
 
 def profile_html(lang, key, d):
@@ -124,20 +206,20 @@ def profile_html(lang, key, d):
     label = d['label'].split(':', 1)[-1].strip() if ':' in d['label'] else d['label'].split(' ', 1)[-1]
     used = [f for f in d['ferts'] if f.get('norm', 0) > 0]
     assert used and float(d['ec'].replace(',', '.')) > 0, 'empty recipe for ' + key
-    rows = ''.join('<tr><td>%s</td><td>%s</td><td>%s</td></tr>' % (esc(f['name']), num(f['norm'] * 10), num(f['norm'] * 100)) for f in used)
+    rows = ''.join('<tr><td>%s</td><td>%s</td><td>%s</td></tr>' % (esc(f['name']), num(f['norm'] * 10, lang), num(f['norm'] * 100, lang)) for f in used)
     table, off = '', []
     for k, name in ELEMENTS:
         target = d['target'].get(k, 0) * 10                      # mg/100 ml -> mg/L
         got = sum(f['norm'] * (f.get(k) or 0) for f in used) * 10  # g/L * % -> mg/L
         if target:
-            table += '<tr><td>%s</td><td>%s</td><td>%s</td></tr>' % (name, num(target), num(got))
+            table += '<tr><td>%s</td><td>%s</td><td>%s</td></tr>' % (name, num(target, lang), num(got, lang))
             if abs(got - target) / target > 0.25:
                 off.append(name)
-    ph = '%s–%s' % tuple(num(v).rstrip('0').rstrip(',') for v in d['range']['ph']) if d['range'] else d['ph'].replace('.', ',')
+    ph = '%s–%s' % tuple(num(v, lang).rstrip('0').rstrip('.,') for v in d['range']['ph']) if d['range'] else (d['ph'] if lang == 'en' else d['ph'].replace('.', ','))
     return ('<section><h2>%s</h2><table><tr><th>%s</th><th>%s</th><th>%s</th></tr>%s</table>'
             '<p><b>%s:</b> %s mS/cm · <b>%s:</b> %s</p><table><tr><th>%s</th><th>%s</th><th>%s</th></tr>%s</table>%s'
             '<p><a class="btn" href="{calc}?crop=%s">%s</a></p></section>') % (
-        esc(label), t['fert'], t['g10'], t['g100'], rows, t['ec'], esc(d['ec']), t['ph'], ph, t['el'], t['target'], t['got'], table,
+        esc(label), t['fert'], t['g10'], t['g100'], rows, t['ec'], esc(d['ec'] if lang == 'en' else d['ec'].replace('.', ',')), t['ph'], ph, t['el'], t['target'], t['got'], table,
         '<p class="mut">%s</p>' % (t['off'] % ', '.join(off)) if off else '', key, t['open'])
 
 
@@ -148,6 +230,7 @@ def shell(site, lang, path, title, desc, body, version):
         url = lambda l: site.rstrip('/') + '/' + LANGS[l] + path
         head = '<link rel="canonical" href="%s">' % url(lang)
         head += ''.join('<link rel="alternate" hreflang="%s" href="%s">' % (l, url(l)) for l in LANGS)
+        head += '<link rel="alternate" hreflang="x-default" href="%s">' % url('en')
         head += ('<meta property="og:title" content="%s"><meta property="og:description" content="%s"><meta property="og:url" content="%s">'
                  '<meta property="og:image" content="%s/preview.png">') % (esc(title), esc(desc), url(lang), site.rstrip('/'))
     return ('<!doctype html><html lang="%s"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">'
@@ -158,20 +241,27 @@ def shell(site, lang, path, title, desc, body, version):
 def build(out, site, version, write):
     """Writes crops/ and ru/crops/; returns the page paths (without language prefix) for the sitemap."""
     data = collect(out)
-    for i, (lang, prefix) in enumerate(LANGS.items()):
-        t, other = T[lang], next(l for l in LANGS if l != lang)
-        for slug, (profiles, icon, name, gen, note) in CROPS.items():
+    for lang, prefix in LANGS.items():
+        t = T[lang]
+
+        def languages(root, path):
+            """Links from a page to the same page in every language; root = way to the site root."""
+            return '<nav class="langs">%s</nav>' % ''.join(
+                '<b>%s</b>' % NAMES[l] if l == lang else '<a href="%s%s%s" hreflang="%s">%s</a>' % (root, LANGS[l], path, l, NAMES[l])
+                for l in LANGS)
+
+        for slug, (profiles, icon, *_) in CROPS.items():
+            name, gen, note = info(slug, lang)
             up = '../../'                       # crops/<slug>/ -> language root
-            nav = '<nav><a href="%s">%s</a><a href="../">%s</a><a href="%s%s%scrops/%s/">%s</a></nav>' % (
-                up, t['calc'], t['all'], up, '../' if prefix else '', LANGS[other], slug, T[other]['other'])
-            body = '%s<h1>%s %s</h1><p>%s</p>%s<section><h2>%s</h2><ol>%s</ol><p class="mut">%s</p></section>%s' % (
-                nav, icon, t['h1'] % gen[i], note[i],
+            nav = '<nav><a href="%s">%s</a><a href="../">%s</a></nav>' % (up, t['calc'], t['all'])
+            body = '%s%s<h1>%s %s</h1><p>%s</p>%s<section><h2>%s</h2><ol>%s</ol><p class="mut">%s</p></section>%s' % (
+                nav, languages(up + ('../' if prefix else ''), 'crops/%s/' % slug), icon, t['h1'] % gen, note,
                 ''.join(profile_html(lang, k, data[lang, k]) for k in profiles).replace('{calc}', up),
-                t['mix'], ''.join('<li>%s</li>' % s for s in t['steps']), t['warn'], nav)
+                t['mix'], ''.join('<li>%s</li>' % x for x in t['steps']), t['warn'], nav)
             write(os.path.join(out, prefix + 'crops', slug, 'index.html'),
-                  shell(site, lang, 'crops/%s/' % slug, t['title'] % gen[i], t['desc'] % gen[i], body, version))
-        items = ''.join('<li><a href="%s/">%s %s</a></li>' % (slug, c[1], c[2][i]) for slug, c in CROPS.items())
-        nav = '<nav><a href="../">%s</a><a href="../%s%scrops/">%s</a></nav>' % (t['calc'], '../' if prefix else '', LANGS[other], T[other]['other'])
-        write(os.path.join(out, prefix + 'crops', 'index.html'),
-              shell(site, lang, 'crops/', t['idx'], t['idxd'], '%s<h1>%s</h1><p>%s</p><ul class="list">%s</ul>' % (nav, t['idx'], t['idxd'], items), version))
+                  shell(site, lang, 'crops/%s/' % slug, t['title'] % gen, t['desc'] % gen, body, version))
+        items = ''.join('<li><a href="%s/">%s %s</a></li>' % (slug, c[1], info(slug, lang)[0]) for slug, c in CROPS.items())
+        body = '<nav><a href="../">%s</a></nav>%s<h1>%s</h1><p>%s</p><ul class="list">%s</ul>' % (
+            t['calc'], languages('../' + ('../' if prefix else ''), 'crops/'), t['idx'], t['idxd'], items)
+        write(os.path.join(out, prefix + 'crops', 'index.html'), shell(site, lang, 'crops/', t['idx'], t['idxd'], body, version))
     return ['crops/'] + ['crops/%s/' % s for s in CROPS]
