@@ -2002,7 +2002,7 @@ const i18nFixes220 = {
         "profileUndo": "↶ Повернути",
         "autoFitLow": "⚠ Нижче цілі: {list}. Додайте добриво з цими елементами й повторіть підбір.",
         "dashStatusMain": "Основні елементи в межах цілі.",
-        "dashStatusMicro": "Мікроелементи відхиляються більш ніж на 25 %: {list}.",
+        "dashStatusMicro": "Відхиляються більш ніж на 25 %: {list}.",
         "dashStatusEc": "Розрахунковий EC поза діапазоном профілю.",
         "abWarnSelf": "⚠ «{name}» саме містить кальцій разом із фосфатами або сульфатами. Для концентрованих баків A/B воно не підходить — розчиняйте його окремо, у робочому розчині.",
         "nitrogenAmide": "Амідний азот (сечовина): {amide} із {n} загального N. Він не дає EC, і рослини засвоюють його повільніше. Якщо у ваших добривах немає сечовини, перевірте їхній склад."
@@ -2015,7 +2015,7 @@ const i18nFixes220 = {
         "profileUndo": "↶ Вернуть",
         "autoFitLow": "⚠ Ниже цели: {list}. Добавьте удобрение с этими элементами и повторите подбор.",
         "dashStatusMain": "Основные элементы в пределах цели.",
-        "dashStatusMicro": "Микроэлементы отклоняются более чем на 25 %: {list}.",
+        "dashStatusMicro": "Отклоняются более чем на 25 %: {list}.",
         "dashStatusEc": "Расчётный EC вне диапазона профиля.",
         "abWarnSelf": "⚠ «{name}» само содержит кальций вместе с фосфатами или сульфатами. Для концентрированных баков A/B оно не подходит — растворяйте его отдельно, в рабочем растворе.",
         "nitrogenAmide": "Амидный азот (мочевина): {amide} из {n} общего N. Он не даёт EC, и растения усваивают его медленнее. Если в ваших удобрениях нет мочевины, проверьте их состав."
@@ -2028,7 +2028,7 @@ const i18nFixes220 = {
         "profileUndo": "↶ Restore",
         "autoFitLow": "⚠ Below target: {list}. Add a fertiliser with these elements and fit again.",
         "dashStatusMain": "Main elements are within the target.",
-        "dashStatusMicro": "Trace elements are off by more than 25 %: {list}.",
+        "dashStatusMicro": "Off by more than 25 %: {list}.",
         "dashStatusEc": "The calculated EC is outside the profile range.",
         "abWarnSelf": "⚠ “{name}” itself contains calcium together with phosphate or sulfate. It is not suitable for concentrated A/B tanks: dissolve it separately, in the working solution.",
         "nitrogenAmide": "Amide nitrogen (urea): {amide} of {n} total N. It adds no EC and plants take it up more slowly. If your fertilisers contain no urea, check their composition."
@@ -2041,7 +2041,7 @@ const i18nFixes220 = {
         "profileUndo": "↶ Rétablir",
         "autoFitLow": "⚠ Sous la cible : {list}. Ajoutez un engrais contenant ces éléments et relancez l'ajustement.",
         "dashStatusMain": "Les éléments principaux sont dans la cible.",
-        "dashStatusMicro": "Oligo-éléments à plus de 25 % de la cible : {list}.",
+        "dashStatusMicro": "À plus de 25 % de la cible : {list}.",
         "dashStatusEc": "L'EC calculée est hors de la plage du profil.",
         "abWarnSelf": "⚠ « {name} » contient déjà du calcium avec des phosphates ou des sulfates. Il ne convient pas aux bacs concentrés A/B : dissolvez-le à part, dans la solution de travail.",
         "nitrogenAmide": "Azote uréique : {amide} sur {n} de N total. Il n'apporte pas d'EC et les plantes l'absorbent plus lentement. Si vos engrais ne contiennent pas d'urée, vérifiez leur composition."
@@ -2054,7 +2054,7 @@ const i18nFixes220 = {
         "profileUndo": "↶ Zurückholen",
         "autoFitLow": "⚠ Unter dem Ziel: {list}. Fügen Sie einen Dünger mit diesen Elementen hinzu und passen Sie erneut an.",
         "dashStatusMain": "Hauptelemente liegen im Zielbereich.",
-        "dashStatusMicro": "Spurenelemente weichen um mehr als 25 % ab: {list}.",
+        "dashStatusMicro": "Weichen um mehr als 25 % ab: {list}.",
         "dashStatusEc": "Die berechnete EC liegt außerhalb des Profilbereichs.",
         "abWarnSelf": "⚠ „{name}“ enthält selbst Calcium zusammen mit Phosphat oder Sulfat. Für konzentrierte A/B-Tanks ist es ungeeignet: separat in der Gebrauchslösung auflösen.",
         "nitrogenAmide": "Amidstickstoff (Harnstoff): {amide} von {n} Gesamt-N. Er liefert keine EC und wird langsamer aufgenommen. Enthalten Ihre Dünger keinen Harnstoff, prüfen Sie die Zusammensetzung."
@@ -2067,7 +2067,7 @@ const i18nFixes220 = {
         "profileUndo": "↶ Restaurar",
         "autoFitLow": "⚠ Por debajo del objetivo: {list}. Añada un fertilizante con estos elementos y repita el ajuste.",
         "dashStatusMain": "Los elementos principales están dentro del objetivo.",
-        "dashStatusMicro": "Microelementos con más del 25 % de desviación: {list}.",
+        "dashStatusMicro": "Con más del 25 % de desviación: {list}.",
         "dashStatusEc": "La EC calculada está fuera del rango del perfil.",
         "abWarnSelf": "⚠ «{name}» ya contiene calcio junto con fosfatos o sulfatos. No sirve para tanques concentrados A/B: disuélvalo aparte, en la solución de trabajo.",
         "nitrogenAmide": "Nitrógeno ureico: {amide} de {n} de N total. No aporta EC y las plantas lo absorben más despacio. Si sus fertilizantes no contienen urea, revise su composición."

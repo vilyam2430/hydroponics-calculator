@@ -2487,3 +2487,11 @@ html body .tip-box.below::after { top: -20px; bottom: auto; border: 0; clip-path
 .crop-page-link { display: block; margin-top: 10px; padding: 10px 12px; border: 1px solid #b9e1c7; border-radius: 12px; background: #eef8f1; color: #0f4d2c; font-weight: 600; font-size: 14px; line-height: 1.35; text-align: center; text-decoration: none; }
 .crop-page-link:hover { background: #e3f6e9; }
 :root[data-theme="dark"] .crop-page-link { background: #182d1f; border-color: #2d533a; color: #d3f4e2; }
+
+/* rate field caption in the interface language */
+html:lang(uk) body #fertilizersTable tbody td:nth-child(2)::before { content: "НОРМА · г/л"; }
+html:lang(ru) body #fertilizersTable tbody td:nth-child(2)::before { content: "НОРМА · г/л"; }
+html:lang(en) body #fertilizersTable tbody td:nth-child(2)::before { content: "RATE · g/L"; }
+html:lang(fr) body #fertilizersTable tbody td:nth-child(2)::before { content: "DOSE · g/L"; }
+html:lang(de) body #fertilizersTable tbody td:nth-child(2)::before { content: "DOSIS · g/L"; }
+html:lang(es) body #fertilizersTable tbody td:nth-child(2)::before { content: "DOSIS · g/L"; }

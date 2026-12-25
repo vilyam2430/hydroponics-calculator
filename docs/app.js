@@ -634,6 +634,15 @@ function applyPresetProfile() {
     calculateAll();
 }
 
+// A profile picked by the user: built-in ones carry no doses, so fit them straight away.
+// Saved profiles keep their own doses. Nothing is fitted if the switch was cancelled.
+function pickProfile() {
+    const sel = $('presetProfile');
+    const key = sel.value;
+    applyPresetProfile();
+    if (sel.value === key && Object.prototype.hasOwnProperty.call(presetProfilesData, key)) autoFitNorms();
+}
+
 function restoreRecipe(saved) {
     const sel = $('presetProfile');
     sel.value = [...sel.options].some(o => o.value === saved.profile) ? saved.profile : 'custom';
@@ -3102,7 +3111,7 @@ function chooseProfile(value) {                      // same thing as picking it
     const sel = document.getElementById('presetProfile');
     if (!sel) return;
     sel.value = value;
-    applyPresetProfile();
+    pickProfile();
 }
 
 function renderCropPicker() {
@@ -3183,7 +3192,9 @@ function renderDashboardSummary() {
     if (state === 'ok') {
         // "All good" needs more than the six main elements: trace elements and the EC range of the profile count too.
         const notes = [];
-        const micro = TARGET_FIELDS.filter(f => f.tier !== 'macro' && document.querySelector('#f' + f.id.slice(6) + ' .val-diff-danger')).map(f => f.id.slice(6));
+        const main = ['n', 'p', 'k', 'ca', 'mg', 's'];
+        const micro = TARGET_FIELDS.filter(f => !main.includes(f.key) && document.querySelector('#f' + f.id.slice(6) + ' .val-diff-danger'))
+            .map(f => FIT_ELEMENTS.find(e => e.key === f.key).label);
         if (micro.length) notes.push(t('dashStatusMicro', { list: micro.join(', ') }));
         if (profileEcState() === 'out') notes.push(t('dashStatusEc'));
         if (notes.length) { state = 'warn'; statusText = t('dashStatusMain') + ' ' + notes.join(' '); }
