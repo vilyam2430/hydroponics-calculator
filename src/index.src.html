@@ -43,7 +43,7 @@
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="{{ROOT}}style.css?v=design-2.1.1">
+    <link rel="stylesheet" href="{{ROOT}}style.css?v=design-2.19.0">
     <link rel="manifest" href="{{ROOT}}manifest.webmanifest">
     <link rel="icon" type="image/png" sizes="192x192" href="{{ROOT}}icons/icon-192.png">
     <link rel="apple-touch-icon" href="{{ROOT}}icons/icon-192.png">
@@ -151,7 +151,7 @@
             <div class="dcard-body">
                 <div class="panel-tools">
                 <label for="presetProfile" data-tip="tipPreset" data-i18n="presetLabel">База профілів</label>
-                <select id="presetProfile" onchange="applyPresetProfile()">
+                <select id="presetProfile" onchange="pickProfile()">
                     <option value="custom" data-i18n="optManual">-- Ручний --</option>
                     <option value="start_general" data-i18n="optStart">🌱 Старт / Розсада (Універсальний)</option>
                     <option value="cucumber_start" data-i18n="optCucStart">🥒 Огірок: Старт (Вегетатика)</option>

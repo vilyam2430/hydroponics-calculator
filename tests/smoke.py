@@ -177,7 +177,7 @@ with sync_playwright() as p:
     n_errs = []; np.on('pageerror', lambda e: n_errs.append(str(e)))
     np.goto(BASE)
     np.evaluate("chooseProfile('tomato_fruit'); renderDashboard()")
-    check('no verdict without rates', np.evaluate("document.getElementById('dashStatus').dataset.state") == 'none')
+    check('picking a profile fits the rates', np.evaluate("getFertilizersFromTable().some(f => f.norm > 0)"))
     np.evaluate("autoFitNorms(); renderDashboard()")
     check('status after auto-fit is not an error', np.evaluate("document.getElementById('dashStatus').dataset.state") in ('ok', 'warn'), np.inner_text('#dashStatus'))
     empty = np.evaluate("Object.keys(presetProfilesData).filter(k => !presetProfilesData[k].fertilizers.length)")
