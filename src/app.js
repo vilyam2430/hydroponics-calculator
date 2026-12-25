@@ -561,6 +561,17 @@ function confirmDeleteProfile() {
     } catch(e) {}
 }
 
+// Seedlings and young plants: the crop's early profile diluted to a gentle EC.
+presetProfilesData.cucumber_seedling = { targetElements: { n: 7.1, no3: 5.8, nh4: 1.3, p: 1.9, k: 9.6, ca: 6.1, mg: 1.9, s: 4.2, fe: 0.1, mn: 0.016, b: 0.013, zn: 0.01, cu: 0.003, mo: 0.0013 }, range: { ec: [0.7, 1.1], ph: [5.5, 6.0] }, fertilizers: presetProfilesData.cucumber_start.fertilizers };
+presetProfilesData.tomato_seedling = { targetElements: { n: 7.3, no3: 5.9, nh4: 1.4, p: 2.2, k: 9.7, ca: 6.2, mg: 2.1, s: 4.5, fe: 0.104, mn: 0.017, b: 0.014, zn: 0.01, cu: 0.003, mo: 0.0014 }, range: { ec: [0.7, 1.1], ph: [5.5, 6.0] }, fertilizers: presetProfilesData.tomato_start.fertilizers };
+presetProfilesData.pepper_seedling = { targetElements: { n: 7.1, no3: 6, nh4: 1.1, p: 2, k: 9.6, ca: 6.4, mg: 2.1, s: 4.3, fe: 0.107, mn: 0.014, b: 0.013, zn: 0.011, cu: 0.003, mo: 0.0013 }, range: { ec: [0.7, 1.1], ph: [5.5, 6.0] }, fertilizers: presetProfilesData.pepper_start.fertilizers };
+presetProfilesData.strawberry_seedling = { targetElements: { n: 6.6, no3: 5.8, nh4: 0.8, p: 1.7, k: 8.5, ca: 5.8, mg: 1.7, s: 3.9, fe: 0.1, mn: 0.014, b: 0.009, zn: 0.009, cu: 0.003, mo: 0.0012 }, range: { ec: [0.6, 1.0], ph: [5.5, 6.0] }, fertilizers: presetProfilesData.strawberry_start.fertilizers };
+presetProfilesData.salad_seedling = { targetElements: { n: 5.4, no3: 4.8, nh4: 0.6, p: 1.2, k: 7.8, ca: 4.8, mg: 1.5, s: 3.3, fe: 0.1, mn: 0.009, b: 0.006, zn: 0.006, cu: 0.002, mo: 0.0009 }, range: { ec: [0.5, 0.9], ph: [5.5, 6.0] }, fertilizers: presetProfilesData.salad.fertilizers };
+presetProfilesData.greens_seedling = { targetElements: { n: 7, no3: 6.5, nh4: 0.5, p: 1.4, k: 9.8, ca: 4.2, mg: 1.1, s: 1.7, fe: 0.1, mn: 0.015, b: 0.01, zn: 0.008, cu: 0.003, mo: 0.0014 }, range: { ec: [0.5, 0.9], ph: [5.5, 6.0] }, fertilizers: presetProfilesData.herb_basil.fertilizers };
+presetProfilesData.citrus_seedling = { targetElements: { n: 5.4, no3: 4.7, nh4: 0.7, p: 1.2, k: 7.9, ca: 4.9, mg: 1.5, s: 3.5, fe: 0.1, mn: 0.01, b: 0.007, zn: 0.007, cu: 0.002, mo: 0.001 }, range: { ec: [0.5, 0.9], ph: [5.5, 6.0] }, fertilizers: presetProfilesData.lemon.fertilizers };
+presetProfilesData.melon_seedling = { targetElements: { n: 6.9, no3: 6.2, nh4: 0.8, p: 1.8, k: 10.8, ca: 6.2, mg: 2.1, s: 4.4, fe: 0.1, mn: 0.013, b: 0.01, zn: 0.01, cu: 0.003, mo: 0.001 }, range: { ec: [0.7, 1.1], ph: [5.5, 6.0] }, fertilizers: presetProfilesData.watermelon.fertilizers };
+presetProfilesData.banana_seedling = { targetElements: { n: 6.9, no3: 6.1, nh4: 0.8, p: 1.6, k: 11.6, ca: 5.8, mg: 1.9, s: 4.2, fe: 0.1, mn: 0.013, b: 0.011, zn: 0.008, cu: 0.003, mo: 0.0011 }, range: { ec: [0.7, 1.1], ph: [5.5, 6.0] }, fertilizers: presetProfilesData.banana.fertilizers };
+
 function applyPresetProfile() {
     const presetSelect = document.getElementById('presetProfile');
     const profileKey = presetSelect.value;
@@ -3088,15 +3099,15 @@ async function checkForNewVersion(force) {
 // ---------- Dashboard (redesign 1.8): crop picker and summary cards ----------
 // Display only. Every number shown here is read from elements the calculator already fills in; nothing is calculated here.
 const DASH_CROPS = [
-    { id: 'cucumber',   icon: '🥒', key: 'cropCucumber',   profiles: ['cucumber_start', 'cucumber_fruit'] },
-    { id: 'tomato',     icon: '🍅', key: 'cropTomato',     profiles: ['tomato_start', 'tomato_fruit'] },
-    { id: 'salad',      icon: '🥬', key: 'cropSalad',      profiles: ['salad'] },
-    { id: 'greens',     icon: '🌿', key: 'cropGreens',     profiles: ['herb_basil', 'herb_arugula', 'herb_spinach', 'herb_parsley', 'herb_dill', 'herb_cilantro', 'herb_mint'] },
-    { id: 'pepper',     icon: '🫑', key: 'cropPepper',     profiles: ['pepper_start', 'pepper_fruit'] },
-    { id: 'strawberry', icon: '🍓', key: 'cropStrawberry', profiles: ['strawberry_start', 'strawberry_fruit'] },
-    { id: 'citrus',     icon: '🍋', key: 'cropCitrus',     profiles: ['lemon', 'lemon_sub', 'lime_work'] },
-    { id: 'melon',      icon: '🍉', key: 'cropMelon',      profiles: ['watermelon'] },
-    { id: 'banana',     icon: '🍌', key: 'cropBanana',     profiles: ['banana'] },
+    { id: 'cucumber',   icon: '🥒', key: 'cropCucumber',   profiles: ['cucumber_seedling', 'cucumber_start', 'cucumber_fruit'] },
+    { id: 'tomato',     icon: '🍅', key: 'cropTomato',     profiles: ['tomato_seedling', 'tomato_start', 'tomato_fruit'] },
+    { id: 'salad',      icon: '🥬', key: 'cropSalad',      profiles: ['salad_seedling', 'salad'] },
+    { id: 'greens',     icon: '🌿', key: 'cropGreens',     profiles: ['greens_seedling', 'herb_basil', 'herb_arugula', 'herb_spinach', 'herb_parsley', 'herb_dill', 'herb_cilantro', 'herb_mint'] },
+    { id: 'pepper',     icon: '🫑', key: 'cropPepper',     profiles: ['pepper_seedling', 'pepper_start', 'pepper_fruit'] },
+    { id: 'strawberry', icon: '🍓', key: 'cropStrawberry', profiles: ['strawberry_seedling', 'strawberry_start', 'strawberry_fruit'] },
+    { id: 'citrus',     icon: '🍋', key: 'cropCitrus',     profiles: ['citrus_seedling', 'lemon', 'lemon_sub', 'lime_work'] },
+    { id: 'melon',      icon: '🍉', key: 'cropMelon',      profiles: ['melon_seedling', 'watermelon'] },
+    { id: 'banana',     icon: '🍌', key: 'cropBanana',     profiles: ['banana_seedling', 'banana'] },
     { id: 'start',      icon: '🌱', key: 'cropStart',      profiles: ['start_general'] }
 ];
 let dashPickerSig = '', dashRaf = 0;
@@ -3140,7 +3151,7 @@ function renderCropPicker() {
         btn.className = 'crop-item' + (active ? ' active' : '');
         btn.setAttribute('aria-pressed', active ? 'true' : 'false');
         btn.innerHTML = `<span class="ci-ico" aria-hidden="true">${c.icon}</span><span class="ci-name">${escapeHtml(c.key ? t(c.key) : c.name)}</span>`;
-        btn.addEventListener('click', () => { if (!active) chooseProfile(present.find(v => /_fruit$/.test(v)) || present[0]); });
+        btn.addEventListener('click', () => { if (!active) chooseProfile(present.find(v => /_fruit$/.test(v)) || present.find(v => !/_seedling$/.test(v)) || present[0]); });
         frag.appendChild(btn);
         if (active && present.length > 1) {
             const stages = document.createElement('div');
@@ -3149,7 +3160,7 @@ function renderCropPicker() {
                 const b = document.createElement('button');
                 b.type = 'button';
                 b.className = 'crop-stage' + (v === current ? ' active' : '');
-                b.textContent = dashProfileLabel(opts[v]);
+                b.textContent = ['salad', 'lemon', 'watermelon', 'banana'].includes(v) ? t('stageMain') : dashProfileLabel(opts[v]);
                 b.addEventListener('click', () => chooseProfile(v));
                 stages.appendChild(b);
             });
@@ -3251,7 +3262,7 @@ function renderHerbRange() {                        // recommended EC / pH for t
 }
 
 // Link from the crop list to the ready recipe page of the selected plant (the pages come from tools/crop_pages.py).
-const CROP_PAGE = { cucumber_start: 'cucumber', cucumber_fruit: 'cucumber', tomato_start: 'tomato', tomato_fruit: 'tomato',
+const CROP_PAGE = { banana_seedling: 'banana', melon_seedling: 'watermelon', citrus_seedling: 'lemon', salad_seedling: 'lettuce', strawberry_seedling: 'strawberry', pepper_seedling: 'pepper', tomato_seedling: 'tomato', cucumber_seedling: 'cucumber', cucumber_start: 'cucumber', cucumber_fruit: 'cucumber', tomato_start: 'tomato', tomato_fruit: 'tomato',
     pepper_start: 'pepper', pepper_fruit: 'pepper', strawberry_start: 'strawberry', strawberry_fruit: 'strawberry', salad: 'lettuce',
     herb_basil: 'basil', herb_arugula: 'arugula', herb_spinach: 'spinach', herb_parsley: 'parsley', herb_dill: 'dill',
     herb_cilantro: 'cilantro', herb_mint: 'mint', lemon: 'lemon', lemon_sub: 'lemon', lime_work: 'lime', watermelon: 'watermelon', banana: 'banana' };
