@@ -176,6 +176,12 @@ STYLE = (':root{color-scheme:light;--bg:#eef6f0;--card:#fff;--tx:#12271c;--mut:#
          '.list a{flex:1;display:flex;flex-direction:column;align-items:center;gap:8px;padding:18px 8px 14px;text-align:center;text-decoration:none;'
          'color:var(--tx);font-weight:600;background:var(--card);border:1px solid var(--line);border-radius:18px;box-shadow:var(--sh);transition:border-color .15s,background .15s}'
          '.list a:hover{border-color:var(--ac);background:var(--soft)}.ico{font-size:2rem;line-height:1;width:60px;height:60px;border-radius:50%;background:var(--soft);display:grid;place-items:center}'
+         'details.why{margin:16px 0;border:1px solid var(--line);border-radius:14px;background:var(--soft);box-shadow:var(--sh);overflow:hidden}'
+         'details.why summary{cursor:pointer;list-style:none;display:flex;align-items:center;gap:8px;padding:13px 16px;font-weight:600;-webkit-tap-highlight-color:transparent}'
+         'details.why summary::-webkit-details-marker{display:none}details.why summary::after{content:"\\25be";margin-left:auto;color:var(--mut);transition:transform .2s}'
+         'details.why[open] summary::after{transform:rotate(180deg)}details.why summary:focus-visible{outline:3px solid var(--ac);outline-offset:-3px}'
+         'details.why>div{padding:0 16px 14px;color:var(--mut);font-size:.95rem}details.why>div p{margin:8px 0}details.why>div h4{margin:14px 0 4px;color:var(--tx);font-size:1rem}'
+         'details.why>div ol{padding-left:20px}details.why .why-warn{padding:9px 12px;border-radius:10px;background:var(--card);border:1px solid var(--line);color:var(--tx)}'
          '.theme{float:right;width:38px;height:38px;border-radius:50%;border:1px solid var(--line);background:var(--card);color:var(--tx);font-size:1.1rem;cursor:pointer;margin-left:8px}')
 
 SCRIPT = ('<script>(function(){var d=document.documentElement,k="hydro_theme";'
@@ -238,6 +244,23 @@ SEED_NOTE = {
 }
 
 
+# collapsible explanation of deviations from the profile (same wording as in the calculator)
+WHY = {
+ 'uk': ("🌱 Чому калькулятор показує відхилення від профілю?",
+   "<p>Профіль — це ціль по кожному елементу, а добрива містять кілька елементів одразу у фіксованих пропорціях. Тому підібрати все ідеально з базового набору не завжди виходить. Найчастіше розходяться мікроелементи, наприклад бор (B) і марганець (Mn).</p><p>Невеликі відхилення зазвичай не критичні для домашнього вирощування. Але стежте за рослинами: якщо молоде листя жовтіє або деформується, перевірте розчин і pH.</p><h4>🧪 Хочете точніше?</h4><ol><li>Натисніть «+ Додати добриво» і вкажіть склад свого добрива, наприклад комплексу мікроелементів.</li><li>Натисніть «✨ Автопідбір норм» і перевірте, що вийшло.</li></ol><p class=\"why-warn\">⚠️ Чисті солі мікроелементів (борну кислоту тощо) «на око» не сипте: дози крихітні, перебір шкодить рослинам. Для них готують маточний розчин.</p><p>💧 І після замісу завжди перевіряйте EC і pH.</p>"),
+ 'ru': ("🌱 Почему калькулятор показывает отклонения от профиля?",
+   "<p>Профиль — это цель по каждому элементу, а удобрения содержат несколько элементов сразу в фиксированных пропорциях. Поэтому подобрать всё идеально из базового набора не всегда получается. Чаще всего расходятся микроэлементы, например бор (B) и марганец (Mn).</p><p>Небольшие отклонения обычно не критичны для домашнего выращивания. Но следите за растениями: если молодые листья желтеют или деформируются, проверьте раствор и pH.</p><h4>🧪 Хотите точнее?</h4><ol><li>Нажмите «+ Добавить удобрение» и укажите состав своего удобрения, например комплекса микроэлементов.</li><li>Нажмите «✨ Автоподбор норм» и проверьте, что получилось.</li></ol><p class=\"why-warn\">⚠️ Чистые соли микроэлементов (борную кислоту и т. п.) «на глаз» не сыпьте: дозы крошечные, перебор вредит растениям. Для них готовят маточный раствор.</p><p>💧 И после замеса всегда проверяйте EC и pH.</p>"),
+ 'en': ("🌱 Why does the calculator show deviations from the profile?",
+   "<p>The profile is a target for each element, but fertilizers contain several elements at once in fixed proportions. So a perfect match from a basic set isn't always possible. Trace elements usually drift the most, for example boron (B) and manganese (Mn).</p><p>Small deviations are usually not critical for home growing. Still, watch your plants: if young leaves turn yellow or become deformed, check the solution and the pH.</p><h4>🧪 Want a closer match?</h4><ol><li>Press “+ Add Fertilizer” and enter the composition of your own fertilizer, for example a trace-element complex.</li><li>Press “✨ Auto-fit rates” and check the result.</li></ol><p class=\"why-warn\">⚠️ Don't add pure trace-element salts (boric acid and similar) by eye: the doses are tiny and an overdose harms plants. Prepare a stock solution for them.</p><p>💧 And always check EC and pH after mixing.</p>"),
+ 'fr': ("🌱 Pourquoi le calculateur affiche-t-il des écarts par rapport au profil ?",
+   "<p>Le profil est une cible pour chaque élément, mais les engrais contiennent plusieurs éléments à la fois dans des proportions fixes. Il n'est donc pas toujours possible d'obtenir un résultat parfait avec un jeu de base. Ce sont le plus souvent les oligo-éléments qui s'écartent, par exemple le bore (B) et le manganèse (Mn).</p><p>De petits écarts ne sont généralement pas critiques pour une culture à la maison. Surveillez toutefois vos plantes : si les jeunes feuilles jaunissent ou se déforment, vérifiez la solution et le pH.</p><h4>🧪 Envie de plus de précision ?</h4><ol><li>Cliquez sur « + Ajouter un engrais » et indiquez la composition de votre engrais, par exemple un complexe d'oligo-éléments.</li><li>Cliquez sur « ✨ Ajustement auto » et vérifiez le résultat.</li></ol><p class=\"why-warn\">⚠️ Ne dosez pas à l'œil les sels purs d'oligo-éléments (acide borique, etc.) : les doses sont minuscules et un excès nuit aux plantes. On prépare pour eux une solution mère.</p><p>💧 Et après le mélange, vérifiez toujours l'EC et le pH.</p>"),
+ 'de': ("🌱 Warum zeigt der Rechner Abweichungen vom Profil?",
+   "<p>Das Profil ist ein Zielwert für jedes Element, aber Dünger enthalten mehrere Elemente gleichzeitig in festen Verhältnissen. Deshalb lässt sich mit einem Basis-Set nicht immer alles perfekt treffen. Am häufigsten weichen die Spurenelemente ab, zum Beispiel Bor (B) und Mangan (Mn).</p><p>Kleine Abweichungen sind beim Anbau zu Hause meist unkritisch. Beobachten Sie die Pflanzen aber: Werden junge Blätter gelb oder verformen sich, prüfen Sie Lösung und pH-Wert.</p><h4>🧪 Genauer gewünscht?</h4><ol><li>Klicken Sie auf „+ Dünger hinzufügen“ und tragen Sie die Zusammensetzung Ihres Düngers ein, zum Beispiel eines Spurenelement-Komplexes.</li><li>Klicken Sie auf „✨ Mengen automatisch anpassen“ und prüfen Sie das Ergebnis.</li></ol><p class=\"why-warn\">⚠️ Reine Spurenelement-Salze (Borsäure u. Ä.) nicht nach Augenmaß zugeben: Die Mengen sind winzig, eine Überdosis schadet den Pflanzen. Dafür setzt man eine Stammlösung an.</p><p>💧 Und prüfen Sie nach dem Ansetzen immer EC und pH.</p>"),
+ 'es': ("🌱 ¿Por qué la calculadora muestra desviaciones del perfil?",
+   "<p>El perfil es el objetivo para cada elemento, pero los fertilizantes contienen varios elementos a la vez en proporciones fijas. Por eso no siempre es posible ajustarlo todo a la perfección con un juego básico. Lo que más suele desviarse son los microelementos, por ejemplo el boro (B) y el manganeso (Mn).</p><p>Las desviaciones pequeñas normalmente no son críticas en un cultivo doméstico. Aun así, vigile las plantas: si las hojas jóvenes amarillean o se deforman, revise la solución y el pH.</p><h4>🧪 ¿Quiere más precisión?</h4><ol><li>Pulse «+ Añadir fertilizante» e indique la composición de su fertilizante, por ejemplo un complejo de microelementos.</li><li>Pulse «✨ Autoajuste de dosis» y compruebe el resultado.</li></ol><p class=\"why-warn\">⚠️ No añada a ojo sales puras de microelementos (ácido bórico, etc.): las dosis son diminutas y un exceso daña las plantas. Para ellas se prepara una solución madre.</p><p>💧 Y después de mezclar, compruebe siempre el EC y el pH.</p>"),
+}
+
+
 def profile_html(lang, key, d):
     t, esc = T[lang], html.escape
     label = d['label'].split(':', 1)[-1].strip() if ':' in d['label'] else d['label'].split(' ', 1)[-1]
@@ -294,7 +317,8 @@ def build(out, site, version, write):
             nav = '<nav><a href="%s">%s</a><a href="../">%s</a></nav>' % (up, t['calc'], t['all'])
             body = '%s%s<h1>%s %s</h1><p>%s</p>%s<section><h2>%s</h2><ol>%s</ol><p class="mut">%s</p></section>%s' % (
                 nav, languages(up + ('../' if prefix else ''), 'crops/%s/' % slug), icon, t['h1'] % gen, note,
-                ''.join(profile_html(lang, k, data[lang, k]) for k in profiles).replace('{calc}', up),
+                ''.join(profile_html(lang, k, data[lang, k]) for k in profiles).replace('{calc}', up)
+                + '<details class="why"><summary>%s</summary><div>%s</div></details>' % WHY[lang],
                 t['mix'], ''.join('<li>%s</li>' % x for x in t['steps']), t['warn'], nav)
             write(os.path.join(out, prefix + 'crops', slug, 'index.html'),
                   shell(site, lang, 'crops/%s/' % slug, t['title'] % gen, t['desc'] % gen, body, version))
